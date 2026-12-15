@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Evrima · Model inspector</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#e3e9e7;background:#111714;--muted:#9aaba3;--line:#303d36;--accent:#b8d797;--panel:#1b241f}
+*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{color:inherit;background:#27332c;border:1px solid #405046;border-radius:7px;padding:9px 11px;max-width:100%}button{cursor:pointer}button:hover{border-color:var(--accent)}button:disabled,select:disabled,input:disabled{opacity:.45}a{color:var(--accent)}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 28px;border-bottom:1px solid var(--line)}h1{font-size:19px;letter-spacing:-.03em;margin:0}header small{color:var(--muted)}main{display:grid;grid-template-columns:minmax(0,1fr) 310px;min-height:calc(100dvh - 75px)}.stage{display:flex;flex-direction:column;min-width:0;position:relative;background:#161d19}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel)}.toolbar select{min-width:155px}#viewport{flex:1;position:relative;min-height:440px;overflow:hidden;touch-action:none}#viewport canvas{display:block;width:100%;height:100%;outline:none}#status{position:absolute;top:16px;left:16px;max-width:calc(100% - 32px);background:#111714dd;padding:8px 12px;border-radius:6px;color:#dce6df;pointer-events:none;white-space:pre-wrap;font-size:13px}#status:empty{display:none}.hint{position:absolute;bottom:14px;left:16px;font-size:12px;color:var(--muted);pointer-events:none}.playback{background:var(--panel);padding:16px 18px;border-top:1px solid var(--line);display:grid;gap:12px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row select{flex:1;min-width:140px}.timeline{display:flex;align-items:center;gap:12px}.timeline input{flex:1;min-width:0}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace;font-size:12px}aside{border-left:1px solid var(--line);background:var(--panel);padding:0 18px 24px;max-height:calc(100dvh - 75px);overflow:auto}section{padding:17px 0;border-bottom:1px solid var(--line)}h2{font-size:13px;font-weight:650;margin:0 0 12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}dl{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:13px;margin:0}dt{color:var(--muted)}dd{margin:0;text-align:right}label{display:flex;align-items:center;gap:8px;font-size:13px}input[type=checkbox],input[type=range]{accent-color:var(--accent)}.stack{display:grid;gap:10px}.stack select{width:100%}#morphs{max-height:230px;overflow:auto}.morph{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:10px;align-items:center;font-size:11px}.morph span{overflow-wrap:anywhere}.morph input{width:100%}#texture{width:100%;max-height:220px;object-fit:contain;background:#101611;border:1px solid var(--line);border-radius:6px}#texture[hidden]{display:none}.note{color:var(--muted);font-size:12px;line-height:1.5;margin:8px 0 0}#materialInfo{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;background:#111714;padding:10px;border-radius:5px;font-size:11px}#build{font-size:12px;color:var(--muted)}.pill{font-size:11px;color:var(--accent);border:1px solid #495d41;border-radius:12px;padding:3px 8px}footer{font-size:11px;color:var(--muted);padding:12px 18px;border-top:1px solid var(--line)}@media(max-width:780px){header{padding:15px 18px}main{grid-template-columns:1fr}#viewport{min-height:55dvh}aside{border-left:none;border-top:1px solid var(--line);max-height:none}.toolbar{padding:10px}.hint{font-size:10px}header small{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header><div><h1>EVRIMA <span style="font-weight:400;color:#a6b6aa">/ Model inspector</span></h1><small>Extracted game assets · Unofficial diagnostic viewer</small></div><span id="build">Loading catalog…</span></header>
+<main>
+<div class="stage">
+<div class="toolbar"><select id="species" aria-label="Dinosaur species" disabled><option>Loading species…</option></select><button id="frame" disabled>Frame model</button><button id="rest" disabled>Rest pose</button><label><input id="grid" type="checkbox" checked> Grid</label><label><input id="bones" type="checkbox"> Skeleton</label><label><input id="wire" type="checkbox"> Wireframe</label></div>
+<div id="viewport"><div id="status" role="status">Initialising WebGL…</div><span class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</span></div>
+<div class="playback">
+<div class="row"><button id="play" disabled aria-label="Play or pause animation">Pause</button><select id="clip" aria-label="Animation clip" disabled><option>Select an animation</option></select><label>Speed <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><label><input id="loop" type="checkbox" checked> Loop</label></div>
+<div class="timeline"><span id="current" class="mono">0.00 s</span><input id="scrub" aria-label="Animation time" type="range" min="0" max="1" step=".001" value="0" disabled><span id="duration" class="mono">0.00 s</span></div>
+</div>
+<footer>Neutral lighting and diagnostic materials. Unreal's custom skin shaders, growth logic, and gameplay systems are not reproduced here.</footer>
+</div>
+<aside>
+<section><h2>Model information</h2><dl><dt>Species</dt><dd id="modelName">—</dd><dt>Triangles</dt><dd id="triangles">—</dd><dt>Skeleton joints</dt><dd id="joints">—</dd><dt>Animation clips</dt><dd id="clipCount">—</dd><dt>GLB size</dt><dd id="size">—</dd><dt>Materials</dt><dd id="matCount">—</dd></dl><p class="note"><a id="download" hidden>Download original animated GLB</a></p></section>
+<section><h2>Surface inspection</h2><div class="stack"><label>Neutral colour <input type="color" id="colour" value="#a8b29c"></label><label><input type="checkbox" id="flat"> Unlit material</label><button id="clearTexture">Clear applied texture</button></div></section>
+<section><h2>Morph targets <span id="morphCount"></span></h2><div id="morphs" class="stack"><p class="note">No model loaded.</p></div></section>
+<section><h2>Textures <span id="texCount"></span></h2><div class="stack"><select id="textures" aria-label="Extracted textures" disabled><option>Select texture</option></select><img id="texture" alt="Selected exported texture" hidden><div id="texInfo" class="note"></div><div class="row"><button id="applyColour" disabled>Use as colour</button><button id="applyNormal" disabled>Use as normal</button></div></div><p class="note">Manual inspection only; the selected texture is applied to all mesh materials. Packed skin masks and colour data are not a finished skin.</p></section>
+<section><h2>Material metadata</h2><div class="stack"><select id="materials" aria-label="Material metadata" disabled><option>Select material</option></select><pre id="materialInfo" hidden></pre></div></section>
+<section><h2>Source</h2><p class="note">Assets belong to their respective owners. <a href="https://github.com/Violation-VON/evrima-assets">Extraction pipeline</a>.</p></section>
+</aside>
+</main>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>

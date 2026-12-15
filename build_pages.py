@@ -1,0 +1,114 @@
+"""Build a size-bounded Pages demo from validated exports, never from game archives."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import shutil
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent
+LIMIT = 950_000_000  # Leave room below the published-site 1 GB limit.
+
+
+def file_bytes(root):
+    return sum(p.stat().st_size for p in root.rglob('*') if p.is_file())
+
+
+def species_name(path):
+    parts = Path(path).parts
+    i = next(i for i, part in enumerate(parts) if part.casefold() == 'dinosaurs')
+    return parts[i+1]
+
+
+def build(stage, manifest_path, three, dest):
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(ROOT/'site', dest)
+    vendor = dest/'vendor/three'
+    (vendor/'build').mkdir(parents=True)
+    for name in ('three.module.js', 'three.core.js'):
+        shutil.copyfile(three/'build'/name, vendor/'build'/name)
+    shutil.copytree(three/'examples/jsm', vendor/'examples/jsm')
+    shutil.copyfile(three/'LICENSE', vendor/'LICENSE')
+    groups = {}
+    pngs = []
+    for item in manifest['files']:
+        relative = Path(item['path'])
+        if relative.is_absolute() or '..' in relative.parts:
+            raise ValueError('Invalid export path')
+        src = stage/relative
+        if src.stat().st_size != item['bytes']:
+            raise ValueError('Export size mismatch: '+relative.name)
+        if relative.suffix.lower() not in ('.glb','.png','.json'):
+            continue
+        name = species_name(relative)
+        entry = groups.setdefault(name, {'name':name, 'textures':[], 'materials':[]})
+        url = (Path('assets')/relative).as_posix()
+        out = dest/url
+        if relative.suffix.lower() == '.png':
+            pngs.append((src,out,url,entry))
+            continue
+        out.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(src,out)
+        if relative.suffix.lower() == '.glb':
+            if 'model' in entry:
+                raise ValueError('More than one primary mesh for '+name)
+            entry.update(model=url,bytes=item['bytes'])
+        else:
+            entry['materials'].append({'name':relative.name,'path':url})
+    if len(groups) != manifest['skinned_glbs'] or any('model' not in e for e in groups.values()):
+        raise ValueError('Incomplete Pages model coverage')
+    fixed_bytes = file_bytes(dest)
+    if fixed_bytes >= LIMIT:
+        raise RuntimeError('Original GLBs alone exceed the Pages size budget')
+    total_png = sum(src.stat().st_size for src, *_ in pngs)
+    original = fixed_bytes + total_png < LIMIT - 2_000_000
+    for resolution in ([None] if original else [768,512,256,128]):
+        for entry in groups.values():
+            entry['textures'].clear()
+        for src,out,url,entry in pngs:
+            out.parent.mkdir(parents=True,exist_ok=True)
+            with Image.open(src) as img:
+                width,height = img.size
+                if resolution is None or max(width,height) <= resolution:
+                    shutil.copyfile(src,out)
+                    preview = False
+                else:
+                    # Preserve PNG alpha and packed channels; no JPEG conversion.
+                    if img.mode not in ('RGB','RGBA','L','LA','I;16'):
+                        img = img.convert('RGBA')
+                    img.thumbnail((resolution,resolution),Image.Resampling.LANCZOS)
+                    img.save(out,format='PNG',compress_level=6)
+                    preview = True
+                entry['textures'].append({'name':src.name,'path':url,
+                                          'width':img.width,'height':img.height,
+                                          'originalWidth':width,'originalHeight':height,
+                                          'preview':preview})
+        if file_bytes(dest) < LIMIT - 2_000_000:
+            break
+    else:
+        raise RuntimeError('Unable to fit the complete model/texture demo within Pages limits')
+    for entry in groups.values():
+        entry['textures'].sort(key=lambda t:t['name'].casefold())
+        entry['materials'].sort(key=lambda t:t['name'].casefold())
+    catalog = {'build_id':manifest['build_id'],'server_build_id':manifest['server_build_id'],
+               'animation_count':manifest['animation_count'],'species':sorted(groups.values(),key=lambda e:e['name'].casefold())}
+    (dest/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    (dest/'.nojekyll').touch()
+    size = file_bytes(dest)
+    if size >= LIMIT:
+        raise RuntimeError('Pages size limit exceeded')
+    resized = sum(t['preview'] for e in groups.values() for t in e['textures'])
+    print(f'Pages demo: {len(groups)} original GLBs, {len(pngs)} textures ({resized} resized), {size:,} bytes',flush=True)
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('stage',type=Path)
+    p.add_argument('manifest',type=Path)
+    p.add_argument('three',type=Path)
+    p.add_argument('dest',type=Path)
+    a = p.parse_args()
+    build(a.stage,a.manifest,a.three,a.dest)

@@ -646,7 +646,8 @@ def main():
     logs.mkdir(exist_ok=True)
     cfg = CONFIG
     previous_path = ROOT/'manifest.json'
-    previous = json.loads(previous_path.read_text(encoding='utf-8')) if previous_path.exists() else {}
+    comparison_path = ROOT/'pages-state.json' if os.environ.get('EVRIMA_PAGES_ONLY') == 'true' else previous_path
+    previous = json.loads(comparison_path.read_text(encoding='utf-8')) if comparison_path.exists() else {}
     if args.phase == 'client':
         download_client(work, cfg, args.client_manifest)
         return
@@ -696,8 +697,9 @@ def main():
                 'engine': cfg['engine'], 'tools': {'ue4ss': ue4ss, 'cue4parse': cli, 'aes_scanner_revision': scanner},
                 'package_count': len(packages), 'packages': packages, 'counts': counts, 'skinned_glbs': skinned, 'animation_count': animation_count, 'files': files}
     print(f'Validated exports: {counts}; skinned GLBs: {skinned}; glTF animations: {animation_count}', flush=True)
+    write_json(work/'export-manifest.json', manifest)
     if args.dry_run:
-        print('Dry run: repository unchanged.', flush=True)
+        print('Validated snapshot available for Pages; repository assets unchanged.', flush=True)
         output_changed(False)
         return
     # Validation completes before touching the committed output tree.
