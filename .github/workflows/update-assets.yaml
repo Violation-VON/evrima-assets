@@ -3,6 +3,13 @@ name: Update Evrima assets
 on:
   schedule:
     - cron: '17 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-assets.yaml'
+      - 'pipeline.py'
+      - 'config.json'
+      - 'dump-mappings.lua'
   workflow_dispatch:
     inputs:
       force:
@@ -45,7 +52,7 @@ jobs:
         env:
           FORCE: ${{ inputs.force || false }}
           ALLOW_REMOVALS: ${{ inputs.allow_removals || false }}
-          DRY_RUN: ${{ inputs.dry_run || false }}
+          DRY_RUN: ${{ github.event_name == 'push' || inputs.dry_run || false }}
         run: |
           $params = @('--work', (Join-Path $env:RUNNER_TEMP 'evrima-assets'))
           if ($env:FORCE -eq 'true') { $params += '--force' }
