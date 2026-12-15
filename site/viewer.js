@@ -613,6 +613,9 @@ function adoptModel(gltf) {
   model.traverse(n => {
     if (!n.isMesh) return;
     meshes.push(n);
+    // Animated/morphed meshes have stale cached bounding spheres in Three.js.
+    // Cull individual triangles on the GPU, not entire moving body/eye meshes.
+    if(n.isSkinnedMesh||n.morphTargetInfluences?.length)n.frustumCulled=false;
     const replacement = old => {
       if (!replacements.has(old)) replacements.set(old,makeMaterial(old));
       return replacements.get(old);
@@ -629,13 +632,16 @@ function adoptModel(gltf) {
 function frameModel() {
   if (!model) return;
   model.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(model);
+  const box = new THREE.Box3().setFromObject(model,true);
   if (box.isEmpty()) return;
   const centre = box.getCenter(new THREE.Vector3()), ext = box.getSize(new THREE.Vector3());
   const size = Math.max(ext.x, ext.y, ext.z, .01);
-  const aspect = camera.aspect;
-  const fit = size / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * Math.max(1,1/aspect) * 1.35;
-  camera.position.copy(centre).add(new THREE.Vector3(1,.55,1.35).normalize().multiplyScalar(fit));
+  // Models face +Z. View from +X for a level, left-facing side profile.
+  // Fit both horizontal and vertical frusta, including near-side depth.
+  const tanY=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+  const tanX=tanY*Math.max(camera.aspect,0.01);
+  const fit=ext.x/2+1.10*Math.max(ext.z/(2*tanX),ext.y/(2*tanY),.01);
+  camera.position.copy(centre).add(new THREE.Vector3(fit,0,0));
   camera.near = Math.max(size/1000,.001); camera.far = Math.max(size*100,fit*5); camera.updateProjectionMatrix();
   controls.target.copy(centre); controls.minDistance = size*.08; controls.maxDistance = size*30; controls.update();
   grid.position.set(centre.x,box.min.y,centre.z); grid.scale.setScalar(size*.22);
@@ -1003,8 +1009,7 @@ async function loadSpecies(index) {
     preparedSkin=prepared;
     adoptModel(gltf); morphControls(); updateSex(); showSkinStage();
     setOptions($('motion'),movements.map(m=>[m.id,m.label]),'Static pose');
-    enableModel(true); updateGrowth(); frameModel();
-    restPose();
+    enableModel(true); updateGrowth(); restPose(); frameModel();
     setStatus('');refreshSkinCode();
     if(index!==Number($('pattern').value))applyDefaultSkin();
     history.replaceState(null,'','#'+encodeURIComponent(entry.name));
