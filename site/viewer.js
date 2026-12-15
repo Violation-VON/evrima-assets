@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-const {sample,nativePatternIndex,patterns,choosePattern,SkinPreview} = (()=>{
+const {sample,nativePatternIndex,patterns,choosePattern,SkinPreview,installSkinTable} = (()=>{
 
 // Example player colours are linear RGB, not sRGB hex values.
 const sample = {
@@ -19,18 +19,23 @@ const sample = {
 };
 const local = entry => entry.textures.filter(t=>!t.name.startsWith('Shared / '));
 const stem = t => t.name.replace(/\.png$/i,'');
-const nativePatternIndex = t => {const n=stem(t).match(/pattern_?(?:adult_?)?(\d+)/i)?.[1];return n&&Number(n)>0?Number(n)-1:null;};
-const patternNumber = t => (nativePatternIndex(t)??-1)+1;
-function patterns(entry) {
-  return local(entry).filter(t=>/pattern/i.test(t.name) && !/palette|mask|hatch|hatcl|juv/i.test(t.name))
-    .sort((a,b)=>patternNumber(a)-patternNumber(b)||a.name.localeCompare(b.name));
+let nativeRows={};
+function installSkinTable(rows){nativeRows=rows??{};}
+function textureReference(entry,ref){
+  const name=ref?.ObjectName?.match(/'([^']+)'/)?.[1]??ref?.ObjectPath?.split('/').pop()?.split('.')[0];
+  return name?entry.textures.find(t=>stem(t).replace(/^Shared \/ /,'').toLowerCase()===name.toLowerCase()):null;
 }
-function choosePattern(entry,stage,index) {
-  const all=local(entry);
-  const young=stage==='hatchling'?/hatch|hatcl/i:stage==='juvenile'?/juv/i:null;
-  if(young){const t=all.find(t=>young.test(t.name)&&/pattern/i.test(t.name));if(t)return t;}
-  const list=patterns(entry);
-  return list[index]??list.find(t=>patternNumber(t)===3)??list[0];
+function patterns(entry){
+  const rows=Object.entries(nativeRows).find(([name])=>name.toLowerCase()===entry.name?.toLowerCase())?.[1]?.SpeciePatterns??[];
+  if(rows.length)return rows.map((row,index)=>({name:row.Key.replace(/^Pattern(\d+)$/,'Pattern $1'),nativeIndex:index,row,adult:textureReference(entry,row.Value.Pattern?.AdultTexture)}));
+  return local(entry).filter(t=>/pattern/i.test(t.name)&&!/palette|mask|hatch|hatcl|juv/i.test(t.name)).map(t=>({name:stem(t),adult:t,nativeIndex:null}));
+}
+function nativePatternIndex(t){return t?.nativeIndex??null;}
+function choosePattern(entry,stage,index){
+  const choice=patterns(entry)[index];
+  if(stage==='adult')return choice?.adult;
+  const key=stage[0].toUpperCase()+stage.slice(1)+'Texture';
+  return textureReference(entry,choice?.row?.Value?.Pattern?.[key])??local(entry).find(t=>(stage==='hatchling'?/hatch|hatcl/i:/juv/i).test(t.name)&&/pattern/i.test(t.name));
 }
 function choose(entry,regex) {return local(entry).find(t=>regex.test(stem(t)));}
 // Keep the raw masks resident on the GPU. Recolour directly in linear RGB
@@ -168,7 +173,7 @@ class SkinPreview {
     const juvenilePoint=Number.isFinite(point)&&point>0&&point<.75?point:.33;
     const sources=stages.map(stage=>{
       const key=stage[0].toUpperCase()+stage.slice(1)+'_Base_ColorOverlay';
-      return stage==='adult'?(choosePattern(entry,stage,index)??referenced(key)):(referenced(key)??choosePattern(entry,stage,index));
+      return choosePattern(entry,stage,index)??referenced(key);
     });
     const [normalMap,racMap,tmcMap,detailMap,...maps]=await Promise.all([
       this.texture(normal),this.texture(rac),this.texture(tmc),this.texture(detail),...sources.map(t=>this.texture(t))
@@ -248,7 +253,7 @@ class SkinPreview {
   }
 }
 
-return {sample,nativePatternIndex,patterns,choosePattern,SkinPreview};
+return {sample,nativePatternIndex,patterns,choosePattern,SkinPreview,installSkinTable};
 })();
 
 const {evaluateCurve,morphStage,visualGrowth,morphWeights} = (()=>{
@@ -336,24 +341,24 @@ function motionGroups(clips) {
       const match=clip.name.toLowerCase().match(/^a_.+?_(hatchling|juvenile|subadult|adult|elder)_(.+)$/);
       if(!match)continue;
       const priority=aliases.indexOf(match[2].replaceAll('_',''));
-      if(priority>=0)variants.push({index,age:match[1],priority});
+      if(priority>=0)variants.push({index,age:match[1],priority,suffix:match[2].replaceAll('_','')});
     }
     if(variants.length)groups.push({id,label,variants});
   }
   return groups;
 }
-function resolveMotion(group,age) {
+function resolveMotion(group,age,preferred='') {
   if(!group?.variants.length)return null;
   const target=stages.indexOf(age);
   return [...group.variants].sort((a,b)=>
     Math.abs(stages.indexOf(a.age)-target)-Math.abs(stages.indexOf(b.age)-target)||
-    a.priority-b.priority||stages.indexOf(b.age)-stages.indexOf(a.age)||a.index-b.index)[0];
+    Number(b.suffix===preferred)-Number(a.suffix===preferred)||a.priority-b.priority||stages.indexOf(b.age)-stages.indexOf(a.age)||a.index-b.index)[0];
 }
 
 const anchor={hatchling:0,juvenile:.25,subadult:.5,adult:.75,elder:1};
-function motionBlend(group,growth){
+function motionBlend(group,growth,preferred=''){
   if(!group?.variants.length)return [];
-  const variants=stages.map(age=>group.variants.filter(v=>v.age===age).sort((a,b)=>a.priority-b.priority||a.index-b.index)[0]).filter(Boolean);
+  const variants=stages.map(age=>group.variants.filter(v=>v.age===age).sort((a,b)=>Number(b.suffix===preferred)-Number(a.suffix===preferred)||a.priority-b.priority||a.index-b.index)[0]).filter(Boolean);
   if(growth<=anchor[variants[0].age])return [{...variants[0],weight:1}];
   for(let i=1;i<variants.length;i++){
     const a=variants[i-1],b=variants[i],lo=anchor[a.age],hi=anchor[b.age];
@@ -482,7 +487,7 @@ const mb = n => (n / 1048576).toFixed(1) + ' MiB';
 let renderer, scene, camera, controls, grid, model, helper, mixer, action, clips = [], entries = [];
 let selected, currentTexture, requestId = 0, textureRequest = 0, materialRequest = 0;
 let skinPreview=null, preparedSkin=null, skinRequest=0, growthTargets=new Map(), baseScale=null;
-let movements=[], activeMotion=null, animationAge=null, importedCode=null;
+let movements=[], activeMotion=null, animationAge=null, importedCode=null, activeVariant='';
 let motionActions=new Map();
 let postureFamilies=[], postureFamily=null, postureState=null, postureTarget=null;
 let postureQueue=[], postureFinished=false, fadingAction=null;
@@ -493,9 +498,9 @@ const loader = new GLTFLoader(), textureLoader = new THREE.TextureLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
 function setStatus(text) { status.textContent = text; }
 function enableModel(enabled) {
-  for (const id of ['frame','rest','clip','motion','play','scrub','growth','sex']) $(id).disabled = !enabled;
+  for (const id of ['frame','motion','variant','play','scrub','growth','sex']) $(id).disabled = !enabled;
   if(!enabled)for(const id of ['stand','sit','sleep'])$(id).disabled=true;
-  else updatePostureButtons();
+  else { $('motion').disabled=!movements.length; $('variant').disabled=true; updatePostureButtons(); }
 }
 function setOptions(select, items, placeholder) {
   select.replaceChildren();
@@ -527,7 +532,7 @@ function disposeModel() {
 function makeMaterial(source) {
   const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(...palette.body), roughness: .94,
     metalness: 0, side: source.side, transparent: source.transparent, opacity: source.opacity,
-    alphaTest: source.alphaTest, wireframe: $('wire').checked });
+    alphaTest: source.alphaTest });
   mat.name=source.name; mat.userData.role=/eye/i.test(source.name)?'eyes':'body';
   if(mat.userData.role==='eyes'){mat.color.setRGB(...palette.eyes);mat.roughness=.38;}
   return mat;
@@ -549,7 +554,7 @@ function adoptModel(gltf) {
   mixer = new THREE.AnimationMixer(model);
   postureFamilies=buildPostureFamilies(clips);movements=motionGroups(clips);
   mixer.addEventListener('finished',e=>{if(e.action===action&&postureTarget)postureFinished=true;});
-  helper = new THREE.SkeletonHelper(model); helper.visible = $('bones').checked; scene.add(helper);
+
 }
 function frameModel() {
   if (!model) return;
@@ -618,10 +623,10 @@ function advancePosture(){
     else previous.stop();
   }
   action=next;playing=true;
-  $('clip').value=String(step.index);$('motion').value='';$('loop').checked=!step.once;$('loop').disabled=step.once;
+  $('motion').value='';setOptions($('variant'),[],'Variant');$('loop').checked=!step.once;$('loop').disabled=step.once;
   $('scrub').disabled=step.once;$('play').disabled=false;
   if(!step.once){postureState=postureTarget;postureTarget=null;postureQueue=[];
-    if(postureState==='standing'){activeMotion=movements.find(m=>m.variants.some(v=>v.index===step.index))?.id??null;$('motion').value=activeMotion??'';}
+    if(postureState==='standing'){const group=movements.find(m=>m.variants.some(v=>v.index===step.index));activeMotion=group?.id??null;$('motion').value=activeMotion??'';configureVariants(group,group?.variants.find(v=>v.index===step.index)?.suffix);}
   }
   else postureState=null;
   syncTimeline();updatePostureButtons();
@@ -649,12 +654,12 @@ function startClip(index,{preserve=false,motion=null}={}) {
     previous.fadeOut(fade);next.fadeIn(fade);fadingAction={action:previous,end:mixer.time+fade};
   }else if(previous&&previous!==next){previous.stop();}
   action=next;setLoop();action.play();playing=preserve?wasPlaying:true;
-  $('motion').value=motion??'';$('clip').value=String(index);$('scrub').disabled=false;$('play').disabled=false;
+  $('motion').value=motion??'';$('scrub').disabled=false;$('play').disabled=false;
   mixer.update(0);syncTimeline();updatePostureButtons();
 }
 function blendMotionGrowth(growth){
   if(!mixer||!activeMotion||postureTarget)return;
-  const blend=motionBlend(movements.find(m=>m.id===activeMotion),growth);
+  const blend=motionBlend(movements.find(m=>m.id===activeMotion),growth,activeVariant);
   if(!blend.length)return;
   const primary=blend.reduce((a,b)=>b.weight>a.weight?b:a);
   const duration=blend.reduce((sum,v)=>sum+clips[v.index].duration*v.weight,0);
@@ -677,17 +682,23 @@ function blendMotionGrowth(growth){
   }
   action=motionActions.get(primary.index);
   setLoop();
-  $('clip').value=String(primary.index);
-  $('clipAge').textContent=blend.map(v=>v.age).join(' → ');
+
   postureState='standing';postureFamily=null;
   mixer.update(0);syncTimeline();
 }
-function selectMotion(id){
-  const age=ageAt(Number($('growth').value)/100);
-  const variant=resolveMotion(movements.find(m=>m.id===id),age);
+function configureVariants(group,preferred=''){
+  const labels={idle:'Idle',idlestill:'Idle still',idle2:'Idle 2',walkf:'Walk',walkfv3:'Walk v3',runf:'Run',runfaggressive:'Aggressive run',runhopf:'Hop run',trotf:'Trot',swimf:'Swim',surfaceswimf:'Surface swim',swimsurfacef:'Surface swim (alternate)',underwaterswimf:'Underwater swim',swimidle:'Swim idle',glidef:'Glide',glideforward:'Glide forward',quadidle:'Ground idle',quadwalkf:'Ground walk',quadrunf:'Ground run'};
+  const variants=[...new Set((group?.variants??[]).slice().sort((a,b)=>a.priority-b.priority).map(v=>v.suffix))];
+  setOptions($('variant'),variants.map(v=>[v,labels[v]??v]),variants.length?undefined:'Variant');
+  activeVariant=variants.includes(preferred)?preferred:variants[0]??'';
+  $('variant').value=activeVariant;$('variant').disabled=variants.length<2;
+}
+function selectMotion(id,preferred=''){
+  const age=ageAt(Number($('growth').value)/100),group=movements.find(m=>m.id===id);
+  configureVariants(group,preferred);
+  const variant=resolveMotion(group,age,activeVariant);
   if(!variant)return;
-  animationAge=age;startClip(variant.index,{motion:id});
-  blendMotionGrowth(Number($('growth').value)/100);
+  animationAge=age;startClip(variant.index,{motion:id});blendMotionGrowth(Number($('growth').value)/100);
 }
 function syncMotionGrowth(growth){
   if(postureTarget)return;
@@ -704,9 +715,9 @@ function syncMotionGrowth(growth){
 function restPose() {
   if(!mixer)return;
   cancelPosture();clearMotionActions();mixer.stopAllAction();action=null;playing=false;
-  postureState=null;postureFamily=null;activeMotion=null;$('motion').value='';$('clipAge').textContent='';
+  postureState=null;postureFamily=null;activeMotion=null;$('motion').value='';setOptions($('variant'),[],'Variant');
   for(const mesh of meshes)if(mesh.isSkinnedMesh)mesh.pose();
-  $('clip').value='';$('scrub').disabled=true;$('play').disabled=true;
+  $('scrub').disabled=true;$('play').disabled=true;
   syncTimeline();updatePostureButtons();
 }
 function growthKind(name){return morphStage(name);}
@@ -716,7 +727,7 @@ function morphControls() {
     if (!all.has(name)) all.set(name,[]);
     all.get(name).push([mesh,index]);
   }
-  $('morphCount').textContent = '('+all.size+')'; $('morphs').replaceChildren();
+
   for (const [name,targets] of all) {
     const kind=growthKind(name);
     if(kind==='hidden'){for(const [m,i] of targets)m.morphTargetInfluences[i]=0;continue;}
@@ -727,15 +738,7 @@ function morphControls() {
       if(!growthTargets.has(kind))growthTargets.set(kind,[]);
       growthTargets.get(kind).push(...targets);continue;
     }
-    const row = document.createElement('label'); row.className = 'morph';
-    const label = document.createElement('span'); label.textContent = name;
-    const input = document.createElement('input'); input.type = 'range';
-    input.min = '0'; input.max = '1'; input.step = '.01'; input.value = targets[0][0].morphTargetInfluences[targets[0][1]];
-    input.addEventListener('input',() => { for (const [mesh,i] of targets) mesh.morphTargetInfluences[i] = Number(input.value); });
-    row.append(label,input); $('morphs').append(row);
   }
-  if (!$('morphs').children.length) $('morphs').textContent = 'No additional non-growth morph targets.';
-  $('growthInfo').textContent=growthTargets.size?'':'No growth morphs exported';
 }
 function sexMorphKind(name){
   const n=name.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase();
@@ -771,7 +774,7 @@ function showSkinStage() {
   currentTexture?.dispose();currentTexture=null;
   skinPreview.setSex($('sex').value==='female');
   const name=skinPreview.show(preparedSkin,Number($('growth').value)/100,materialSet,palette);
-  $('skinInfo').textContent=name?name.replace(/\.png$/i,''):'Base colour';
+
 }
 async function applyDefaultSkin() {
   if(!model||!skinPreview)return;
@@ -781,13 +784,27 @@ async function applyDefaultSkin() {
   preparedSkin=prepared;
   showSkinStage();
 }
+const codeSections={'male display':'maleDisplay',markings:'markings',flank:'flank',body:'body',underbelly:'underbelly',teeth:'teeth',mouth:'mouth',claws:'claws',accents:'detail',accent:'detail',detail:'detail',eyes:'eyes'};
+function patternChoice(){return selected?patterns(selected)[Number($('pattern').value)]:null;}
+function themeChoice(){return patternChoice()?.row?.Value?.Theme?.[Number($('skinTheme').value)];}
+function optionalSections(){
+  const sections=new Set((themeChoice()?.Value?.ColorsBySection??[]).map(c=>codeSections[c.Key.toLowerCase()]));
+  return ['detail','claws','mouth','teeth','eyes'].filter(k=>sections.has(k));
+}
+function updateThemes(preferred=0){
+  const themes=patternChoice()?.row?.Value?.Theme??[];
+  setOptions($('skinTheme'),themes.map((t,i)=>[String(i),t.Key]),themes.length?undefined:'Unavailable');
+  if(themes.length)$('skinTheme').value=String(themes[preferred]?preferred:0);
+  const regions=new Set((themeChoice()?.Value?.ColorsBySection??[]).map(c=>codeSections[c.Key.toLowerCase()]));
+  for(const name of Object.keys(sample))$('skin-'+name).parentElement.hidden=!!themeChoice()&&!regions.has(name);
+}
 function configureSkin(entry){
   const options=patterns(entry);
-  setOptions($('pattern'),options.map((p,i)=>[String(i),p.name.replace(/\.png$/i,'')]));
-  const third=options.findIndex(t=>/pattern_?(?:adult_?)?3(?:\D|$)/i.test(t.name));
-  $('pattern').value=String(third>=0?third:0);
-  $('growth').value='75';
-  importedCode=null;$('skinCodeError').textContent='';$('skinVariation').value='1';$('skinTheme').value='0';
+  setOptions($('pattern'),options.map((p,i)=>[String(i),p.name]));
+  const third=options.findIndex(t=>t.nativeIndex===2&&t.adult),first=options.findIndex(t=>t.adult);
+  $('pattern').value=String(third>=0?third:Math.max(0,first));
+  $('growth').value='75';importedCode=null;$('skinVariation').value='1';
+  updateThemes();refreshSkinCode();
 }
 function colourControls(){
   for(const [name,values] of Object.entries(sample)){
@@ -795,86 +812,57 @@ function colourControls(){
     const title=document.createElement('span');title.textContent=name.replace(/([A-Z])/g,' $1');
     const input=document.createElement('input');input.type='color';input.id='skin-'+name;
     input.value='#'+new THREE.Color(...values).getHexString();
-    input.addEventListener('input',()=>{palette[name]=new THREE.Color(input.value).toArray();showSkinStage();refreshSkinCode();});
+    const update=()=>{palette[name]=new THREE.Color(input.value).toArray();refreshSkinCode();showSkinStage();};
+    input.addEventListener('input',update);input.addEventListener('change',update);
     label.append(title,input);$('skinColours').append(label);
   }
 }
-function selectedNativePattern(){
-  const p=patterns(selected??{textures:[]})[Number($('pattern').value)];
-  return p?nativePatternIndex(p):null;
-}
 function refreshSkinCode(){
   if(!selected)return;
-  const pattern=selectedNativePattern();
-  if(pattern===null){
-    $('skinCodeError').textContent='This texture has no verified native pattern index.';
-    $('skinCode').value='';$('copySkin').disabled=true;return;
+  const pattern=nativePatternIndex(patternChoice()),output=$('skinCode'),error=$('skinCodeError');
+  if(pattern===null||!themeChoice()){
+    output.value='Native skin code unavailable for this pattern';$('copySkin').disabled=true;
+    error.textContent='No matching native skin-table entry.';return;
   }
   const variation=Number($('skinVariation').value),theme=Number($('skinTheme').value);
   const previous=importedCode?.species.toLowerCase()===selected.name.toLowerCase()&&importedCode.pattern===pattern&&importedCode.theme===theme?importedCode:null;
   try{
-    $('skinCode').value=encodeSkinCode({species:selected.name,pattern,variation,theme,colours:palette,
-      alpha:previous?.alpha,extra:previous?.extra,extraNames:previous?.extraNames});
-    $('copySkin').disabled=false;
-    $('skinCodeError').textContent=previous?.unknownExtras?'Extra native colour blocks retained; mapping unknown.':'Code format supported; game validation not checked.';
-  }catch(e){$('skinCodeError').textContent=e.message;$('copySkin').disabled=true;}
+    output.value=encodeSkinCode({species:selected.name,pattern,variation,theme,colours:palette,alpha:previous?.alpha,extra:previous?.extra,extraNames:previous?.extraNames===null?null:optionalSections()});
+    $('copySkin').disabled=false;error.textContent=previous?.extraNames===null?'Extra colour blocks preserved.':'';
+  }catch(e){output.value='Cannot encode current skin';error.textContent=e.message;$('copySkin').disabled=true;}
 }
 async function importSkinCode(){
   try{
-    const code=decodeSkinCode($('skinCode').value);
-    const i=entries.findIndex(e=>e.name.toLowerCase()===code.species.toLowerCase());
-    if(i<0)throw Error('Species not available in this export');
-    const entry=entries[i],options=patterns(entry);
-    const pattern=options.findIndex(t=>nativePatternIndex(t)===code.pattern);
-    if(pattern<0)throw Error('No verified texture mapping for native pattern '+code.pattern);
+    const code=decodeSkinCode($('skinImport').value),i=entries.findIndex(e=>e.name.toLowerCase()===code.species.toLowerCase());
+    if(i<0)throw Error('Species not available');
+    const entry=entries[i],options=patterns(entry),pattern=options.findIndex(t=>t.nativeIndex===code.pattern);
+    if(pattern<0||!options[pattern].row.Value.Theme?.[code.theme])throw Error('No matching native pattern or theme');
     if(selected!==entry){$('species').value=String(i);await loadSpecies(i);}
     if(selected!==entry||!model)throw Error('Model unavailable');
+    $('pattern').value=String(pattern);updateThemes(code.theme);$('skinVariation').value=String(code.variation);
+    const names=optionalSections();
+    if(names.length===code.extra.length){code.extraNames=names;for(let j=0;j<names.length;j++){
+      code.colours[names[j]]=new THREE.Color('#'+code.extra[j].slice(0,6)).toArray();code.alpha[names[j]]=code.extra[j].slice(6,8);
+    }}else code.extraNames=null;
     importedCode=code;
     for(const [key,value] of Object.entries(code.colours)){
       if(!(key in palette))continue;
-      palette[key]=value;
-      const input=$('skin-'+key);if(input)input.value='#'+new THREE.Color(...value).getHexString();
+      palette[key]=value;const input=$('skin-'+key);if(input)input.value='#'+new THREE.Color(...value).getHexString();
     }
-    $('pattern').value=String(pattern);$('skinVariation').value=String(code.variation);$('skinTheme').value=String(code.theme);
-    await applyDefaultSkin();refreshSkinCode();
+    refreshSkinCode();$('skinImport').value='';await applyDefaultSkin();
   }catch(e){$('skinCodeError').textContent=e.message;}
-}
-function stats(entry) {
-  const joints = new Set();
-  let triangles = 0;
-  for (const n of meshes) {
-    if (n.isSkinnedMesh) for (const b of n.skeleton.bones) joints.add(b);
-    const g = n.geometry; triangles += (g.index?.count ?? g.attributes.position.count)/3;
-  }
-  $('modelName').textContent = entry.name;
-  $('triangles').textContent = fmt(Math.round(triangles));
-  $('joints').textContent = fmt(joints.size); $('clipCount').textContent = fmt(clips.length);
-  $('size').textContent = mb(entry.bytes); $('matCount').textContent = fmt(materialSet.size);
-  $('download').href = assetURL(entry.model); $('download').download = entry.model.split('/').pop(); $('download').hidden = false;
-}
-function configureAssets(entry) {
-  textureRequest++; materialRequest++; configureSkin(entry);
-  setOptions($('textures'),entry.textures.map((t,i) => [String(i),t.name]),'Select texture');
-  $('texCount').textContent = '('+entry.textures.length+')';
-  $('texture').hidden = true; $('texture').removeAttribute('src'); $('texInfo').textContent = '';
-  $('applyColour').disabled = $('applyNormal').disabled = true;
-  setOptions($('materials'),entry.materials.map((t,i) => [String(i),t.name]),'Select material');
-  $('materialInfo').hidden = true; $('materialInfo').textContent = '';
-  setOptions($('metadata'),(entry.metadata??[]).map((t,i)=>[String(i),t.name]),'Select data');
-  $('metadataInfo').hidden=true;$('metadataInfo').textContent='';
 }
 async function loadSpecies(index) {
   const id = ++requestId; const entry = entries[index];
   if (!entry) return;
-  loading = true; enableModel(false); disposeModel(); selected = entry; configureAssets(entry);
-  $('download').hidden = true; $('morphs').textContent = 'Loading…';
+  loading = true; enableModel(false); disposeModel(); selected = entry; configureSkin(entry);
   setStatus('Loading '+entry.name+' · '+mb(entry.bytes));
   try {
     const preview=new SkinPreview(entry,renderer,assetURL,palette);skinPreview=preview;
     const index=Number($('pattern').value);
     const [gltf,prepared]=await Promise.all([
       loader.loadAsync(assetURL(entry.model),e => {
-        if (id === requestId && e.total) setStatus('Loading '+entry.name+' · '+Math.floor(100*e.loaded/e.total)+'%');
+        if(id===requestId)setStatus('Loading '+entry.name+' · '+Math.min(100,Math.max(0,Math.floor(100*e.loaded/Math.max(entry.bytes||e.total||1,1))))+'%');
       }),preview.prepare(index)
     ]);
     if (id !== requestId) {
@@ -882,9 +870,8 @@ async function loadSpecies(index) {
       return;
     }
     preparedSkin=prepared;
-    adoptModel(gltf); stats(entry); morphControls(); updateSex(); showSkinStage();
-    setOptions($('clip'),clips.map((clip,i) => [String(i),clip.name]),'Bind pose');
-    setOptions($('motion'),movements.map(m=>[m.id,m.label]),'Raw / pose');
+    adoptModel(gltf); morphControls(); updateSex(); showSkinStage();
+    setOptions($('motion'),movements.map(m=>[m.id,m.label]),movements.length?undefined:'No animations');
     enableModel(true); updateGrowth(); frameModel();
     if(movements.length)selectMotion(movements.find(m=>m.id==='idle')?.id??movements[0].id);
     else restPose();
@@ -895,32 +882,6 @@ async function loadSpecies(index) {
     if (id === requestId) setStatus('Model could not be loaded: '+err.message);
     console.error(err);
   } finally { if (id === requestId) loading = false; }
-}
-function selectedTexture() {
-  return selected && $('textures').value !== '' ? selected.textures[Number($('textures').value)] : null;
-}
-async function applyTexture(kind) {
-  const entry = selectedTexture(); if (!entry || !model) return;
-  clearTexture();
-  const id = ++textureRequest;
-  try {
-    const texture = await textureLoader.loadAsync(assetURL(entry.path));
-    if (id !== textureRequest || !model) { texture.dispose(); return; }
-    currentTexture = texture; texture.flipY = false;
-    texture.colorSpace = kind === 'map' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-    texture.anisotropy = Math.min(8,renderer.capabilities.getMaxAnisotropy());
-    for (const mat of materialSet) { mat[kind] = texture; if(kind==='map')mat.color.setRGB(1,1,1);mat.needsUpdate = true; }
-  } catch (err) { setStatus('Texture could not be loaded: '+err.message); }
-}
-function applyMaterialMode() {
-  const unlit = $('flat').checked, replaced = new Map();
-  for (const old of materialSet) {
-    const next = unlit ? new THREE.MeshBasicMaterial({color:old.color,map:old.map,side:old.side,wireframe:old.wireframe})
-      : new THREE.MeshStandardMaterial({color:old.color,map:old.map,side:old.side,roughness:.82,wireframe:old.wireframe});
-    next.name=old.name;next.userData={role:old.userData.role};replaced.set(old,next);
-  }
-  for (const mesh of meshes) mesh.material = Array.isArray(mesh.material) ? mesh.material.map(m=>replaced.get(m)) : replaced.get(mesh.material);
-  materialSet.forEach(m => m.dispose()); materialSet = new Set(replaced.values()); showSkinStage();
 }
 function init() {
   renderer = new THREE.WebGLRenderer({antialias:true,alpha:false});
@@ -960,54 +921,28 @@ function init() {
   });
 }
 $('species').addEventListener('change',()=>loadSpecies(Number($('species').value)));
-$('frame').addEventListener('click',frameModel); $('rest').addEventListener('click',restPose);
+$('frame').addEventListener('click',frameModel);
 for(const [id,target] of [['stand','standing'],['sit','resting'],['sleep','sleeping']])$(id).addEventListener('click',()=>requestPosture(target));
-$('grid').addEventListener('change',()=>grid.visible=$('grid').checked);
-$('bones').addEventListener('change',()=>{if(helper)helper.visible=$('bones').checked;});
-$('wire').addEventListener('change',()=>materialSet.forEach(m=>m.wireframe=$('wire').checked));
+
 $('growth').addEventListener('input',updateGrowth);
 $('sex').addEventListener('change',updateSex);
-$('pattern').addEventListener('change',()=>{applyDefaultSkin();refreshSkinCode();});
-$('skinVariation').addEventListener('change',refreshSkinCode);$('skinTheme').addEventListener('change',refreshSkinCode);
+$('pattern').addEventListener('change',()=>{updateThemes();refreshSkinCode();applyDefaultSkin();});
+$('skinVariation').addEventListener('input',refreshSkinCode);$('skinTheme').addEventListener('change',()=>{updateThemes(Number($('skinTheme').value));refreshSkinCode();});
 $('importSkin').addEventListener('click',importSkinCode);
 $('copySkin').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('skinCode').value);}catch{$('skinCode').select();}});
 colourControls();
-$('flat').addEventListener('change',applyMaterialMode);
 $('motion').addEventListener('change',()=>{if($('motion').value)selectMotion($('motion').value);else restPose();});
-$('clip').addEventListener('change',()=>{if($('clip').value==='')restPose();else {$('clipAge').textContent='';startClip(Number($('clip').value));}});
-$('play').addEventListener('click',()=>{if(!action)return;if(action.paused && !playing && action.time>=action.getClip().duration){if(activeMotion)selectMotion(activeMotion);else startClip(Number($('clip').value));return;}playing=!playing;syncTimeline();});
+$('variant').addEventListener('change',()=>{if(activeMotion)selectMotion(activeMotion,$('variant').value);});
+$('play').addEventListener('click',()=>{if(!action)return;if(action.paused && !playing && action.time>=action.getClip().duration){if(activeMotion)selectMotion(activeMotion,activeVariant);else startClip(clips.indexOf(action.getClip()));return;}playing=!playing;syncTimeline();});
 $('loop').addEventListener('change',setLoop);
 $('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);const phase=action.time/Math.max(action.getClip().duration,.001);for(const a of motionActions.values()){a.paused=false;a.enabled=true;a.time=phase*a.getClip().duration;}mixer.update(0);syncTimeline();});
-$('textures').addEventListener('change',()=>{
-  textureRequest++;
-  const t = selectedTexture(), enabled = !!t;
-  $('texture').hidden = !enabled;
-  if(t){$('texture').src=assetURL(t.path);$('texInfo').textContent=t.name+' · '+t.width+' × '+t.height+(t.preview?' (resized preview)':'');}
-  else {$('texture').removeAttribute('src');$('texInfo').textContent='';}
-  $('applyColour').disabled=$('applyNormal').disabled=!enabled;
-});
-$('applyColour').addEventListener('click',()=>applyTexture('map'));
-$('applyNormal').addEventListener('click',()=>applyTexture('normalMap'));
-$('clearTexture').addEventListener('click',applyDefaultSkin);
-$('materials').addEventListener('change',async()=>{
-  const id=++materialRequest; const item=selected?.materials[Number($('materials').value)];
-  $('materialInfo').hidden=$('materials').value===''||!item;
-  if($('materialInfo').hidden)return;
-  try{const r=await fetch(assetURL(item.path));if(!r.ok)throw Error(r.status);const data=await r.json();if(id===materialRequest)$('materialInfo').textContent=JSON.stringify(data,null,2);}
-  catch(e){if(id===materialRequest)$('materialInfo').textContent='Could not load material: '+e.message;}
-});
-$('metadata').addEventListener('change',async()=>{
-  const entry=selected, value=$('metadata').value, item=entry?.metadata?.[Number(value)], out=$('metadataInfo');
-  out.hidden=value===''||!item;if(out.hidden)return;
-  try{const response=await fetch(assetURL(item.path));if(!response.ok)throw Error(response.status);const data=await response.json();if(entry===selected&&value===$('metadata').value)out.textContent=JSON.stringify(data,null,2);}
-  catch(e){if(entry===selected)out.textContent='Could not load data: '+e.message;}
-});
 try {
   init();
   const response = await fetch('./catalog.json',{cache:'no-cache'});
   if(!response.ok)throw Error('Catalog HTTP '+response.status);
   const catalog=await response.json();entries=catalog.species;
-  $('build').textContent='Build '+catalog.build_id+' · '+entries.length+' species';
+  const table=entries.flatMap(e=>e.metadata??[]).find(m=>m.name.replace(/^Shared \/ /,'')==='DT_SkinDataList.json');
+  if(table){try{const r=await fetch(assetURL(table.path));if(r.ok){const data=await r.json();installSkinTable(data.find(x=>x.Name==='DT_SkinDataList')?.Rows);}}catch(e){console.warn('Skin table unavailable',e);}}
   setOptions($('species'),entries.map((entry,i)=>[String(i),entry.name]));
   const hash=decodeURIComponent(location.hash.slice(1));
   let index=entries.findIndex(e=>e.name.toLowerCase()===hash.toLowerCase());
