@@ -393,6 +393,8 @@ function configureAssets(entry) {
   $('applyColour').disabled = $('applyNormal').disabled = true;
   setOptions($('materials'),entry.materials.map((t,i) => [String(i),t.name]),'Select material');
   $('materialInfo').hidden = true; $('materialInfo').textContent = '';
+  setOptions($('metadata'),(entry.metadata??[]).map((t,i)=>[String(i),t.name]),'Select data');
+  $('metadataInfo').hidden=true;$('metadataInfo').textContent='';
 }
 async function loadSpecies(index) {
   const id = ++requestId; const entry = entries[index];
@@ -526,6 +528,12 @@ $('materials').addEventListener('change',async()=>{
   if($('materialInfo').hidden)return;
   try{const r=await fetch(assetURL(item.path));if(!r.ok)throw Error(r.status);const data=await r.json();if(id===materialRequest)$('materialInfo').textContent=JSON.stringify(data,null,2);}
   catch(e){if(id===materialRequest)$('materialInfo').textContent='Could not load material: '+e.message;}
+});
+$('metadata').addEventListener('change',async()=>{
+  const entry=selected, value=$('metadata').value, item=entry?.metadata?.[Number(value)], out=$('metadataInfo');
+  out.hidden=value===''||!item;if(out.hidden)return;
+  try{const response=await fetch(assetURL(item.path));if(!response.ok)throw Error(response.status);const data=await response.json();if(entry===selected&&value===$('metadata').value)out.textContent=JSON.stringify(data,null,2);}
+  catch(e){if(entry===selected)out.textContent='Could not load data: '+e.message;}
 });
 try {
   init();

@@ -39,6 +39,8 @@ def build(stage, manifest_path, three, dest):
               for item in library['species']}
     for slug,entry in groups.items():
         index=json.loads((stage/slug/'index.json').read_text(encoding='utf-8'))
+        entry['skinBindings']=index['skin']['bindings']
+        entry['skinScalars']=index['skin'].get('parameters',{}).get('Scalars',{})
         native=[m for m in index['metadata'] if m.get('kind')=='visualGrowthCurve']
         if len(native)==1: entry['visualGrowthCurve']=native[0]['keys']
     shared = {'textures':[], 'materials':[], 'metadata':[]}

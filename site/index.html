@@ -25,6 +25,7 @@ button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
   #viewport{min-height:0;min-width:0}
   aside{height:auto;min-height:0;overflow-y:auto}
 }
+ #metadataInfo{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;background:#111714;padding:10px;font-size:11px}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
@@ -47,7 +48,7 @@ button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 <section><details><summary>Raw animation clip</summary><select id="clip" aria-label="Raw animation clip" disabled><option>Bind pose</option></select></details></section>
 <section><details><summary>Advanced morph targets <span id="morphCount"></span></summary><div id="morphs" class="stack"><p class="note">No model loaded.</p></div></details></section>
 <section><h2>Textures <span id="texCount"></span></h2><div class="stack"><select id="textures" aria-label="Extracted textures" disabled><option>Select texture</option></select><img id="texture" alt="Selected exported texture" hidden><div id="texInfo" class="note"></div><div class="row"><button id="applyColour" disabled>Use as colour</button><button id="applyNormal" disabled>Use as normal</button></div></div></section>
-<section><h2>Material metadata</h2><div class="stack"><select id="materials" aria-label="Material metadata" disabled><option>Select material</option></select><pre id="materialInfo" hidden></pre></div></section>
+<section><details><summary>Material metadata</summary><div class="stack"><select id="materials" aria-label="Material metadata" disabled><option>Select material</option></select><pre id="materialInfo" hidden></pre></div></details></section><section><details><summary>Game metadata</summary><select id="metadata" aria-label="Game metadata" disabled></select><pre id="metadataInfo" hidden></pre></details></section>
 
 </aside>
 </main>
