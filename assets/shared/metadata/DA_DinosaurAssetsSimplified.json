@@ -1,0 +1,15 @@
+﻿[
+  {
+    "Type": "TIDinosaurAssets",
+    "Name": "DA_DinosaurAssetsSimplified",
+    "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'TIDinosaurAssets'",
+    "Package": "/Game/TheIsle/Core/Characters/Dinosaurs/DA_DinosaurAssetsSimplified",
+    "Properties": {
+      "DinosaurAbilitySet": {
+        "ObjectName": "TIGameplayAbilitySet'DA_DinosaurGameplayAbilitiesSimplified'",
+        "ObjectPath": "/Game/TheIsle/Core/Characters/Dinosaurs/DA_DinosaurGameplayAbilitiesSimplified.0"
+      }
+    }
+  }
+]

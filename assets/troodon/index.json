@@ -1,0 +1,615 @@
+{
+  "animations": [
+    {
+      "duration": 12.600000381469727,
+      "name": "A_Troodon_Adult_Idle"
+    },
+    {
+      "duration": 5.566666603088379,
+      "name": "A_Troodon_Adult_Idle_Still"
+    },
+    {
+      "duration": 0.5333333611488342,
+      "name": "A_Troodon_Adult_RunF_Aggressive"
+    },
+    {
+      "duration": 7,
+      "name": "A_Troodon_Adult_SitIdle"
+    },
+    {
+      "duration": 2,
+      "name": "A_Troodon_Adult_SitToSleep"
+    },
+    {
+      "duration": 2.1666667461395264,
+      "name": "A_Troodon_Adult_SitToStand"
+    },
+    {
+      "duration": 2.7333333492279053,
+      "name": "A_Troodon_Adult_SleepIdle"
+    },
+    {
+      "duration": 1,
+      "name": "A_Troodon_Adult_SleepToSit"
+    },
+    {
+      "duration": 2.6666667461395264,
+      "name": "A_Troodon_Adult_StandtoSit"
+    },
+    {
+      "duration": 0.9333333373069763,
+      "name": "A_Troodon_Adult_SwimF"
+    },
+    {
+      "duration": 0.7666666507720947,
+      "name": "A_Troodon_Adult_WalkF_V3"
+    }
+  ],
+  "availability": "present-in-client",
+  "id": "troodon",
+  "materials": [
+    {
+      "name": "MI_Troodon_Body.json",
+      "path": "troodon/materials/MI_Troodon_Body.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Materials/MI_Troodon_Body.json"
+    },
+    {
+      "name": "MI_Troodon_Eye.json",
+      "path": "troodon/materials/MI_Troodon_Eye.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Materials/MI_Troodon_Eye.json"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "DT_TroodonAttributeCurves.json",
+      "path": "troodon/metadata/DT_TroodonAttributeCurves.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Troodon/Attributes/DT_TroodonAttributeCurves.json"
+    },
+    {
+      "name": "DT_TroodonBalanceAttributes.json",
+      "path": "troodon/metadata/DT_TroodonBalanceAttributes.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Troodon/DT_TroodonBalanceAttributes.json"
+    }
+  ],
+  "model": "troodon/model.glb",
+  "morphTargets": [
+    "BodyGore",
+    "LegGore",
+    "NeckGore",
+    "Troodon_Elder_Master",
+    "Troodon_Juvenile_Morph"
+  ],
+  "name": "Troodon",
+  "skin": {
+    "bindings": {
+      "Adult_Base_ColorOverlay": {
+        "path": "troodon/textures/T_Troodon_Adult_Pattern_1.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Adult_Pattern_1.T_Troodon_Adult_Pattern_1"
+      },
+      "Base_Mask": {
+        "path": "troodon/textures/T_Troodon_Detail_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Detail_M.T_Troodon_Detail_M"
+      },
+      "Base_NormalMap": {
+        "path": "troodon/textures/T_Troodon_N.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_N.T_Troodon_N"
+      },
+      "Base_RoughAlbedoCavityMap": {
+        "path": "troodon/textures/T_Troodon_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_RAC.T_Troodon_RAC"
+      },
+      "Base_VFX_Mask": {
+        "path": "troodon/textures/T_Troodon_VFX_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_VFX_M.T_Troodon_VFX_M"
+      },
+      "BonePositionTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneRotationTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneWeightsTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "Detail_NormalMap": {
+        "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.png",
+        "source": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Skin/T_DinoSkinDetail_5_N.T_DinoSkinDetail_5_N"
+      },
+      "Hatchling_Base_ColorOverlay": {
+        "path": "troodon/textures/T_Troodon_Hatchling_Pattern.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Hatchling_Pattern.T_Troodon_Hatchling_Pattern"
+      },
+      "Juvenile_Base_ColorOverlay": {
+        "path": "troodon/textures/T_Troodon_Juvenile_Pattern.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Juvenile_Pattern.T_Troodon_Juvenile_Pattern"
+      },
+      "PM_Diffuse": {
+        "path": "troodon/textures/T_Troodon_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_RAC.T_Troodon_RAC"
+      },
+      "PM_Normals": {
+        "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.png",
+        "source": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Skin/T_DinoSkinDetail_5_N.T_DinoSkinDetail_5_N"
+      },
+      "T_Troodon_Detail_M": {
+        "path": "troodon/textures/T_Troodon_Detail_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Detail_M.T_Troodon_Detail_M"
+      },
+      "T_Troodon_VFX_M": {
+        "path": "troodon/textures/T_Troodon_VFX_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_VFX_M.T_Troodon_VFX_M"
+      }
+    },
+    "palettes": [
+      {
+        "name": "T_Troodon_Palette1_BlueLayer.png",
+        "path": "troodon/textures/Gradients/Palette1/T_Troodon_Palette1_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette1/T_Troodon_Palette1_BlueLayer.png"
+      },
+      {
+        "name": "T_Troodon_Palette1_CyanLayer.png",
+        "path": "troodon/textures/Gradients/Palette1/T_Troodon_Palette1_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette1/T_Troodon_Palette1_CyanLayer.png"
+      },
+      {
+        "name": "T_Troodon_Palette1_GreenLayer.png",
+        "path": "troodon/textures/Gradients/Palette1/T_Troodon_Palette1_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette1/T_Troodon_Palette1_GreenLayer.png"
+      },
+      {
+        "name": "T_Troodon_Palette1_MagentaLayer.png",
+        "path": "troodon/textures/Gradients/Palette1/T_Troodon_Palette1_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette1/T_Troodon_Palette1_MagentaLayer.png"
+      },
+      {
+        "name": "T_Troodon_Palette1_RedLayer.png",
+        "path": "troodon/textures/Gradients/Palette1/T_Troodon_Palette1_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette1/T_Troodon_Palette1_RedLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette2_BlueLayer.png",
+        "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_BlueLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette2_CyanLayer.png",
+        "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_CyanLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette2_GreenLayer.png",
+        "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_GreenLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette2_MagentaLayer.png",
+        "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_MagentaLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette2_MouthColor.png",
+        "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_MouthColor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_MouthColor.png"
+      },
+      {
+        "name": "T_Troodon_palette2_RedLayer.png",
+        "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_RedLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette3_BlueLayer.png",
+        "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_BlueLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette3_ClawsColor.png",
+        "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_ClawsColor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_ClawsColor.png"
+      },
+      {
+        "name": "T_Troodon_palette3_CyanLayer.png",
+        "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_CyanLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette3_GreenLayer.png",
+        "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_GreenLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette3_MagentaLayer.png",
+        "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_MagentaLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette3_RedLayer.png",
+        "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_RedLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette3_BlueLayer.png",
+        "path": "troodon/textures/Gradients/Palette4/T_Troodon_palette3_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette4/T_Troodon_palette3_BlueLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette3_CyanLayer.png",
+        "path": "troodon/textures/Gradients/Palette4/T_Troodon_palette3_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette4/T_Troodon_palette3_CyanLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette3_GreenLayer.png",
+        "path": "troodon/textures/Gradients/Palette4/T_Troodon_palette3_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette4/T_Troodon_palette3_GreenLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette3_MagentaLayer.png",
+        "path": "troodon/textures/Gradients/Palette4/T_Troodon_palette3_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette4/T_Troodon_palette3_MagentaLayer.png"
+      },
+      {
+        "name": "T_Troodon_palette3_RedLayer.png",
+        "path": "troodon/textures/Gradients/Palette4/T_Troodon_palette3_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette4/T_Troodon_palette3_RedLayer.png"
+      }
+    ],
+    "parameters": {
+      "BlendMode": 0,
+      "Colors": {
+        "ClawColor": {
+          "A": 1.0,
+          "B": 0.065104,
+          "G": 0.089582,
+          "Hex": "595448",
+          "R": 0.1
+        },
+        "Color1_RedLayer": {
+          "A": 1.0,
+          "B": 0.5,
+          "G": 0.241542,
+          "Hex": "3E87BC",
+          "R": 0.0481
+        },
+        "Color2_GreenLayer": {
+          "A": 1.0,
+          "B": 0.248998,
+          "G": 0.394337,
+          "Hex": "C4A989",
+          "R": 0.55
+        },
+        "Color3_BlueLayer": {
+          "A": 1.0,
+          "B": 0.077429,
+          "G": 0.118085,
+          "Hex": "6C604E",
+          "R": 0.15
+        },
+        "Color4_CyanLayer": {
+          "A": 1.0,
+          "B": 0.106174,
+          "G": 0.199267,
+          "Hex": "957B5C",
+          "R": 0.3
+        },
+        "Color5_MagentaLayer": {
+          "A": 1.0,
+          "B": 0.0185,
+          "G": 0.0185,
+          "Hex": "2F2525",
+          "R": 0.028426
+        },
+        "Color6_YellowLayer": {
+          "A": 1.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "Detail_Normal_Intensity": {
+          "A": 1.0,
+          "B": 1.0,
+          "G": 2.0,
+          "Hex": "FFFFFF",
+          "R": 2.0
+        },
+        "MinBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "MouthColor": {
+          "A": 1.0,
+          "B": 0.201556,
+          "G": 0.119538,
+          "Hex": "4A617C",
+          "R": 0.068478
+        },
+        "SizeBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "TeethColor": {
+          "A": 1.0,
+          "B": 0.175,
+          "G": 0.25226068,
+          "Hex": "A08A74",
+          "R": 0.35
+        }
+      },
+      "HasTopDiffuse": false,
+      "HasTopEmissive": false,
+      "HasTopNormals": false,
+      "HasTopSpecularMasks": false,
+      "IsNull": false,
+      "IsTranslucent": false,
+      "Properties": {
+        "BasePropertyOverrides": {
+          "OpacityMaskClipValue": 0.33,
+          "ShadingModel": "EMaterialShadingModel::MSM_Subsurface"
+        },
+        "OpacityMaskClipValue": 0.33,
+        "PhysMaterial": {
+          "ObjectName": "PhysicalMaterial'PM_Flesh'",
+          "ObjectPath": "/Game/TheIsle/MaterialLibrary/PhysicalMaterials/PM_Flesh.0"
+        },
+        "PixelDepthOffsetMode": "EPixelDepthOffsetMode::PDOM_Legacy",
+        "ShadingModels": {
+          "ShadingModelField": 4
+        },
+        "StateId": "1BDC2295-444A6C11-999DBB9E-E4778A3E",
+        "bAutomaticallySetUsageInEditor": false,
+        "bHasStaticPermutationResource": true,
+        "bIncludedInBaseGame": true,
+        "bUseMaterialAttributes": true,
+        "bUsedWithMorphTargets": true,
+        "bUsedWithNiagaraMeshParticles": true,
+        "bUsedWithSkeletalMesh": true
+      },
+      "Scalars": {
+        "BloodAmount": 0.0,
+        "BoneWeightsRowsPerFrame": 0.0,
+        "CarcassGoreTiling": 0.5,
+        "Detail_Scale": 12.0,
+        "DirectionWet": 0.0,
+        "DirtAmount": 0.0,
+        "DryBloodAmount": 0.0,
+        "DryDuckweedAmount": 0.0,
+        "DryMudAmount": 0.0,
+        "DuckweedAmount": 0.0,
+        "DustAmount": 0.0,
+        "EndFrame": 0.0,
+        "Frame": 0.0,
+        "FullWetAmount": 0.0,
+        "GrowthAmount": 1.0,
+        "HatchlingToJuvenilePoint": 0.33,
+        "IsEnvenomated": 0.0,
+        "IsFemale": 0.0,
+        "IsHallucinating": 0.0,
+        "IsSignaling": 0.0,
+        "LowFood": 0.0,
+        "LowHealth": 0.0,
+        "MorphCarcassGore": 0.0,
+        "MouthGore": 0.0,
+        "MudAmount": 0.0,
+        "NumBones": 0.0,
+        "NumFrames": 1.0,
+        "Playrate": 1.0,
+        "PrevFrame": 0.0,
+        "RefractionDepthBias": 0.0,
+        "RottenCarcassGore": 0.0,
+        "SS_Mask_Intensity": 0.2,
+        "SampleRate": 30.0,
+        "SandAmount": 0.0,
+        "SkinNoiseTiling": 8.0,
+        "StartFrame": 0.0,
+        "TimeOffset": 0.0,
+        "VomitAmount": 0.0
+      },
+      "ShadingModel": 2,
+      "Switches": {
+        "UseSkinSystem": true
+      }
+    },
+    "patternTextures": [
+      {
+        "filenamePatternNumber": 1,
+        "name": "T_Troodon_Adult_Pattern_1.png",
+        "path": "troodon/textures/T_Troodon_Adult_Pattern_1.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Adult_Pattern_1.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 2,
+        "name": "T_Troodon_Adult_Pattern_2.png",
+        "path": "troodon/textures/T_Troodon_Adult_Pattern_2.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Adult_Pattern_2.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 3,
+        "name": "T_Troodon_Adult_Pattern_3.png",
+        "path": "troodon/textures/T_Troodon_Adult_Pattern_3.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Adult_Pattern_3.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "T_Troodon_Hatchling_Pattern.png",
+        "path": "troodon/textures/T_Troodon_Hatchling_Pattern.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Hatchling_Pattern.png",
+        "stage": "hatchling"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "T_Troodon_Juvenile_Pattern.png",
+        "path": "troodon/textures/T_Troodon_Juvenile_Pattern.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Juvenile_Pattern.png",
+        "stage": "juvenile"
+      }
+    ]
+  },
+  "textures": [
+    {
+      "name": "T_Troodon_Palette1_BlueLayer.png",
+      "path": "troodon/textures/Gradients/Palette1/T_Troodon_Palette1_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette1/T_Troodon_Palette1_BlueLayer.png"
+    },
+    {
+      "name": "T_Troodon_Palette1_CyanLayer.png",
+      "path": "troodon/textures/Gradients/Palette1/T_Troodon_Palette1_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette1/T_Troodon_Palette1_CyanLayer.png"
+    },
+    {
+      "name": "T_Troodon_Palette1_GreenLayer.png",
+      "path": "troodon/textures/Gradients/Palette1/T_Troodon_Palette1_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette1/T_Troodon_Palette1_GreenLayer.png"
+    },
+    {
+      "name": "T_Troodon_Palette1_MagentaLayer.png",
+      "path": "troodon/textures/Gradients/Palette1/T_Troodon_Palette1_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette1/T_Troodon_Palette1_MagentaLayer.png"
+    },
+    {
+      "name": "T_Troodon_Palette1_RedLayer.png",
+      "path": "troodon/textures/Gradients/Palette1/T_Troodon_Palette1_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette1/T_Troodon_Palette1_RedLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette2_BlueLayer.png",
+      "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_BlueLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette2_CyanLayer.png",
+      "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_CyanLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette2_GreenLayer.png",
+      "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_GreenLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette2_MagentaLayer.png",
+      "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_MagentaLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette2_MouthColor.png",
+      "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_MouthColor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_MouthColor.png"
+    },
+    {
+      "name": "T_Troodon_palette2_RedLayer.png",
+      "path": "troodon/textures/Gradients/Palette2/T_Troodon_palette2_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette2/T_Troodon_palette2_RedLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette3_BlueLayer.png",
+      "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_BlueLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette3_ClawsColor.png",
+      "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_ClawsColor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_ClawsColor.png"
+    },
+    {
+      "name": "T_Troodon_palette3_CyanLayer.png",
+      "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_CyanLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette3_GreenLayer.png",
+      "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_GreenLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette3_MagentaLayer.png",
+      "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_MagentaLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette3_RedLayer.png",
+      "path": "troodon/textures/Gradients/Palette3/T_Troodon_palette3_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette3/T_Troodon_palette3_RedLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette3_BlueLayer.png",
+      "path": "troodon/textures/Gradients/Palette4/T_Troodon_palette3_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette4/T_Troodon_palette3_BlueLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette3_CyanLayer.png",
+      "path": "troodon/textures/Gradients/Palette4/T_Troodon_palette3_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette4/T_Troodon_palette3_CyanLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette3_GreenLayer.png",
+      "path": "troodon/textures/Gradients/Palette4/T_Troodon_palette3_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette4/T_Troodon_palette3_GreenLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette3_MagentaLayer.png",
+      "path": "troodon/textures/Gradients/Palette4/T_Troodon_palette3_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette4/T_Troodon_palette3_MagentaLayer.png"
+    },
+    {
+      "name": "T_Troodon_palette3_RedLayer.png",
+      "path": "troodon/textures/Gradients/Palette4/T_Troodon_palette3_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/Gradients/Palette4/T_Troodon_palette3_RedLayer.png"
+    },
+    {
+      "name": "T_Troodon_Adult_Pattern_1.png",
+      "path": "troodon/textures/T_Troodon_Adult_Pattern_1.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Adult_Pattern_1.png"
+    },
+    {
+      "name": "T_Troodon_Adult_Pattern_2.png",
+      "path": "troodon/textures/T_Troodon_Adult_Pattern_2.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Adult_Pattern_2.png"
+    },
+    {
+      "name": "T_Troodon_Adult_Pattern_3.png",
+      "path": "troodon/textures/T_Troodon_Adult_Pattern_3.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Adult_Pattern_3.png"
+    },
+    {
+      "name": "T_Troodon_Detail_M.png",
+      "path": "troodon/textures/T_Troodon_Detail_M.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Detail_M.png"
+    },
+    {
+      "name": "T_Troodon_Hatchling_Pattern.png",
+      "path": "troodon/textures/T_Troodon_Hatchling_Pattern.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Hatchling_Pattern.png"
+    },
+    {
+      "name": "T_Troodon_Juvenile_Pattern.png",
+      "path": "troodon/textures/T_Troodon_Juvenile_Pattern.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_Juvenile_Pattern.png"
+    },
+    {
+      "name": "T_Troodon_N.png",
+      "path": "troodon/textures/T_Troodon_N.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_N.png"
+    },
+    {
+      "name": "T_Troodon_RAC.png",
+      "path": "troodon/textures/T_Troodon_RAC.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_RAC.png"
+    },
+    {
+      "name": "T_Troodon_VFX_M.png",
+      "path": "troodon/textures/T_Troodon_VFX_M.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_VFX_M.png"
+    }
+  ]
+}

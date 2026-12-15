@@ -1,0 +1,911 @@
+{
+  "animations": [
+    {
+      "duration": 14,
+      "name": "A_Triceratops_Adult_Idle"
+    },
+    {
+      "duration": 16.66666603088379,
+      "name": "A_Triceratops_Adult_Idle_Still"
+    },
+    {
+      "duration": 0.8333333134651184,
+      "name": "A_Triceratops_Adult_RunF"
+    },
+    {
+      "duration": 8.399999618530273,
+      "name": "A_Triceratops_Adult_SitIdle"
+    },
+    {
+      "duration": 8.366666793823242,
+      "name": "A_Triceratops_Adult_SitToSleep"
+    },
+    {
+      "duration": 7.9666666984558105,
+      "name": "A_Triceratops_Adult_SitToStand"
+    },
+    {
+      "duration": 7.666666507720947,
+      "name": "A_Triceratops_Adult_SleepIdle"
+    },
+    {
+      "duration": 7.166666507720947,
+      "name": "A_Triceratops_Adult_SleepToSit"
+    },
+    {
+      "duration": 6.666666507720947,
+      "name": "A_Triceratops_Adult_StandToSit"
+    },
+    {
+      "duration": 1.6666666269302368,
+      "name": "A_Triceratops_Adult_SwimF"
+    },
+    {
+      "duration": 1.2333333492279053,
+      "name": "A_Triceratops_Adult_TrotF"
+    },
+    {
+      "duration": 2,
+      "name": "A_Triceratops_Adult_WalkF"
+    },
+    {
+      "duration": 16.66666603088379,
+      "name": "A_Triceratops_Juvenile_Idle_Still"
+    },
+    {
+      "duration": 0.43333330750465393,
+      "name": "A_Triceratops_Juvenile_RunF"
+    },
+    {
+      "duration": 7.133333206176758,
+      "name": "A_Triceratops_Juvenile_SitIdle"
+    },
+    {
+      "duration": 7.133333206176758,
+      "name": "A_Triceratops_Juvenile_SitToSleep"
+    },
+    {
+      "duration": 4.366666793823242,
+      "name": "A_Triceratops_Juvenile_SitToStand"
+    },
+    {
+      "duration": 4.733333110809326,
+      "name": "A_Triceratops_Juvenile_SleepIdle"
+    },
+    {
+      "duration": 5.300000190734863,
+      "name": "A_Triceratops_Juvenile_SleepToSit"
+    },
+    {
+      "duration": 5.666666507720947,
+      "name": "A_Triceratops_Juvenile_StandToSit"
+    },
+    {
+      "duration": 0.5333333611488342,
+      "name": "A_Triceratops_Juvenile_TrotF"
+    },
+    {
+      "duration": 0.8666666746139526,
+      "name": "A_Triceratops_Juvenile_WalkF"
+    },
+    {
+      "duration": 16.66666603088379,
+      "name": "A_Triceratops_SubAdult_Idle_Still"
+    },
+    {
+      "duration": 8.399999618530273,
+      "name": "A_Triceratops_Subadult_SitIdle"
+    },
+    {
+      "duration": 8.366666793823242,
+      "name": "A_Triceratops_Subadult_SitToSleep"
+    },
+    {
+      "duration": 6.099999904632568,
+      "name": "A_Triceratops_Subadult_SitToStand"
+    },
+    {
+      "duration": 7.666666507720947,
+      "name": "A_Triceratops_Subadult_SleepIdle"
+    },
+    {
+      "duration": 7.166666507720947,
+      "name": "A_Triceratops_Subadult_SleepToSit"
+    },
+    {
+      "duration": 6.666666507720947,
+      "name": "A_Triceratops_Subadult_StandToSit"
+    }
+  ],
+  "availability": "present-in-client",
+  "id": "triceratops",
+  "materials": [
+    {
+      "name": "MI_Triceratops_Body.json",
+      "path": "triceratops/materials/MI_Triceratops_Body.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Materials/MI_Triceratops_Body.json"
+    },
+    {
+      "name": "MI_Triceratops_Eye.json",
+      "path": "triceratops/materials/MI_Triceratops_Eye.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Materials/MI_Triceratops_Eye.json"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "DT_TriceratopsAttributeCurves.json",
+      "path": "triceratops/metadata/DT_TriceratopsAttributeCurves.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/Attributes/DT_TriceratopsAttributeCurves.json"
+    },
+    {
+      "keys": [
+        {
+          "ArriveTangent": 0.0,
+          "ArriveTangentWeight": 0.0,
+          "InterpMode": "RCIM_Linear",
+          "LeaveTangent": 0.0,
+          "LeaveTangentWeight": 0.0,
+          "TangentMode": "RCTM_Auto",
+          "TangentWeightMode": "RCTWM_WeightedNone",
+          "Time": 0.0,
+          "Value": 0.0
+        },
+        {
+          "ArriveTangent": 0.0,
+          "ArriveTangentWeight": 0.0,
+          "InterpMode": "RCIM_Linear",
+          "LeaveTangent": 0.0,
+          "LeaveTangentWeight": 0.0,
+          "TangentMode": "RCTM_Auto",
+          "TangentWeightMode": "RCTWM_WeightedNone",
+          "Time": 0.25,
+          "Value": 0.25
+        },
+        {
+          "ArriveTangent": 0.0,
+          "ArriveTangentWeight": 0.0,
+          "InterpMode": "RCIM_Linear",
+          "LeaveTangent": 0.0,
+          "LeaveTangentWeight": 0.0,
+          "TangentMode": "RCTM_Auto",
+          "TangentWeightMode": "RCTWM_WeightedNone",
+          "Time": 0.35,
+          "Value": 0.28
+        },
+        {
+          "ArriveTangent": 0.0,
+          "ArriveTangentWeight": 0.0,
+          "InterpMode": "RCIM_Linear",
+          "LeaveTangent": 0.0,
+          "LeaveTangentWeight": 0.0,
+          "TangentMode": "RCTM_Auto",
+          "TangentWeightMode": "RCTWM_WeightedNone",
+          "Time": 0.4,
+          "Value": 0.45
+        },
+        {
+          "ArriveTangent": 0.0,
+          "ArriveTangentWeight": 0.0,
+          "InterpMode": "RCIM_Linear",
+          "LeaveTangent": 0.0,
+          "LeaveTangentWeight": 0.0,
+          "TangentMode": "RCTM_Auto",
+          "TangentWeightMode": "RCTWM_WeightedNone",
+          "Time": 0.45,
+          "Value": 0.5
+        },
+        {
+          "ArriveTangent": 0.0,
+          "ArriveTangentWeight": 0.0,
+          "InterpMode": "RCIM_Linear",
+          "LeaveTangent": 0.0,
+          "LeaveTangentWeight": 0.0,
+          "TangentMode": "RCTM_Auto",
+          "TangentWeightMode": "RCTWM_WeightedNone",
+          "Time": 0.5,
+          "Value": 0.52
+        },
+        {
+          "ArriveTangent": 0.0,
+          "ArriveTangentWeight": 0.0,
+          "InterpMode": "RCIM_Linear",
+          "LeaveTangent": 0.0,
+          "LeaveTangentWeight": 0.0,
+          "TangentMode": "RCTM_Auto",
+          "TangentWeightMode": "RCTWM_WeightedNone",
+          "Time": 0.55,
+          "Value": 0.7
+        },
+        {
+          "ArriveTangent": 0.0,
+          "ArriveTangentWeight": 0.0,
+          "InterpMode": "RCIM_Linear",
+          "LeaveTangent": 0.0,
+          "LeaveTangentWeight": 0.0,
+          "TangentMode": "RCTM_Auto",
+          "TangentWeightMode": "RCTWM_WeightedNone",
+          "Time": 0.75,
+          "Value": 1.0
+        },
+        {
+          "ArriveTangent": 0.0,
+          "ArriveTangentWeight": 0.0,
+          "InterpMode": "RCIM_Linear",
+          "LeaveTangent": 0.0,
+          "LeaveTangentWeight": 0.0,
+          "TangentMode": "RCTM_Auto",
+          "TangentWeightMode": "RCTWM_WeightedNone",
+          "Time": 1.0,
+          "Value": 1.0
+        }
+      ],
+      "kind": "visualGrowthCurve",
+      "name": "Curve_TriceratopsVisualGrowth.json",
+      "path": "triceratops/metadata/Curve_TriceratopsVisualGrowth.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/Curve_TriceratopsVisualGrowth.json"
+    },
+    {
+      "name": "DT_TriceratopsBalanceAttributes.json",
+      "path": "triceratops/metadata/DT_TriceratopsBalanceAttributes.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/DT_TriceratopsBalanceAttributes.json"
+    }
+  ],
+  "model": "triceratops/model.glb",
+  "morphTargets": [
+    "BodyGore",
+    "LegGore",
+    "NeckGore",
+    "Triceratops_Elder",
+    "Triceratops_Juv",
+    "Triceratops_Sub"
+  ],
+  "name": "Triceratops",
+  "skin": {
+    "bindings": {
+      "Adult_Base_ColorOverlay": {
+        "path": "triceratops/textures/T_Triceratops_Adult_Pattern_1.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_1.T_Triceratops_Adult_Pattern_1"
+      },
+      "Base_Mask": {
+        "path": "triceratops/textures/T_Triceratops_Detail_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Detail_M.T_Triceratops_Detail_M"
+      },
+      "Base_NormalMap": {
+        "path": "triceratops/textures/T_Triceratops_N.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_N.T_Triceratops_N"
+      },
+      "Base_RoughAlbedoCavityMap": {
+        "path": "triceratops/textures/T_Triceratops_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_RAC.T_Triceratops_RAC"
+      },
+      "Base_VFX_Mask": {
+        "path": "triceratops/textures/T_Triceratops_VFX_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_VFX_M.T_Triceratops_VFX_M"
+      },
+      "BonePositionTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneRotationTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneWeightsTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "Detail_NormalMap": {
+        "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.png",
+        "source": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Skin/T_DinoSkinDetail_5_N.T_DinoSkinDetail_5_N"
+      },
+      "Hatchling_Base_ColorOverlay": {
+        "path": "triceratops/textures/T_Triceratops_Hatchling_Pattern.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Hatchling_Pattern.T_Triceratops_Hatchling_Pattern"
+      },
+      "Juvenile_Base_ColorOverlay": {
+        "path": "triceratops/textures/T_Triceratops_Juvenile_Pattern.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Juvenile_Pattern.T_Triceratops_Juvenile_Pattern"
+      },
+      "PM_Diffuse": {
+        "path": "triceratops/textures/T_Triceratops_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_RAC.T_Triceratops_RAC"
+      },
+      "PM_Normals": {
+        "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.png",
+        "source": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Skin/T_DinoSkinDetail_5_N.T_DinoSkinDetail_5_N"
+      },
+      "T_Triceratops_Detail_M": {
+        "path": "triceratops/textures/T_Triceratops_Detail_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Detail_M.T_Triceratops_Detail_M"
+      },
+      "T_Triceratops_VFX_M": {
+        "path": "triceratops/textures/T_Triceratops_VFX_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_VFX_M.T_Triceratops_VFX_M"
+      }
+    },
+    "palettes": [
+      {
+        "name": "T_Triceratops_Palette1_BlueLayer.png",
+        "path": "triceratops/textures/Gradients/Palette1/T_Triceratops_Palette1_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette1/T_Triceratops_Palette1_BlueLayer.png"
+      },
+      {
+        "name": "T_Triceratops_Palette1_CyanLayer.png",
+        "path": "triceratops/textures/Gradients/Palette1/T_Triceratops_Palette1_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette1/T_Triceratops_Palette1_CyanLayer.png"
+      },
+      {
+        "name": "T_Triceratops_Palette1_GreenLayer.png",
+        "path": "triceratops/textures/Gradients/Palette1/T_Triceratops_Palette1_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette1/T_Triceratops_Palette1_GreenLayer.png"
+      },
+      {
+        "name": "T_Triceratops_Palette1_MagentaLayer.png",
+        "path": "triceratops/textures/Gradients/Palette1/T_Triceratops_Palette1_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette1/T_Triceratops_Palette1_MagentaLayer.png"
+      },
+      {
+        "name": "T_Triceratops_Palette1_RedLayer.png",
+        "path": "triceratops/textures/Gradients/Palette1/T_Triceratops_Palette1_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette1/T_Triceratops_Palette1_RedLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette2_BlueLayer.png",
+        "path": "triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette2_CyanLayer.png",
+        "path": "triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette2_GreenLayer.png",
+        "path": "triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette2_MagentaLayer.png",
+        "path": "triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette2_RedLayer.png",
+        "path": "triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.png"
+      },
+      {
+        "name": "T_Triceratops_paletteSimple_BlueLayer.png",
+        "path": "triceratops/textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_BlueLayer.png"
+      },
+      {
+        "name": "T_Triceratops_paletteSimple_CyanLayer.png",
+        "path": "triceratops/textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_CyanLayer.png"
+      },
+      {
+        "name": "T_Triceratops_paletteSimple_GreenLayer.png",
+        "path": "triceratops/textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_GreenLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette5_BlueLayer.png",
+        "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_BlueLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette5_Claws.png",
+        "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_Claws.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_Claws.png"
+      },
+      {
+        "name": "T_Triceratops_palette5_CyanLayer.png",
+        "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_CyanLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette5_GreenLayer.png",
+        "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_GreenLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette5_MagentaLayer.png",
+        "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_MagentaLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette5_RedLayer.png",
+        "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_RedLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette6_BlueLayer.png",
+        "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_BlueLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette6_CyanLayer.png",
+        "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_CyanLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette6_GreenLayer.png",
+        "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_GreenLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette6_MagentaLayer.png",
+        "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_MagentaLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette6_RedLayer.png",
+        "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_RedLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette6_YellowLayer.png",
+        "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_YellowLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_YellowLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette3_BlueLayer.png",
+        "path": "triceratops/textures/Gradients/Palette7/T_Triceratops_palette3_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette7/T_Triceratops_palette3_BlueLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette3_CyanLayer.png",
+        "path": "triceratops/textures/Gradients/Palette7/T_Triceratops_palette3_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette7/T_Triceratops_palette3_CyanLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette3_GreenLayer.png",
+        "path": "triceratops/textures/Gradients/Palette7/T_Triceratops_palette3_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette7/T_Triceratops_palette3_GreenLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette3_MagentaLayer.png",
+        "path": "triceratops/textures/Gradients/Palette7/T_Triceratops_palette3_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette7/T_Triceratops_palette3_MagentaLayer.png"
+      },
+      {
+        "name": "T_Triceratops_palette3_RedLayer.png",
+        "path": "triceratops/textures/Gradients/Palette7/T_Triceratops_palette3_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette7/T_Triceratops_palette3_RedLayer.png"
+      }
+    ],
+    "parameters": {
+      "BlendMode": 0,
+      "Colors": {
+        "ClawColor": {
+          "A": 1.0,
+          "B": 0.065104,
+          "G": 0.089582,
+          "Hex": "595448",
+          "R": 0.1
+        },
+        "Color1_RedLayer": {
+          "A": 1.0,
+          "B": 0.035601,
+          "G": 0.147027,
+          "Hex": "D86B35",
+          "R": 0.686686
+        },
+        "Color2_GreenLayer": {
+          "A": 1.0,
+          "B": 0.208637,
+          "G": 0.391573,
+          "Hex": "BFA87E",
+          "R": 0.520996
+        },
+        "Color3_BlueLayer": {
+          "A": 1.0,
+          "B": 0.072272,
+          "G": 0.097587,
+          "Hex": "69584C",
+          "R": 0.141263
+        },
+        "Color4_CyanLayer": {
+          "A": 1.0,
+          "B": 0.0865,
+          "G": 0.215861,
+          "Hex": "AB8053",
+          "R": 0.40724
+        },
+        "Color5_MagentaLayer": {
+          "A": 1.0,
+          "B": 0.039546,
+          "G": 0.048172,
+          "Hex": "423E38",
+          "R": 0.05448
+        },
+        "Color6_YellowLayer": {
+          "A": 1.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "Detail_Normal_Intensity": {
+          "A": 1.0,
+          "B": 1.0,
+          "G": 2.0,
+          "Hex": "FFFFFF",
+          "R": 2.0
+        },
+        "MinBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "MouthColor": {
+          "A": 1.0,
+          "B": 0.17946799,
+          "G": 0.2230473,
+          "Hex": "AA8275",
+          "R": 0.4
+        },
+        "SizeBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "TeethColor": {
+          "A": 1.0,
+          "B": 0.175,
+          "G": 0.25226068,
+          "Hex": "A08A74",
+          "R": 0.35
+        }
+      },
+      "HasTopDiffuse": false,
+      "HasTopEmissive": false,
+      "HasTopNormals": false,
+      "HasTopSpecularMasks": false,
+      "IsNull": false,
+      "IsTranslucent": false,
+      "Properties": {
+        "BasePropertyOverrides": {
+          "OpacityMaskClipValue": 0.33,
+          "ShadingModel": "EMaterialShadingModel::MSM_Subsurface"
+        },
+        "OpacityMaskClipValue": 0.33,
+        "PhysMaterial": {
+          "ObjectName": "PhysicalMaterial'PM_Flesh'",
+          "ObjectPath": "/Game/TheIsle/MaterialLibrary/PhysicalMaterials/PM_Flesh.0"
+        },
+        "PixelDepthOffsetMode": "EPixelDepthOffsetMode::PDOM_Legacy",
+        "ShadingModels": {
+          "ShadingModelField": 4
+        },
+        "StateId": "1BDC2295-444A6C11-999DBB9E-E4778A3E",
+        "bAutomaticallySetUsageInEditor": false,
+        "bHasStaticPermutationResource": true,
+        "bIncludedInBaseGame": true,
+        "bUseMaterialAttributes": true,
+        "bUsedWithMorphTargets": true,
+        "bUsedWithNiagaraMeshParticles": true,
+        "bUsedWithSkeletalMesh": true
+      },
+      "Scalars": {
+        "BloodAmount": 0.0,
+        "BoneWeightsRowsPerFrame": 0.0,
+        "CarcassGoreTiling": 0.5,
+        "Detail_Scale": 12.0,
+        "DirectionWet": 0.0,
+        "DirtAmount": 0.0,
+        "DryBloodAmount": 0.0,
+        "DryDuckweedAmount": 0.0,
+        "DryMudAmount": 0.0,
+        "DuckweedAmount": 0.0,
+        "DustAmount": 0.0,
+        "EndFrame": 0.0,
+        "Frame": 0.0,
+        "FullWetAmount": 0.0,
+        "GrowthAmount": 1.0,
+        "HatchlingToJuvenilePoint": 0.33,
+        "IsEnvenomated": 0.0,
+        "IsFemale": 0.0,
+        "IsHallucinating": 0.0,
+        "IsSignaling": 0.0,
+        "LowFood": 0.0,
+        "LowHealth": 0.0,
+        "MorphCarcassGore": 0.0,
+        "MouthGore": 0.0,
+        "MudAmount": 0.0,
+        "NumBones": 0.0,
+        "NumFrames": 1.0,
+        "Playrate": 1.0,
+        "PrevFrame": 0.0,
+        "RefractionDepthBias": 0.0,
+        "RottenCarcassGore": 0.0,
+        "SS_Mask_Intensity": 0.2,
+        "SampleRate": 30.0,
+        "SandAmount": 0.0,
+        "SkinNoiseTiling": 8.0,
+        "StartFrame": 0.0,
+        "TimeOffset": 0.0,
+        "VomitAmount": 0.0
+      },
+      "ShadingModel": 2,
+      "Switches": {
+        "UseSkinSystem": true
+      }
+    },
+    "patternTextures": [
+      {
+        "filenamePatternNumber": 1,
+        "name": "T_Triceratops_Adult_Pattern_1.png",
+        "path": "triceratops/textures/T_Triceratops_Adult_Pattern_1.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_1.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 2,
+        "name": "T_Triceratops_Adult_Pattern_2.png",
+        "path": "triceratops/textures/T_Triceratops_Adult_Pattern_2.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_2.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 3,
+        "name": "T_Triceratops_Adult_Pattern_3.png",
+        "path": "triceratops/textures/T_Triceratops_Adult_Pattern_3.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_3.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 4,
+        "name": "T_Triceratops_Adult_Pattern_4.png",
+        "path": "triceratops/textures/T_Triceratops_Adult_Pattern_4.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_4.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 5,
+        "name": "T_Triceratops_Adult_Pattern_5.png",
+        "path": "triceratops/textures/T_Triceratops_Adult_Pattern_5.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_5.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 6,
+        "name": "T_Triceratops_Adult_Pattern_6.png",
+        "path": "triceratops/textures/T_Triceratops_Adult_Pattern_6.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_6.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "T_Triceratops_Hatchling_Pattern.png",
+        "path": "triceratops/textures/T_Triceratops_Hatchling_Pattern.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Hatchling_Pattern.png",
+        "stage": "hatchling"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "T_Triceratops_Juvenile_Pattern.png",
+        "path": "triceratops/textures/T_Triceratops_Juvenile_Pattern.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Juvenile_Pattern.png",
+        "stage": "juvenile"
+      }
+    ]
+  },
+  "textures": [
+    {
+      "name": "T_Triceratops_Palette1_BlueLayer.png",
+      "path": "triceratops/textures/Gradients/Palette1/T_Triceratops_Palette1_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette1/T_Triceratops_Palette1_BlueLayer.png"
+    },
+    {
+      "name": "T_Triceratops_Palette1_CyanLayer.png",
+      "path": "triceratops/textures/Gradients/Palette1/T_Triceratops_Palette1_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette1/T_Triceratops_Palette1_CyanLayer.png"
+    },
+    {
+      "name": "T_Triceratops_Palette1_GreenLayer.png",
+      "path": "triceratops/textures/Gradients/Palette1/T_Triceratops_Palette1_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette1/T_Triceratops_Palette1_GreenLayer.png"
+    },
+    {
+      "name": "T_Triceratops_Palette1_MagentaLayer.png",
+      "path": "triceratops/textures/Gradients/Palette1/T_Triceratops_Palette1_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette1/T_Triceratops_Palette1_MagentaLayer.png"
+    },
+    {
+      "name": "T_Triceratops_Palette1_RedLayer.png",
+      "path": "triceratops/textures/Gradients/Palette1/T_Triceratops_Palette1_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette1/T_Triceratops_Palette1_RedLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette2_BlueLayer.png",
+      "path": "triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette2_CyanLayer.png",
+      "path": "triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette2_GreenLayer.png",
+      "path": "triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette2_MagentaLayer.png",
+      "path": "triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette2_RedLayer.png",
+      "path": "triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.png"
+    },
+    {
+      "name": "T_Triceratops_paletteSimple_BlueLayer.png",
+      "path": "triceratops/textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_BlueLayer.png"
+    },
+    {
+      "name": "T_Triceratops_paletteSimple_CyanLayer.png",
+      "path": "triceratops/textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_CyanLayer.png"
+    },
+    {
+      "name": "T_Triceratops_paletteSimple_GreenLayer.png",
+      "path": "triceratops/textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_GreenLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette5_BlueLayer.png",
+      "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_BlueLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette5_Claws.png",
+      "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_Claws.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_Claws.png"
+    },
+    {
+      "name": "T_Triceratops_palette5_CyanLayer.png",
+      "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_CyanLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette5_GreenLayer.png",
+      "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_GreenLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette5_MagentaLayer.png",
+      "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_MagentaLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette5_RedLayer.png",
+      "path": "triceratops/textures/Gradients/Palette5/T_Triceratops_palette5_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_RedLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette6_BlueLayer.png",
+      "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_BlueLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette6_CyanLayer.png",
+      "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_CyanLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette6_GreenLayer.png",
+      "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_GreenLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette6_MagentaLayer.png",
+      "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_MagentaLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette6_RedLayer.png",
+      "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_RedLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette6_YellowLayer.png",
+      "path": "triceratops/textures/Gradients/Palette6/T_Triceratops_palette6_YellowLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette6/T_Triceratops_palette6_YellowLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette3_BlueLayer.png",
+      "path": "triceratops/textures/Gradients/Palette7/T_Triceratops_palette3_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette7/T_Triceratops_palette3_BlueLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette3_CyanLayer.png",
+      "path": "triceratops/textures/Gradients/Palette7/T_Triceratops_palette3_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette7/T_Triceratops_palette3_CyanLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette3_GreenLayer.png",
+      "path": "triceratops/textures/Gradients/Palette7/T_Triceratops_palette3_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette7/T_Triceratops_palette3_GreenLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette3_MagentaLayer.png",
+      "path": "triceratops/textures/Gradients/Palette7/T_Triceratops_palette3_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette7/T_Triceratops_palette3_MagentaLayer.png"
+    },
+    {
+      "name": "T_Triceratops_palette3_RedLayer.png",
+      "path": "triceratops/textures/Gradients/Palette7/T_Triceratops_palette3_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette7/T_Triceratops_palette3_RedLayer.png"
+    },
+    {
+      "name": "T_Triceratops_Adult_Pattern_1.png",
+      "path": "triceratops/textures/T_Triceratops_Adult_Pattern_1.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_1.png"
+    },
+    {
+      "name": "T_Triceratops_Adult_Pattern_2.png",
+      "path": "triceratops/textures/T_Triceratops_Adult_Pattern_2.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_2.png"
+    },
+    {
+      "name": "T_Triceratops_Adult_Pattern_3.png",
+      "path": "triceratops/textures/T_Triceratops_Adult_Pattern_3.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_3.png"
+    },
+    {
+      "name": "T_Triceratops_Adult_Pattern_4.png",
+      "path": "triceratops/textures/T_Triceratops_Adult_Pattern_4.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_4.png"
+    },
+    {
+      "name": "T_Triceratops_Adult_Pattern_5.png",
+      "path": "triceratops/textures/T_Triceratops_Adult_Pattern_5.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_5.png"
+    },
+    {
+      "name": "T_Triceratops_Adult_Pattern_6.png",
+      "path": "triceratops/textures/T_Triceratops_Adult_Pattern_6.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Adult_Pattern_6.png"
+    },
+    {
+      "name": "T_Triceratops_Detail_M.png",
+      "path": "triceratops/textures/T_Triceratops_Detail_M.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Detail_M.png"
+    },
+    {
+      "name": "T_Triceratops_Hatchling_Pattern.png",
+      "path": "triceratops/textures/T_Triceratops_Hatchling_Pattern.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Hatchling_Pattern.png"
+    },
+    {
+      "name": "T_Triceratops_Juvenile_Pattern.png",
+      "path": "triceratops/textures/T_Triceratops_Juvenile_Pattern.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_Juvenile_Pattern.png"
+    },
+    {
+      "name": "T_Triceratops_N.png",
+      "path": "triceratops/textures/T_Triceratops_N.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_N.png"
+    },
+    {
+      "name": "T_Triceratops_RAC.png",
+      "path": "triceratops/textures/T_Triceratops_RAC.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_RAC.png"
+    },
+    {
+      "name": "T_Triceratops_VFX_M.png",
+      "path": "triceratops/textures/T_Triceratops_VFX_M.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_VFX_M.png"
+    }
+  ]
+}

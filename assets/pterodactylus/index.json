@@ -1,0 +1,88 @@
+{
+  "animations": [
+    {
+      "duration": 0.03252032771706581,
+      "name": "A_Pterodactylus_Adult_Glide_Forward"
+    },
+    {
+      "duration": 6.666666507720947,
+      "name": "A_Pterodactylus_Adult_Idle"
+    },
+    {
+      "duration": 0.1666666716337204,
+      "name": "A_Pterodactylus_Adult_SwimF"
+    },
+    {
+      "duration": 2.1666667461395264,
+      "name": "A_Pterodactylus_Adult_Swim_Idle"
+    }
+  ],
+  "availability": "present-in-client",
+  "id": "pterodactylus",
+  "materials": [],
+  "metadata": [
+    {
+      "name": "MI_Pterodactylus_Body.json",
+      "path": "pterodactylus/metadata/MI_Pterodactylus_Body.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/MI_Pterodactylus_Body.json"
+    },
+    {
+      "name": "MI_Pterodactylus_Eye.json",
+      "path": "pterodactylus/metadata/MI_Pterodactylus_Eye.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/MI_Pterodactylus_Eye.json"
+    },
+    {
+      "name": "DT_PterodactylusAttributeCurves.json",
+      "path": "pterodactylus/metadata/DT_PterodactylusAttributeCurves.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pterodactylus/Attributes/DT_PterodactylusAttributeCurves.json"
+    },
+    {
+      "name": "DT_PterodactylusBalanceAttributes.json",
+      "path": "pterodactylus/metadata/DT_PterodactylusBalanceAttributes.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pterodactylus/DT_PterodactylusBalanceAttributes.json"
+    }
+  ],
+  "model": "pterodactylus/model.glb",
+  "morphTargets": [],
+  "name": "Pterodactylus",
+  "skin": {
+    "bindings": {},
+    "palettes": [],
+    "patternTextures": [
+      {
+        "filenamePatternNumber": null,
+        "name": "T_Pterodactylus_Pattern_Adult.png",
+        "path": "pterodactylus/textures/T_Pterodactylus_Pattern_Adult.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_Pattern_Adult.png",
+        "stage": "adult"
+      }
+    ]
+  },
+  "textures": [
+    {
+      "name": "T_Pterodactlyus_Mask_RAC.png",
+      "path": "pterodactylus/textures/T_Pterodactlyus_Mask_RAC.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactlyus_Mask_RAC.png"
+    },
+    {
+      "name": "T_Pterodactlyus_Mask_VFX.png",
+      "path": "pterodactylus/textures/T_Pterodactlyus_Mask_VFX.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactlyus_Mask_VFX.png"
+    },
+    {
+      "name": "T_Pterodactylus_N.png",
+      "path": "pterodactylus/textures/T_Pterodactylus_N.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_N.png"
+    },
+    {
+      "name": "T_Pterodactylus_Pattern_Adult.png",
+      "path": "pterodactylus/textures/T_Pterodactylus_Pattern_Adult.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_Pattern_Adult.png"
+    },
+    {
+      "name": "T_Pterodactylus_Teeth-Mouth-Claws.png",
+      "path": "pterodactylus/textures/T_Pterodactylus_Teeth-Mouth-Claws.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_Teeth-Mouth-Claws.png"
+    }
+  ]
+}

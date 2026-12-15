@@ -1,0 +1,681 @@
+{
+  "animations": [
+    {
+      "duration": 12.5,
+      "name": "A_Carnotaurus_Adult_Idle"
+    },
+    {
+      "duration": 0.01666666753590107,
+      "name": "A_Carnotaurus_Adult_IdleStill"
+    },
+    {
+      "duration": 0.699999988079071,
+      "name": "A_Carnotaurus_Adult_RunF"
+    },
+    {
+      "duration": 2.299999952316284,
+      "name": "A_Carnotaurus_Adult_SitIdle"
+    },
+    {
+      "duration": 4.833333492279053,
+      "name": "A_Carnotaurus_Adult_SitToSleep"
+    },
+    {
+      "duration": 1.6666666269302368,
+      "name": "A_Carnotaurus_Adult_SitToStand"
+    },
+    {
+      "duration": 3.3333332538604736,
+      "name": "A_Carnotaurus_Adult_SleepIdle"
+    },
+    {
+      "duration": 2.8333332538604736,
+      "name": "A_Carnotaurus_Adult_SleepToSit"
+    },
+    {
+      "duration": 2.5,
+      "name": "A_Carnotaurus_Adult_StandToSit"
+    },
+    {
+      "duration": 0.8999999761581421,
+      "name": "A_Carnotaurus_Adult_SwimF"
+    },
+    {
+      "duration": 2,
+      "name": "A_Carnotaurus_Adult_SwimIdle"
+    },
+    {
+      "duration": 1,
+      "name": "A_Carnotaurus_Adult_TrotF"
+    },
+    {
+      "duration": 1.5,
+      "name": "A_Carnotaurus_Adult_WalkF"
+    },
+    {
+      "duration": 0.46666666865348816,
+      "name": "A_Carnotaurus_Juvenile_RunF"
+    },
+    {
+      "duration": 1,
+      "name": "A_Carnotaurus_Juvenile_TrotF"
+    },
+    {
+      "duration": 0.6666666865348816,
+      "name": "A_Carnotaurus_Juvenile_WalkF"
+    }
+  ],
+  "availability": "present-in-client",
+  "id": "carnotaurus",
+  "materials": [
+    {
+      "name": "MI_Carnotaurus_Body.json",
+      "path": "carnotaurus/materials/MI_Carnotaurus_Body.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Materials/MI_Carnotaurus_Body.json"
+    },
+    {
+      "name": "MI_Carnotaurus_Eye.json",
+      "path": "carnotaurus/materials/MI_Carnotaurus_Eye.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Materials/MI_Carnotaurus_Eye.json"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "DT_CarnotaurusAttributeCurves.json",
+      "path": "carnotaurus/metadata/DT_CarnotaurusAttributeCurves.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Carnotaurus/Attributes/DT_CarnotaurusAttributeCurves.json"
+    },
+    {
+      "name": "DT_CarnotaurusBalanceAttributes.json",
+      "path": "carnotaurus/metadata/DT_CarnotaurusBalanceAttributes.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Carnotaurus/DT_CarnotaurusBalanceAttributes.json"
+    }
+  ],
+  "model": "carnotaurus/model.glb",
+  "morphTargets": [
+    "BodyGore",
+    "Carnotaurus_Adult_Master",
+    "Carnotaurus_Elder_Master",
+    "Carnotaurus_Juvenile_Morph",
+    "LegGore",
+    "NeckGore"
+  ],
+  "name": "Carnotaurus",
+  "skin": {
+    "bindings": {
+      "Adult_Base_ColorOverlay": {
+        "path": "carnotaurus/textures/T_Carno_Adult_Male_Pattern_1.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Adult_Male_Pattern_1.T_Carno_Adult_Male_Pattern_1"
+      },
+      "Base_Mask": {
+        "path": "carnotaurus/textures/T_Carno_Adult_Mouth-Claws-Teeth.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Adult_Mouth-Claws-Teeth.T_Carno_Adult_Mouth-Claws-Teeth"
+      },
+      "Base_NormalMap": {
+        "path": "carnotaurus/textures/T_Carno_Default_New_N.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Default_New_N.T_Carno_Default_New_N"
+      },
+      "Base_RoughAlbedoCavityMap": {
+        "path": "carnotaurus/textures/T_Carno_Default_New_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Default_New_RAC.T_Carno_Default_New_RAC"
+      },
+      "Base_VFX_Mask": {
+        "path": "carnotaurus/textures/T_Carnotaurus_FX_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carnotaurus_FX_M.T_Carnotaurus_FX_M"
+      },
+      "BonePositionTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneRotationTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneWeightsTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "Detail_NormalMap": {
+        "path": "shared/textures/T_DinoDetail4_N.png",
+        "source": "/Game/TheIsle_Old/Characters/Dinosaurs/Base/T_DinoDetail4_N.T_DinoDetail4_N"
+      },
+      "Hatchling_Base_ColorOverlay": {
+        "path": "carnotaurus/textures/T_Carno_Hatchling_Pattern.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Hatchling_Pattern.T_Carno_Hatchling_Pattern"
+      },
+      "Juvenile_Base_ColorOverlay": {
+        "path": "carnotaurus/textures/T_Carno_Juvie_Pattern.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Juvie_Pattern.T_Carno_Juvie_Pattern"
+      },
+      "PM_Diffuse": {
+        "path": "carnotaurus/textures/T_Carno_Default_New_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Default_New_RAC.T_Carno_Default_New_RAC"
+      },
+      "PM_Normals": {
+        "path": "shared/textures/T_DinoDetail4_N.png",
+        "source": "/Game/TheIsle_Old/Characters/Dinosaurs/Base/T_DinoDetail4_N.T_DinoDetail4_N"
+      },
+      "T_Carno_Adult_Mouth-Claws-Teeth": {
+        "path": "carnotaurus/textures/T_Carno_Adult_Mouth-Claws-Teeth.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Adult_Mouth-Claws-Teeth.T_Carno_Adult_Mouth-Claws-Teeth"
+      },
+      "T_Carnotaurus_FX_M": {
+        "path": "carnotaurus/textures/T_Carnotaurus_FX_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carnotaurus_FX_M.T_Carnotaurus_FX_M"
+      }
+    },
+    "palettes": [
+      {
+        "name": "T_Carnotaurus_Palette1_BlueLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette1/T_Carnotaurus_Palette1_BlueLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_Palette1_CyanLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette1/T_Carnotaurus_Palette1_CyanLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_Palette1_GreenLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette1/T_Carnotaurus_Palette1_GreenLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_Palette1_MagentaLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette1/T_Carnotaurus_Palette1_MagentaLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_Palette1_RedLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette1/T_Carnotaurus_Palette1_RedLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette2_BlueLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette2/T_Carnotaurus_palette2_BlueLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette2_CyanLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette2/T_Carnotaurus_palette2_CyanLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette2_GreenLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette2/T_Carnotaurus_palette2_GreenLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette2_MagentaLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette2/T_Carnotaurus_palette2_MagentaLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette2_RedLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette2/T_Carnotaurus_palette2_RedLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette3_BlueLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette3/T_Carnotaurus_palette3_BlueLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette3_CyanLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette3/T_Carnotaurus_palette3_CyanLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette3_GreenLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette3/T_Carnotaurus_palette3_GreenLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette3_MagentaLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette3/T_Carnotaurus_palette3_MagentaLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette3_RedLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette3/T_Carnotaurus_palette3_RedLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette4_BlueLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_BlueLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette4_CyanLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_CyanLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette4_GreenLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_GreenLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette4_MagentaLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_MagentaLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette4_RedLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_RedLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette4_TeethColor.png",
+        "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_TeethColor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_TeethColor.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette5_BlueLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette5/T_Carnotaurus_palette5_BlueLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette5_ClawColor.png",
+        "path": "carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_ClawColor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette5/T_Carnotaurus_palette5_ClawColor.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette5_CyanLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette5/T_Carnotaurus_palette5_CyanLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette5_GreenLayer.png",
+        "path": "carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette5/T_Carnotaurus_palette5_GreenLayer.png"
+      },
+      {
+        "name": "T_Carnotaurus_palette5_MouthColor.png",
+        "path": "carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_MouthColor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette5/T_Carnotaurus_palette5_MouthColor.png"
+      }
+    ],
+    "parameters": {
+      "BlendMode": 0,
+      "Colors": {
+        "ClawColor": {
+          "A": 1.0,
+          "B": 0.032552,
+          "G": 0.041276,
+          "Hex": "3F3932",
+          "R": 0.05
+        },
+        "Color1_RedLayer": {
+          "A": 1.0,
+          "B": 0.039546,
+          "G": 0.0865,
+          "Hex": "B05338",
+          "R": 0.434154
+        },
+        "Color2_GreenLayer": {
+          "A": 1.0,
+          "B": 0.246201,
+          "G": 0.309469,
+          "Hex": "AD9788",
+          "R": 0.417885
+        },
+        "Color3_BlueLayer": {
+          "A": 1.0,
+          "B": 0.08022,
+          "G": 0.102242,
+          "Hex": "825A50",
+          "R": 0.223228
+        },
+        "Color4_CyanLayer": {
+          "A": 1.0,
+          "B": 0.130136,
+          "G": 0.212231,
+          "Hex": "A77F65",
+          "R": 0.38643
+        },
+        "Color5_MagentaLayer": {
+          "A": 1.0,
+          "B": 0.033105,
+          "G": 0.043735,
+          "Hex": "453B33",
+          "R": 0.059511
+        },
+        "Color6_YellowLayer": {
+          "A": 1.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "MinBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "MouthColor": {
+          "A": 1.0,
+          "B": 0.17946799,
+          "G": 0.2230473,
+          "Hex": "AA8275",
+          "R": 0.4
+        },
+        "SizeBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "TeethColor": {
+          "A": 1.0,
+          "B": 0.175,
+          "G": 0.25226068,
+          "Hex": "A08A74",
+          "R": 0.35
+        }
+      },
+      "HasTopDiffuse": false,
+      "HasTopEmissive": false,
+      "HasTopNormals": false,
+      "HasTopSpecularMasks": false,
+      "IsNull": false,
+      "IsTranslucent": false,
+      "Properties": {
+        "BasePropertyOverrides": {
+          "OpacityMaskClipValue": 0.33,
+          "ShadingModel": "EMaterialShadingModel::MSM_Subsurface"
+        },
+        "OpacityMaskClipValue": 0.33,
+        "PhysMaterial": {
+          "ObjectName": "PhysicalMaterial'PM_Flesh'",
+          "ObjectPath": "/Game/TheIsle/MaterialLibrary/PhysicalMaterials/PM_Flesh.0"
+        },
+        "PixelDepthOffsetMode": "EPixelDepthOffsetMode::PDOM_Legacy",
+        "ShadingModels": {
+          "ShadingModelField": 4
+        },
+        "StateId": "1BDC2295-444A6C11-999DBB9E-E4778A3E",
+        "bAutomaticallySetUsageInEditor": false,
+        "bHasStaticPermutationResource": true,
+        "bIncludedInBaseGame": true,
+        "bUseMaterialAttributes": true,
+        "bUsedWithMorphTargets": true,
+        "bUsedWithNiagaraMeshParticles": true,
+        "bUsedWithSkeletalMesh": true
+      },
+      "Scalars": {
+        "BloodAmount": 0.0,
+        "BoneWeightsRowsPerFrame": 0.0,
+        "CarcassGoreTiling": 0.5,
+        "Detail_Scale": 8.0,
+        "DirectionWet": 0.0,
+        "DirtAmount": 0.0,
+        "DryBloodAmount": 0.0,
+        "DryDuckweedAmount": 0.0,
+        "DryMudAmount": 0.0,
+        "DuckweedAmount": 0.0,
+        "DustAmount": 0.0,
+        "EndFrame": 0.0,
+        "Frame": 0.0,
+        "FullWetAmount": 0.0,
+        "GrowthAmount": 1.0,
+        "HatchlingToJuvenilePoint": 0.33,
+        "IsEnvenomated": 0.0,
+        "IsFemale": 0.0,
+        "IsHallucinating": 0.0,
+        "IsSignaling": 0.0,
+        "LowFood": 0.0,
+        "LowHealth": 0.0,
+        "MorphCarcassGore": 0.0,
+        "MouthGore": 0.0,
+        "MudAmount": 0.0,
+        "NumBones": 0.0,
+        "NumFrames": 1.0,
+        "Playrate": 1.0,
+        "PrevFrame": 0.0,
+        "RefractionDepthBias": 0.0,
+        "RottenCarcassGore": 0.0,
+        "SS_Mask_Intensity": 0.2,
+        "SampleRate": 30.0,
+        "SandAmount": 0.0,
+        "SkinNoiseTiling": 8.0,
+        "StartFrame": 0.0,
+        "TimeOffset": 0.0,
+        "VomitAmount": 0.0
+      },
+      "ShadingModel": 2,
+      "Switches": {
+        "UseSkinSystem": true
+      }
+    },
+    "patternTextures": [
+      {
+        "filenamePatternNumber": 1,
+        "name": "T_Carno_Adult_Male_Pattern_1.png",
+        "path": "carnotaurus/textures/T_Carno_Adult_Male_Pattern_1.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Adult_Male_Pattern_1.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 2,
+        "name": "T_Carno_Adult_Pattern_2.png",
+        "path": "carnotaurus/textures/T_Carno_Adult_Pattern_2.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Adult_Pattern_2.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "T_Carno_Hatchling_Pattern.png",
+        "path": "carnotaurus/textures/T_Carno_Hatchling_Pattern.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Hatchling_Pattern.png",
+        "stage": "hatchling"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "T_Carno_Juvie_Pattern.png",
+        "path": "carnotaurus/textures/T_Carno_Juvie_Pattern.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Juvie_Pattern.png",
+        "stage": "juvenile"
+      },
+      {
+        "filenamePatternNumber": 4,
+        "name": "T_Carnotaurus_Adult_Pattern4.png",
+        "path": "carnotaurus/textures/T_Carnotaurus_Adult_Pattern4.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carnotaurus_Adult_Pattern4.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 3,
+        "name": "T_Carnotaurus_Adult_Pattern_3.png",
+        "path": "carnotaurus/textures/T_Carnotaurus_Adult_Pattern_3.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carnotaurus_Adult_Pattern_3.png",
+        "stage": "adult"
+      }
+    ]
+  },
+  "textures": [
+    {
+      "name": "T_Carnotaurus_Palette1_BlueLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette1/T_Carnotaurus_Palette1_BlueLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_Palette1_CyanLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette1/T_Carnotaurus_Palette1_CyanLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_Palette1_GreenLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette1/T_Carnotaurus_Palette1_GreenLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_Palette1_MagentaLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette1/T_Carnotaurus_Palette1_MagentaLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_Palette1_RedLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette1/T_Carnotaurus_Palette1_RedLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette2_BlueLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette2/T_Carnotaurus_palette2_BlueLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette2_CyanLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette2/T_Carnotaurus_palette2_CyanLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette2_GreenLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette2/T_Carnotaurus_palette2_GreenLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette2_MagentaLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette2/T_Carnotaurus_palette2_MagentaLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette2_RedLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette2/T_Carnotaurus_palette2_RedLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette3_BlueLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette3/T_Carnotaurus_palette3_BlueLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette3_CyanLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette3/T_Carnotaurus_palette3_CyanLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette3_GreenLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette3/T_Carnotaurus_palette3_GreenLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette3_MagentaLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette3/T_Carnotaurus_palette3_MagentaLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette3_RedLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette3/T_Carnotaurus_palette3_RedLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette4_BlueLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_BlueLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette4_CyanLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_CyanLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette4_GreenLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_GreenLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette4_MagentaLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_MagentaLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette4_RedLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_RedLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette4_TeethColor.png",
+      "path": "carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_TeethColor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette4/T_Carnotaurus_palette4_TeethColor.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette5_BlueLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette5/T_Carnotaurus_palette5_BlueLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette5_ClawColor.png",
+      "path": "carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_ClawColor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette5/T_Carnotaurus_palette5_ClawColor.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette5_CyanLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette5/T_Carnotaurus_palette5_CyanLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette5_GreenLayer.png",
+      "path": "carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette5/T_Carnotaurus_palette5_GreenLayer.png"
+    },
+    {
+      "name": "T_Carnotaurus_palette5_MouthColor.png",
+      "path": "carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_MouthColor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/Gradients/Palette5/T_Carnotaurus_palette5_MouthColor.png"
+    },
+    {
+      "name": "T_Carno_Adult_Male_Pattern_1.png",
+      "path": "carnotaurus/textures/T_Carno_Adult_Male_Pattern_1.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Adult_Male_Pattern_1.png"
+    },
+    {
+      "name": "T_Carno_Adult_Mouth-Claws-Teeth.png",
+      "path": "carnotaurus/textures/T_Carno_Adult_Mouth-Claws-Teeth.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Adult_Mouth-Claws-Teeth.png"
+    },
+    {
+      "name": "T_Carno_Adult_Pattern_2.png",
+      "path": "carnotaurus/textures/T_Carno_Adult_Pattern_2.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Adult_Pattern_2.png"
+    },
+    {
+      "name": "T_Carno_Default_New_N.png",
+      "path": "carnotaurus/textures/T_Carno_Default_New_N.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Default_New_N.png"
+    },
+    {
+      "name": "T_Carno_Default_New_RAC.png",
+      "path": "carnotaurus/textures/T_Carno_Default_New_RAC.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Default_New_RAC.png"
+    },
+    {
+      "name": "T_Carno_Hatchling_Pattern.png",
+      "path": "carnotaurus/textures/T_Carno_Hatchling_Pattern.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Hatchling_Pattern.png"
+    },
+    {
+      "name": "T_Carno_Juvie_Pattern.png",
+      "path": "carnotaurus/textures/T_Carno_Juvie_Pattern.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carno_Juvie_Pattern.png"
+    },
+    {
+      "name": "T_Carnotaurus_Adult_Pattern4.png",
+      "path": "carnotaurus/textures/T_Carnotaurus_Adult_Pattern4.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carnotaurus_Adult_Pattern4.png"
+    },
+    {
+      "name": "T_Carnotaurus_Adult_Pattern_3.png",
+      "path": "carnotaurus/textures/T_Carnotaurus_Adult_Pattern_3.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carnotaurus_Adult_Pattern_3.png"
+    },
+    {
+      "name": "T_Carnotaurus_FX_M.png",
+      "path": "carnotaurus/textures/T_Carnotaurus_FX_M.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carnotaurus_FX_M.png"
+    }
+  ]
+}

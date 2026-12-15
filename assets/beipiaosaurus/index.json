@@ -1,0 +1,674 @@
+{
+  "animations": [
+    {
+      "duration": 14.666666984558105,
+      "name": "A_Beipiaosaurus_Adult_Idle"
+    },
+    {
+      "duration": 14.666666984558105,
+      "name": "A_Beipiaosaurus_Adult_Idle_Still"
+    },
+    {
+      "duration": 0.46666666865348816,
+      "name": "A_Beipiaosaurus_Adult_RunF"
+    },
+    {
+      "duration": 3.8333332538604736,
+      "name": "A_Beipiaosaurus_Adult_SitIdle"
+    },
+    {
+      "duration": 1.3333333730697632,
+      "name": "A_Beipiaosaurus_Adult_SitToSleep"
+    },
+    {
+      "duration": 1.4666666984558105,
+      "name": "A_Beipiaosaurus_Adult_SitToStand"
+    },
+    {
+      "duration": 6.333333492279053,
+      "name": "A_Beipiaosaurus_Adult_SleepIdle"
+    },
+    {
+      "duration": 1.3333333730697632,
+      "name": "A_Beipiaosaurus_Adult_SleepToSit"
+    },
+    {
+      "duration": 1.4666666984558105,
+      "name": "A_Beipiaosaurus_Adult_StandToSit"
+    },
+    {
+      "duration": 1.100000023841858,
+      "name": "A_Beipiaosaurus_Adult_Surface_SwimF"
+    },
+    {
+      "duration": 4.666666507720947,
+      "name": "A_Beipiaosaurus_Adult_Swim_Idle"
+    },
+    {
+      "duration": 0.699999988079071,
+      "name": "A_Beipiaosaurus_Adult_TrotF"
+    },
+    {
+      "duration": 1,
+      "name": "A_Beipiaosaurus_Adult_WalkF"
+    },
+    {
+      "duration": 8.866666793823242,
+      "name": "A_Beipiaosaurus_Juvenile_Idle"
+    },
+    {
+      "duration": 0.4000000059604645,
+      "name": "A_Beipiaosaurus_Juvenile_RunF"
+    },
+    {
+      "duration": 3.8333332538604736,
+      "name": "A_Beipiaosaurus_Juvenile_SitIdle"
+    },
+    {
+      "duration": 1.3333333730697632,
+      "name": "A_Beipiaosaurus_Juvenile_SitToSleep"
+    },
+    {
+      "duration": 1.4666666984558105,
+      "name": "A_Beipiaosaurus_Juvenile_SitToStand"
+    },
+    {
+      "duration": 6.333333492279053,
+      "name": "A_Beipiaosaurus_Juvenile_SleepIdle"
+    },
+    {
+      "duration": 1.3333333730697632,
+      "name": "A_Beipiaosaurus_Juvenile_SleepToSit"
+    },
+    {
+      "duration": 1.4666666984558105,
+      "name": "A_Beipiaosaurus_Juvenile_StandToSit"
+    },
+    {
+      "duration": 1.100000023841858,
+      "name": "A_Beipiaosaurus_Juvenile_Surface_SwimF"
+    },
+    {
+      "duration": 4.666666507720947,
+      "name": "A_Beipiaosaurus_Juvenile_Swim_Idle"
+    },
+    {
+      "duration": 0.4333333373069763,
+      "name": "A_Beipiaosaurus_Juvenile_TrotF"
+    },
+    {
+      "duration": 0.5333333611488342,
+      "name": "A_Beipiaosaurus_Juvenile_WalkF"
+    }
+  ],
+  "availability": "present-in-client",
+  "id": "beipiaosaurus",
+  "materials": [
+    {
+      "name": "MI_Beipiaosaurus_Body.json",
+      "path": "beipiaosaurus/materials/MI_Beipiaosaurus_Body.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Materials/MI_Beipiaosaurus_Body.json"
+    },
+    {
+      "name": "MI_Beipiaosaurus_Eye.json",
+      "path": "beipiaosaurus/materials/MI_Beipiaosaurus_Eye.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Materials/MI_Beipiaosaurus_Eye.json"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "DT_BeipiaosaurusAttributeCurves.json",
+      "path": "beipiaosaurus/metadata/DT_BeipiaosaurusAttributeCurves.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Beipiaosaurus/Attributes/DT_BeipiaosaurusAttributeCurves.json"
+    },
+    {
+      "name": "DT_BeipiaosaurusBalanceAttributes.json",
+      "path": "beipiaosaurus/metadata/DT_BeipiaosaurusBalanceAttributes.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Beipiaosaurus/DT_BeipiaosaurusBalanceAttributes.json"
+    }
+  ],
+  "model": "beipiaosaurus/model.glb",
+  "morphTargets": [
+    "Beipiaosaurus_Elder_Master",
+    "Beipiaosaurus_Juvenile_Morph",
+    "BodyGore",
+    "LegGore",
+    "NeckGore"
+  ],
+  "name": "Beipiaosaurus",
+  "skin": {
+    "bindings": {
+      "Adult_Base_ColorOverlay": {
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Adult_1.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Adult_1.T_Beipiaosaurus_Pattern_Adult_1"
+      },
+      "Base_Mask": {
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_M.T_Beipiaosaurus_M"
+      },
+      "Base_NormalMap": {
+        "path": "beipiaosaurus/textures/Beipaosaurus_Adult_Normal.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Beipaosaurus_Adult_Normal.Beipaosaurus_Adult_Normal"
+      },
+      "Base_RoughAlbedoCavityMap": {
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_Adult_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Adult_RAC.T_Beipiaosaurus_Adult_RAC"
+      },
+      "Base_VFX_Mask": {
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_VFX_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_VFX_M.T_Beipiaosaurus_VFX_M"
+      },
+      "BonePositionTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneRotationTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneWeightsTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "Detail_NormalMap": {
+        "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.png",
+        "source": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Skin/T_DinoSkinDetail_5_N.T_DinoSkinDetail_5_N"
+      },
+      "Hatchling_Base_ColorOverlay": {
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Hatchling.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Hatchling.T_Beipiaosaurus_Pattern_Hatchling"
+      },
+      "Juvenile_Base_ColorOverlay": {
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Juvie.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Juvie.T_Beipiaosaurus_Pattern_Juvie"
+      },
+      "PM_Diffuse": {
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_Adult_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Adult_RAC.T_Beipiaosaurus_Adult_RAC"
+      },
+      "PM_Normals": {
+        "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.png",
+        "source": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Skin/T_DinoSkinDetail_5_N.T_DinoSkinDetail_5_N"
+      },
+      "T_Beipiaosaurus_M": {
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_M.T_Beipiaosaurus_M"
+      },
+      "T_Beipiaosaurus_VFX_M": {
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_VFX_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_VFX_M.T_Beipiaosaurus_VFX_M"
+      }
+    },
+    "palettes": [
+      {
+        "name": "T_Beipiaosaurus_Palette1_BlueLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_BlueLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_Palette1_CyanLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_CyanLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_Palette1_GreenLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_GreenLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_Palette1_MagentaLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_MagentaLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_Palette1_RedLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_RedLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette1_YellowLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_palette1_YellowLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_palette1_YellowLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette2_BlueLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_BlueLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette2_CyanLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_CyanLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette2_GreenLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_GreenLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette2_MagentaLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_MagentaLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette2_RedLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_RedLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette2_YellowLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_YellowLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_YellowLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette3_BlueLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette3/T_Beipiaosaurus_palette3_BlueLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette3_CyanLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette3/T_Beipiaosaurus_palette3_CyanLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette3_GreenLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette3/T_Beipiaosaurus_palette3_GreenLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette3_MagentaLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette3/T_Beipiaosaurus_palette3_MagentaLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette3_RedLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette3/T_Beipiaosaurus_palette3_RedLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette4_BlueLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette4/T_Beipiaosaurus_palette4_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette4/T_Beipiaosaurus_palette4_BlueLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette4_CyanLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette4/T_Beipiaosaurus_palette4_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette4/T_Beipiaosaurus_palette4_CyanLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette4_GreenLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette4/T_Beipiaosaurus_palette4_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette4/T_Beipiaosaurus_palette4_GreenLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette4_MagentaLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette4/T_Beipiaosaurus_palette4_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette4/T_Beipiaosaurus_palette4_MagentaLayer.png"
+      },
+      {
+        "name": "T_Beipiaosaurus_palette4_RedLayer.png",
+        "path": "beipiaosaurus/textures/Gradients/Palette4/T_Beipiaosaurus_palette4_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette4/T_Beipiaosaurus_palette4_RedLayer.png"
+      }
+    ],
+    "parameters": {
+      "BlendMode": 1,
+      "Colors": {
+        "ClawColor": {
+          "A": 1.0,
+          "B": 0.065104,
+          "G": 0.089582,
+          "Hex": "595448",
+          "R": 0.1
+        },
+        "Color1_RedLayer": {
+          "A": 1.0,
+          "B": 0.090842,
+          "G": 0.514918,
+          "Hex": "F2BE55",
+          "R": 0.887923
+        },
+        "Color2_GreenLayer": {
+          "A": 1.0,
+          "B": 0.023529,
+          "G": 0.023529,
+          "Hex": "342A2A",
+          "R": 0.035294
+        },
+        "Color3_BlueLayer": {
+          "A": 1.0,
+          "B": 0.101961,
+          "G": 0.082353,
+          "Hex": "51515A",
+          "R": 0.082353
+        },
+        "Color4_CyanLayer": {
+          "A": 1.0,
+          "B": 0.309804,
+          "G": 0.380392,
+          "Hex": "A7A697",
+          "R": 0.384314
+        },
+        "Color5_MagentaLayer": {
+          "A": 1.0,
+          "B": 0.207843,
+          "G": 0.160784,
+          "Hex": "70707E",
+          "R": 0.160784
+        },
+        "Color6_YellowLayer": {
+          "A": 1.0,
+          "B": 0.036458,
+          "G": 0.036458,
+          "Hex": "353535",
+          "R": 0.036458
+        },
+        "Detail_Normal_Intensity": {
+          "A": 1.0,
+          "B": 1.0,
+          "G": 2.0,
+          "Hex": "FFFFFF",
+          "R": 2.0
+        },
+        "MinBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "MouthColor": {
+          "A": 1.0,
+          "B": 0.17946799,
+          "G": 0.2230473,
+          "Hex": "AA8275",
+          "R": 0.4
+        },
+        "SizeBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "TeethColor": {
+          "A": 1.0,
+          "B": 0.175,
+          "G": 0.25226068,
+          "Hex": "A08A74",
+          "R": 0.35
+        }
+      },
+      "HasTopDiffuse": false,
+      "HasTopEmissive": false,
+      "HasTopNormals": false,
+      "HasTopSpecularMasks": false,
+      "IsNull": false,
+      "IsTranslucent": false,
+      "Properties": {
+        "BasePropertyOverrides": {
+          "BlendMode": "EBlendMode::BLEND_Masked",
+          "OpacityMaskClipValue": 0.33,
+          "ShadingModel": "EMaterialShadingModel::MSM_Subsurface",
+          "bOverride_BlendMode": true
+        },
+        "OpacityMaskClipValue": 0.33,
+        "PhysMaterial": {
+          "ObjectName": "PhysicalMaterial'PM_Flesh'",
+          "ObjectPath": "/Game/TheIsle/MaterialLibrary/PhysicalMaterials/PM_Flesh.0"
+        },
+        "PixelDepthOffsetMode": "EPixelDepthOffsetMode::PDOM_Legacy",
+        "ShadingModels": {
+          "ShadingModelField": 4
+        },
+        "StateId": "1BDC2295-444A6C11-999DBB9E-E4778A3E",
+        "bAutomaticallySetUsageInEditor": false,
+        "bHasStaticPermutationResource": true,
+        "bIncludedInBaseGame": true,
+        "bUseMaterialAttributes": true,
+        "bUsedWithMorphTargets": true,
+        "bUsedWithNiagaraMeshParticles": true,
+        "bUsedWithSkeletalMesh": true
+      },
+      "Scalars": {
+        "BloodAmount": 0.0,
+        "BoneWeightsRowsPerFrame": 0.0,
+        "CarcassGoreTiling": 0.5,
+        "Detail_Scale": 12.0,
+        "DirectionWet": 0.0,
+        "DirtAmount": 0.0,
+        "DryBloodAmount": 0.0,
+        "DryDuckweedAmount": 0.0,
+        "DryMudAmount": 0.0,
+        "DuckweedAmount": 0.0,
+        "DustAmount": 0.0,
+        "EndFrame": 0.0,
+        "Frame": 0.0,
+        "FullWetAmount": 0.0,
+        "GrowthAmount": 1.0,
+        "HatchlingToJuvenilePoint": 0.33,
+        "IsEnvenomated": 0.0,
+        "IsFemale": 0.0,
+        "IsHallucinating": 0.0,
+        "IsSignaling": 0.0,
+        "LowFood": 0.0,
+        "LowHealth": 0.0,
+        "MorphCarcassGore": 0.0,
+        "MouthGore": 0.0,
+        "MudAmount": 0.0,
+        "NumBones": 0.0,
+        "NumFrames": 1.0,
+        "Playrate": 1.0,
+        "PrevFrame": 0.0,
+        "RefractionDepthBias": 0.0,
+        "RottenCarcassGore": 0.0,
+        "SS_Mask_Intensity": 0.2,
+        "SampleRate": 30.0,
+        "SandAmount": 0.0,
+        "SkinNoiseTiling": 8.0,
+        "StartFrame": 0.0,
+        "TimeOffset": 0.0,
+        "VomitAmount": 0.0
+      },
+      "ShadingModel": 2,
+      "Switches": {
+        "IsOpacity": true,
+        "UseSkinSystem": true
+      }
+    },
+    "patternTextures": [
+      {
+        "filenamePatternNumber": 1,
+        "name": "T_Beipiaosaurus_Pattern_Adult_1.png",
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Adult_1.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Adult_1.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 2,
+        "name": "T_Beipiaosaurus_Pattern_Adult_2.png",
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Adult_2.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Adult_2.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 3,
+        "name": "T_Beipiaosaurus_Pattern_Adult_3.png",
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Adult_3.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Adult_3.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "T_Beipiaosaurus_Pattern_Hatchling.png",
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Hatchling.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Hatchling.png",
+        "stage": "hatchling"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "T_Beipiaosaurus_Pattern_Juvie.png",
+        "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Juvie.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Juvie.png",
+        "stage": "juvenile"
+      }
+    ]
+  },
+  "textures": [
+    {
+      "name": "Beipaosaurus_Adult_Normal.png",
+      "path": "beipiaosaurus/textures/Beipaosaurus_Adult_Normal.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Beipaosaurus_Adult_Normal.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_Palette1_BlueLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_BlueLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_Palette1_CyanLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_CyanLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_Palette1_GreenLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_GreenLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_Palette1_MagentaLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_MagentaLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_Palette1_RedLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_Palette1_RedLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette1_YellowLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette1/T_Beipiaosaurus_palette1_YellowLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette1/T_Beipiaosaurus_palette1_YellowLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette2_BlueLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_BlueLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette2_CyanLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_CyanLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette2_GreenLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_GreenLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette2_MagentaLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_MagentaLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette2_RedLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_RedLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette2_YellowLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette2/T_Beipiaosaurus_palette2_YellowLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette2/T_Beipiaosaurus_palette2_YellowLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette3_BlueLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette3/T_Beipiaosaurus_palette3_BlueLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette3_CyanLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette3/T_Beipiaosaurus_palette3_CyanLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette3_GreenLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette3/T_Beipiaosaurus_palette3_GreenLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette3_MagentaLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette3/T_Beipiaosaurus_palette3_MagentaLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette3_RedLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette3/T_Beipiaosaurus_palette3_RedLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette4_BlueLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette4/T_Beipiaosaurus_palette4_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette4/T_Beipiaosaurus_palette4_BlueLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette4_CyanLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette4/T_Beipiaosaurus_palette4_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette4/T_Beipiaosaurus_palette4_CyanLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette4_GreenLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette4/T_Beipiaosaurus_palette4_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette4/T_Beipiaosaurus_palette4_GreenLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette4_MagentaLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette4/T_Beipiaosaurus_palette4_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette4/T_Beipiaosaurus_palette4_MagentaLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_palette4_RedLayer.png",
+      "path": "beipiaosaurus/textures/Gradients/Palette4/T_Beipiaosaurus_palette4_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/Gradients/Palette4/T_Beipiaosaurus_palette4_RedLayer.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_Adult_RAC.png",
+      "path": "beipiaosaurus/textures/T_Beipiaosaurus_Adult_RAC.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Adult_RAC.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_M.png",
+      "path": "beipiaosaurus/textures/T_Beipiaosaurus_M.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_M.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_Pattern_Adult_1.png",
+      "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Adult_1.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Adult_1.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_Pattern_Adult_2.png",
+      "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Adult_2.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Adult_2.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_Pattern_Adult_3.png",
+      "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Adult_3.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Adult_3.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_Pattern_Hatchling.png",
+      "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Hatchling.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Hatchling.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_Pattern_Juvie.png",
+      "path": "beipiaosaurus/textures/T_Beipiaosaurus_Pattern_Juvie.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_Pattern_Juvie.png"
+    },
+    {
+      "name": "T_Beipiaosaurus_VFX_M.png",
+      "path": "beipiaosaurus/textures/T_Beipiaosaurus_VFX_M.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_VFX_M.png"
+    }
+  ]
+}

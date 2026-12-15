@@ -1,0 +1,635 @@
+{
+  "animations": [
+    {
+      "duration": 7.666666507720947,
+      "name": "A_Dryosaurus_Adult_Idle"
+    },
+    {
+      "duration": 0.46666666865348816,
+      "name": "A_Dryosaurus_Adult_RunF"
+    },
+    {
+      "duration": 4,
+      "name": "A_Dryosaurus_Adult_SitIdle"
+    },
+    {
+      "duration": 1.9333332777023315,
+      "name": "A_Dryosaurus_Adult_SitToSleep"
+    },
+    {
+      "duration": 1.9333332777023315,
+      "name": "A_Dryosaurus_Adult_SitToStand"
+    },
+    {
+      "duration": 2.3333332538604736,
+      "name": "A_Dryosaurus_Adult_SleepIdle"
+    },
+    {
+      "duration": 2,
+      "name": "A_Dryosaurus_Adult_SleepToSit"
+    },
+    {
+      "duration": 1.9333332777023315,
+      "name": "A_Dryosaurus_Adult_StandToSit"
+    },
+    {
+      "duration": 1.3333333730697632,
+      "name": "A_Dryosaurus_Adult_SwimF"
+    },
+    {
+      "duration": 0.6666666865348816,
+      "name": "A_Dryosaurus_Adult_TrotF"
+    },
+    {
+      "duration": 1.3333333730697632,
+      "name": "A_Dryosaurus_Adult_WalkF"
+    },
+    {
+      "duration": 7.666666507720947,
+      "name": "A_Dryosaurus_Juvenile_Idle"
+    },
+    {
+      "duration": 0.46666666865348816,
+      "name": "A_Dryosaurus_Juvenile_RunF"
+    },
+    {
+      "duration": 4,
+      "name": "A_Dryosaurus_Juvenile_SitIdle"
+    },
+    {
+      "duration": 1.9333332777023315,
+      "name": "A_Dryosaurus_Juvenile_SitToStand"
+    },
+    {
+      "duration": 1.9333332777023315,
+      "name": "A_Dryosaurus_Juvenile_StandToSit"
+    }
+  ],
+  "availability": "present-in-client",
+  "id": "dryosaurus",
+  "materials": [
+    {
+      "name": "MI_Dryosaurus_Body.json",
+      "path": "dryosaurus/materials/MI_Dryosaurus_Body.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Materials/MI_Dryosaurus_Body.json"
+    },
+    {
+      "name": "MI_Dryosaurus_Eye.json",
+      "path": "dryosaurus/materials/MI_Dryosaurus_Eye.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Materials/MI_Dryosaurus_Eye.json"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "DT_DryosaurusAttributeCurves.json",
+      "path": "dryosaurus/metadata/DT_DryosaurusAttributeCurves.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dryosaurus/Attributes/DT_DryosaurusAttributeCurves.json"
+    },
+    {
+      "name": "DT_DryosaurusBalanceAttributes.json",
+      "path": "dryosaurus/metadata/DT_DryosaurusBalanceAttributes.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dryosaurus/DT_DryosaurusBalanceAttributes.json"
+    }
+  ],
+  "model": "dryosaurus/model.glb",
+  "morphTargets": [
+    "BodyGore",
+    "Dryosaurus_Elder_Morph",
+    "Dryosaurus_Juvenile_Morph",
+    "LegGore",
+    "NeckGore"
+  ],
+  "name": "Dryosaurus",
+  "skin": {
+    "bindings": {
+      "Adult_Base_ColorOverlay": {
+        "path": "dryosaurus/textures/T_Dryosaurus_Adult_Pattern_1.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Adult_Pattern_1.T_Dryosaurus_Adult_Pattern_1"
+      },
+      "Base_Mask": {
+        "path": "dryosaurus/textures/T_Dryosaurus_Detail_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Detail_M.T_Dryosaurus_Detail_M"
+      },
+      "Base_NormalMap": {
+        "path": "dryosaurus/textures/T_Dryosaurus_N.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_N.T_Dryosaurus_N"
+      },
+      "Base_RoughAlbedoCavityMap": {
+        "path": "dryosaurus/textures/T_Dryosaurus_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_RAC.T_Dryosaurus_RAC"
+      },
+      "Base_VFX_Mask": {
+        "path": "dryosaurus/textures/T_Dryosaurus_Mask_VFX.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Mask_VFX.T_Dryosaurus_Mask_VFX"
+      },
+      "BonePositionTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneRotationTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneWeightsTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "Detail_NormalMap": {
+        "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.png",
+        "source": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Skin/T_DinoSkinDetail_5_N.T_DinoSkinDetail_5_N"
+      },
+      "Hatchling_Base_ColorOverlay": {
+        "path": "dryosaurus/textures/T_Dryosaurus_Hatchling_Pattern.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Hatchling_Pattern.T_Dryosaurus_Hatchling_Pattern"
+      },
+      "Juvenile_Base_ColorOverlay": {
+        "path": "dryosaurus/textures/T_Dyosaurus_Juvenile_Pattern.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dyosaurus_Juvenile_Pattern.T_Dyosaurus_Juvenile_Pattern"
+      },
+      "PM_Diffuse": {
+        "path": "dryosaurus/textures/T_Dryosaurus_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_RAC.T_Dryosaurus_RAC"
+      },
+      "PM_Normals": {
+        "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.png",
+        "source": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Skin/T_DinoSkinDetail_5_N.T_DinoSkinDetail_5_N"
+      },
+      "T_Dryosaurus_Detail_M": {
+        "path": "dryosaurus/textures/T_Dryosaurus_Detail_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Detail_M.T_Dryosaurus_Detail_M"
+      },
+      "T_Dryosaurus_Mask_VFX": {
+        "path": "dryosaurus/textures/T_Dryosaurus_Mask_VFX.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Mask_VFX.T_Dryosaurus_Mask_VFX"
+      }
+    },
+    "palettes": [
+      {
+        "name": "T_Dryosaurus_palette1_BlueLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette1/T_Dryosaurus_palette1_BlueLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette1_CyanLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette1/T_Dryosaurus_palette1_CyanLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette1_GreenLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette1/T_Dryosaurus_palette1_GreenLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette1_MagentaLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette1/T_Dryosaurus_palette1_MagentaLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette1_RedLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette1/T_Dryosaurus_palette1_RedLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette2_BlueLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette2/T_Dryosaurus_palette2_BlueLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette2_CyanLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette2/T_Dryosaurus_palette2_CyanLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette2_GreenLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette2/T_Dryosaurus_palette2_GreenLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette2_MagentaLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette2/T_Dryosaurus_palette2_MagentaLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette2_RedLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette2/T_Dryosaurus_palette2_RedLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette3_BlueLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_BlueLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette3_ClawsColor.png",
+        "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_ClawsColor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_ClawsColor.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette3_CyanLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_CyanLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette3_GreenLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_GreenLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette3_MagentaLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_MagentaLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette3_RedLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_RedLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette4_BlueLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_BlueLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette4_cyanLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_cyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_cyanLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette4_GreenLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_GreenLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette4_MagentaLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_MagentaLayer.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette4_MouthColor.png",
+        "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_MouthColor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_MouthColor.png"
+      },
+      {
+        "name": "T_Dryosaurus_palette4_RedLayer.png",
+        "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_RedLayer.png"
+      }
+    ],
+    "parameters": {
+      "BlendMode": 0,
+      "Colors": {
+        "ClawColor": {
+          "A": 1.0,
+          "B": 0.065104,
+          "G": 0.089582,
+          "Hex": "595448",
+          "R": 0.1
+        },
+        "Color1_RedLayer": {
+          "A": 1.0,
+          "B": 0.15,
+          "G": 0.084094,
+          "Hex": "3C526C",
+          "R": 0.045791
+        },
+        "Color2_GreenLayer": {
+          "A": 1.0,
+          "B": 0.130672,
+          "G": 0.221573,
+          "Hex": "A08265",
+          "R": 0.35
+        },
+        "Color3_BlueLayer": {
+          "A": 1.0,
+          "B": 0.029773,
+          "G": 0.065,
+          "Hex": "434830",
+          "R": 0.056193
+        },
+        "Color4_CyanLayer": {
+          "A": 1.0,
+          "B": 0.028904,
+          "G": 0.15,
+          "Hex": "6C6C2F",
+          "R": 0.15
+        },
+        "Color5_MagentaLayer": {
+          "A": 1.0,
+          "B": 0.01797,
+          "G": 0.025,
+          "Hex": "232B24",
+          "R": 0.017272
+        },
+        "Color6_YellowLayer": {
+          "A": 1.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "Detail_Normal_Intensity": {
+          "A": 1.0,
+          "B": 1.0,
+          "G": 2.0,
+          "Hex": "FFFFFF",
+          "R": 2.0
+        },
+        "MinBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "MouthColor": {
+          "A": 1.0,
+          "B": 0.269202,
+          "G": 0.334571,
+          "Hex": "CC9D8E",
+          "R": 0.6
+        },
+        "SizeBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "TeethColor": {
+          "A": 1.0,
+          "B": 0.175,
+          "G": 0.25226068,
+          "Hex": "A08A74",
+          "R": 0.35
+        }
+      },
+      "HasTopDiffuse": false,
+      "HasTopEmissive": false,
+      "HasTopNormals": false,
+      "HasTopSpecularMasks": false,
+      "IsNull": false,
+      "IsTranslucent": false,
+      "Properties": {
+        "BasePropertyOverrides": {
+          "OpacityMaskClipValue": 0.33,
+          "ShadingModel": "EMaterialShadingModel::MSM_Subsurface"
+        },
+        "OpacityMaskClipValue": 0.33,
+        "PhysMaterial": {
+          "ObjectName": "PhysicalMaterial'PM_Flesh'",
+          "ObjectPath": "/Game/TheIsle/MaterialLibrary/PhysicalMaterials/PM_Flesh.0"
+        },
+        "PixelDepthOffsetMode": "EPixelDepthOffsetMode::PDOM_Legacy",
+        "ShadingModels": {
+          "ShadingModelField": 4
+        },
+        "StateId": "1BDC2295-444A6C11-999DBB9E-E4778A3E",
+        "bAutomaticallySetUsageInEditor": false,
+        "bHasStaticPermutationResource": true,
+        "bIncludedInBaseGame": true,
+        "bUseMaterialAttributes": true,
+        "bUsedWithMorphTargets": true,
+        "bUsedWithNiagaraMeshParticles": true,
+        "bUsedWithSkeletalMesh": true
+      },
+      "Scalars": {
+        "BloodAmount": 0.0,
+        "BoneWeightsRowsPerFrame": 0.0,
+        "CarcassGoreTiling": 0.5,
+        "Detail_Scale": 12.0,
+        "DirectionWet": 0.0,
+        "DirtAmount": 0.0,
+        "DryBloodAmount": 0.0,
+        "DryDuckweedAmount": 0.0,
+        "DryMudAmount": 0.0,
+        "DuckweedAmount": 0.0,
+        "DustAmount": 0.0,
+        "EndFrame": 0.0,
+        "Frame": 0.0,
+        "FullWetAmount": 0.0,
+        "GrowthAmount": 1.0,
+        "HatchlingToJuvenilePoint": 0.33,
+        "IsEnvenomated": 0.0,
+        "IsFemale": 0.0,
+        "IsHallucinating": 0.0,
+        "IsSignaling": 0.0,
+        "LowFood": 0.0,
+        "LowHealth": 0.0,
+        "MorphCarcassGore": 0.0,
+        "MouthGore": 0.0,
+        "MudAmount": 0.0,
+        "NumBones": 0.0,
+        "NumFrames": 1.0,
+        "Playrate": 1.0,
+        "PrevFrame": 0.0,
+        "RefractionDepthBias": 0.0,
+        "RottenCarcassGore": 0.0,
+        "SS_Mask_Intensity": 0.2,
+        "SampleRate": 30.0,
+        "SandAmount": 0.0,
+        "SkinNoiseTiling": 8.0,
+        "StartFrame": 0.0,
+        "TimeOffset": 0.0,
+        "VomitAmount": 0.0
+      },
+      "ShadingModel": 2,
+      "Switches": {
+        "UseSkinSystem": true
+      }
+    },
+    "patternTextures": [
+      {
+        "filenamePatternNumber": 1,
+        "name": "T_Dryosaurus_Adult_Pattern_1.png",
+        "path": "dryosaurus/textures/T_Dryosaurus_Adult_Pattern_1.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Adult_Pattern_1.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 2,
+        "name": "T_Dryosaurus_Adult_Pattern_2.png",
+        "path": "dryosaurus/textures/T_Dryosaurus_Adult_Pattern_2.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Adult_Pattern_2.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 3,
+        "name": "T_Dryosaurus_Adult_Pattern_3.png",
+        "path": "dryosaurus/textures/T_Dryosaurus_Adult_Pattern_3.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Adult_Pattern_3.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "T_Dryosaurus_Hatchling_Pattern.png",
+        "path": "dryosaurus/textures/T_Dryosaurus_Hatchling_Pattern.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Hatchling_Pattern.png",
+        "stage": "hatchling"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "T_Dyosaurus_Juvenile_Pattern.png",
+        "path": "dryosaurus/textures/T_Dyosaurus_Juvenile_Pattern.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dyosaurus_Juvenile_Pattern.png",
+        "stage": "juvenile"
+      }
+    ]
+  },
+  "textures": [
+    {
+      "name": "T_Dryosaurus_palette1_BlueLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette1/T_Dryosaurus_palette1_BlueLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette1_CyanLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette1/T_Dryosaurus_palette1_CyanLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette1_GreenLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette1/T_Dryosaurus_palette1_GreenLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette1_MagentaLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette1/T_Dryosaurus_palette1_MagentaLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette1_RedLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette1/T_Dryosaurus_palette1_RedLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette2_BlueLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette2/T_Dryosaurus_palette2_BlueLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette2_CyanLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette2/T_Dryosaurus_palette2_CyanLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette2_GreenLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette2/T_Dryosaurus_palette2_GreenLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette2_MagentaLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette2/T_Dryosaurus_palette2_MagentaLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette2_RedLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette2/T_Dryosaurus_palette2_RedLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette3_BlueLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_BlueLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette3_ClawsColor.png",
+      "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_ClawsColor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_ClawsColor.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette3_CyanLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_CyanLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette3_GreenLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_GreenLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette3_MagentaLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_MagentaLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette3_RedLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette3/T_Dryosaurus_palette3_RedLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette4_BlueLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_BlueLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette4_cyanLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_cyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_cyanLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette4_GreenLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_GreenLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette4_MagentaLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_MagentaLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette4_MouthColor.png",
+      "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_MouthColor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_MouthColor.png"
+    },
+    {
+      "name": "T_Dryosaurus_palette4_RedLayer.png",
+      "path": "dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/Gradients/Palette4/T_Dryosaurus_palette4_RedLayer.png"
+    },
+    {
+      "name": "T_Dryosaurus_Adult_Pattern_1.png",
+      "path": "dryosaurus/textures/T_Dryosaurus_Adult_Pattern_1.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Adult_Pattern_1.png"
+    },
+    {
+      "name": "T_Dryosaurus_Adult_Pattern_2.png",
+      "path": "dryosaurus/textures/T_Dryosaurus_Adult_Pattern_2.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Adult_Pattern_2.png"
+    },
+    {
+      "name": "T_Dryosaurus_Adult_Pattern_3.png",
+      "path": "dryosaurus/textures/T_Dryosaurus_Adult_Pattern_3.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Adult_Pattern_3.png"
+    },
+    {
+      "name": "T_Dryosaurus_Detail_M.png",
+      "path": "dryosaurus/textures/T_Dryosaurus_Detail_M.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Detail_M.png"
+    },
+    {
+      "name": "T_Dryosaurus_Hatchling_Pattern.png",
+      "path": "dryosaurus/textures/T_Dryosaurus_Hatchling_Pattern.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Hatchling_Pattern.png"
+    },
+    {
+      "name": "T_Dryosaurus_Mask_VFX.png",
+      "path": "dryosaurus/textures/T_Dryosaurus_Mask_VFX.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_Mask_VFX.png"
+    },
+    {
+      "name": "T_Dryosaurus_N.png",
+      "path": "dryosaurus/textures/T_Dryosaurus_N.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_N.png"
+    },
+    {
+      "name": "T_Dryosaurus_RAC.png",
+      "path": "dryosaurus/textures/T_Dryosaurus_RAC.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dryosaurus_RAC.png"
+    },
+    {
+      "name": "T_Dyosaurus_Juvenile_Pattern.png",
+      "path": "dryosaurus/textures/T_Dyosaurus_Juvenile_Pattern.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dyosaurus_Juvenile_Pattern.png"
+    }
+  ]
+}

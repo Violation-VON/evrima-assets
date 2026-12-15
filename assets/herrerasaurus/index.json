@@ -1,0 +1,848 @@
+{
+  "animations": [
+    {
+      "duration": 7.333333492279053,
+      "name": "A_Herrerasaurus_Adult_Idle"
+    },
+    {
+      "duration": 7.333333492279053,
+      "name": "A_Herrerasaurus_Adult_Idle2"
+    },
+    {
+      "duration": 7.333333492279053,
+      "name": "A_Herrerasaurus_Adult_Idle_Still"
+    },
+    {
+      "duration": 0.5,
+      "name": "A_Herrerasaurus_Adult_RunF"
+    },
+    {
+      "duration": 3.3333332538604736,
+      "name": "A_Herrerasaurus_Adult_SitIdle"
+    },
+    {
+      "duration": 1.7999999523162842,
+      "name": "A_Herrerasaurus_Adult_SitToSleep"
+    },
+    {
+      "duration": 1.6666666269302368,
+      "name": "A_Herrerasaurus_Adult_SitToStand"
+    },
+    {
+      "duration": 2.7333333492279053,
+      "name": "A_Herrerasaurus_Adult_SleepIdle"
+    },
+    {
+      "duration": 1.6666666269302368,
+      "name": "A_Herrerasaurus_Adult_SleepToSit"
+    },
+    {
+      "duration": 1.3333333730697632,
+      "name": "A_Herrerasaurus_Adult_StandToSit"
+    },
+    {
+      "duration": 0.800000011920929,
+      "name": "A_Herrerasaurus_Adult_Surface_SwimF"
+    },
+    {
+      "duration": 1.3333333730697632,
+      "name": "A_Herrerasaurus_Adult_SwimF"
+    },
+    {
+      "duration": 5.666666507720947,
+      "name": "A_Herrerasaurus_Adult_Swim_Idle"
+    },
+    {
+      "duration": 0.6666666865348816,
+      "name": "A_Herrerasaurus_Adult_TrotF"
+    },
+    {
+      "duration": 1.600000023841858,
+      "name": "A_Herrerasaurus_Adult_WalkF"
+    },
+    {
+      "duration": 0.3333333432674408,
+      "name": "A_Herrerasaurus_Juvenile_RunF"
+    },
+    {
+      "duration": 0.5,
+      "name": "A_Herrerasaurus_Juvenile_TrotF"
+    },
+    {
+      "duration": 1,
+      "name": "A_Herrerasaurus_Juvenile_WalkF"
+    }
+  ],
+  "availability": "present-in-client",
+  "id": "herrerasaurus",
+  "materials": [
+    {
+      "name": "MI_Herrerasaurus_Body.json",
+      "path": "herrerasaurus/materials/MI_Herrerasaurus_Body.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Materials/MI_Herrerasaurus_Body.json"
+    },
+    {
+      "name": "MI_Herrerasaurus_Eye.json",
+      "path": "herrerasaurus/materials/MI_Herrerasaurus_Eye.json",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Materials/MI_Herrerasaurus_Eye.json"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "DT_HerrerasaurusAttributeCurves.json",
+      "path": "herrerasaurus/metadata/DT_HerrerasaurusAttributeCurves.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Herrerasaurus/Attributes/DT_HerrerasaurusAttributeCurves.json"
+    },
+    {
+      "name": "DT_HerrerasaurusBalanceAttributes.json",
+      "path": "herrerasaurus/metadata/DT_HerrerasaurusBalanceAttributes.json",
+      "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Herrerasaurus/DT_HerrerasaurusBalanceAttributes.json"
+    }
+  ],
+  "model": "herrerasaurus/model.glb",
+  "morphTargets": [
+    "BodyGore",
+    "Herrerasaurus_Elder_Master",
+    "Herrerasaurus_Juvenile_Morph",
+    "LegGore",
+    "NeckGore"
+  ],
+  "name": "Herrerasaurus",
+  "skin": {
+    "bindings": {
+      "Adult_Base_ColorOverlay": {
+        "path": "herrerasaurus/textures/Herrera_Adult_Pattern.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Herrera_Adult_Pattern.Herrera_Adult_Pattern"
+      },
+      "Base_Mask": {
+        "path": "herrerasaurus/textures/T_Herrerasaurus_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_M.T_Herrerasaurus_M"
+      },
+      "Base_NormalMap": {
+        "path": "herrerasaurus/textures/T_Herrerasaurus_N.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_N.T_Herrerasaurus_N"
+      },
+      "Base_RoughAlbedoCavityMap": {
+        "path": "herrerasaurus/textures/T_Herrerasaurus_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_RAC.T_Herrerasaurus_RAC"
+      },
+      "Base_VFX_Mask": {
+        "path": "herrerasaurus/textures/T_Herrerasaurus_FX_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_FX_M.T_Herrerasaurus_FX_M"
+      },
+      "BonePositionTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneRotationTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "BoneWeightsTexture": {
+        "path": "shared/textures/DefaultTexture.png",
+        "source": "/Engine/EngineResources/DefaultTexture.DefaultTexture"
+      },
+      "Detail_NormalMap": {
+        "path": "shared/textures/Character/Skin/T_DinoSkinDetail_1_N.png",
+        "source": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Skin/T_DinoSkinDetail_1_N.T_DinoSkinDetail_1_N"
+      },
+      "Hatchling_Base_ColorOverlay": {
+        "path": "herrerasaurus/textures/Herrera_Hatch_Pattern.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Herrera_Hatch_Pattern.Herrera_Hatch_Pattern"
+      },
+      "Juvenile_Base_ColorOverlay": {
+        "path": "herrerasaurus/textures/Herrera_Juvie_Pattern.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Herrera_Juvie_Pattern.Herrera_Juvie_Pattern"
+      },
+      "PM_Diffuse": {
+        "path": "herrerasaurus/textures/T_Herrerasaurus_RAC.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_RAC.T_Herrerasaurus_RAC"
+      },
+      "PM_Normals": {
+        "path": "shared/textures/Character/Skin/T_DinoSkinDetail_1_N.png",
+        "source": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Skin/T_DinoSkinDetail_1_N.T_DinoSkinDetail_1_N"
+      },
+      "T_Herrerasaurus_FX_M": {
+        "path": "herrerasaurus/textures/T_Herrerasaurus_FX_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_FX_M.T_Herrerasaurus_FX_M"
+      },
+      "T_Herrerasaurus_M": {
+        "path": "herrerasaurus/textures/T_Herrerasaurus_M.png",
+        "source": "/Game/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_M.T_Herrerasaurus_M"
+      }
+    },
+    "palettes": [
+      {
+        "name": "T_Herrerasaurus_Palette1_BlueLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette1/T_Herrerasaurus_Palette1_BlueLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_Palette1_CyanLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette1/T_Herrerasaurus_Palette1_CyanLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_Palette1_GreenLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette1/T_Herrerasaurus_Palette1_GreenLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_Palette1_MagentaLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette1/T_Herrerasaurus_Palette1_MagentaLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_Palette1_RedLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette1/T_Herrerasaurus_Palette1_RedLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette2_BlueLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette2/T_Herrerasaurus_palette2_BlueLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette2_CyanLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette2/T_Herrerasaurus_palette2_CyanLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette2_GreenLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette2/T_Herrerasaurus_palette2_GreenLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette2_MagentaLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette2/T_Herrerasaurus_palette2_MagentaLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette2_RedLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette2/T_Herrerasaurus_palette2_RedLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette3_BlueLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_BlueLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette3_ClawsColor.png",
+        "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette3_cyanLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_cyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_cyanLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette3_GreenLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_GreenLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette3_MagentaLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_MagentaLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette3_Mouthcolor.png",
+        "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette3_RedLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_RedLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_paletteOcelot_BlueLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_BlueLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_paletteOcelot_CyanLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_CyanLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_paletteOcelot_GreenLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_GreenLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_paletteOcelot_MagentaLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MagentaLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_paletteOcelot_MouthColor.png",
+        "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MouthColor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MouthColor.png"
+      },
+      {
+        "name": "T_Herrerasaurus_paletteOcelot_RedLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_RedLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette5_BlueLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_BlueLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette5_ClawsColor.png",
+        "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_ClawsColor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_ClawsColor.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette5_CyanLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_CyanLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette5_GreenLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_GreenLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette5_MagentaLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_MagentaLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette5_MouthColor.png",
+        "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_MouthColor.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_MouthColor.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette5_RedLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_RedLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette6_BlueLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette6/T_Herrerasaurus_palette6_BlueLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette6_CyanLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette6/T_Herrerasaurus_palette6_CyanLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette6_GreenLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette6/T_Herrerasaurus_palette6_GreenLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette6_MagentaLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette6/T_Herrerasaurus_palette6_MagentaLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette6_RedLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette6/T_Herrerasaurus_palette6_RedLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette7_BlueLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_BlueLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette7/T_Herrerasaurus_palette7_BlueLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette7_CyanLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_CyanLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette7/T_Herrerasaurus_palette7_CyanLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette7_GreenLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_GreenLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette7/T_Herrerasaurus_palette7_GreenLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette7_MagentaLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_MagentaLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette7/T_Herrerasaurus_palette7_MagentaLayer.png"
+      },
+      {
+        "name": "T_Herrerasaurus_palette7_RedLayer.png",
+        "path": "herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_RedLayer.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette7/T_Herrerasaurus_palette7_RedLayer.png"
+      }
+    ],
+    "parameters": {
+      "BlendMode": 0,
+      "Colors": {
+        "ClawColor": {
+          "A": 1.0,
+          "B": 0.175,
+          "G": 0.252261,
+          "Hex": "A08A74",
+          "R": 0.35
+        },
+        "Color1_RedLayer": {
+          "A": 1.0,
+          "B": 0.094118,
+          "G": 0.090196,
+          "Hex": "955556",
+          "R": 0.298039
+        },
+        "Color2_GreenLayer": {
+          "A": 1.0,
+          "B": 0.223529,
+          "G": 0.364706,
+          "Hex": "AAA382",
+          "R": 0.4
+        },
+        "Color3_BlueLayer": {
+          "A": 1.0,
+          "B": 0.07451,
+          "G": 0.211765,
+          "Hex": "727F4D",
+          "R": 0.168627
+        },
+        "Color4_CyanLayer": {
+          "A": 1.0,
+          "B": 0.113725,
+          "G": 0.545098,
+          "Hex": "B0C35F",
+          "R": 0.431373
+        },
+        "Color5_MagentaLayer": {
+          "A": 1.0,
+          "B": 0.066667,
+          "G": 0.098039,
+          "Hex": "4B5849",
+          "R": 0.070588
+        },
+        "Color6_YellowLayer": {
+          "A": 1.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "Detail_Normal_Intensity": {
+          "A": 1.0,
+          "B": 1.0,
+          "G": 2.0,
+          "Hex": "FFFFFF",
+          "R": 2.0
+        },
+        "MinBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "MouthColor": {
+          "A": 1.0,
+          "B": 0.17946799,
+          "G": 0.2230473,
+          "Hex": "AA8275",
+          "R": 0.4
+        },
+        "SizeBBox": {
+          "A": 0.0,
+          "B": 0.0,
+          "G": 0.0,
+          "Hex": "000000",
+          "R": 0.0
+        },
+        "TeethColor": {
+          "A": 1.0,
+          "B": 0.175,
+          "G": 0.25226068,
+          "Hex": "A08A74",
+          "R": 0.35
+        }
+      },
+      "HasTopDiffuse": false,
+      "HasTopEmissive": false,
+      "HasTopNormals": false,
+      "HasTopSpecularMasks": false,
+      "IsNull": false,
+      "IsTranslucent": false,
+      "Properties": {
+        "BasePropertyOverrides": {
+          "OpacityMaskClipValue": 0.33,
+          "ShadingModel": "EMaterialShadingModel::MSM_Subsurface"
+        },
+        "OpacityMaskClipValue": 0.33,
+        "PhysMaterial": {
+          "ObjectName": "PhysicalMaterial'PM_Flesh'",
+          "ObjectPath": "/Game/TheIsle/MaterialLibrary/PhysicalMaterials/PM_Flesh.0"
+        },
+        "PixelDepthOffsetMode": "EPixelDepthOffsetMode::PDOM_Legacy",
+        "ShadingModels": {
+          "ShadingModelField": 4
+        },
+        "StateId": "1BDC2295-444A6C11-999DBB9E-E4778A3E",
+        "bAutomaticallySetUsageInEditor": false,
+        "bHasStaticPermutationResource": true,
+        "bIncludedInBaseGame": true,
+        "bUseMaterialAttributes": true,
+        "bUsedWithMorphTargets": true,
+        "bUsedWithNiagaraMeshParticles": true,
+        "bUsedWithSkeletalMesh": true
+      },
+      "Scalars": {
+        "BloodAmount": 0.0,
+        "BoneWeightsRowsPerFrame": 0.0,
+        "CarcassGoreTiling": 0.2,
+        "Detail_Scale": 12.0,
+        "DirectionWet": 0.0,
+        "DirtAmount": 0.0,
+        "DryBloodAmount": 0.0,
+        "DryDuckweedAmount": 0.0,
+        "DryMudAmount": 0.0,
+        "DuckweedAmount": 0.0,
+        "DustAmount": 0.0,
+        "EndFrame": 0.0,
+        "Frame": 0.0,
+        "FullWetAmount": 0.0,
+        "GrowthAmount": 1.0,
+        "HatchlingToJuvenilePoint": 0.33,
+        "IsEnvenomated": 0.0,
+        "IsFemale": 0.0,
+        "IsHallucinating": 0.0,
+        "IsSignaling": 0.0,
+        "LowFood": 0.0,
+        "LowHealth": 0.0,
+        "MorphCarcassGore": 0.0,
+        "MouthGore": 0.0,
+        "MudAmount": 0.0,
+        "NumBones": 0.0,
+        "NumFrames": 1.0,
+        "Playrate": 1.0,
+        "PrevFrame": 0.0,
+        "RefractionDepthBias": 0.0,
+        "RottenCarcassGore": 0.0,
+        "SS_Mask_Intensity": 0.2,
+        "SampleRate": 30.0,
+        "SandAmount": 0.0,
+        "SkinNoiseTiling": 8.0,
+        "StartFrame": 0.0,
+        "TimeOffset": 0.0,
+        "VomitAmount": 0.0,
+        "Wet_Roughness": 0.28
+      },
+      "ShadingModel": 2,
+      "Switches": {
+        "UseSkinSystem": true
+      }
+    },
+    "patternTextures": [
+      {
+        "filenamePatternNumber": null,
+        "name": "Herrera_Adult_Pattern.png",
+        "path": "herrerasaurus/textures/Herrera_Adult_Pattern.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Herrera_Adult_Pattern.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 2,
+        "name": "Herrera_Adult_Pattern_2.png",
+        "path": "herrerasaurus/textures/Herrera_Adult_Pattern_2.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Herrera_Adult_Pattern_2.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "Herrera_Hatch_Pattern.png",
+        "path": "herrerasaurus/textures/Herrera_Hatch_Pattern.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Herrera_Hatch_Pattern.png",
+        "stage": "hatchling"
+      },
+      {
+        "filenamePatternNumber": null,
+        "name": "Herrera_Juvie_Pattern.png",
+        "path": "herrerasaurus/textures/Herrera_Juvie_Pattern.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Herrera_Juvie_Pattern.png",
+        "stage": "juvenile"
+      },
+      {
+        "filenamePatternNumber": 3,
+        "name": "T_Herrerasaurus_Adult_Pattern_3.png",
+        "path": "herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_3.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_Adult_Pattern_3.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 4,
+        "name": "T_Herrerasaurus_Adult_Pattern_4.png",
+        "path": "herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_4.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_Adult_Pattern_4.png",
+        "stage": "adult"
+      },
+      {
+        "filenamePatternNumber": 5,
+        "name": "T_Herrerasaurus_Adult_Pattern_5.png",
+        "path": "herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_5.png",
+        "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_Adult_Pattern_5.png",
+        "stage": "adult"
+      }
+    ]
+  },
+  "textures": [
+    {
+      "name": "T_Herrerasaurus_Palette1_BlueLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette1/T_Herrerasaurus_Palette1_BlueLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_Palette1_CyanLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette1/T_Herrerasaurus_Palette1_CyanLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_Palette1_GreenLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette1/T_Herrerasaurus_Palette1_GreenLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_Palette1_MagentaLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette1/T_Herrerasaurus_Palette1_MagentaLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_Palette1_RedLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette1/T_Herrerasaurus_Palette1_RedLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette2_BlueLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette2/T_Herrerasaurus_palette2_BlueLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette2_CyanLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette2/T_Herrerasaurus_palette2_CyanLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette2_GreenLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette2/T_Herrerasaurus_palette2_GreenLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette2_MagentaLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette2/T_Herrerasaurus_palette2_MagentaLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette2_RedLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette2/T_Herrerasaurus_palette2_RedLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette3_BlueLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_BlueLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette3_ClawsColor.png",
+      "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette3_cyanLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_cyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_cyanLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette3_GreenLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_GreenLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette3_MagentaLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_MagentaLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette3_Mouthcolor.png",
+      "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette3_RedLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette3/T_Herrerasaurus_palette3_RedLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_paletteOcelot_BlueLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_BlueLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_paletteOcelot_CyanLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_CyanLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_paletteOcelot_GreenLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_GreenLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_paletteOcelot_MagentaLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MagentaLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_paletteOcelot_MouthColor.png",
+      "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MouthColor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MouthColor.png"
+    },
+    {
+      "name": "T_Herrerasaurus_paletteOcelot_RedLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_RedLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette5_BlueLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_BlueLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette5_ClawsColor.png",
+      "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_ClawsColor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_ClawsColor.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette5_CyanLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_CyanLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette5_GreenLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_GreenLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette5_MagentaLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_MagentaLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette5_MouthColor.png",
+      "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_MouthColor.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_MouthColor.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette5_RedLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette5/T_Herrerasaurus_palette5_RedLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette6_BlueLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette6/T_Herrerasaurus_palette6_BlueLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette6_CyanLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette6/T_Herrerasaurus_palette6_CyanLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette6_GreenLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette6/T_Herrerasaurus_palette6_GreenLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette6_MagentaLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette6/T_Herrerasaurus_palette6_MagentaLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette6_RedLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette6/T_Herrerasaurus_palette6_RedLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette7_BlueLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_BlueLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette7/T_Herrerasaurus_palette7_BlueLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette7_CyanLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_CyanLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette7/T_Herrerasaurus_palette7_CyanLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette7_GreenLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_GreenLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette7/T_Herrerasaurus_palette7_GreenLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette7_MagentaLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_MagentaLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette7/T_Herrerasaurus_palette7_MagentaLayer.png"
+    },
+    {
+      "name": "T_Herrerasaurus_palette7_RedLayer.png",
+      "path": "herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_RedLayer.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Gradients/Palette7/T_Herrerasaurus_palette7_RedLayer.png"
+    },
+    {
+      "name": "Herrera_Adult_Pattern.png",
+      "path": "herrerasaurus/textures/Herrera_Adult_Pattern.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Herrera_Adult_Pattern.png"
+    },
+    {
+      "name": "Herrera_Adult_Pattern_2.png",
+      "path": "herrerasaurus/textures/Herrera_Adult_Pattern_2.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Herrera_Adult_Pattern_2.png"
+    },
+    {
+      "name": "Herrera_Hatch_Pattern.png",
+      "path": "herrerasaurus/textures/Herrera_Hatch_Pattern.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Herrera_Hatch_Pattern.png"
+    },
+    {
+      "name": "Herrera_Juvie_Pattern.png",
+      "path": "herrerasaurus/textures/Herrera_Juvie_Pattern.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/Herrera_Juvie_Pattern.png"
+    },
+    {
+      "name": "T_Herrerasaurus_Adult_Pattern_3.png",
+      "path": "herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_3.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_Adult_Pattern_3.png"
+    },
+    {
+      "name": "T_Herrerasaurus_Adult_Pattern_4.png",
+      "path": "herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_4.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_Adult_Pattern_4.png"
+    },
+    {
+      "name": "T_Herrerasaurus_Adult_Pattern_5.png",
+      "path": "herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_5.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_Adult_Pattern_5.png"
+    },
+    {
+      "name": "T_Herrerasaurus_FX_M.png",
+      "path": "herrerasaurus/textures/T_Herrerasaurus_FX_M.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_FX_M.png"
+    },
+    {
+      "name": "T_Herrerasaurus_M.png",
+      "path": "herrerasaurus/textures/T_Herrerasaurus_M.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_M.png"
+    },
+    {
+      "name": "T_Herrerasaurus_N.png",
+      "path": "herrerasaurus/textures/T_Herrerasaurus_N.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_N.png"
+    },
+    {
+      "name": "T_Herrerasaurus_RAC.png",
+      "path": "herrerasaurus/textures/T_Herrerasaurus_RAC.png",
+      "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_RAC.png"
+    }
+  ]
+}
