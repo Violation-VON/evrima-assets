@@ -50,6 +50,7 @@ uniform float evrimaIsFemale;
 uniform float evrimaJuvenilePoint;
 uniform sampler2D evrimaRac;
 uniform sampler2D evrimaTmc;
+uniform float evrimaMaskedTmc;
 uniform sampler2D evrimaDetailNormal;
 uniform float evrimaDetailScale;
 uniform float evrimaDetailEnabled;
@@ -89,6 +90,12 @@ const mapFragment = /* glsl */`
       skin = mix(juvenile, adult, smoothstep(evrimaJuvenilePoint, 0.75, evrimaGrowth));
     }
     vec3 tmc = texture2D(evrimaTmc, vMapUv).rgb;
+    if (evrimaMaskedTmc > 0.5) {
+      // Masked materials use secondary colours (magenta/cyan) on ordinary
+      // skin. Only the excess of a primary channel identifies a TMC region.
+      // Subtracting the competing channels preserves smooth mask boundaries.
+      tmc = max(tmc - max(tmc.gbr, tmc.brg), vec3(0.0));
+    }
     skin = mix(skin, evrimaTeeth, tmc.r);
     skin = mix(skin, evrimaMouth, tmc.g);
     skin = mix(skin, evrimaClaws, tmc.b);
@@ -122,6 +129,7 @@ class SkinPreview {
       evrimaHatchlingPattern:{value:this.black},evrimaJuvenilePattern:{value:this.black},evrimaAdultPattern:{value:this.black},
       evrimaGrowth:{value:.75},evrimaJuvenilePoint:{value:.33},evrimaIsFemale:{value:0},
       evrimaRac:{value:this.white},evrimaTmc:{value:this.black},
+      evrimaMaskedTmc:{value:entry.skinMasked?1:0},
       evrimaDetailNormal:{value:this.black},evrimaDetailScale:{value:1},evrimaDetailEnabled:{value:0}
     };
     for(const key of Object.keys(paletteKeys))this.uniforms[key]={value:new THREE.Vector3()};
@@ -202,7 +210,7 @@ class SkinPreview {
             mapN = normalize(vec3(mapN.xy + detailN.xy * 0.35,mapN.z * max(0.1,detailN.z)));
           }`));
     };
-    material.customProgramCacheKey=()=> 'evrima-mask-v4-detail';
+    material.customProgramCacheKey=()=> 'evrima-mask-v5-tmc';
     material.userData.evrimaShader=true;
     material.needsUpdate=true;
   }

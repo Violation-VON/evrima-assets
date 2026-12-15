@@ -42,6 +42,7 @@ def build(stage, manifest_path, three, dest):
         entry['skinBindings']=index['skin']['bindings']
         entry['skinScalars']=index['skin'].get('parameters',{}).get('Scalars',{})
         entry['skinColors']=index['skin'].get('parameters',{}).get('Colors',{})
+        entry['skinMasked']=index['skin'].get('parameters',{}).get('Switches',{}).get('IsOpacity') is True
         native=[m for m in index['metadata'] if m.get('kind')=='visualGrowthCurve']
         if len(native)==1: entry['visualGrowthCurve']=native[0]['keys']
     shared = {'textures':[], 'materials':[], 'metadata':[]}
