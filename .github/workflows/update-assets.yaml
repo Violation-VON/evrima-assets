@@ -1,0 +1,82 @@
+name: Update Evrima assets
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Re-extract the current build
+        type: boolean
+        default: false
+      allow_removals:
+        description: Permit removal of previously exported files
+        type: boolean
+        default: false
+      dry_run:
+        description: Extract and validate without committing
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evrima-assets-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: windows-2025
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check Steam and extract changed build
+        id: extract
+        shell: pwsh
+        env:
+          FORCE: ${{ inputs.force || false }}
+          ALLOW_REMOVALS: ${{ inputs.allow_removals || false }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          $params = @('--work', (Join-Path $env:RUNNER_TEMP 'evrima-assets'))
+          if ($env:FORCE -eq 'true') { $params += '--force' }
+          if ($env:ALLOW_REMOVALS -eq 'true') { $params += '--allow-removals' }
+          if ($env:DRY_RUN -eq 'true') { $params += '--dry-run' }
+          python pipeline.py @params
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Commit and push validated assets
+        if: steps.extract.outputs.changed == 'true' && inputs.dry_run != true
+        shell: pwsh
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git lfs install --local
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets manifest.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          if ($LASTEXITCODE -ne 1) { exit $LASTEXITCODE }
+          $build = (Get-Content manifest.json -Raw | ConvertFrom-Json).build_id
+          git commit -m "chore(assets): update Evrima build $build"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git push origin "HEAD:refs/heads/$env:BRANCH"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Publish sanitised diagnostic logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: extraction-diagnostics
+          path: ${{ runner.temp }}/evrima-assets/logs/
+          if-no-files-found: ignore
+          retention-days: 7
