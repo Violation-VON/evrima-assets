@@ -3,15 +3,7 @@
   "branch": "evrima",
   "engine": "GAME_UE5_6",
   "package_patterns": [
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*/Textures/*.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*/Materials/*.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*/SK_*.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*/SKEL_*.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*/SM_*.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*/A_*.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*/T_*.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*/MI_*.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*/M_*.uasset"
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*.uasset"
   ],
   "exclude_patterns": [
     "*/Sound/*",

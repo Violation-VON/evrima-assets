@@ -316,6 +316,41 @@ def package_list(output, cfg):
     return sorted(result, key=str.casefold)
 
 
+def select_preview_assets(paths):
+    groups = collections.defaultdict(list)
+    root = 'theisle/content/theisle/characters/dinosaurs/'
+    for path in paths:
+        if path.casefold().startswith(root):
+            parts = path[len(root):].split('/')
+            if len(parts) >= 2:
+                groups[parts[0]].append(path)
+    selected = set()
+    clips = {'idle', 'idlestill', 'idle_still', 'idle2', 'walkf', 'walkf_v3',
+             'runf', 'runf_aggressive', 'trotf', 'quad_idle', 'quad_walkf',
+             'quad_runf', 'glidef', 'swimf', 'surface_swimf', 'underwater_swimf',
+             'swim_surface_f', 'swim_idle', 'swimidle', 'hatch_idle'}
+    for species, paths in sorted(groups.items()):
+        if species.casefold() in {'compsognathus', 'pterodactylus'}:
+            continue
+        body = [p for p in paths if PurePosixPath(p).stem.casefold() == f'sk_{species.casefold()}']
+        if not body:
+            continue
+        animations = []
+        for p in paths:
+            name = PurePosixPath(p).stem
+            match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling)_(.+)', name, re.I)
+            if match and match[1].casefold() in clips:
+                animations.append(p)
+        if not animations:
+            continue
+        skeletons = [p for p in paths if '/mesh/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('skel_')]
+        materials = [p for p in paths if '/materials/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('mi_')]
+        textures = [p for p in paths if '/textures/' in p.casefold() and not re.search(r'test|gore|(?:^|_)v?fx(?:_|$)', PurePosixPath(p).stem, re.I)]
+        selected.update(body + animations + skeletons + materials + textures)
+        print(f'{species}: {len(body)} meshes, {len(animations)} preview clips, {len(textures)} textures, {len(materials)} materials, {len(skeletons)} skeletons', flush=True)
+    return sorted(selected, key=str.casefold)
+
+
 def mesh_packages(output, packages):
     # The pinned CLI reports types with package.Name (usually basename).
     # Reject ambiguous names instead of accidentally exporting an animation or skeleton as GLB.
@@ -378,7 +413,7 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     # The CLI also tries a zero key; unencrypted archives need no discovered key.
     output = run([*base, '-l', '-f', 'auto', *[a for p in cfg['package_patterns'] for a in ('-p', p)]],
                  cwd=tool, timeout=300, log=logs/'packages.log', quiet=True)
-    packages = package_list(output, cfg)
+    packages = select_preview_assets(package_list(output, cfg))
     if not packages:
         raise RuntimeError('No dinosaur packages mounted: check archive encryption, engine version, and package scope')
     print(f'Discovered {len(packages)} matching asset packages.', flush=True)
