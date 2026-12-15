@@ -97,15 +97,24 @@ jobs:
           if ($env:FORCE -eq 'true') { $params += '--force' }
           python pipeline.py @params
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore validated extracted assets
+        if: steps.build.outputs.needed == 'true' && env.EVRIMA_PAGES_ONLY == 'true' && inputs.force != true
+        id: snapshot-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/evrima-assets/staged-assets
+            ${{ runner.temp }}/evrima-assets/export-manifest.json
+          key: evrima-snapshot-v1-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
       - name: Restore clean server installation
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         id: server-cache
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/evrima-assets/server
           key: evrima-server-v1-${{ steps.build.outputs.build_id }}
       - name: Install server
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         shell: pwsh
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
@@ -113,13 +122,13 @@ jobs:
           python pipeline.py --phase server --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache clean server installation
-        if: steps.build.outputs.needed == 'true' && steps.server-cache.outputs.cache-hit != 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.server-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/evrima-assets/server
           key: evrima-server-v1-${{ steps.build.outputs.build_id }}
       - name: Restore mappings
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         id: mappings-cache
         uses: actions/cache/restore@v4
         with:
@@ -128,7 +137,7 @@ jobs:
             ${{ runner.temp }}/evrima-assets/mapping-provenance.json
           key: evrima-mappings-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('dump-mappings.lua', 'config.json') }}
       - name: Generate mappings
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         shell: pwsh
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
@@ -136,7 +145,7 @@ jobs:
           python pipeline.py --phase mappings --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache mappings
-        if: steps.build.outputs.needed == 'true' && steps.mappings-cache.outputs.cache-hit != 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.mappings-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: |
@@ -144,18 +153,18 @@ jobs:
             ${{ runner.temp }}/evrima-assets/mapping-provenance.json
           key: evrima-mappings-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('dump-mappings.lua', 'config.json') }}
       - uses: actions/setup-dotnet@v5
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         with:
           dotnet-version: '10.0.x'
       - name: Restore source-built exporter
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         id: cli-cache
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/evrima-cli
           key: evrima-cli-v3-local-tracks-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
       - name: Build exporter with ACL
-        if: steps.build.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.cli-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           $src = Join-Path $env:RUNNER_TEMP 'cue4parse-source'
@@ -191,27 +200,27 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item (Join-Path $src 'CUE4Parse-Natives/bin/Release/CUE4Parse-Natives.dll') $out -Force
       - name: Verify native ACL exports
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           $env:EVRIMA_CLI_DIR = Join-Path $env:RUNNER_TEMP 'evrima-cli'
           python -c "import ctypes, os; from pathlib import Path; d=Path(os.environ['EVRIMA_CLI_DIR']); os.add_dll_directory(str(d)); lib=ctypes.WinDLL(str(d/'CUE4Parse-Natives.dll')); print(lib.nAllocate, lib.nDeallocate)"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache verified exporter
-        if: steps.build.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.cli-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/evrima-cli
           key: evrima-cli-v3-local-tracks-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
       - name: Restore AES scanner
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         id: scanner-cache
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
           key: evrima-scanner-v1-1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b-${{ runner.os }}-${{ runner.arch }}
       - name: Build AES scanner
-        if: steps.build.outputs.needed == 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           $src = Join-Path $env:RUNNER_TEMP 'scanner-source'
@@ -233,20 +242,20 @@ jobs:
           New-Item -ItemType Directory -Force $out | Out-Null
           Copy-Item (Join-Path $src 'target/release/aes-dumper.exe') $out -ErrorAction Stop
       - name: Cache compiled scanner
-        if: steps.build.outputs.needed == 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
           key: evrima-scanner-v1-1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b-${{ runner.os }}-${{ runner.arch }}
       - name: Restore Steam depot downloader
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         id: downloader-cache
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/evrima-depotdownloader
           key: evrima-dd-v1-c553ef4d60c00a4f5fd16c9fe017f569001589ff-${{ runner.os }}-${{ runner.arch }}
       - name: Build Steam depot downloader
-        if: steps.build.outputs.needed == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           $src = Join-Path $env:RUNNER_TEMP 'depotdownloader-source'
@@ -281,13 +290,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (!(Test-Path (Join-Path $out 'DepotDownloader.exe'))) { throw 'Downloader executable missing' }
       - name: Cache Steam depot downloader
-        if: steps.build.outputs.needed == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/evrima-depotdownloader
           key: evrima-dd-v1-c553ef4d60c00a4f5fd16c9fe017f569001589ff-${{ runner.os }}-${{ runner.arch }}
       - name: Download owned Windows client archives
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         shell: pwsh
         env:
           STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
@@ -318,7 +327,7 @@ jobs:
           key: evrima-three-v1-0.180.0
       - name: Probe and extract assets
         id: extract
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         shell: pwsh
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
@@ -335,6 +344,14 @@ jobs:
           if ($env:DRY_RUN -eq 'true') { $params += '--dry-run' }
           python pipeline.py @params
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Cache validated extracted assets
+        if: steps.extract.conclusion == 'success' && env.EVRIMA_PAGES_ONLY == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ runner.temp }}/evrima-assets/staged-assets
+            ${{ runner.temp }}/evrima-assets/export-manifest.json
+          key: evrima-snapshot-v1-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
       - name: Package model inspector
         if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
         shell: pwsh

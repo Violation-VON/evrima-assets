@@ -17,8 +17,7 @@ def file_bytes(root):
 
 def species_name(path):
     parts = Path(path).parts
-    i = next(i for i, part in enumerate(parts) if part.casefold() == 'dinosaurs')
-    return parts[i+1]
+    return next((parts[i+1] for i, part in enumerate(parts[:-1]) if part.casefold() == 'dinosaurs'), None)
 
 
 def build(stage, manifest_path, three, dest):
@@ -32,7 +31,11 @@ def build(stage, manifest_path, three, dest):
         shutil.copyfile(three/'build'/name, vendor/'build'/name)
     shutil.copytree(three/'examples/jsm', vendor/'examples/jsm')
     shutil.copyfile(three/'LICENSE', vendor/'LICENSE')
-    groups = {}
+    groups = {species_name(item['path']): {'name':species_name(item['path']), 'textures':[], 'materials':[]}
+              for item in manifest['files'] if Path(item['path']).suffix.lower() == '.glb'}
+    if None in groups:
+        raise ValueError('Primary GLB outside dinosaur directory')
+    shared = {'textures':[], 'materials':[]}
     pngs = []
     for item in manifest['files']:
         relative = Path(item['path'])
@@ -44,7 +47,7 @@ def build(stage, manifest_path, three, dest):
         if relative.suffix.lower() not in ('.glb','.png','.json'):
             continue
         name = species_name(relative)
-        entry = groups.setdefault(name, {'name':name, 'textures':[], 'materials':[]})
+        entry = groups.get(name, shared)
         url = (Path('assets')/relative).as_posix()
         out = dest/url
         if relative.suffix.lower() == '.png':
@@ -66,7 +69,7 @@ def build(stage, manifest_path, three, dest):
     total_png = sum(src.stat().st_size for src, *_ in pngs)
     original = fixed_bytes + total_png < LIMIT - 2_000_000
     for resolution in ([None] if original else [768,512,256,128]):
-        for entry in groups.values():
+        for entry in [*groups.values(), shared]:
             entry['textures'].clear()
         for src,out,url,entry in pngs:
             out.parent.mkdir(parents=True,exist_ok=True)
@@ -90,7 +93,10 @@ def build(stage, manifest_path, three, dest):
             break
     else:
         raise RuntimeError('Unable to fit the complete model/texture demo within Pages limits')
+    print(f"Shared dependencies: {len(shared['textures'])} textures, {len(shared['materials'])} materials",flush=True)
     for entry in groups.values():
+        entry['textures'].extend(dict(t, name='Shared / '+t['name']) for t in shared['textures'])
+        entry['materials'].extend(dict(t, name='Shared / '+t['name']) for t in shared['materials'])
         entry['textures'].sort(key=lambda t:t['name'].casefold())
         entry['materials'].sort(key=lambda t:t['name'].casefold())
     catalog = {'build_id':manifest['build_id'],'server_build_id':manifest['server_build_id'],
@@ -100,7 +106,7 @@ def build(stage, manifest_path, three, dest):
     size = file_bytes(dest)
     if size >= LIMIT:
         raise RuntimeError('Pages size limit exceeded')
-    resized = sum(t['preview'] for e in groups.values() for t in e['textures'])
+    resized = sum(t['preview'] for e in groups.values() for t in e['textures'] if not t['name'].startswith('Shared / ')) + sum(t['preview'] for t in shared['textures'])
     print(f'Pages demo: {len(groups)} original GLBs, {len(pngs)} textures ({resized} resized), {size:,} bytes',flush=True)
 
 
