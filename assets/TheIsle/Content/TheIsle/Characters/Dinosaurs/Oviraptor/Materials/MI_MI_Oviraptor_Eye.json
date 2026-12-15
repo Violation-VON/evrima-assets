@@ -1,0 +1,72 @@
+{
+  "Textures": {
+    "Iris Texture": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Iris_1.T_AnimalEyes_Iris_1",
+    "Pupil Texture": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Pupil_2.T_AnimalEyes_Pupil_2",
+    "T_AnimalEyes_Iris_1": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Iris_1.T_AnimalEyes_Iris_1",
+    "T_AnimalEyes_Pupil_2": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Pupil_2.T_AnimalEyes_Pupil_2"
+  },
+  "Parameters": {
+    "BlendMode": 0,
+    "ShadingModel": 0,
+    "Colors": {
+      "Color_Iris_Primary": {
+        "R": 0.679542,
+        "G": 0.376548,
+        "B": 0.046011,
+        "A": 1.0,
+        "Hex": "D7A53C"
+      },
+      "EyeCarcassColor": {
+        "R": 0.591667,
+        "G": 0.71,
+        "B": 0.650833,
+        "A": 0.0,
+        "Hex": "CADCD3"
+      },
+      "Color_Sclera": {
+        "R": 0.05,
+        "G": 0.005208,
+        "B": 0.005208,
+        "A": 0.0,
+        "Hex": "3F1010"
+      },
+      "Color_Iris_Secondary": {
+        "R": 0.411458,
+        "G": 0.075542,
+        "B": 0.045004,
+        "A": 0.0,
+        "Hex": "AC4D3C"
+      }
+    },
+    "Scalars": {
+      "Iris_Scale": 0.65,
+      "Blink": 1.0,
+      "IsCarcass": 0.0,
+      "Pupil Scale": 0.35,
+      "Iris_Outline_Scale": 0.75,
+      "Iris_Blur": 5.0,
+      "RefractionDepthBias": 0.0
+    },
+    "Switches": {},
+    "Properties": {
+      "MaterialDecalResponse": "EMaterialDecalResponse::MDR_None",
+      "bUsedWithSkeletalMesh": true,
+      "bUsedWithMorphTargets": true,
+      "bAutomaticallySetUsageInEditor": false,
+      "bCanMaskedBeAssumedOpaque": true,
+      "PixelDepthOffsetMode": "EPixelDepthOffsetMode::PDOM_Legacy",
+      "StateId": "1FA1B044-44823AC7-5A98D5B0-DB92C39A",
+      "bIncludedInBaseGame": true,
+      "bHasStaticPermutationResource": true,
+      "BasePropertyOverrides": {
+        "OpacityMaskClipValue": 0.3333
+      }
+    },
+    "HasTopDiffuse": false,
+    "HasTopNormals": false,
+    "HasTopSpecularMasks": false,
+    "HasTopEmissive": false,
+    "IsTranslucent": false,
+    "IsNull": false
+  }
+}

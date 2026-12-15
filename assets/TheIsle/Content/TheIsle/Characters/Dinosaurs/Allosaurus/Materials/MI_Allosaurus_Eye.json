@@ -1,0 +1,71 @@
+{
+  "Textures": {
+    "Iris Texture": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Iris_1.T_AnimalEyes_Iris_1",
+    "Pupil Texture": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Pupil_3.T_AnimalEyes_Pupil_3",
+    "T_AnimalEyes_Pupil_3": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Pupil_3.T_AnimalEyes_Pupil_3"
+  },
+  "Parameters": {
+    "BlendMode": 0,
+    "ShadingModel": 0,
+    "Colors": {
+      "Color_Iris_Primary": {
+        "R": 0.8125,
+        "G": 0.333824,
+        "B": 0.076172,
+        "A": 1.0,
+        "Hex": "E99C4E"
+      },
+      "EyeCarcassColor": {
+        "R": 0.591667,
+        "G": 0.71,
+        "B": 0.650833,
+        "A": 0.0,
+        "Hex": "CADCD3"
+      },
+      "Color_Sclera": {
+        "R": 0.015,
+        "G": 0.005511,
+        "B": 0.00375,
+        "A": 0.0,
+        "Hex": "20100C"
+      },
+      "Color_Iris_Secondary": {
+        "R": 2.5,
+        "G": 0.6125,
+        "B": 0.235,
+        "A": 1.0,
+        "Hex": "FFCE85"
+      }
+    },
+    "Scalars": {
+      "Iris_Scale": 0.6,
+      "Blink": 1.0,
+      "IsCarcass": 0.0,
+      "Pupil Scale": 0.25,
+      "Iris_Outline_Scale": 0.75,
+      "Iris_Blur": 5.0,
+      "RefractionDepthBias": 0.0
+    },
+    "Switches": {},
+    "Properties": {
+      "MaterialDecalResponse": "EMaterialDecalResponse::MDR_None",
+      "bUsedWithSkeletalMesh": true,
+      "bUsedWithMorphTargets": true,
+      "bAutomaticallySetUsageInEditor": false,
+      "bCanMaskedBeAssumedOpaque": true,
+      "PixelDepthOffsetMode": "EPixelDepthOffsetMode::PDOM_Legacy",
+      "StateId": "1FA1B044-44823AC7-5A98D5B0-DB92C39A",
+      "bIncludedInBaseGame": true,
+      "bHasStaticPermutationResource": true,
+      "BasePropertyOverrides": {
+        "OpacityMaskClipValue": 0.3333
+      }
+    },
+    "HasTopDiffuse": false,
+    "HasTopNormals": false,
+    "HasTopSpecularMasks": false,
+    "HasTopEmissive": false,
+    "IsTranslucent": false,
+    "IsNull": false
+  }
+}
