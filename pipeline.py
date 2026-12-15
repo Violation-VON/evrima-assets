@@ -234,7 +234,7 @@ def get_mappings(server, shipping, work, cfg, logs):
         text = settings.read_text(encoding='utf-8-sig')
         text = re.sub(r'(?mi)^\s*(ConsoleEnabled|GuiConsoleEnabled|DebugConsoleEnabled|DebugConsoleVisible)\s*=.*$', r'\1 = 0', text)
         settings.write_text(text, encoding='utf-8')
-    for path in server.rglob('Mappings.usmap'):
+    for path in shipping.parent.rglob('*.usmap'):
         path.unlink()
     status = work/'mapping-status.txt'
     status.unlink(missing_ok=True)
@@ -267,16 +267,18 @@ def get_mappings(server, shipping, work, cfg, logs):
                 if value.startswith('error:'):
                     raise RuntimeError('UE4SS DumpUSMAP failed: ' + value[:500])
                 if value == 'ok':
-                    files = [p for p in shipping.parent.rglob('Mappings.usmap') if valid_usmap(p)]
+                    files = [p for p in shipping.parent.rglob('*.usmap') if valid_usmap(p)]
                     if not files:
-                        files = [p for p in server.rglob('Mappings.usmap') if valid_usmap(p)]
+                        files = [p for p in server.rglob('*.usmap') if valid_usmap(p)]
+                    if len(files) != 1:
+                        raise RuntimeError(f'USMAP dump returned but found {len(files)} valid mapping files')
                     if len(files) == 1:
                         source = files[0]
                         size = source.stat().st_size
                         time.sleep(2)
                         if source.stat().st_size == size:
                             shutil.copyfile(source, target)
-                            print(f'Generated mapping file ({size:,} bytes)', flush=True)
+                            print(f'Generated mapping file {source.name} ({size:,} bytes)', flush=True)
                             return target, provenance
             if proc.poll() is not None:
                 raise RuntimeError(f'Server exited before mappings were ready ({proc.returncode})')
