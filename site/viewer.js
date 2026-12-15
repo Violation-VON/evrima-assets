@@ -499,7 +499,7 @@ const loader = new GLTFLoader(), textureLoader = new THREE.TextureLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
 function setStatus(text) { status.textContent = text; }
 function enableModel(enabled) {
-  for (const id of ['frame','motion','variant','play','scrub','growth','sex']) $(id).disabled = !enabled;
+  for (const id of ['frame','rest','motion','variant','play','scrub','growth','sex']) $(id).disabled = !enabled;
   if(!enabled)for(const id of ['stand','sit','sleep'])$(id).disabled=true;
   else { $('motion').disabled=!movements.length; $('variant').disabled=true; updatePostureButtons(); }
 }
@@ -788,8 +788,8 @@ async function applyDefaultSkin() {
 const codeSections={'male display':'maleDisplay',markings:'markings',flank:'flank',body:'body',underbelly:'underbelly',teeth:'teeth',mouth:'mouth',claws:'claws',accents:'detail',accent:'detail',detail:'detail',eyes:'eyes'};
 function patternChoice(){return selected?patterns(selected)[Number($('pattern').value)]:null;}
 function themeChoice(){return patternChoice()?.row?.Value?.Theme?.[Number($('skinTheme').value)];}
-function optionalSections(){
-  const sections=new Set((themeChoice()?.Value?.ColorsBySection??[]).map(c=>codeSections[c.Key.toLowerCase()]));
+function optionalSections(theme=themeChoice()){
+  const sections=new Set((theme?.Value?.ColorsBySection??[]).map(c=>codeSections[c.Key.toLowerCase()]));
   return ['detail','claws','mouth','teeth','eyes'].filter(k=>sections.has(k));
 }
 function updateThemes(preferred=0){
@@ -802,8 +802,19 @@ function updateThemes(preferred=0){
 function configureSkin(entry){
   const options=patterns(entry);
   setOptions($('pattern'),options.map((p,i)=>[String(i),p.name]));
-  const third=options.findIndex(t=>t.nativeIndex===2&&t.adult),first=options.findIndex(t=>t.adult);
-  $('pattern').value=String(third>=0?third:Math.max(0,first));
+  for(const option of $('pattern').options)if(!options[Number(option.value)]?.adult)option.disabled=true;
+  const base=entry.skinBindings?.Adult_Base_ColorOverlay?.path;
+  const preferred=options.findIndex(t=>base&&t.adult?.path==='assets/'+base),first=options.findIndex(t=>t.adult);
+  $('pattern').value=String(preferred>=0?preferred:Math.max(0,first));
+  const fields={maleDisplay:'Color1_RedLayer',underbelly:'Color2_GreenLayer',flank:'Color3_BlueLayer',
+    body:'Color4_CyanLayer',markings:'Color5_MagentaLayer',detail:'Color6_YellowLayer',
+    teeth:'TeethColor',mouth:'MouthColor',claws:'ClawColor',eyes:'EyeColor'};
+  palette=structuredClone(sample);
+  for(const [key,field] of Object.entries(fields)){
+    const c=entry.skinColors?.[field];
+    if(c&&[c.R,c.G,c.B].every(Number.isFinite))palette[key]=[c.R,c.G,c.B];
+    $('skin-'+key).value='#'+new THREE.Color(...palette[key]).getHexString();
+  }
   $('growth').value='75';importedCode=null;$('skinVariation').value='1';
   updateThemes();refreshSkinCode();
 }
@@ -837,16 +848,30 @@ function syncCodeFromControls(){
   editingCode=false;
   refreshSkinCode();
 }
-function applyCodeValues(code,pattern){
-  $('pattern').value=String(pattern);updateThemes(code.theme);$('skinVariation').value=String(code.variation);
-  const names=optionalSections();
-  if(names.length===code.extra.length){code.extraNames=names;for(let j=0;j<names.length;j++){
-    code.colours[names[j]]=new THREE.Color('#'+code.extra[j].slice(0,6)).toArray();code.alpha[names[j]]=code.extra[j].slice(6,8);
-  }}else code.extraNames=null;
-  importedCode=code;
+function applyCodeValues(code,pattern,theme,sourceTheme,sameSpecies){
+  $('pattern').value=String(pattern);updateThemes(theme);$('skinVariation').value=String(code.variation);
+  const names=sourceTheme?optionalSections(sourceTheme):null;
+  if(names&&names.length===code.extra.length){
+    code.extraNames=names;
+    for(let j=0;j<names.length;j++){
+      code.colours[names[j]]=new THREE.Color('#'+code.extra[j].slice(0,6)).toArray();
+      code.alpha[names[j]]=code.extra[j].slice(6,8);
+    }
+  }else if(!names&&code.extraNames!==null&&code.extraNames.length===code.extra.length){
+    // Use only recognised codec fields when no source theme metadata is available.
+  }else{
+    code.extraNames=null;
+    // Do not transfer optional colours inferred using an incompatible schema.
+    for(const key of ['detail','claws','mouth','teeth','eyes'])delete code.colours[key];
+  }
+  const targetExtras=optionalSections();
+  importedCode=sameSpecies?code:{...code,species:selected.name,pattern:nativePatternIndex(patternChoice()),theme,
+    extraNames:targetExtras,extra:[]};
+  const base=new Set(['body','flank','underbelly','markings','maleDisplay']);
   for(const [key,value] of Object.entries(code.colours)){
-    if(!(key in palette))continue;
-    palette[key]=value;const input=$('skin-'+key);if(input)input.value='#'+new THREE.Color(...value).getHexString();
+    if(!(key in palette)||(!sameSpecies&&!base.has(key)&&!targetExtras.includes(key)))continue;
+    palette[key]=value;
+    $('skin-'+key).value='#'+new THREE.Color(...value).getHexString();
   }
 }
 function editSkinCode(){
@@ -855,17 +880,33 @@ function editSkinCode(){
   try{
     const code=decodeSkinCode(field.value);
     if(!selected)throw Error('Select a species first');
-    if(code.species.toLowerCase()!==selected.name.toLowerCase())throw Error('This code is for '+code.species+', not '+selected.name+'.');
-    const options=patterns(selected),pattern=options.findIndex(t=>t.nativeIndex===code.pattern);
-    if(pattern<0||!options[pattern].row.Value.Theme?.[code.theme])throw Error('No matching native pattern or theme');
+    const sameSpecies=code.species.toLowerCase()===selected.name.toLowerCase();
+    const source=entries.find(e=>e.name.toLowerCase()===code.species.toLowerCase());
+    const sourceTheme=source?patterns(source).find(t=>t.nativeIndex===code.pattern)?.row?.Value?.Theme?.[code.theme]:null;
+    const options=patterns(selected);
+    let pattern=options.findIndex(t=>t.nativeIndex===code.pattern&&t.adult);
+    if(pattern<0){
+      if(sameSpecies)throw Error('Pattern unavailable for '+selected.name);
+      pattern=Number($('pattern').value);
+    }
+    const themes=options[pattern]?.row?.Value?.Theme??[];
+    let theme=code.theme;
+    if(!themes[theme]){
+      if(sameSpecies)throw Error('Theme unavailable for this pattern');
+      const current=Number($('skinTheme').value);
+      theme=themes[current]?current:0;
+    }
+    if(!themes[theme])throw Error('No native skin table for '+selected.name);
     field.removeAttribute('aria-invalid');$('copySkin').disabled=false;
     const changed=Number($('pattern').value)!==pattern;
-    applyCodeValues(code,pattern);
+    applyCodeValues(code,pattern,theme,sourceTheme,sameSpecies);
     showSkinStage();
     if(changed)applyDefaultSkin();
-    error.textContent=code.extraNames===null?'Extra colour blocks preserved.':'';
+    if(!sameSpecies){
+      // A pasted code always belongs to the currently selected model after transfer.
+      editingCode=false;refreshSkinCode();
+    }else error.textContent=code.extraNames===null?'Extra colour blocks preserved.':'';
   }catch(e){
-    // Leave incomplete or invalid input alone while the user is typing.
     field.setAttribute('aria-invalid','true');
     $('copySkin').disabled=true;error.textContent=e.message;
   }
@@ -889,7 +930,7 @@ async function loadSpecies(index) {
     }
     preparedSkin=prepared;
     adoptModel(gltf); morphControls(); updateSex(); showSkinStage();
-    setOptions($('motion'),movements.map(m=>[m.id,m.label]),movements.length?undefined:'No animations');
+    setOptions($('motion'),movements.map(m=>[m.id,m.label]),'Static pose');
     enableModel(true); updateGrowth(); frameModel();
     if(movements.length)selectMotion(movements.find(m=>m.id==='idle')?.id??movements[0].id);
     else restPose();
@@ -940,6 +981,7 @@ function init() {
 }
 $('species').addEventListener('change',()=>loadSpecies(Number($('species').value)));
 $('frame').addEventListener('click',frameModel);
+$('rest').addEventListener('click',restPose);
 for(const [id,target] of [['stand','standing'],['sit','resting'],['sleep','sleeping']])$(id).addEventListener('click',()=>requestPosture(target));
 
 $('growth').addEventListener('input',updateGrowth);
