@@ -399,6 +399,7 @@ def ensure_export_ok(out):
 
 
 def probe_server_assets(base, tool, work, logs):
+    os.environ['EVRIMA_PROBE'] = '1'
     root = 'TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/'
     samples = [
         ('mesh', root+'Mesh/SK_Pteranodon.uasset', 'Gltf2', '.glb'),
@@ -439,6 +440,7 @@ def probe_server_assets(base, tool, work, logs):
         except (RuntimeError, subprocess.TimeoutExpired) as exc:
             failed.append(kind)
             print(f'Probe failed: {kind}: {redact(str(exc))}', flush=True)
+    os.environ.pop('EVRIMA_PROBE', None)
     if failed:
         raise RuntimeError('Dedicated-server probe failed: '+', '.join(failed)+
                            '. Inspect payload size and LOD/mip diagnostics before another bulk export.')

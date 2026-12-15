@@ -112,7 +112,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-v1-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
+          key: evrima-cli-v2-probe-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
       - name: Build exporter with ACL
         if: steps.build.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
         shell: pwsh
@@ -124,6 +124,19 @@ jobs:
           $rev = git -C $src rev-parse HEAD
           if ($rev -ne 'ab447bbcd4e11f426c41c417cacd937fab71c789') { throw 'Exporter source revision mismatch' }
           if (!(Test-Path (Join-Path $src 'CUE4Parse-Natives/ACL/external/acl/includes'))) { throw 'Missing ACL headers' }
+          # Log original Unreal cook flags for the isolated probe; never alter decoding.
+          $mesh = Join-Path $src 'CUE4Parse/UE4/Assets/Exports/SkeletalMesh/FStaticLODModel.cs'
+          $texture = Join-Path $src 'CUE4Parse/UE4/Assets/Exports/Texture/UTexture2D.cs'
+          $code = [IO.File]::ReadAllText($mesh)
+          $needle = 'var bInlined = Ar.ReadBoolean();'
+          if (!$code.Contains($needle)) { throw 'Mesh diagnostic anchor missing' }
+          $code = $code.Replace($needle, $needle + ' if (System.Environment.GetEnvironmentVariable("EVRIMA_PROBE") == "1") System.Console.Error.WriteLine($"EVRIMA_PROBE mesh LOD audiovisualStripped={stripDataFlags.IsAudioVisualDataStripped()} cookedOut={bIsLODCookedOut} inlined={bInlined} globalFlags={stripDataFlags.GlobalStripFlags}");')
+          [IO.File]::WriteAllText($mesh, $code)
+          $code = [IO.File]::ReadAllText($texture)
+          $needle = 'if (Ar.Position >= validPos) return;'
+          if (!$code.Contains($needle)) { throw 'Texture diagnostic anchor missing' }
+          $code = $code.Replace($needle, 'if (System.Environment.GetEnvironmentVariable("EVRIMA_PROBE") == "1") System.Console.Error.WriteLine($"EVRIMA_PROBE texture {Name} audiovisualStripped={stripDataFlags.IsAudioVisualDataStripped()} serializeMipData={bSerializeMipData} remainingBytes={validPos - Ar.Position} globalFlags={stripDataFlags.GlobalStripFlags}"); ' + $needle)
+          [IO.File]::WriteAllText($texture, $code)
           dotnet publish (Join-Path $src 'CUE4Parse.CLI/CUE4Parse.CLI.csproj') -c Release -r win-x64 --self-contained false -p:PublishSingleFile=false -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=false -o $out
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item (Join-Path $src 'CUE4Parse-Natives/bin/Release/CUE4Parse-Natives.dll') $out -Force
@@ -139,7 +152,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-v1-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
+          key: evrima-cli-v2-probe-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
       - name: Probe and extract assets
         id: extract
         if: steps.build.outputs.needed == 'true'
