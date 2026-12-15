@@ -17,12 +17,13 @@ let movements=[], activeMotion=null, animationAge=null, importedCode=null;
 let postureFamilies=[], postureFamily=null, postureState=null, postureTarget=null;
 let postureQueue=[], postureFinished=false, fadingAction=null;
 let palette=structuredClone(sample);
+let sexTargets=[];
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now(), loading = false;
 const loader = new GLTFLoader(), textureLoader = new THREE.TextureLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
 function setStatus(text) { status.textContent = text; }
 function enableModel(enabled) {
-  for (const id of ['frame','rest','clip','motion','play','scrub','growth']) $(id).disabled = !enabled;
+  for (const id of ['frame','rest','clip','motion','play','scrub','growth','sex']) $(id).disabled = !enabled;
   if(!enabled)for(const id of ['stand','sit','sleep'])$(id).disabled=true;
   else updatePostureButtons();
 }
@@ -51,7 +52,7 @@ function disposeModel() {
     materialSet.forEach(m => m.dispose());
     model = null;
   }
-  meshes = []; materialSet = new Set(); growthTargets=new Map(); baseScale=null;
+  meshes = []; materialSet = new Set(); growthTargets=new Map(); sexTargets=[]; baseScale=null;
 }
 function makeMaterial(source) {
   const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(...palette.body), roughness: .94,
@@ -208,7 +209,7 @@ function growthKind(name) {
   return null;
 }
 function morphControls() {
-  const all = new Map(); growthTargets=new Map();
+  const all = new Map(); growthTargets=new Map(); sexTargets=[];
   for (const mesh of meshes) for (const [name,index] of Object.entries(mesh.morphTargetDictionary ?? {})) {
     if (!all.has(name)) all.set(name,[]);
     all.get(name).push([mesh,index]);
@@ -217,6 +218,9 @@ function morphControls() {
   for (const [name,targets] of all) {
     const kind=growthKind(name);
     if(kind==='hidden'){for(const [m,i] of targets)m.morphTargetInfluences[i]=0;continue;}
+    // Only apply explicitly named sex morphs; never infer dimorphism from anatomy.
+    const sex=sexMorphKind(name);
+    if(sex&&!kind){sexTargets.push({sex,targets});continue;}
     if(kind){
       if(!growthTargets.has(kind))growthTargets.set(kind,[]);
       growthTargets.get(kind).push(...targets);continue;
@@ -230,6 +234,20 @@ function morphControls() {
   }
   if (!$('morphs').children.length) $('morphs').textContent = 'No additional non-growth morph targets.';
   $('growthInfo').textContent=growthTargets.size?'':'No growth morphs exported';
+}
+function sexMorphKind(name){
+  const n=name.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase();
+  if(/(?:^|[^a-z])female(?:[^a-z]|$)/.test(n))return 'female';
+  if(/(?:^|[^a-z])male(?:[^a-z]|$)/.test(n))return 'male';
+  return null;
+}
+function updateSex(){
+  const female=$('sex').value==='female';
+  skinPreview?.setSex(female);
+  // Preserve the saved male colour (including its native code) when previewing females.
+  $('skin-maleDisplay').disabled=female;
+  for(const {sex,targets} of sexTargets)
+    for(const [mesh,i] of targets)mesh.morphTargetInfluences[i]=sex===$('sex').value?1:0;
 }
 function updateGrowth() {
   if(!model)return;
@@ -250,6 +268,7 @@ function updateGrowth() {
 function showSkinStage() {
   if(!model||!skinPreview||!preparedSkin)return;
   currentTexture?.dispose();currentTexture=null;
+  skinPreview.setSex($('sex').value==='female');
   const name=skinPreview.show(preparedSkin,Number($('growth').value)/100,materialSet,palette);
   $('skinInfo').textContent=name?name.replace(/\.png$/i,''):'Base colour';
 }
@@ -360,7 +379,7 @@ async function loadSpecies(index) {
       return;
     }
     preparedSkin=prepared;
-    adoptModel(gltf); stats(entry); morphControls(); showSkinStage();
+    adoptModel(gltf); stats(entry); morphControls(); updateSex(); showSkinStage();
     setOptions($('clip'),clips.map((clip,i) => [String(i),clip.name]),'Bind pose');
     setOptions($('motion'),movements.map(m=>[m.id,m.label]),'Raw / pose');
     enableModel(true); updateGrowth(); frameModel();
@@ -441,6 +460,7 @@ $('grid').addEventListener('change',()=>grid.visible=$('grid').checked);
 $('bones').addEventListener('change',()=>{if(helper)helper.visible=$('bones').checked;});
 $('wire').addEventListener('change',()=>materialSet.forEach(m=>m.wireframe=$('wire').checked));
 $('growth').addEventListener('input',updateGrowth);
+$('sex').addEventListener('change',updateSex);
 $('pattern').addEventListener('change',()=>{applyDefaultSkin();refreshSkinCode();});
 $('skinVariation').addEventListener('change',refreshSkinCode);$('skinTheme').addEventListener('change',refreshSkinCode);
 $('importSkin').addEventListener('click',importSkinCode);

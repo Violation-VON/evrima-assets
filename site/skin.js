@@ -36,6 +36,7 @@ uniform sampler2D evrimaHatchlingPattern;
 uniform sampler2D evrimaJuvenilePattern;
 uniform sampler2D evrimaAdultPattern;
 uniform float evrimaGrowth;
+uniform float evrimaIsFemale;
 uniform float evrimaJuvenilePoint;
 uniform sampler2D evrimaRac;
 uniform sampler2D evrimaTmc;
@@ -51,7 +52,10 @@ uniform vec3 evrimaClaws;
 `;
 const decodePattern = /* glsl */`
 vec3 evrimaDecode(vec3 mask) {
-  vec3 low = mix(mix(evrimaBody, evrimaDisplay, mask.r),
+  // The exported material exposes IsFemale. Suppressing the male display
+  // with the body colour is a preview approximation of the native graph.
+  vec3 display = mix(evrimaDisplay, evrimaBody, evrimaIsFemale);
+  vec3 low = mix(mix(evrimaBody, display, mask.r),
                  mix(evrimaBelly, evrimaDetail, mask.r), mask.g);
   vec3 high = mix(mix(evrimaFlank, evrimaMarkings, mask.r),
                   evrimaBody, mask.g);
@@ -103,7 +107,7 @@ export class SkinPreview {
     this.uniforms={
       evrimaEnabled:{value:1},
       evrimaHatchlingPattern:{value:this.black},evrimaJuvenilePattern:{value:this.black},evrimaAdultPattern:{value:this.black},
-      evrimaGrowth:{value:.75},evrimaJuvenilePoint:{value:.33},
+      evrimaGrowth:{value:.75},evrimaJuvenilePoint:{value:.33},evrimaIsFemale:{value:0},
       evrimaRac:{value:this.white},evrimaTmc:{value:this.black}
     };
     for(const key of Object.keys(paletteKeys))this.uniforms[key]={value:new THREE.Vector3()};
@@ -172,9 +176,12 @@ export class SkinPreview {
           THREE.ShaderChunk.roughnessmap_fragment.replace('texelRoughness.g',
             '(evrimaEnabled > 0.5 ? texelRoughness.r : texelRoughness.g)'));
     };
-    material.customProgramCacheKey=()=> 'evrima-mask-v2-growth';
+    material.customProgramCacheKey=()=> 'evrima-mask-v3-sex';
     material.userData.evrimaShader=true;
     material.needsUpdate=true;
+  }
+  setSex(female) {
+    this.uniforms.evrimaIsFemale.value=female?1:0;
   }
   setGrowth(growth) {
     this.uniforms.evrimaGrowth.value=THREE.MathUtils.clamp(growth,0,1);

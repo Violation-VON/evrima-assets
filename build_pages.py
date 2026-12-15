@@ -7,6 +7,7 @@ import os
 import re
 from pathlib import Path
 import shutil
+import struct
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
@@ -62,6 +63,14 @@ def build(stage, manifest_path, three, dest):
             if 'model' in entry:
                 raise ValueError('More than one primary mesh for '+name)
             entry.update(model=url,bytes=item['bytes'])
+            with src.open('rb') as glb:
+                magic,version,total,length,chunk = struct.unpack('<4sIIII',glb.read(20))
+                if magic != b'glTF' or version != 2 or chunk != 0x4e4f534a:
+                    raise ValueError('Invalid GLB header: '+relative.name)
+                doc=json.loads(glb.read(length))
+            names=sorted({n for m in doc.get('meshes',[]) for n in m.get('extras',{}).get('targetNames',[])})
+            entry['morphTargets']=names
+            print(f"{name} morph targets: {', '.join(names) or '(none)'}",flush=True)
         elif re.fullmatch(r'curve_.*visual_?growth',relative.stem,re.I):
             curves.append({'name':relative.stem,'species':name if name in groups else None,'path':url})
         else:
