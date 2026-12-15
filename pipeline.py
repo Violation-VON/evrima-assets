@@ -22,7 +22,7 @@ CLIENT_DEPOT = 376212
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
 HEX = re.compile(r'(?i)(?<![0-9a-f])(?:0x)?[0-9a-f]{64}(?![0-9a-f])')
-ASSET_TYPES = {'.glb', '.gltf', '.bin', '.uemodel', '.ueanim', '.uepose', '.png', '.hdr', '.json', '.mat', '.props'}
+ASSET_TYPES = {'.glb', '.png', '.hdr', '.json', '.mat', '.props'}
 
 
 def redact(text: str) -> str:
@@ -358,7 +358,7 @@ def select_preview_assets(paths):
         skeletons = [p for p in paths if '/mesh/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('skel_')]
         materials = [p for p in paths if '/materials/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('mi_')]
         textures = [p for p in paths if '/textures/' in p.casefold() and not re.search(r'test|gore|(?:^|_)v?fx(?:_|$)', PurePosixPath(p).stem, re.I)]
-        selected.update(body + animations + skeletons + materials + textures)
+        selected.update(body + animations + materials + textures)
         print(f'{species}: {len(body)} meshes, {len(animations)} preview clips, {len(textures)} textures, {len(materials)} materials, {len(skeletons)} skeletons', flush=True)
     return sorted(selected, key=str.casefold)
 
@@ -504,7 +504,7 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     if not cli.is_file():
         raise RuntimeError('Source-built CUE4Parse CLI executable missing')
     provenance = {'revision': 'ab447bbcd4e11f426c41c417cacd937fab71c789',
-                  'sha256': sha256(cli)}
+                  'sha256': sha256(cli), 'animation_tracks': 'raw-local-v1'}
     # Mount only original top-level archives: avoid the duplicate LogicMods chunks.
     mount = work/'paks'
     mount.mkdir(exist_ok=True)
@@ -529,33 +529,29 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     print(f'Discovered {len(packages)} matching asset packages.', flush=True)
     stage = work/'staged-assets'
     stage.mkdir()
-    mesh_paths = set()
-    for i, batch in enumerate(batches(packages, cfg['batch_size'])):
-        path = work/f'packages-{i}.txt'
-        path.write_text('\n'.join(batch)+'\n', encoding='utf-8')
-        print(f'Exporting batch {i+1} ({len(batch)} packages)', flush=True)
-        out = run([*base, '-c', path, '-o', stage, '-y', '--mesh-format', 'UEFormat',
-                   '--texture-format', 'Png', '--material-depth', 'AllLayersNoRef', '--mesh-quality', 'Highest', '-v'],
-                  cwd=tool, timeout=1800, log=logs/f'export-{i}.log', quiet=True)
-        ensure_export_ok(out)
-        mesh_paths.update(mesh_packages(out, batch))
-    if not mesh_paths:
-        raise RuntimeError('No skeletal/static mesh packages identified in export logs')
-    # A separate pass is necessary: the pinned CLI does not support GLB animation
-    # or standalone skeleton conversion. Export only classified mesh packages.
-    for i, batch in enumerate(batches(sorted(mesh_paths), cfg['batch_size'])):
-        path = work/f'meshes-{i}.txt'
-        path.write_text('\n'.join(batch)+'\n', encoding='utf-8')
-        out = run([*base, '-c', path, '-o', stage, '-y', '--mesh-format', 'Gltf2',
-                   '--texture-format', 'Png', '--material-depth', 'AllLayersNoRef', '--mesh-quality', 'Highest', '-v'],
-                  cwd=tool, timeout=1800, log=logs/f'glb-{i}.log', quiet=True)
-        ensure_export_ok(out)
-    # Do not publish audio, raw cooked packages, or unknown output types.
+    animations = [p for p in packages if PurePosixPath(p).stem.casefold().startswith('a_')]
+    models = [p for p in packages if PurePosixPath(p).stem.casefold().startswith('sk_')]
+    if not animations or not models:
+        raise RuntimeError('No primary meshes or animation clips selected')
+    animation_set = set(animations)
+    rest = [p for p in packages if p not in animation_set]
+    # UEAnim is a private intermediate; export the primary meshes directly as GLB.
+    for fmt, group in [('UEFormat', animations), ('Gltf2', rest)]:
+        for i, batch in enumerate(batches(group, cfg['batch_size'])):
+            path = work/f'{fmt}-packages-{i}.txt'
+            path.write_text('\n'.join(batch)+'\n', encoding='utf-8')
+            print(f'Exporting {fmt} batch {i+1} ({len(batch)} packages)', flush=True)
+            out = run([*base, '-c', path, '-o', stage, '-y', '--mesh-format', fmt,
+                       '--compression', 'None', '--texture-format', 'Png',
+                       '--material-depth', 'AllLayersNoRef', '--mesh-quality', 'Highest', '-v'],
+                      cwd=tool, timeout=1800, log=logs/f'{fmt}-export-{i}.log', quiet=True)
+            ensure_export_ok(out)
+    run(['node', ROOT/'animations.mjs', stage, len(animations), len(models)],
+        timeout=1200, log=logs/'animation-conversion.log')
+    # No cooked packages, intermediate mesh formats, or raw animations are published.
     for file in stage.rglob('*'):
         if file.is_file() and file.suffix.lower() not in ASSET_TYPES:
             file.unlink()
-    if len(list(stage.rglob('*.glb'))) < len(mesh_paths):
-        raise RuntimeError('Fewer GLB files than classified mesh packages')
     return stage, provenance, packages
 
 
@@ -580,6 +576,7 @@ def inventory(stage):
     files = []
     counts = collections.Counter()
     skinned = 0
+    animation_count = 0
     for path in sorted(stage.rglob('*'), key=lambda p: p.as_posix().casefold()):
         if not path.is_file():
             continue
@@ -592,7 +589,10 @@ def inventory(stage):
             doc = read_glb(path)
             if not doc.get('meshes'):
                 raise RuntimeError(f'GLB has no meshes: {path.name}')
-            skinned += bool(doc.get('skins'))
+            if not doc.get('skins') or not doc.get('animations'):
+                raise RuntimeError(f'GLB has no skin or animations: {path.name}')
+            skinned += 1
+            animation_count += len(doc['animations'])
         elif ext == '.json':
             with path.open(encoding='utf-8-sig') as file:
                 json.load(file)
@@ -601,9 +601,9 @@ def inventory(stage):
                 if file.read(8) != b'\x89PNG\r\n\x1a\n':
                     raise RuntimeError(f'Invalid PNG: {path.name}')
         files.append({'path': path.relative_to(stage).as_posix(), 'bytes': size, 'sha256': sha256(path)})
-    if not (skinned and counts['.png'] and counts['.ueanim'] and counts['.json']):
+    if not (skinned and counts['.png'] and animation_count and counts['.json']):
         raise RuntimeError(f'Incomplete export: {dict(counts)}, skinned GLBs={skinned}')
-    return files, dict(sorted(counts.items())), skinned
+    return files, dict(sorted(counts.items())), skinned, animation_count
 
 
 def guard_removals(previous, files, allow):
@@ -688,14 +688,14 @@ def main():
     keys, scanner = get_keys(client_shipping, work, cfg, logs)
     server_keys, _ = get_keys(shipping, work, cfg, logs)
     stage, cli, packages = export_assets(client_paks, mappings, sorted(set(keys + server_keys)), work, cfg, logs)
-    files, counts, skinned = inventory(stage)
+    files, counts, skinned, animation_count = inventory(stage)
     guard_removals(previous, files, args.allow_removals)
     manifest = {'schema_version': 2, 'app_id': CLIENT_APP, 'branch': cfg['branch'], 'build_id': client_build,
                 'client_depot_id': CLIENT_DEPOT, 'client_manifest': client_manifest,
                 'server_app_id': cfg['app_id'], 'server_build_id': build,
                 'engine': cfg['engine'], 'tools': {'ue4ss': ue4ss, 'cue4parse': cli, 'aes_scanner_revision': scanner},
-                'package_count': len(packages), 'packages': packages, 'counts': counts, 'skinned_glbs': skinned, 'files': files}
-    print(f'Validated exports: {counts}; skinned GLBs: {skinned}', flush=True)
+                'package_count': len(packages), 'packages': packages, 'counts': counts, 'skinned_glbs': skinned, 'animation_count': animation_count, 'files': files}
+    print(f'Validated exports: {counts}; skinned GLBs: {skinned}; glTF animations: {animation_count}', flush=True)
     if args.dry_run:
         print('Dry run: repository unchanged.', flush=True)
         output_changed(False)

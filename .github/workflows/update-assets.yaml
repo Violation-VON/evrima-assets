@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/update-assets.yaml'
       - 'pipeline.py'
+      - 'animations.mjs'
       - 'config.json'
       - 'dump-mappings.lua'
   workflow_dispatch:
@@ -46,6 +47,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check pipeline syntax
+        shell: pwsh
+        run: |
+          python -m py_compile pipeline.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check animations.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Check client download credentials
         id: credentials
         shell: pwsh
@@ -132,7 +140,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-v2-probe-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
+          key: evrima-cli-v3-local-tracks-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
       - name: Build exporter with ACL
         if: steps.build.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
         shell: pwsh
@@ -157,6 +165,15 @@ jobs:
           if (!$code.Contains($needle)) { throw 'Texture diagnostic anchor missing' }
           $code = $code.Replace($needle, 'if (System.Environment.GetEnvironmentVariable("EVRIMA_PROBE") == "1") System.Console.Error.WriteLine($"EVRIMA_PROBE texture {Name} audiovisualStripped={stripDataFlags.IsAudioVisualDataStripped()} serializeMipData={bSerializeMipData} remainingBytes={validPos - Ar.Position} globalFlags={stripDataFlags.GlobalStripFlags}"); ' + $needle)
           [IO.File]::WriteAllText($texture, $code)
+          # UEAnim is a private intermediate. Keep local TRS (glTF stores rest scales)
+          # and sampled keys rather than applying the Blender importer's scale correction.
+          $anim = Join-Path $src 'CUE4Parse-Conversion/Writers/UEFormat/UEAnim.cs'
+          $code = [IO.File]::ReadAllText($anim)
+          foreach ($needle in @('translation.Scale(parentScale);', 'scale = scale.RelativeTo(boneTransform.Scale3D);', 'if (prev == value) return;')) {
+            if (!$code.Contains($needle)) { throw 'Animation source anchor missing' }
+            $code = $code.Replace($needle, '/* Preserve raw local glTF samples. */')
+          }
+          [IO.File]::WriteAllText($anim, $code)
           dotnet publish (Join-Path $src 'CUE4Parse.CLI/CUE4Parse.CLI.csproj') -c Release -r win-x64 --self-contained false -p:PublishSingleFile=false -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=false -o $out
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item (Join-Path $src 'CUE4Parse-Natives/bin/Release/CUE4Parse-Natives.dll') $out -Force
@@ -172,7 +189,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-v2-probe-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
+          key: evrima-cli-v3-local-tracks-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
       - name: Restore AES scanner
         if: steps.build.outputs.needed == 'true'
         id: scanner-cache
@@ -267,6 +284,25 @@ jobs:
           $env:EVRIMA_DOWNLOADER = Join-Path $env:RUNNER_TEMP 'evrima-depotdownloader/DepotDownloader.exe'
           python pipeline.py --phase client --client-manifest $env:CLIENT_MANIFEST --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore Three.js validator
+        if: steps.build.outputs.needed == 'true'
+        id: three-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/evrima-three/node_modules/three
+          key: evrima-three-v1-0.180.0
+      - name: Install Three.js validator
+        if: steps.build.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          npm install --prefix (Join-Path $env:RUNNER_TEMP 'evrima-three') --no-audit --no-fund --ignore-scripts --save-exact three@0.180.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Cache Three.js validator
+        if: steps.build.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/evrima-three/node_modules/three
+          key: evrima-three-v1-0.180.0
       - name: Probe and extract assets
         id: extract
         if: steps.build.outputs.needed == 'true'
@@ -278,6 +314,7 @@ jobs:
           CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
           DRY_RUN: ${{ github.event_name == 'push' || inputs.dry_run || vars.EVRIMA_PUBLISH_ASSETS != 'true' }}
         run: |
+          $env:EVRIMA_THREE = Join-Path $env:RUNNER_TEMP 'evrima-three'
           $env:EVRIMA_SCANNER = Join-Path $env:RUNNER_TEMP 'evrima-scanner/aes-dumper.exe'
           $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
           $params = @('--work', (Join-Path $env:RUNNER_TEMP 'evrima-assets'), '--phase', 'extract', '--build-id', $env:BUILD_ID, '--client-build-id', $env:CLIENT_BUILD_ID, '--client-manifest', $env:CLIENT_MANIFEST, '--force')
