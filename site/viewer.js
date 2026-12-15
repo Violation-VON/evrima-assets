@@ -55,14 +55,18 @@ uniform vec3 evrimaClaws;
 `;
 const decodePattern = /* glsl */`
 vec3 evrimaDecode(vec3 mask) {
-  // The exported material exposes IsFemale. Suppressing the male display
-  // with the body colour is a preview approximation of the native graph.
+  // The six skin layers are RGB hues. A dim magenta (e.g. 140,0,140
+  // on Stegosaurus plates) must not introduce red, blue and black layers
+  // simply because its channels are below 1. Normalise non-black masks
+  // before blending adjacent hues; retain a soft transition near black.
+  float peak = max(mask.r, max(mask.g, mask.b));
+  vec3 hue = mask / max(peak, 0.00001);
   vec3 display = mix(evrimaDisplay, evrimaBody, evrimaIsFemale);
-  vec3 low = mix(mix(evrimaBody, display, mask.r),
-                 mix(evrimaBelly, evrimaDetail, mask.r), mask.g);
-  vec3 high = mix(mix(evrimaFlank, evrimaMarkings, mask.r),
-                  evrimaBody, mask.g);
-  return mix(low, high, mask.b);
+  vec3 low = mix(mix(evrimaBody, display, hue.r),
+                 mix(evrimaBelly, evrimaDetail, hue.r), hue.g);
+  vec3 high = mix(mix(evrimaFlank, evrimaMarkings, hue.r),
+                  evrimaBody, hue.g);
+  return mix(evrimaBody, mix(low, high, hue.b), smoothstep(0.0, 16.0/255.0, peak));
 }
 `;
 const mapFragment = /* glsl */`
@@ -266,7 +270,7 @@ class SkinPreview {
             mapN = normalize(vec3(mapN.xy + detailN.xy * 0.35,mapN.z * max(0.1,detailN.z)));
           }`));
     };
-    material.customProgramCacheKey=()=> 'evrima-mask-v5-tmc';
+    material.customProgramCacheKey=()=> 'evrima-mask-v6-hue';
     material.userData.evrimaShader=true;
     material.needsUpdate=true;
   }
