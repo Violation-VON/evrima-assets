@@ -363,6 +363,8 @@ def select_preview_assets(paths):
             match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling|subadult)_(.+)', name, re.I)
             if (match and match[1].casefold() in rest_clips) or name.casefold() == f'a_{species.casefold()}_sit_idle':
                 animations.append(p)
+            elif re.fullmatch(rf'a_{re.escape(species)}_subadult_(?:idle|idlestill|idle_still|idle2|quad_idle)', name, re.I):
+                animations.append(p)
         skeletons = [p for p in paths if '/mesh/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('skel_')]
         materials = [p for p in paths if '/materials/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('mi_')]
         textures = [p for p in paths if '/textures/' in p.casefold() and not re.search(r'test|gore|(?:^|_)v?fx(?:_|$)', PurePosixPath(p).stem, re.I)]

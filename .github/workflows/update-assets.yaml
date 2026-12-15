@@ -11,6 +11,7 @@ on:
       - 'animations.mjs'
       - 'build_pages.py'
       - 'site/**'
+      - 'tests/**'
       - 'config.json'
       - 'dump-mappings.lua'
   workflow_dispatch:
@@ -62,6 +63,8 @@ jobs:
           python -m py_compile pipeline.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check animations.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --test tests/posture.test.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m py_compile build_pages.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
