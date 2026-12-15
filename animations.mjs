@@ -226,12 +226,11 @@ for await (const path of walk(process.argv[2])) {
   }
 }
 const expected = Number(process.argv[3]), expectedModels = Number(process.argv[4]);
-check(models.size === expectedModels && clips.size === models.size &&
+check(models.size === expectedModels && [...clips.keys()].every(k=>models.has(k)) &&
       [...clips.values()].reduce((n,a) => n+a.length,0) === expected,'Incomplete model/clip coverage');
 let total = 0;
 for (const [key,path] of [...models].sort()) {
-  const paths = clips.get(key);
-  check(paths?.length,'Missing animations for '+key);
+  const paths = clips.get(key) ?? [];
   const state = await openGlb(path), {doc} = state;
   check(!doc.animations?.length,'Unexpected existing animations');
   const ids = new Set(doc.skins.flatMap(s => s.joints)), joints = new Map();
@@ -259,4 +258,4 @@ for (const [key,path] of [...models].sort()) {
   console.log('Three.js loaded and evaluated '+basename(path)+': '+paths.length+' clips');
 }
 check(total === expected,'Incomplete animation conversion');
-console.log('Three.js validated '+models.size+' animated models and '+total+' clips');
+console.log('Three.js validated '+models.size+' skinned models and '+total+' clips');

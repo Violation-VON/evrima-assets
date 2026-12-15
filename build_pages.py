@@ -34,11 +34,14 @@ def build(stage, manifest_path, three, dest):
         shutil.copyfile(three/'build'/name, vendor/'build'/name)
     shutil.copytree(three/'examples/jsm', vendor/'examples/jsm')
     shutil.copyfile(three/'LICENSE', vendor/'LICENSE')
-    groups = {species_name(item['path']): {'name':species_name(item['path']), 'textures':[], 'materials':[]}
-              for item in manifest['files'] if Path(item['path']).suffix.lower() == '.glb'}
-    if None in groups:
-        raise ValueError('Primary GLB outside dinosaur directory')
-    shared = {'textures':[], 'materials':[]}
+    library = json.loads((stage/'index.json').read_text(encoding='utf-8'))
+    groups = {item['id']:{'name':item['name'],'id':item['id'],'textures':[],'materials':[],'metadata':[]}
+              for item in library['species']}
+    for slug,entry in groups.items():
+        index=json.loads((stage/slug/'index.json').read_text(encoding='utf-8'))
+        native=[m for m in index['metadata'] if m.get('kind')=='visualGrowthCurve']
+        if len(native)==1: entry['visualGrowthCurve']=native[0]['keys']
+    shared = {'textures':[], 'materials':[], 'metadata':[]}
     curves = []
     pngs = []
     for item in manifest['files']:
@@ -50,7 +53,7 @@ def build(stage, manifest_path, three, dest):
             raise ValueError('Export size mismatch: '+relative.name)
         if relative.suffix.lower() not in ('.glb','.png','.json'):
             continue
-        name = species_name(relative)
+        name = relative.parts[0]
         entry = groups.get(name, shared)
         url = (Path('assets')/relative).as_posix()
         out = dest/url
@@ -71,10 +74,12 @@ def build(stage, manifest_path, three, dest):
             names=sorted({n for m in doc.get('meshes',[]) for n in m.get('extras',{}).get('targetNames',[])})
             entry['morphTargets']=names
             print(f"{name} morph targets: {', '.join(names) or '(none)'}",flush=True)
-        elif re.fullmatch(r'curve_.*visual_?growth',relative.stem,re.I):
-            curves.append({'name':relative.stem,'species':name if name in groups else None,'path':url})
-        else:
+        elif len(relative.parts)>1 and relative.parts[1]=='materials':
             entry['materials'].append({'name':relative.name,'path':url})
+        elif len(relative.parts)>1 and relative.parts[1]=='metadata':
+            entry['metadata'].append({'name':relative.name,'path':url})
+            if re.search(r'visual_?growth',relative.stem,re.I):
+                curves.append({'name':relative.stem,'species':entry.get('name'),'path':url})
     if len(groups) != manifest['skinned_glbs'] or any('model' not in e for e in groups.values()):
         raise ValueError('Incomplete Pages model coverage')
     fixed_bytes = file_bytes(dest)
@@ -111,6 +116,7 @@ def build(stage, manifest_path, three, dest):
     for entry in groups.values():
         entry['textures'].extend(dict(t, name='Shared / '+t['name']) for t in shared['textures'])
         entry['materials'].extend(dict(t, name='Shared / '+t['name']) for t in shared['materials'])
+        entry['metadata'].extend(dict(t,name='Shared / '+t['name']) for t in shared['metadata'])
         entry['textures'].sort(key=lambda t:t['name'].casefold())
         entry['materials'].sort(key=lambda t:t['name'].casefold())
     catalog = {'build_id':manifest['build_id'],'server_build_id':manifest['server_build_id'],

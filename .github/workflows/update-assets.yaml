@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/update-assets.yaml'
       - 'pipeline.py'
+      - 'library.py'
       - 'animations.mjs'
       - 'build_pages.py'
       - 'site/**'
@@ -60,7 +61,7 @@ jobs:
       - name: Fingerprint checked-out sources
         shell: pwsh
         env:
-          EXTRACT_HASH: ${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
+          EXTRACT_HASH: ${{ hashFiles('pipeline.py', 'library.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
           VIEWER_HASH: ${{ hashFiles('site/**', 'build_pages.py') }}
         run: |
           if (!$env:EXTRACT_HASH -or !$env:VIEWER_HASH) { throw 'Source fingerprint missing' }
@@ -69,7 +70,7 @@ jobs:
       - name: Check pipeline syntax
         shell: pwsh
         run: |
-          python -m py_compile pipeline.py
+          python -m py_compile pipeline.py library.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check animations.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -118,7 +119,7 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
-          key: evrima-snapshot-v2-morph-seams-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
+          key: evrima-snapshot-v3-library-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'library.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
       - name: Reuse committed validated snapshot if cache was evicted
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && inputs.force != true
         id: committed
@@ -444,7 +445,7 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
-          key: evrima-snapshot-v2-morph-seams-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
+          key: evrima-snapshot-v3-library-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'library.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
       - name: Package model inspector
         if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
         shell: pwsh
@@ -477,8 +478,8 @@ jobs:
           if (Test-Path manifest.json) {
             $old = Get-Content -Raw manifest.json | ConvertFrom-Json
             $new = Get-Content -Raw (Join-Path $work 'export-manifest.json') | ConvertFrom-Json
-            $oldPaths = @($old.files | ForEach-Object { $_.path })
-            $newPaths = [System.Collections.Generic.HashSet[string]]::new([string[]]@($new.files | ForEach-Object { $_.path }))
+            $oldPaths = @($old.files | Where-Object { $_.source_path -or $_.path -notlike '*index.json' } | ForEach-Object { if ($_.source_path) { $_.source_path } else { $_.path } })
+            $newPaths = [System.Collections.Generic.HashSet[string]]::new([string[]]@($new.files | Where-Object { $_.source_path } | ForEach-Object { $_.source_path }))
             $removed = @($oldPaths | Where-Object { !$newPaths.Contains($_) })
             if ($removed.Count -gt [Math]::Max(5,$oldPaths.Count*.10) -and '${{ inputs.allow_removals }}' -ne 'true') { throw 'Unexpected asset removals' }
           }

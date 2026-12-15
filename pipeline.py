@@ -340,12 +340,10 @@ def select_preview_assets(paths):
     clips = {'idle', 'idlestill', 'idle_still', 'idle2', 'walkf', 'walkf_v3',
              'runf', 'runf_aggressive', 'trotf', 'quad_idle', 'quad_walkf',
              'quad_runf', 'glidef', 'swimf', 'surface_swimf', 'underwater_swimf',
-             'swim_surface_f', 'swim_idle', 'swimidle', 'hatch_idle'}
+             'swim_surface_f', 'swim_idle', 'swimidle', 'idle_2', 'glide_forward', 'run_hopf'}
     rest_clips = {'standtosit', 'sittostand', 'sitidle', 'sit_idle', 'sittosleep',
                   'sleepidle', 'sleeptosit', 'quad_standtosit', 'quad_sittostand'}
     for species, paths in sorted(groups.items()):
-        if species.casefold() in {'compsognathus', 'pterodactylus'}:
-            continue
         body = [p for p in paths if PurePosixPath(p).stem.casefold() == f'sk_{species.casefold()}']
         if not body:
             continue
@@ -355,9 +353,8 @@ def select_preview_assets(paths):
             match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling|subadult|elder)_(.+)', name, re.I)
             if match and match[1].casefold() in clips:
                 animations.append(p)
-        if not animations:
-            continue
-        # Only extend existing preview species, not additional AI or unreleased models.
+        # Also include primary meshes with no usable locomotion clips. Asset
+        # presence does not imply a species is enabled as a playable.
         for p in paths:
             name = PurePosixPath(p).stem
             match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling|subadult)_(.+)', name, re.I)
@@ -531,17 +528,32 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     probe_client_assets(base, tool, work, logs)
     # The CLI also tries a zero key; unencrypted archives need no discovered key.
     discovery = dict(cfg, package_patterns=[*cfg['package_patterns'],
-        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*Visual*Growth*.uasset'])
+        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*Growth*.uasset',
+        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*AttributeCurves.uasset',
+        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*BalanceAttributes.uasset',
+        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/DA_DinosaurAssets*.uasset',
+        'TheIsle/Content/TheIsle/*Customiz*.uasset',
+        'TheIsle/Content/TheIsle/*Customis*.uasset',
+        'TheIsle/Content/TheIsle/*Skin*.uasset',
+        'TheIsle/Content/TheIsle/*Pattern*.uasset',
+        'TheIsle/Content/TheIsle/*Palette*.uasset'])
     output = run([*base, '-l', '-f', 'auto', *[a for p in discovery['package_patterns'] for a in ('-p', p)]],
                  cwd=tool, timeout=300, log=logs/'packages.log', quiet=True)
     available = package_list(output, discovery)
     packages = select_preview_assets(available)
     species = {PurePosixPath(p).stem[3:].casefold() for p in packages if PurePosixPath(p).stem.casefold().startswith('sk_')}
-    curve_packages = [p for p in available if '/core/characters/dinosaurs/' in p.casefold()
-                      and re.fullmatch(r'curve_.*visual_?growth', PurePosixPath(p).stem, re.I)
-                      and (PurePosixPath(p).parent.name.casefold() in species
-                           or PurePosixPath(p).parent.name.casefold() == 'dinosaurs')]
-    print(f'Located {len(curve_packages)} visual growth curve assets', flush=True)
+    metadata_packages = []
+    for p in available:
+        name = PurePosixPath(p).stem
+        core = '/core/characters/dinosaurs/' in p.casefold()
+        if core and (re.fullmatch(r'curve_.*growth.*', name, re.I)
+                     or re.fullmatch(r'dt_.*(?:attributecurves|balanceattributes)', name, re.I)
+                     or re.fullmatch(r'da_dinosaurassets(?:simplified)?', name, re.I)):
+            metadata_packages.append(p)
+        elif re.fullmatch(r'(?:dt|da)_.*(?:customiz|customis|skin|pattern|palette).*', name, re.I):
+            metadata_packages.append(p)
+    metadata_packages = sorted(set(metadata_packages),key=str.casefold)
+    print(f'Located {len(metadata_packages)} native metadata packages', flush=True)
     if not packages:
         raise RuntimeError('No dinosaur packages mounted: check archive encryption, engine version, and package scope')
     print(f'Discovered {len(packages)} matching asset packages.', flush=True)
@@ -564,13 +576,13 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
                        '--material-depth', 'AllLayersNoRef', '--mesh-quality', 'Highest', '-v'],
                       cwd=tool, timeout=1800, log=logs/f'{fmt}-export-{i}.log', quiet=True)
             ensure_export_ok(out)
-    if curve_packages:
-        curve_list = work/'growth-curve-packages.txt'
-        curve_list.write_text('\n'.join(curve_packages)+'\n', encoding='utf-8')
-        out = run([*base, '-c', curve_list, '-o', stage, '-y', '-f', 'json'],
-                  cwd=tool, timeout=300, log=logs/'growth-curves.log', quiet=True)
+    for i, batch in enumerate(batches(metadata_packages,cfg['batch_size'])):
+        metadata_list = work/f'metadata-packages-{i}.txt'
+        metadata_list.write_text('\n'.join(batch)+'\n', encoding='utf-8')
+        out = run([*base, '-c', metadata_list, '-o', stage, '-y', '-f', 'json'],
+                  cwd=tool, timeout=300, log=logs/f'metadata-{i}.log', quiet=True)
         ensure_export_ok(out)
-        packages = sorted(set(packages + curve_packages), key=str.casefold)
+    packages = sorted(set(packages + metadata_packages), key=str.casefold)
     run(['node', ROOT/'animations.mjs', stage, len(animations), len(models)],
         timeout=1200, log=logs/'animation-conversion.log')
     # No cooked packages, intermediate mesh formats, or raw animations are published.
@@ -597,7 +609,7 @@ def read_glb(path):
         return json.loads(file.read(size))
 
 
-def inventory(stage):
+def inventory(stage, source_paths):
     files = []
     counts = collections.Counter()
     skinned = 0
@@ -614,10 +626,10 @@ def inventory(stage):
             doc = read_glb(path)
             if not doc.get('meshes'):
                 raise RuntimeError(f'GLB has no meshes: {path.name}')
-            if not doc.get('skins') or not doc.get('animations'):
-                raise RuntimeError(f'GLB has no skin or animations: {path.name}')
+            if not doc.get('skins'):
+                raise RuntimeError(f'GLB has no skin: {path.name}')
             skinned += 1
-            animation_count += len(doc['animations'])
+            animation_count += len(doc.get('animations', []))
         elif ext == '.json':
             with path.open(encoding='utf-8-sig') as file:
                 json.load(file)
@@ -625,15 +637,18 @@ def inventory(stage):
             with path.open('rb') as file:
                 if file.read(8) != b'\x89PNG\r\n\x1a\n':
                     raise RuntimeError(f'Invalid PNG: {path.name}')
-        files.append({'path': path.relative_to(stage).as_posix(), 'bytes': size, 'sha256': sha256(path)})
+        relative=path.relative_to(stage).as_posix()
+        item={'path': relative, 'bytes': size, 'sha256': sha256(path)}
+        if relative in source_paths: item['source_path']=source_paths[relative]
+        files.append(item)
     if not (skinned and counts['.png'] and animation_count and counts['.json']):
         raise RuntimeError(f'Incomplete export: {dict(counts)}, skinned GLBs={skinned}')
     return files, dict(sorted(counts.items())), skinned, animation_count
 
 
 def guard_removals(previous, files, allow):
-    old = {f['path'] for f in previous.get('files', [])}
-    new = {f['path'] for f in files}
+    old = {f.get('source_path',f['path']) for f in previous.get('files', []) if f.get('source_path') or not f['path'].endswith('index.json')}
+    new = {f['source_path'] for f in files if f.get('source_path')}
     removed = sorted(old-new)
     if not removed or allow:
         return
@@ -713,9 +728,11 @@ def main():
     keys, scanner = get_keys(client_shipping, work, cfg, logs)
     server_keys, _ = get_keys(shipping, work, cfg, logs)
     stage, cli, packages = export_assets(client_paks, mappings, sorted(set(keys + server_keys)), work, cfg, logs)
-    files, counts, skinned, animation_count = inventory(stage)
+    from library import normalise
+    source_paths = normalise(stage, read_glb, packages)
+    files, counts, skinned, animation_count = inventory(stage, source_paths)
     guard_removals(previous, files, args.allow_removals)
-    manifest = {'schema_version': 2, 'app_id': CLIENT_APP, 'branch': cfg['branch'], 'build_id': client_build,
+    manifest = {'schema_version': 3, 'app_id': CLIENT_APP, 'branch': cfg['branch'], 'build_id': client_build,
                 'client_depot_id': CLIENT_DEPOT, 'client_manifest': client_manifest,
                 'server_app_id': cfg['app_id'], 'server_build_id': build,
                 'engine': cfg['engine'], 'tools': {'ue4ss': ue4ss, 'cue4parse': cli, 'aes_scanner_revision': scanner},
