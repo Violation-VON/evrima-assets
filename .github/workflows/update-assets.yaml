@@ -65,8 +65,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m py_compile build_pages.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-Content -Raw site/viewer.js | node --input-type=module --check
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($file in @('site/viewer.js','site/skin.js')) {
+            Get-Content -Raw $file | node --input-type=module --check
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
       - name: Check client download credentials
         id: credentials
         shell: pwsh
@@ -97,6 +99,17 @@ jobs:
           if ($env:FORCE -eq 'true') { $params += '--force' }
           python pipeline.py @params
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Compare to the deployed catalog; never commit deployment state.
+          if ($env:FORCE -ne 'true' -and $env:EVRIMA_PAGES_ONLY -eq 'true') {
+            $outputs = Get-Content -Raw $env:GITHUB_OUTPUT | ConvertFrom-StringData
+            try {
+              $live = Invoke-RestMethod -Uri "https://violation-von.github.io/evrima-assets/catalog.json?check=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -TimeoutSec 15
+              if ($live.build_id -eq $outputs.client_build_id -and $live.server_build_id -eq $outputs.build_id -and $live.client_manifest -eq $outputs.client_manifest -and $live.viewer_revision -eq $env:GITHUB_SHA) {
+                'needed=false' >> $env:GITHUB_OUTPUT
+                Write-Host 'The live Pages site already contains this build and viewer revision.'
+              }
+            } catch { Write-Host 'No matching live catalog; package and deploy.' }
+          }
       - name: Restore validated extracted assets
         if: steps.build.outputs.needed == 'true' && env.EVRIMA_PAGES_ONLY == 'true' && inputs.force != true
         id: snapshot-cache
@@ -415,32 +428,3 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  record-pages-build:
-    needs: [extract, deploy]
-    if: needs.deploy.result == 'success'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.repository.default_branch }}
-      - name: Record successfully deployed client build
-        env:
-          CLIENT_BUILD_ID: ${{ needs.extract.outputs.build_id }}
-          SERVER_BUILD_ID: ${{ needs.extract.outputs.server_build_id }}
-          CLIENT_MANIFEST: ${{ needs.extract.outputs.client_manifest }}
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          state = {k: os.environ[v] for k,v in [('build_id','CLIENT_BUILD_ID'),('server_build_id','SERVER_BUILD_ID'),('client_manifest','CLIENT_MANIFEST')]}
-          assert all(v.isdigit() for v in state.values())
-          Path('pages-state.json').write_text(json.dumps(state,sort_keys=True,indent=2)+'\n',encoding='utf-8')
-          PY
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add pages-state.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore(pages): record deployed Evrima build $CLIENT_BUILD_ID"
-          git push

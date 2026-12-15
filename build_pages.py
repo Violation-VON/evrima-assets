@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 from PIL import Image
@@ -100,7 +101,8 @@ def build(stage, manifest_path, three, dest):
         entry['textures'].sort(key=lambda t:t['name'].casefold())
         entry['materials'].sort(key=lambda t:t['name'].casefold())
     catalog = {'build_id':manifest['build_id'],'server_build_id':manifest['server_build_id'],
-               'animation_count':manifest['animation_count'],'species':sorted(groups.values(),key=lambda e:e['name'].casefold())}
+               'animation_count':manifest['animation_count'],'client_manifest':manifest['client_manifest'],
+               'viewer_revision':os.environ.get('GITHUB_SHA','local'),'species':sorted(groups.values(),key=lambda e:e['name'].casefold())}
     (dest/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     (dest/'.nojekyll').touch()
     size = file_bytes(dest)
