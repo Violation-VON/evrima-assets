@@ -797,7 +797,15 @@ function updateThemes(preferred=0){
   setOptions($('skinTheme'),themes.map((t,i)=>[String(i),t.Key]),themes.length?undefined:'Unavailable');
   if(themes.length)$('skinTheme').value=String(themes[preferred]?preferred:0);
   const regions=new Set((themeChoice()?.Value?.ColorsBySection??[]).map(c=>codeSections[c.Key.toLowerCase()]));
-  for(const name of Object.keys(sample))$('skin-'+name).parentElement.hidden=!!themeChoice()&&!regions.has(name);
+  // A native theme controls which colours are stored in the code, not which
+  // uniforms the material uses. Keep preview-only channels editable.
+  for(const name of Object.keys(sample)){
+    const label=$('skin-'+name).parentElement;
+    const native=!themeChoice()||regions.has(name);
+    label.hidden=false;
+    label.classList.toggle('preview-only',!native);
+    label.title=native?'Colour exposed by this native theme':'Preview colour: not exposed by the selected native theme';
+  }
 }
 function configureSkin(entry){
   const options=patterns(entry);
@@ -821,7 +829,7 @@ function configureSkin(entry){
 function colourControls(){
   for(const [name,values] of Object.entries(sample)){
     const label=document.createElement('label');label.className='swatch';
-    const title=document.createElement('span');title.textContent=name.replace(/([A-Z])/g,' $1');
+    const title=document.createElement('span');title.textContent=name==='detail'?'Accents':name.replace(/([A-Z])/g,' $1');
     const input=document.createElement('input');input.type='color';input.id='skin-'+name;
     input.value='#'+new THREE.Color(...values).getHexString();
     const update=()=>{palette[name]=new THREE.Color(input.value).toArray();syncCodeFromControls();showSkinStage();};
