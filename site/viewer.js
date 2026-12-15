@@ -140,33 +140,30 @@ function morphControls() {
     row.append(label,input); $('morphs').append(row);
   }
   if (!$('morphs').children.length) $('morphs').textContent = 'No additional non-growth morph targets.';
-  $('growthInfo').textContent='Available growth morphs: '+([...growthTargets.keys()].join(', ')||'none');
+  $('growthInfo').textContent=growthTargets.size?'':'No growth morphs exported';
 }
-function updateGrowth(selectAnimation=false) {
+function updateGrowth() {
   if(!model)return;
   const value=Number($('growth').value),g=value/100;
-  const stage=value<20?'hatchling':value<65?'juvenile':value<=100?'adult':'elder';
+  const stage=value<25?'hatchling':value<50?'juvenile':value<75?'subadult':value<87.5?'adult':'elder';
   const hasHatch=growthTargets.has('hatchling');
   const hatch=hasHatch?1-THREE.MathUtils.smoothstep(g,0,.25):0;
-  const juvenile=(1-hatch)*(1-THREE.MathUtils.smoothstep(g,.25,1));
-  const elder=THREE.MathUtils.smoothstep(g,1,1.25);
+  const juvenile=(1-hatch)*(1-THREE.MathUtils.smoothstep(g,.25,.75));
+  const elder=THREE.MathUtils.smoothstep(g,.75,1);
   for(const [kind,weight] of Object.entries({hatchling:hatch,juvenile,elder}))
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
-  // Normalised inspection scale, not the game's species-specific growth curve.
-  model.scale.copy(baseScale).multiplyScalar(.18+.82*Math.min(1,g)+.12*elder);
+  model.scale.copy(baseScale).multiplyScalar(.18+.82*Math.min(1,g/.75));
   $('growthValue').textContent=value+'% · '+stage[0].toUpperCase()+stage.slice(1);
-  if(stage!==growthStage){
-    growthStage=stage;
-    if(selectAnimation){
-      const current=action?.getClip().name;
-      const suffix=current?.match(/_(?:adult|juvenile|hatchling|elder)_(.+)$/i)?.[1];
-      const next=clips.findIndex(c=>c.name.toLowerCase().includes('_'+stage+'_')&&suffix&&c.name.toLowerCase().endsWith('_'+suffix.toLowerCase()));
-      const idle=clips.findIndex(c=>new RegExp('_'+stage+'_idle$','i').test(c.name));
-      const i=next>=0?next:idle;
-      if(action&&i>=0){$('clip').value=String(i);startClip(i);}
-      applyDefaultSkin();
-    }
-  }
+}
+function finishGrowth(){
+  if(!model)return;
+  const g=Number($('growth').value);
+  const stage=g<25?'hatchling':g<50?'juvenile':'adult';
+  if(stage===growthStage)return;
+  growthStage=stage;
+  // Keep the camera and playing animation stable while inspecting growth.
+  // Skin changes only once after the slider is released.
+  applyDefaultSkin();
 }
 async function applyDefaultSkin() {
   if(!model||!selected)return;
@@ -195,7 +192,7 @@ function configureSkin(entry){
   setOptions($('pattern'),options.map((p,i)=>[String(i),p.name.replace(/\.png$/i,'')]));
   const third=options.findIndex(t=>/pattern_?3(?:\D|$)/i.test(t.name));
   $('pattern').value=String(third>=0?third:0);
-  $('growth').value='100';growthStage='adult';
+  $('growth').value='75';growthStage='adult';
 }
 function colourControls(){
   for(const [name,values] of Object.entries(sample)){
@@ -313,8 +310,8 @@ $('frame').addEventListener('click',frameModel); $('rest').addEventListener('cli
 $('grid').addEventListener('change',()=>grid.visible=$('grid').checked);
 $('bones').addEventListener('change',()=>{if(helper)helper.visible=$('bones').checked;});
 $('wire').addEventListener('change',()=>materialSet.forEach(m=>m.wireframe=$('wire').checked));
-$('growth').addEventListener('input',()=>updateGrowth(true));
-$('growth').addEventListener('change',frameModel);
+$('growth').addEventListener('input',updateGrowth);
+$('growth').addEventListener('change',finishGrowth);
 $('pattern').addEventListener('change',applyDefaultSkin);
 colourControls();
 $('flat').addEventListener('change',applyMaterialMode);

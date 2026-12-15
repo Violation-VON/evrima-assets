@@ -41,7 +41,7 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 120
     env:
-      EVRIMA_PAGES_ONLY: ${{ vars.EVRIMA_PUBLISH_ASSETS != 'true' }}
+      EVRIMA_PAGES_ONLY: 'true'
     outputs:
       site_ready: ${{ steps.pages.outputs.ready }}
       build_id: ${{ steps.build.outputs.client_build_id }}
@@ -52,7 +52,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          lfs: true
+          lfs: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -104,7 +104,8 @@ jobs:
             $outputs = Get-Content -Raw $env:GITHUB_OUTPUT | ConvertFrom-StringData
             try {
               $live = Invoke-RestMethod -Uri "https://violation-von.github.io/evrima-assets/catalog.json?check=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -TimeoutSec 15
-              if ($live.build_id -eq $outputs.client_build_id -and $live.server_build_id -eq $outputs.build_id -and $live.client_manifest -eq $outputs.client_manifest -and $live.viewer_revision -eq $env:GITHUB_SHA) {
+              $published = if (Test-Path manifest.json) { Get-Content -Raw manifest.json | ConvertFrom-Json } else { $null }
+              if ($published -and $published.build_id -eq $outputs.client_build_id -and $published.client_manifest -eq $outputs.client_manifest -and $live.build_id -eq $outputs.client_build_id -and $live.server_build_id -eq $outputs.build_id -and $live.client_manifest -eq $outputs.client_manifest) {
                 'needed=false' >> $env:GITHUB_OUTPUT
                 Write-Host 'The live Pages site already contains this build and viewer revision.'
               }
@@ -118,7 +119,7 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
-          key: evrima-snapshot-v1-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
+          key: evrima-snapshot-v2-morph-seams-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
       - name: Restore clean server installation
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         id: server-cache
@@ -175,7 +176,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-v3-local-tracks-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
+          key: evrima-cli-v4-morph-seams-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
       - name: Build exporter with ACL
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.cli-cache.outputs.cache-hit != 'true'
         shell: pwsh
@@ -209,6 +210,47 @@ jobs:
             $code = $code.Replace($needle, '/* Preserve raw local glTF samples. */')
           }
           [IO.File]::WriteAllText($anim, $code)
+          # Apply each morph to all coincident geometry vertices, not only the first.
+          $gltf = Join-Path $src 'CUE4Parse-Conversion/Writers/Gltf/Gltf.cs'
+          $code = [IO.File]::ReadAllText($gltf)
+          $from = $code.IndexOf('            var targetNames = ')
+          $to = $code.IndexOf('            meshBuilder.Extras = JsonNode.Parse(targetNames);', $from)
+          if ($from -lt 0 -or $to -lt 0) { throw 'Morph exporter source anchor missing' }
+          $to += '            meshBuilder.Extras = JsonNode.Parse(targetNames);'.Length
+          $replacement = @'
+                      var targetNames = new List<string>();
+                      foreach (var reference in morphTargets)
+                      {
+                          var morphTarget = reference.Load<UMorphTarget>();
+                          if (morphTarget?.MorphLODModels == null || morphTarget.MorphLODModels.Length <= lod.SourceLodIndex ||
+                              morphTarget.MorphLODModels[lod.SourceLodIndex].Vertices.Length == 0)
+                              continue;
+                          var morphBuilder = meshBuilder.UseMorphTarget(targetNames.Count);
+                          targetNames.Add(morphTarget.Name);
+                          var morphModel = morphTarget.MorphLODModels[lod.SourceLodIndex];
+                          var deltas = morphModel.Vertices.GroupBy(d => (Vector3)SwapYZ(lod.Vertices[d.SourceIdx].Position * UnitScale))
+                              .ToDictionary(g => g.Key, g => g.ToArray());
+                          foreach (var vertex in morphBuilder.Vertices.ToArray())
+                          {
+                              if (!deltas.TryGetValue(vertex.GetPosition(), out var candidates)) continue;
+                              // Prefer matching source normal/tangent at a split vertex, otherwise
+                              // propagate the coincident position's displacement to the seam.
+                              var delta = candidates[0];
+                              foreach (var candidate in candidates)
+                              {
+                                  var original = lod.Vertices[candidate.SourceIdx];
+                                  var geometry = new VertexPositionNormalTangent(SwapYZ(original.Position * UnitScale),
+                                      SwapYZAndNormalize((FVector)original.Normal), SwapYZAndNormalize((Vector4)original.Tangent));
+                                  if (geometry.Equals(vertex)) { delta = candidate; break; }
+                              }
+                              morphBuilder.SetVertexDelta(vertex, new VertexGeometryDelta(
+                                  SwapYZ(delta.PositionDelta * UnitScale), SwapYZ(delta.TangentZDelta), Vector3.Zero));
+                          }
+                      }
+                      meshBuilder.Extras = new JsonObject { ["targetNames"] = System.Text.Json.JsonSerializer.SerializeToNode(targetNames) };
+          '@
+          $code = $code.Substring(0, $from) + $replacement + $code.Substring($to)
+          [IO.File]::WriteAllText($gltf, $code)
           dotnet publish (Join-Path $src 'CUE4Parse.CLI/CUE4Parse.CLI.csproj') -c Release -r win-x64 --self-contained false -p:PublishSingleFile=false -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=false -o $out
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item (Join-Path $src 'CUE4Parse-Natives/bin/Release/CUE4Parse-Natives.dll') $out -Force
@@ -224,7 +266,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-v3-local-tracks-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
+          key: evrima-cli-v4-morph-seams-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
       - name: Restore AES scanner
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         id: scanner-cache
@@ -347,7 +389,7 @@ jobs:
           ALLOW_REMOVALS: ${{ inputs.allow_removals || false }}
           CLIENT_BUILD_ID: ${{ steps.build.outputs.client_build_id }}
           CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
-          DRY_RUN: ${{ inputs.dry_run || vars.EVRIMA_PUBLISH_ASSETS != 'true' }}
+          DRY_RUN: 'true'
         run: |
           $env:EVRIMA_THREE = Join-Path $env:RUNNER_TEMP 'evrima-three'
           $env:EVRIMA_SCANNER = Join-Path $env:RUNNER_TEMP 'evrima-scanner/aes-dumper.exe'
@@ -364,7 +406,7 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
-          key: evrima-snapshot-v1-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
+          key: evrima-snapshot-v2-morph-seams-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
       - name: Package model inspector
         if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
         shell: pwsh
@@ -386,11 +428,24 @@ jobs:
         shell: pwsh
         run: "'ready=true' >> $env:GITHUB_OUTPUT"
       - name: Commit and push validated assets
-        if: steps.extract.outputs.changed == 'true' && inputs.dry_run != true && vars.EVRIMA_PUBLISH_ASSETS == 'true'
+        if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
         shell: pwsh
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          if (!(Test-Path (Join-Path $work 'export-manifest.json'))) { throw 'Missing validated manifest' }
+          if (Test-Path manifest.json) {
+            $old = Get-Content -Raw manifest.json | ConvertFrom-Json
+            $new = Get-Content -Raw (Join-Path $work 'export-manifest.json') | ConvertFrom-Json
+            $oldPaths = @($old.files | ForEach-Object { $_.path })
+            $newPaths = [System.Collections.Generic.HashSet[string]]::new([string[]]@($new.files | ForEach-Object { $_.path }))
+            $removed = @($oldPaths | Where-Object { !$newPaths.Contains($_) })
+            if ($removed.Count -gt [Math]::Max(5,$oldPaths.Count*.10) -and '${{ inputs.allow_removals }}' -ne 'true') { throw 'Unexpected asset removals' }
+          }
+          if (Test-Path assets) { Remove-Item -Recurse -Force assets }
+          Copy-Item -Recurse (Join-Path $work 'staged-assets') assets
+          Copy-Item (Join-Path $work 'export-manifest.json') manifest.json -Force
           git lfs install --local
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
