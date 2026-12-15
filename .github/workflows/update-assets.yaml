@@ -46,7 +46,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Detect current server build
+      - name: Check client download credentials
+        id: credentials
+        shell: pwsh
+        env:
+          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+          STEAM_ACCOUNT_CONFIG: ${{ secrets.STEAM_ACCOUNT_CONFIG }}
+        run: |
+          if (!$env:STEAM_USERNAME -or !$env:STEAM_ACCOUNT_CONFIG) {
+            'ready=false' >> $env:GITHUB_OUTPUT
+            Write-Host 'Steam session secrets not configured; no extraction attempted.'
+          } else {
+            'ready=true' >> $env:GITHUB_OUTPUT
+          }
+      - name: Detect current client and server builds
+        if: steps.credentials.outputs.ready == 'true' && (github.event_name != 'schedule' || vars.EVRIMA_PUBLISH_ASSETS == 'true')
         id: build
         shell: pwsh
         env:
@@ -188,6 +202,65 @@ jobs:
         with:
           path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
           key: evrima-scanner-v1-1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b-${{ runner.os }}-${{ runner.arch }}
+      - name: Restore Steam depot downloader
+        if: steps.build.outputs.needed == 'true'
+        id: downloader-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/evrima-depotdownloader
+          key: evrima-dd-v1-c553ef4d60c00a4f5fd16c9fe017f569001589ff-${{ runner.os }}-${{ runner.arch }}
+      - name: Build Steam depot downloader
+        if: steps.build.outputs.needed == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $src = Join-Path $env:RUNNER_TEMP 'depotdownloader-source'
+          $out = Join-Path $env:RUNNER_TEMP 'evrima-depotdownloader'
+          git clone --depth 1 --branch DepotDownloader_3.4.0 https://github.com/SteamRE/DepotDownloader.git $src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git -C $src rev-parse HEAD) -ne 'c553ef4d60c00a4f5fd16c9fe017f569001589ff') { throw 'Downloader revision mismatch' }
+          $store = Join-Path $src 'DepotDownloader/AccountSettingsStore.cs'
+          $code = [IO.File]::ReadAllText($store)
+          $needle = 'if (IsolatedStorage.FileExists(filename))'
+          if (!$code.Contains($needle)) { throw 'Account store import anchor missing' }
+          $import = @'
+                  var saved = Environment.GetEnvironmentVariable("STEAM_ACCOUNT_CONFIG");
+                  if (!string.IsNullOrWhiteSpace(saved))
+                  {
+                      using var ms = new MemoryStream(Convert.FromBase64String(saved));
+                      using var ds = new DeflateStream(ms, CompressionMode.Decompress);
+                      Instance = Serializer.Deserialize<AccountSettingsStore>(ds);
+                      Instance.FileName = filename;
+                      var user = Environment.GetEnvironmentVariable("STEAM_USERNAME");
+                      if (string.IsNullOrWhiteSpace(user) || !Instance.LoginTokens.ContainsKey(user))
+                          throw new InvalidOperationException("Saved Steam session does not match configured username.");
+                      return;
+                  }
+          '@
+          $code = $code.Replace($needle, $import + "`n            " + $needle)
+          $needle = 'if (!Loaded)'
+          if (!$code.Contains($needle)) { throw 'Account store save anchor missing' }
+          $code = $code.Replace($needle, 'if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("STEAM_ACCOUNT_CONFIG"))) return;' + "`n            " + $needle)
+          [IO.File]::WriteAllText($store, $code)
+          dotnet publish (Join-Path $src 'DepotDownloader/DepotDownloader.csproj') -c Release -r win-x64 --self-contained true -o $out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path (Join-Path $out 'DepotDownloader.exe'))) { throw 'Downloader executable missing' }
+      - name: Cache Steam depot downloader
+        if: steps.build.outputs.needed == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/evrima-depotdownloader
+          key: evrima-dd-v1-c553ef4d60c00a4f5fd16c9fe017f569001589ff-${{ runner.os }}-${{ runner.arch }}
+      - name: Download owned Windows client archives
+        if: steps.build.outputs.needed == 'true'
+        shell: pwsh
+        env:
+          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+          STEAM_ACCOUNT_CONFIG: ${{ secrets.STEAM_ACCOUNT_CONFIG }}
+          CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
+        run: |
+          $env:EVRIMA_DOWNLOADER = Join-Path $env:RUNNER_TEMP 'evrima-depotdownloader/DepotDownloader.exe'
+          python pipeline.py --phase client --client-manifest $env:CLIENT_MANIFEST --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Probe and extract assets
         id: extract
         if: steps.build.outputs.needed == 'true'
@@ -195,17 +268,19 @@ jobs:
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
           ALLOW_REMOVALS: ${{ inputs.allow_removals || false }}
-          DRY_RUN: ${{ github.event_name == 'push' || inputs.dry_run || false }}
+          CLIENT_BUILD_ID: ${{ steps.build.outputs.client_build_id }}
+          CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
+          DRY_RUN: ${{ github.event_name == 'push' || inputs.dry_run || vars.EVRIMA_PUBLISH_ASSETS != 'true' }}
         run: |
           $env:EVRIMA_SCANNER = Join-Path $env:RUNNER_TEMP 'evrima-scanner/aes-dumper.exe'
           $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
-          $params = @('--work', (Join-Path $env:RUNNER_TEMP 'evrima-assets'), '--phase', 'extract', '--build-id', $env:BUILD_ID, '--force')
+          $params = @('--work', (Join-Path $env:RUNNER_TEMP 'evrima-assets'), '--phase', 'extract', '--build-id', $env:BUILD_ID, '--client-build-id', $env:CLIENT_BUILD_ID, '--client-manifest', $env:CLIENT_MANIFEST, '--force')
           if ($env:ALLOW_REMOVALS -eq 'true') { $params += '--allow-removals' }
           if ($env:DRY_RUN -eq 'true') { $params += '--dry-run' }
           python pipeline.py @params
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Commit and push validated assets
-        if: steps.extract.outputs.changed == 'true' && inputs.dry_run != true
+        if: steps.extract.outputs.changed == 'true' && inputs.dry_run != true && vars.EVRIMA_PUBLISH_ASSETS == 'true'
         shell: pwsh
         env:
           BRANCH: ${{ github.event.repository.default_branch }}

@@ -1,4 +1,4 @@
-"""Server-only Evrima extraction. Run on a disposable Windows runner."""
+"""Evrima client asset extraction with dedicated-server mappings."""
 from __future__ import annotations
 
 import argparse
@@ -17,6 +17,8 @@ import time
 import urllib.request
 import zipfile
 
+CLIENT_APP = 376210
+CLIENT_DEPOT = 376212
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
 HEX = re.compile(r'(?i)(?<![0-9a-f])(?:0x)?[0-9a-f]{64}(?![0-9a-f])')
@@ -108,7 +110,7 @@ def vdf(text: str):
     return obj()
 
 
-def branch_build_id(output, app_id, branch):
+def branch_build_id(output, app_id, branch, depot_id=None):
     match = re.search(rf'"{app_id}"\s*\{{', output)
     if not match:
         raise RuntimeError('SteamCMD did not return app info')
@@ -118,6 +120,12 @@ def branch_build_id(output, app_id, branch):
     build = info['depots']['branches'][branch.lower()]['buildid']
     if not build.isdigit():
         raise RuntimeError('Invalid Steam build ID')
+    if depot_id is not None:
+        entry = info['depots'][str(depot_id)]['manifests'][branch.lower()]
+        manifest = entry['gid'] if isinstance(entry, dict) else entry
+        if not manifest.isdigit():
+            raise RuntimeError('Invalid client manifest ID')
+        return build, manifest
     return build
 
 
@@ -126,8 +134,8 @@ def steam_build(steam, cfg, logs):
         try:
             out = run([steam, '+login', 'anonymous', '+app_info_update', '1', '+app_info_print',
                        cfg['app_id'], '+quit'], cwd=steam.parent, timeout=180,
-                      log=logs/f'steam-info-{attempt}.log', quiet=True)
-            return branch_build_id(out, cfg['app_id'], cfg['branch'])
+                      log=logs/f'steam-info-{cfg["app_id"]}-{attempt}.log', quiet=True)
+            return branch_build_id(out, cfg['app_id'], cfg['branch'], cfg.get('depot_id'))
         except (RuntimeError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
             if attempt == 3:
                 raise
@@ -394,7 +402,52 @@ def ensure_export_ok(out):
         raise RuntimeError('CUE4Parse reported an export failure; see sanitised log')
 
 
-def probe_server_assets(base, tool, work, logs):
+def client_files(work):
+    client = work/'client'
+    shipping = client/'TheIsle/Binaries/Win64/TheIsleClient-Win64-Shipping.exe'
+    paks = client/'TheIsle/Content/Paks'
+    if not shipping.is_file() or not paks.is_dir() or not list(paks.glob('*.pak')):
+        raise RuntimeError('Client depot did not supply the expected executable and archives')
+    toc = list(paks.glob('*.utoc'))
+    if not toc or any(not p.with_suffix('.ucas').is_file() for p in toc):
+        raise RuntimeError('Client IoStore archive pairs are incomplete')
+    return shipping, paks
+
+
+def download_client(work, cfg, manifest):
+    username = os.environ.get('STEAM_USERNAME')
+    account_config = os.environ.get('STEAM_ACCOUNT_CONFIG')
+    downloader = os.environ.get('EVRIMA_DOWNLOADER')
+    if not username or not account_config or not downloader:
+        raise RuntimeError('Steam client download requires STEAM_USERNAME and STEAM_ACCOUNT_CONFIG')
+    if not manifest or not manifest.isdigit():
+        raise RuntimeError('Client manifest ID is required')
+    client = work/'client'
+    if client.exists():
+        shutil.rmtree(client)
+    filelist = work/'client-filelist.txt'
+    filelist.write_text(
+        'regex:^TheIsle[\\\\/]Content[\\\\/]Paks[\\\\/][^\\\\/]+\\.(?:pak|utoc|ucas|sig)$\n'
+        'TheIsle/Binaries/Win64/TheIsleClient-Win64-Shipping.exe\n',
+        encoding='utf-8')
+    # Do not log downloader output: authentication errors can contain account details.
+    # The session secret is scoped to this process/step and never written to a cache.
+    print(f'Downloading authorised Windows client archives (manifest {manifest})', flush=True)
+    proc = subprocess.run([downloader, '-app', str(CLIENT_APP), '-depot', str(CLIENT_DEPOT),
+                           '-branch', cfg['branch'], '-manifest', manifest, '-username', username,
+                           '-remember-password', '-os', 'windows', '-osarch', '64',
+                           '-filelist', str(filelist), '-dir', str(client), '-validate'],
+                          cwd=work, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, encoding='utf-8', errors='replace', timeout=2400)
+    if proc.returncode:
+        if re.search(r'access token was rejected|steam guard|stored credentials|session does not match', proc.stdout, re.I):
+            raise RuntimeError('Steam session rejected or requires renewal; replace the Steam session secret')
+        raise RuntimeError(f'Authenticated client download failed (exit {proc.returncode})')
+    shipping, paks = client_files(work)
+    print(f'Client archives downloaded: {sum(p.stat().st_size for p in paks.iterdir() if p.is_file()):,} bytes', flush=True)
+
+
+def probe_client_assets(base, tool, work, logs):
     os.environ['EVRIMA_PROBE'] = '1'
     root = 'TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/'
     samples = [
@@ -438,7 +491,7 @@ def probe_server_assets(base, tool, work, logs):
             print(f'Probe failed: {kind}: {redact(str(exc))}', flush=True)
     os.environ.pop('EVRIMA_PROBE', None)
     if failed:
-        raise RuntimeError('Dedicated-server probe failed: '+', '.join(failed)+
+        raise RuntimeError('Client asset probe failed: '+', '.join(failed)+
                            '. Inspect payload size and LOD/mip diagnostics before another bulk export.')
 
 
@@ -466,7 +519,7 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     base = [cli, '-i', mount, '-g', cfg['engine'], '-m', mappings]
     for key in keys:
         base.extend(['-k', key])
-    probe_server_assets(base, tool, work, logs)
+    probe_client_assets(base, tool, work, logs)
     # The CLI also tries a zero key; unencrypted archives need no discovered key.
     output = run([*base, '-l', '-f', 'auto', *[a for p in cfg['package_patterns'] for a in ('-p', p)]],
                  cwd=tool, timeout=300, log=logs/'packages.log', quiet=True)
@@ -580,8 +633,10 @@ def main():
     parser.add_argument('--force', action='store_true')
     parser.add_argument('--allow-removals', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--phase', choices=('build', 'server', 'mappings', 'extract'), default='extract')
+    parser.add_argument('--phase', choices=('build', 'server', 'mappings', 'client', 'extract'), default='extract')
     parser.add_argument('--build-id')
+    parser.add_argument('--client-build-id')
+    parser.add_argument('--client-manifest')
     args = parser.parse_args()
     if os.name != 'nt':
         raise RuntimeError('Full extraction requires a Windows runner')
@@ -592,14 +647,24 @@ def main():
     cfg = CONFIG
     previous_path = ROOT/'manifest.json'
     previous = json.loads(previous_path.read_text(encoding='utf-8')) if previous_path.exists() else {}
+    if args.phase == 'client':
+        download_client(work, cfg, args.client_manifest)
+        return
     steam = get_steam(work)
     build = args.build_id or steam_build(steam, cfg, logs)
-    print(f'Current {cfg["branch"]} build: {build}; committed: {previous.get("build_id", "none")}', flush=True)
+    client_build, client_manifest = args.client_build_id, args.client_manifest
+    if args.phase in ('build', 'extract') and not (client_build and client_manifest):
+        client_build, client_manifest = steam_build(
+            steam, dict(cfg, app_id=CLIENT_APP, depot_id=CLIENT_DEPOT), logs)
+    print(f'Current server build: {build}; client: {client_build or "not requested"}', flush=True)
     if args.phase == 'build':
+        needed = (args.force or client_build != previous.get('build_id')
+                  or build != previous.get('server_build_id')
+                  or client_manifest != previous.get('client_manifest'))
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as file:
-            file.write(f'build_id={build}\nneeded={str(args.force or build != previous.get("build_id")).lower()}\n')
+            file.write(f'build_id={build}\nclient_build_id={client_build}\nclient_manifest={client_manifest}\nneeded={str(needed).lower()}\n')
         return
-    if build == previous.get('build_id') and not args.force:
+    if args.phase == 'extract' and not args.force and client_build == previous.get('build_id') and build == previous.get('server_build_id'):
         output_changed(False)
         return
     for name in ('paks', 'staged-assets'):
@@ -619,11 +684,15 @@ def main():
         write_json(mapping_info, ue4ss)
     if args.phase == 'mappings':
         return
-    keys, scanner = get_keys(shipping, work, cfg, logs)
-    stage, cli, packages = export_assets(paks, mappings, keys, work, cfg, logs)
+    client_shipping, client_paks = client_files(work)
+    keys, scanner = get_keys(client_shipping, work, cfg, logs)
+    server_keys, _ = get_keys(shipping, work, cfg, logs)
+    stage, cli, packages = export_assets(client_paks, mappings, sorted(set(keys + server_keys)), work, cfg, logs)
     files, counts, skinned = inventory(stage)
     guard_removals(previous, files, args.allow_removals)
-    manifest = {'schema_version': 1, 'app_id': cfg['app_id'], 'branch': cfg['branch'], 'build_id': build,
+    manifest = {'schema_version': 2, 'app_id': CLIENT_APP, 'branch': cfg['branch'], 'build_id': client_build,
+                'client_depot_id': CLIENT_DEPOT, 'client_manifest': client_manifest,
+                'server_app_id': cfg['app_id'], 'server_build_id': build,
                 'engine': cfg['engine'], 'tools': {'ue4ss': ue4ss, 'cue4parse': cli, 'aes_scanner_revision': scanner},
                 'package_count': len(packages), 'packages': packages, 'counts': counts, 'skinned_glbs': skinned, 'files': files}
     print(f'Validated exports: {counts}; skinned GLBs: {skinned}', flush=True)
