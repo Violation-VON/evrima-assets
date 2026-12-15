@@ -19,8 +19,9 @@ import zipfile
 
 CLIENT_APP = 376210
 CLIENT_DEPOT = 376212
-ROOT = Path(__file__).resolve().parent
-CONFIG = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
+TOOLS = Path(__file__).resolve().parent
+ROOT = TOOLS.parent
+CONFIG = json.loads((TOOLS / 'config.json').read_text(encoding='utf-8'))
 HEX = re.compile(r'(?i)(?<![0-9a-f])(?:0x)?[0-9a-f]{64}(?![0-9a-f])')
 ASSET_TYPES = {'.glb', '.png', '.hdr', '.json', '.mat', '.props'}
 
@@ -239,7 +240,7 @@ def get_mappings(server, shipping, work, cfg, logs):
     (mods/'mods.txt').write_text('AutoMappingsDumper : 1\n', encoding='utf-8')
     mod_scripts = mods/'AutoMappingsDumper/Scripts'
     mod_scripts.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ROOT/'dump-mappings.lua', mod_scripts/'main.lua')
+    shutil.copy2(TOOLS/'dump-mappings.lua', mod_scripts/'main.lua')
     (mods/'AutoMappingsDumper/enabled.txt').touch()
     settings = runtime/'UE4SS-settings.ini'
     if settings.exists():
@@ -583,7 +584,7 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
                   cwd=tool, timeout=300, log=logs/f'metadata-{i}.log', quiet=True)
         ensure_export_ok(out)
     packages = sorted(set(packages + metadata_packages), key=str.casefold)
-    run(['node', ROOT/'animations.mjs', stage, len(animations), len(models)],
+    run(['node', TOOLS/'animations.mjs', stage, len(animations), len(models)],
         timeout=1200, log=logs/'animation-conversion.log')
     # No cooked packages, intermediate mesh formats, or raw animations are published.
     for file in stage.rglob('*'):

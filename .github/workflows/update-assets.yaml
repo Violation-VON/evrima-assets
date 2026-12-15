@@ -7,12 +7,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/update-assets.yaml'
-      - 'pipeline.py'
-      - 'animations.mjs'
-      - 'build_pages.py'
+      - 'tools/**'
       - 'site/**'
-      - 'config.json'
-      - 'dump-mappings.lua'
   workflow_dispatch:
     inputs:
       force:
@@ -59,8 +55,8 @@ jobs:
       - name: Fingerprint checked-out sources
         shell: pwsh
         env:
-          EXTRACT_HASH: ${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
-          VIEWER_HASH: ${{ hashFiles('site/**', 'build_pages.py') }}
+          EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/animations.mjs', 'tools/config.json', 'tools/dump-mappings.lua') }}
+          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py') }}
         run: |
           if (!$env:EXTRACT_HASH -or !$env:VIEWER_HASH) { throw 'Source fingerprint missing' }
           "EVRIMA_EXTRACT_FINGERPRINT=v4-morph-seams-$env:EXTRACT_HASH" >> $env:GITHUB_ENV
@@ -68,11 +64,11 @@ jobs:
       - name: Check pipeline syntax
         shell: pwsh
         run: |
-          python -m py_compile pipeline.py
+          python -m py_compile tools/pipeline.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node --check animations.mjs
+          node --check tools/animations.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -m py_compile build_pages.py
+          python -m py_compile tools/build_pages.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-Content -Raw site/viewer.js | node --input-type=module --check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -94,7 +90,7 @@ jobs:
             if ($legacy) { 'legacy=true' >> $env:GITHUB_OUTPUT }
             Write-Host 'Using existing published build without Steam.'
           } else {
-            python pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase build --force
+            python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase build --force
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             if ($env:FORCE -ne 'true' -and $env:IS_PUSH -ne 'true') {
               $outputs = Get-Content -Raw $env:GITHUB_OUTPUT | ConvertFrom-StringData
@@ -115,7 +111,7 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
-          key: evrima-snapshot-v4-manifest-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
+          key: evrima-snapshot-v4-manifest-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/pipeline.py', 'tools/animations.mjs', 'tools/config.json', 'tools/dump-mappings.lua') }}
       - name: Restore previous validated snapshot for manifest consolidation
         if: steps.build.outputs.legacy == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         id: legacy-cache
@@ -139,7 +135,7 @@ jobs:
           if (!$old -or (!$legacy -and $old.extraction_fingerprint -ne $env:EVRIMA_EXTRACT_FINGERPRINT) -or $old.build_id -ne $env:BUILD_ID -or $old.server_build_id -ne $env:SERVER_BUILD -or $old.client_manifest -ne $env:CLIENT_MANIFEST) { exit 0 }
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
           if ($legacy -and '${{ steps.legacy-cache.outputs.cache-hit }}' -eq 'true') {
-            python pipeline.py --phase compact --work $work
+            python tools/pipeline.py --phase compact --work $work
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             'reused=true' >> $env:GITHUB_OUTPUT
             exit 0
@@ -153,7 +149,7 @@ jobs:
           Copy-Item -Recurse assets (Join-Path $work 'staged-assets')
           Copy-Item manifest.json (Join-Path $work 'export-manifest.json')
           if ($legacy) {
-            python pipeline.py --phase compact --work $work
+            python tools/pipeline.py --phase compact --work $work
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
           'reused=true' >> $env:GITHUB_OUTPUT
@@ -189,7 +185,7 @@ jobs:
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
         run: |
-          python pipeline.py --phase server --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
+          python tools/pipeline.py --phase server --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache clean server installation
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true' && steps.server-cache.outputs.cache-hit != 'true'
@@ -205,14 +201,14 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/Mappings.usmap
             ${{ runner.temp }}/evrima-assets/mapping-provenance.json
-          key: evrima-mappings-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('dump-mappings.lua', 'config.json') }}
+          key: evrima-mappings-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/dump-mappings.lua', 'tools/config.json') }}
       - name: Generate mappings
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true'
         shell: pwsh
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
         run: |
-          python pipeline.py --phase mappings --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
+          python tools/pipeline.py --phase mappings --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache mappings
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true' && steps.mappings-cache.outputs.cache-hit != 'true'
@@ -221,7 +217,7 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/Mappings.usmap
             ${{ runner.temp }}/evrima-assets/mapping-provenance.json
-          key: evrima-mappings-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('dump-mappings.lua', 'config.json') }}
+          key: evrima-mappings-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/dump-mappings.lua', 'tools/config.json') }}
       - uses: actions/setup-dotnet@v5
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true'
         with:
@@ -415,7 +411,7 @@ jobs:
           CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
         run: |
           $env:EVRIMA_DOWNLOADER = Join-Path $env:RUNNER_TEMP 'evrima-depotdownloader/DepotDownloader.exe'
-          python pipeline.py --phase client --client-manifest $env:CLIENT_MANIFEST --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+          python tools/pipeline.py --phase client --client-manifest $env:CLIENT_MANIFEST --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Restore Three.js validator
         if: steps.build.outputs.needed == 'true'
@@ -453,7 +449,7 @@ jobs:
           $params = @('--work', (Join-Path $env:RUNNER_TEMP 'evrima-assets'), '--phase', 'extract', '--build-id', $env:BUILD_ID, '--client-build-id', $env:CLIENT_BUILD_ID, '--client-manifest', $env:CLIENT_MANIFEST, '--force')
           if ($env:ALLOW_REMOVALS -eq 'true') { $params += '--allow-removals' }
           if ($env:DRY_RUN -eq 'true') { $params += '--dry-run' }
-          python pipeline.py @params
+          python tools/pipeline.py @params
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache validated extracted assets
         if: (steps.extract.conclusion == 'success' || steps.committed.outputs.reused == 'true') && steps.snapshot-cache.outputs.cache-hit != 'true'
@@ -462,7 +458,7 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
-          key: evrima-snapshot-v4-manifest-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
+          key: evrima-snapshot-v4-manifest-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/pipeline.py', 'tools/animations.mjs', 'tools/config.json', 'tools/dump-mappings.lua') }}
       - name: Package model inspector
         if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
         shell: pwsh
@@ -470,7 +466,7 @@ jobs:
           python -m pip install --disable-pip-version-check "Pillow>=12,<13"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          python build_pages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json') (Join-Path $env:RUNNER_TEMP 'evrima-three/node_modules/three') (Join-Path $env:RUNNER_TEMP 'evrima-pages')
+          python tools/build_pages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json') (Join-Path $env:RUNNER_TEMP 'evrima-three/node_modules/three') (Join-Path $env:RUNNER_TEMP 'evrima-pages')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Upload Pages artifact
         if: steps.build.outputs.needed == 'true' && inputs.dry_run != true

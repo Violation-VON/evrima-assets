@@ -11,7 +11,7 @@ import shutil
 import struct
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 LIMIT = 950_000_000  # Leave room below the published-site 1 GB limit.
 
 
