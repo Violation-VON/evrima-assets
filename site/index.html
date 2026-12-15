@@ -19,10 +19,10 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}he
 
 <main>
 <div class="stage">
-<div class="toolbar"><select id="species" aria-label="Dinosaur species" disabled><option>Loading species…</option></select><button id="frame" disabled>Frame model</button><button id="rest" disabled>Rest pose</button><label><input id="grid" type="checkbox" checked> Grid</label><label><input id="bones" type="checkbox"> Skeleton</label><label><input id="wire" type="checkbox"> Wireframe</label><span id="build">Loading…</span></div>
+<div class="toolbar"><select id="species" aria-label="Dinosaur species" disabled><option>Loading species…</option></select><button id="frame" disabled>Frame model</button><button id="rest" disabled>Bind pose</button><label><input id="grid" type="checkbox" checked> Grid</label><label><input id="bones" type="checkbox"> Skeleton</label><label><input id="wire" type="checkbox"> Wireframe</label><span id="build">Loading…</span></div>
 <div id="viewport"><div id="status" role="status">Initialising WebGL…</div><span class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</span></div>
 <div class="playback">
-<div class="row"><button id="play" disabled aria-label="Play or pause animation">Pause</button><select id="clip" aria-label="Animation clip" disabled><option>Select an animation</option></select><label>Speed <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><label><input id="loop" type="checkbox" checked> Loop</label></div>
+<div class="row"><button id="play" disabled aria-label="Play or pause animation">Pause</button><button id="sit" disabled>Rest</button><select id="clip" aria-label="Animation clip" disabled><option>Select an animation</option></select><label>Speed <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><label><input id="loop" type="checkbox" checked> Loop</label></div>
 <div class="timeline"><span id="current" class="mono">0.00 s</span><input id="scrub" aria-label="Animation time" type="range" min="0" max="1" step=".001" value="0" disabled><span id="duration" class="mono">0.00 s</span></div>
 </div>
 

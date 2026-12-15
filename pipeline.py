@@ -341,6 +341,8 @@ def select_preview_assets(paths):
              'runf', 'runf_aggressive', 'trotf', 'quad_idle', 'quad_walkf',
              'quad_runf', 'glidef', 'swimf', 'surface_swimf', 'underwater_swimf',
              'swim_surface_f', 'swim_idle', 'swimidle', 'hatch_idle'}
+    rest_clips = {'standtosit', 'sittostand', 'sitidle', 'sit_idle', 'sittosleep',
+                  'sleepidle', 'sleeptosit', 'quad_standtosit', 'quad_sittostand'}
     for species, paths in sorted(groups.items()):
         if species.casefold() in {'compsognathus', 'pterodactylus'}:
             continue
@@ -355,6 +357,12 @@ def select_preview_assets(paths):
                 animations.append(p)
         if not animations:
             continue
+        # Only extend existing preview species, not additional AI or unreleased models.
+        for p in paths:
+            name = PurePosixPath(p).stem
+            match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling|subadult)_(.+)', name, re.I)
+            if (match and match[1].casefold() in rest_clips) or name.casefold() == f'a_{species.casefold()}_sit_idle':
+                animations.append(p)
         skeletons = [p for p in paths if '/mesh/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('skel_')]
         materials = [p for p in paths if '/materials/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('mi_')]
         textures = [p for p in paths if '/textures/' in p.casefold() and not re.search(r'test|gore|(?:^|_)v?fx(?:_|$)', PurePosixPath(p).stem, re.I)]
