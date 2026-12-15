@@ -34,11 +34,10 @@ def build(stage, manifest_path, three, dest):
         shutil.copyfile(three/'build'/name, vendor/'build'/name)
     shutil.copytree(three/'examples/jsm', vendor/'examples/jsm')
     shutil.copyfile(three/'LICENSE', vendor/'LICENSE')
-    library = json.loads((stage/'index.json').read_text(encoding='utf-8'))
     groups = {item['id']:{'name':item['name'],'id':item['id'],'textures':[],'materials':[],'metadata':[]}
-              for item in library['species']}
-    for slug,entry in groups.items():
-        index=json.loads((stage/slug/'index.json').read_text(encoding='utf-8'))
+              for item in manifest['species']}
+    for index in manifest['species']:
+        entry=groups[index['id']]
         entry['skinBindings']=index['skin']['bindings']
         entry['skinScalars']=index['skin'].get('parameters',{}).get('Scalars',{})
         native=[m for m in index['metadata'] if m.get('kind')=='visualGrowthCurve']

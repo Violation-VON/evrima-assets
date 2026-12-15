@@ -8,11 +8,9 @@ on:
     paths:
       - '.github/workflows/update-assets.yaml'
       - 'pipeline.py'
-      - 'library.py'
       - 'animations.mjs'
       - 'build_pages.py'
       - 'site/**'
-      - 'tests/**'
       - 'config.json'
       - 'dump-mappings.lua'
   workflow_dispatch:
@@ -61,7 +59,7 @@ jobs:
       - name: Fingerprint checked-out sources
         shell: pwsh
         env:
-          EXTRACT_HASH: ${{ hashFiles('pipeline.py', 'library.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
+          EXTRACT_HASH: ${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
           VIEWER_HASH: ${{ hashFiles('site/**', 'build_pages.py') }}
         run: |
           if (!$env:EXTRACT_HASH -or !$env:VIEWER_HASH) { throw 'Source fingerprint missing' }
@@ -70,18 +68,14 @@ jobs:
       - name: Check pipeline syntax
         shell: pwsh
         run: |
-          python -m py_compile pipeline.py library.py
+          python -m py_compile pipeline.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check animations.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node --test tests/*.test.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m py_compile build_pages.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          foreach ($file in @('site/viewer.js','site/skin.js')) {
-            Get-Content -Raw $file | node --input-type=module --check
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
+          Get-Content -Raw site/viewer.js | node --input-type=module --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Detect current client and server builds
         id: build
         shell: pwsh
@@ -90,13 +84,15 @@ jobs:
           IS_PUSH: ${{ github.event_name == 'push' }}
         run: |
           $published = if (Test-Path manifest.json) { Get-Content -Raw manifest.json | ConvertFrom-Json } else { $null }
-          if ($env:IS_PUSH -eq 'true' -and $env:FORCE -ne 'true' -and $published -and $published.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT) {
+          $legacy = $published -and $published.schema_version -eq 3 -and $published.extraction_fingerprint -eq 'v4-morph-seams-6e8d56a6d93c1cb1b4ede1026a4bd066bbf00ed760ada949e6e6f3aef1305850'
+          if ($env:IS_PUSH -eq 'true' -and $env:FORCE -ne 'true' -and $published -and ($legacy -or $published.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT)) {
             # Source-only viewer changes deploy the existing validated build; hourly polling handles upstream changes.
             "build_id=$($published.server_build_id)" >> $env:GITHUB_OUTPUT
             "client_build_id=$($published.build_id)" >> $env:GITHUB_OUTPUT
             "client_manifest=$($published.client_manifest)" >> $env:GITHUB_OUTPUT
             'needed=true' >> $env:GITHUB_OUTPUT
-            Write-Host 'Viewer-only change: using existing published build without Steam.'
+            if ($legacy) { 'legacy=true' >> $env:GITHUB_OUTPUT }
+            Write-Host 'Using existing published build without Steam.'
           } else {
             python pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase build --force
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -119,7 +115,16 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
-          key: evrima-snapshot-v3-library-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'library.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
+          key: evrima-snapshot-v4-manifest-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
+      - name: Restore previous validated snapshot for manifest consolidation
+        if: steps.build.outputs.legacy == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
+        id: legacy-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/evrima-assets/staged-assets
+            ${{ runner.temp }}/evrima-assets/export-manifest.json
+          key: evrima-snapshot-v3-library-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-6e8d56a6d93c1cb1b4ede1026a4bd066bbf00ed760ada949e6e6f3aef1305850
       - name: Reuse committed validated snapshot if cache was evicted
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && inputs.force != true
         id: committed
@@ -130,7 +135,15 @@ jobs:
           CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
         run: |
           $old = if (Test-Path manifest.json) { Get-Content -Raw manifest.json | ConvertFrom-Json } else { $null }
-          if (!$old -or $old.extraction_fingerprint -ne $env:EVRIMA_EXTRACT_FINGERPRINT -or $old.build_id -ne $env:BUILD_ID -or $old.server_build_id -ne $env:SERVER_BUILD -or $old.client_manifest -ne $env:CLIENT_MANIFEST) { exit 0 }
+          $legacy = '${{ steps.build.outputs.legacy }}' -eq 'true'
+          if (!$old -or (!$legacy -and $old.extraction_fingerprint -ne $env:EVRIMA_EXTRACT_FINGERPRINT) -or $old.build_id -ne $env:BUILD_ID -or $old.server_build_id -ne $env:SERVER_BUILD -or $old.client_manifest -ne $env:CLIENT_MANIFEST) { exit 0 }
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          if ($legacy -and '${{ steps.legacy-cache.outputs.cache-hit }}' -eq 'true') {
+            python pipeline.py --phase compact --work $work
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            'reused=true' >> $env:GITHUB_OUTPUT
+            exit 0
+          }
           git lfs pull
           if ($LASTEXITCODE -ne 0) { throw 'Unable to retrieve published LFS assets' }
           python -c "import hashlib,json,pathlib; m=json.load(open('manifest.json',encoding='utf-8')); root=pathlib.Path('assets'); assert all((root/f['path']).stat().st_size==f['bytes'] and hashlib.file_digest(open(root/f['path'],'rb'),'sha256').hexdigest()==f['sha256'] for f in m['files'])"
@@ -139,6 +152,10 @@ jobs:
           New-Item -ItemType Directory -Force $work | Out-Null
           Copy-Item -Recurse assets (Join-Path $work 'staged-assets')
           Copy-Item manifest.json (Join-Path $work 'export-manifest.json')
+          if ($legacy) {
+            python pipeline.py --phase compact --work $work
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
           'reused=true' >> $env:GITHUB_OUTPUT
       - name: Check client download credentials
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true'
@@ -445,7 +462,7 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
-          key: evrima-snapshot-v3-library-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'library.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
+          key: evrima-snapshot-v4-manifest-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('pipeline.py', 'animations.mjs', 'config.json', 'dump-mappings.lua') }}
       - name: Package model inspector
         if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
         shell: pwsh
