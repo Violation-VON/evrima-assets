@@ -57,6 +57,12 @@ jobs:
             'ready=false' >> $env:GITHUB_OUTPUT
             Write-Host 'Steam session secrets not configured; no extraction attempted.'
           } else {
+            try {
+              $sessionBytes = [Convert]::FromBase64String($env:STEAM_ACCOUNT_CONFIG)
+              if ($sessionBytes.Length -eq 0) { throw 'Empty session file' }
+            } catch {
+              throw 'STEAM_ACCOUNT_CONFIG must contain a non-empty Base64-encoded account.config file.'
+            }
             'ready=true' >> $env:GITHUB_OUTPUT
           }
       - name: Detect current client and server builds
