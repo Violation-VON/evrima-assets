@@ -9,7 +9,7 @@ const fmt = n => new Intl.NumberFormat('en-GB').format(n);
 const mb = n => (n / 1048576).toFixed(1) + ' MiB';
 let renderer, scene, camera, controls, grid, model, helper, mixer, action, clips = [], entries = [];
 let selected, currentTexture, requestId = 0, textureRequest = 0, materialRequest = 0;
-let skinPreview=null, preparedSkin=null, skinRequest=0, growthTargets=new Map(), growthStage='adult', baseScale=null;
+let skinPreview=null, preparedSkin=null, skinRequest=0, growthTargets=new Map(), baseScale=null;
 let palette=structuredClone(sample);
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now(), loading = false;
 const loader = new GLTFLoader(), textureLoader = new THREE.TextureLoader();
@@ -154,13 +154,12 @@ function updateGrowth() {
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
   model.scale.copy(baseScale).multiplyScalar(.18+.82*Math.min(1,g/.75));
   $('growthValue').textContent=value+'% · '+stage[0].toUpperCase()+stage.slice(1);
-  const skinStage=value<25?'hatchling':value<50?'juvenile':'adult';
-  if(skinStage!==growthStage){growthStage=skinStage;showSkinStage();}
+  skinPreview?.setGrowth(g);
 }
 function showSkinStage() {
   if(!model||!skinPreview||!preparedSkin)return;
   currentTexture?.dispose();currentTexture=null;
-  const name=skinPreview.show(preparedSkin,growthStage,materialSet,palette);
+  const name=skinPreview.show(preparedSkin,Number($('growth').value)/100,materialSet,palette);
   $('skinInfo').textContent=name?name.replace(/\.png$/i,''):'Base colour';
 }
 async function applyDefaultSkin() {
@@ -176,7 +175,7 @@ function configureSkin(entry){
   setOptions($('pattern'),options.map((p,i)=>[String(i),p.name.replace(/\.png$/i,'')]));
   const third=options.findIndex(t=>/pattern_?(?:adult_?)?3(?:\D|$)/i.test(t.name));
   $('pattern').value=String(third>=0?third:0);
-  $('growth').value='75';growthStage='adult';
+  $('growth').value='75';
 }
 function colourControls(){
   for(const [name,values] of Object.entries(sample)){

@@ -31,7 +31,11 @@ function choose(entry,regex) {return local(entry).find(t=>regex.test(stem(t)));}
 // in the fragment shader instead of creating and uploading CPU-baked canvases.
 const declarations = /* glsl */`
 uniform float evrimaEnabled;
-uniform sampler2D evrimaPattern;
+uniform sampler2D evrimaHatchlingPattern;
+uniform sampler2D evrimaJuvenilePattern;
+uniform sampler2D evrimaAdultPattern;
+uniform float evrimaGrowth;
+uniform float evrimaJuvenilePoint;
 uniform sampler2D evrimaRac;
 uniform sampler2D evrimaTmc;
 uniform vec3 evrimaBody;
@@ -44,15 +48,28 @@ uniform vec3 evrimaTeeth;
 uniform vec3 evrimaMouth;
 uniform vec3 evrimaClaws;
 `;
+const decodePattern = /* glsl */`
+vec3 evrimaDecode(vec3 mask) {
+  vec3 low = mix(mix(evrimaBody, evrimaDisplay, mask.r),
+                 mix(evrimaBelly, evrimaDetail, mask.r), mask.g);
+  vec3 high = mix(mix(evrimaFlank, evrimaMarkings, mask.r),
+                  evrimaBody, mask.g);
+  return mix(low, high, mask.b);
+}
+`;
 const mapFragment = /* glsl */`
 #ifdef USE_MAP
   if (evrimaEnabled > 0.5) {
-    vec3 mask = texture2D(evrimaPattern, vMapUv).rgb;
-    vec3 low = mix(mix(evrimaBody, evrimaDisplay, mask.r),
-                   mix(evrimaBelly, evrimaDetail, mask.r), mask.g);
-    vec3 high = mix(mix(evrimaFlank, evrimaMarkings, mask.r),
-                    evrimaBody, mask.g);
-    vec3 skin = mix(low, high, mask.b);
+    // Blend the decoded colours, not the RGB region identifiers.
+    vec3 juvenile = evrimaDecode(texture2D(evrimaJuvenilePattern, vMapUv).rgb);
+    vec3 skin;
+    if (evrimaGrowth < evrimaJuvenilePoint) {
+      vec3 hatchling = evrimaDecode(texture2D(evrimaHatchlingPattern, vMapUv).rgb);
+      skin = mix(hatchling, juvenile, smoothstep(0.0, evrimaJuvenilePoint, evrimaGrowth));
+    } else {
+      vec3 adult = evrimaDecode(texture2D(evrimaAdultPattern, vMapUv).rgb);
+      skin = mix(juvenile, adult, smoothstep(evrimaJuvenilePoint, 0.75, evrimaGrowth));
+    }
     vec3 tmc = texture2D(evrimaTmc, vMapUv).rgb;
     skin = mix(skin, evrimaTeeth, tmc.r);
     skin = mix(skin, evrimaMouth, tmc.g);
@@ -83,7 +100,9 @@ export class SkinPreview {
     this.loader=new THREE.TextureLoader();this.cache=new Map();this.disposed=false;
     this.black=solidTexture(0);this.white=solidTexture(255);
     this.uniforms={
-      evrimaEnabled:{value:1},evrimaPattern:{value:this.black},
+      evrimaEnabled:{value:1},
+      evrimaHatchlingPattern:{value:this.black},evrimaJuvenilePattern:{value:this.black},evrimaAdultPattern:{value:this.black},
+      evrimaGrowth:{value:.75},evrimaJuvenilePoint:{value:.33},
       evrimaRac:{value:this.white},evrimaTmc:{value:this.black}
     };
     for(const key of Object.keys(paletteKeys))this.uniforms[key]={value:new THREE.Vector3()};
@@ -106,18 +125,38 @@ export class SkinPreview {
     }
     return this.cache.get(asset.path);
   }
+  async bodyMaterial() {
+    if(!this.materialPromise){
+      const asset=this.entry.materials.find(t=>/_body\.json$/i.test(t.name));
+      this.materialPromise=asset?fetch(this.url(asset.path)).then(r=>{
+        if(!r.ok)throw Error('Material HTTP '+r.status);return r.json();
+      }).catch(()=>null):Promise.resolve(null);
+    }
+    return this.materialPromise;
+  }
   async prepare(index) {
-    const entry=this.entry;
-    const normal=choose(entry,new RegExp('^T_'+entry.name+'_N$','i'))??choose(entry,/_N$/i);
-    const rac=choose(entry,/_RAC$/i);
-    const tmc=choose(entry,/(?:_Mask_TMC|_TMC|_MaskTMC)$/i)??choose(entry,/mouth[-_].*(?:claw|teeth)/i);
-    const sources=stages.map(stage=>choosePattern(entry,stage,index));
+    const entry=this.entry, material=await this.bodyMaterial();
+    if(this.disposed)return null;
+    const textures=material?.Textures??{};
+    const referenced=key=>{
+      const name=textures[key]?.split('.').pop()?.toLowerCase();
+      return name?entry.textures.find(t=>stem(t).replace(/^Shared \/ /,'').toLowerCase()===name):null;
+    };
+    const normal=referenced('Base_NormalMap')??choose(entry,new RegExp('^T_'+entry.name+'_N$','i'))??choose(entry,/_N$/i);
+    const rac=referenced('Base_RoughAlbedoCavityMap')??choose(entry,/_RAC$/i);
+    const tmc=referenced('Base_Mask')??choose(entry,/(?:_Mask_TMC|_TMC|_MaskTMC)$/i)??choose(entry,/mouth[-_].*(?:claw|teeth)/i);
+    const point=Number(material?.Parameters?.Scalars?.HatchlingToJuvenilePoint);
+    const juvenilePoint=Number.isFinite(point)&&point>0&&point<.75?point:.33;
+    const sources=stages.map(stage=>{
+      const key=stage[0].toUpperCase()+stage.slice(1)+'_Base_ColorOverlay';
+      return stage==='adult'?(choosePattern(entry,stage,index)??referenced(key)):(referenced(key)??choosePattern(entry,stage,index));
+    });
     const [normalMap,racMap,tmcMap,...maps]=await Promise.all([
       this.texture(normal),this.texture(rac),this.texture(tmc),...sources.map(t=>this.texture(t))
     ]);
     if(this.disposed)return null;
     return {
-      normalMap,racMap,tmcMap,
+      normalMap,racMap,tmcMap,juvenilePoint,
       variants:Object.fromEntries(stages.map((stage,i)=>[stage,{map:maps[i],name:maps[i]?sources[i]?.name:null}]))
     };
   }
@@ -126,22 +165,29 @@ export class SkinPreview {
     const uniforms=this.uniforms;
     material.onBeforeCompile=shader=>{
       Object.assign(shader.uniforms,uniforms);
-      shader.fragmentShader=declarations+shader.fragmentShader
+      shader.fragmentShader=declarations+decodePattern+shader.fragmentShader
         .replace('#include <map_fragment>',mapFragment)
         .replace('#include <roughnessmap_fragment>',
           THREE.ShaderChunk.roughnessmap_fragment.replace('texelRoughness.g',
             '(evrimaEnabled > 0.5 ? texelRoughness.r : texelRoughness.g)'));
     };
-    material.customProgramCacheKey=()=> 'evrima-mask-v1';
+    material.customProgramCacheKey=()=> 'evrima-mask-v2-growth';
     material.userData.evrimaShader=true;
     material.needsUpdate=true;
   }
-  show(prepared,stage,materials,palette) {
-    if(this.disposed||!prepared)return null;
-    const variant=prepared.variants[stage]??prepared.variants.adult;
+  setGrowth(growth) {
+    this.uniforms.evrimaGrowth.value=THREE.MathUtils.clamp(growth,0,1);
+  }
+  show(prepared,growth,materials,palette) {
+    if(this.disposed||!prepared)return;
+    const {adult,juvenile,hatchling}=prepared.variants;
     this.setPalette(palette);
+    this.setGrowth(growth);
     this.uniforms.evrimaEnabled.value=1;
-    this.uniforms.evrimaPattern.value=variant.map??this.black;
+    this.uniforms.evrimaJuvenilePoint.value=prepared.juvenilePoint;
+    this.uniforms.evrimaAdultPattern.value=adult.map??juvenile.map??hatchling.map??this.black;
+    this.uniforms.evrimaJuvenilePattern.value=juvenile.map??adult.map??hatchling.map??this.black;
+    this.uniforms.evrimaHatchlingPattern.value=hatchling.map??juvenile.map??adult.map??this.black;
     this.uniforms.evrimaRac.value=prepared.racMap??this.white;
     this.uniforms.evrimaTmc.value=prepared.tmcMap??this.black;
     for(const mat of materials){
@@ -160,7 +206,7 @@ export class SkinPreview {
       }
       if(changed)mat.needsUpdate=true;
     }
-    return variant.name;
+    return adult.name;
   }
   disable(){this.uniforms.evrimaEnabled.value=0;}
   dispose(){
