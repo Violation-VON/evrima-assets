@@ -146,6 +146,13 @@ def get_steam(work):
 def install_server(steam, work, cfg, expected, logs):
     server = work/'server'
     shipping = server/'TheIsle/Binaries/Win64/TheIsleServer-Win64-Shipping.exe'
+    stamp = server/'.evrima-build'
+    if (stamp.is_file() and stamp.read_text(encoding='ascii').strip() == expected
+            and shipping.is_file() and list((server/'TheIsle/Content/Paks').glob('*WindowsServer.pak'))):
+        print(f'Reusing cached server build {expected}', flush=True)
+        return server, shipping, server/'TheIsle/Content/Paks'
+    if server.exists():
+        shutil.rmtree(server)
     for attempt in range(1, 4):
         try:
             run([steam, '+force_install_dir', server, '+login', 'anonymous',
@@ -171,6 +178,7 @@ def install_server(steam, work, cfg, expected, logs):
     paks = server/'TheIsle/Content/Paks'
     if not shipping.is_file() or not list(paks.glob('*WindowsServer.pak')):
         raise RuntimeError('Expected Evrima WindowsServer installation layout not found')
+    stamp.write_text(expected, encoding='ascii')
     return server, shipping, paks
 
 
@@ -390,12 +398,62 @@ def ensure_export_ok(out):
         raise RuntimeError('CUE4Parse reported an export failure; see sanitised log')
 
 
+def probe_server_assets(base, tool, work, logs):
+    root = 'TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/'
+    samples = [
+        ('mesh', root+'Mesh/SK_Pteranodon.uasset', 'Gltf2', '.glb'),
+        ('texture', root+'Textures/T_Pteranodon_N.uasset', 'UEFormat', '.png'),
+        ('animation', root+'Animations/A_Pteranodon_Adult_Idle.uasset', 'UEFormat', '.ueanim'),
+    ]
+    failed = []
+    for kind, package, fmt, extension in samples:
+        dest = work/'probe'/kind
+        if dest.exists():
+            shutil.rmtree(dest)
+        dest.mkdir(parents=True)
+        print(f'Probing {kind}: {PurePosixPath(package).name}', flush=True)
+        run([*base, '-l', '-f', 'csv', '-p', package], cwd=tool,
+            timeout=120, log=logs/f'probe-{kind}-size.log', quiet=False)
+        if kind == 'mesh':
+            meta = work/'probe-metadata'
+            meta.mkdir(exist_ok=True)
+            run([*base, '-p', package, '-f', 'json', '-o', meta, '-y'],
+                cwd=tool, timeout=120, log=logs/'probe-mesh-metadata.log', quiet=True, check=False)
+            for path in meta.rglob('SK_Pteranodon.json'):
+                doc = json.loads(path.read_text(encoding='utf-8-sig'))
+                for obj in doc if isinstance(doc, list) else [doc]:
+                    if isinstance(obj, dict) and 'LODModels' in obj:
+                        print(f'Pteranodon parsed LOD count: {len(obj["LODModels"] or [])}', flush=True)
+        try:
+            out = run([*base, '-p', package, '-o', dest, '-y', '-v',
+                       '--mesh-format', fmt, '--export-materials', 'false',
+                       '--texture-format', 'Png'], cwd=tool, timeout=180,
+                      log=logs/f'probe-{kind}.log', quiet=False)
+            ensure_export_ok(out)
+            exports = list(dest.rglob('*'+extension))
+            if not exports or not all(p.stat().st_size for p in exports):
+                raise RuntimeError(f'No non-empty {extension} export')
+            if kind == 'mesh' and not any(read_glb(p).get('skins') for p in exports):
+                raise RuntimeError('No skinned GLB')
+            print(f'Probe passed: {kind}', flush=True)
+        except (RuntimeError, subprocess.TimeoutExpired) as exc:
+            failed.append(kind)
+            print(f'Probe failed: {kind}: {redact(str(exc))}', flush=True)
+    if failed:
+        raise RuntimeError('Dedicated-server probe failed: '+', '.join(failed)+
+                           '. Inspect payload size and LOD/mip diagnostics before another bulk export.')
+
+
 def export_assets(paks, mappings, keys, work, cfg, logs):
-    archive, provenance = release_asset('joric/CUE4Parse.CLI', cfg['cue4parse_tag'],
-        lambda n: n == cfg['cue4parse_asset'], work, cfg['cue4parse_sha256'])
-    tool = work/'cue4parse'
-    extract_zip(archive, tool)
-    cli = one((p for p in tool.rglob('*.exe') if 'cue4parse' in p.stem.lower()), 'CUE4Parse CLI executable')
+    cli_path = os.environ.get('EVRIMA_CLI')
+    if not cli_path:
+        raise RuntimeError('EVRIMA_CLI must point to the source-built CUE4Parse CLI')
+    cli = Path(cli_path).resolve()
+    tool = cli.parent
+    if not cli.is_file():
+        raise RuntimeError('Source-built CUE4Parse CLI executable missing')
+    provenance = {'revision': 'ab447bbcd4e11f426c41c417cacd937fab71c789',
+                  'sha256': sha256(cli)}
     # Mount only original top-level archives: avoid the duplicate LogicMods chunks.
     mount = work/'paks'
     mount.mkdir(exist_ok=True)
@@ -410,6 +468,7 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     base = [cli, '-i', mount, '-g', cfg['engine'], '-m', mappings]
     for key in keys:
         base.extend(['-k', key])
+    probe_server_assets(base, tool, work, logs)
     # The CLI also tries a zero key; unencrypted archives need no discovered key.
     output = run([*base, '-l', '-f', 'auto', *[a for p in cfg['package_patterns'] for a in ('-p', p)]],
                  cwd=tool, timeout=300, log=logs/'packages.log', quiet=True)
@@ -523,6 +582,8 @@ def main():
     parser.add_argument('--force', action='store_true')
     parser.add_argument('--allow-removals', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--phase', choices=('build', 'server', 'mappings', 'extract'), default='extract')
+    parser.add_argument('--build-id')
     args = parser.parse_args()
     if os.name != 'nt':
         raise RuntimeError('Full extraction requires a Windows runner')
@@ -534,19 +595,33 @@ def main():
     previous_path = ROOT/'manifest.json'
     previous = json.loads(previous_path.read_text(encoding='utf-8')) if previous_path.exists() else {}
     steam = get_steam(work)
-    build = steam_build(steam, cfg, logs)
+    build = args.build_id or steam_build(steam, cfg, logs)
     print(f'Current {cfg["branch"]} build: {build}; committed: {previous.get("build_id", "none")}', flush=True)
+    if args.phase == 'build':
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as file:
+            file.write(f'build_id={build}\nneeded={str(args.force or build != previous.get("build_id")).lower()}\n')
+        return
     if build == previous.get('build_id') and not args.force:
         output_changed(False)
         return
-    # Never mix staged output or copied archives from different builds.
-    for name in ('server', 'paks', 'staged-assets', 'cue4parse'):
+    for name in ('paks', 'staged-assets'):
         path = work/name
         if path.exists():
             shutil.rmtree(path)
     server, shipping, paks = install_server(steam, work, cfg, build, logs)
+    if args.phase == 'server':
+        return
+    mappings = work/'Mappings.usmap'
+    mapping_info = work/'mapping-provenance.json'
+    if mappings.is_file() and valid_usmap(mappings) and mapping_info.is_file():
+        ue4ss = json.loads(mapping_info.read_text(encoding='utf-8'))
+        print(f'Reusing cached mappings for build {build}', flush=True)
+    else:
+        mappings, ue4ss = get_mappings(server, shipping, work, cfg, logs)
+        write_json(mapping_info, ue4ss)
+    if args.phase == 'mappings':
+        return
     keys, scanner = get_keys(shipping, work, cfg, logs)
-    mappings, ue4ss = get_mappings(server, shipping, work, cfg, logs)
     stage, cli, packages = export_assets(paks, mappings, keys, work, cfg, logs)
     files, counts, skinned = inventory(stage)
     guard_removals(previous, files, args.allow_removals)

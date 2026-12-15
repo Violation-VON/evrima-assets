@@ -46,16 +46,111 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check Steam and extract changed build
-        id: extract
+      - name: Detect current server build
+        id: build
         shell: pwsh
         env:
-          FORCE: ${{ inputs.force || false }}
+          FORCE: ${{ inputs.force || github.event_name == 'push' || false }}
+        run: |
+          $params = @('--work', (Join-Path $env:RUNNER_TEMP 'evrima-assets'), '--phase', 'build')
+          if ($env:FORCE -eq 'true') { $params += '--force' }
+          python pipeline.py @params
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore clean server installation
+        if: steps.build.outputs.needed == 'true'
+        id: server-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/evrima-assets/server
+          key: evrima-server-v1-${{ steps.build.outputs.build_id }}
+      - name: Install server
+        if: steps.build.outputs.needed == 'true'
+        shell: pwsh
+        env:
+          BUILD_ID: ${{ steps.build.outputs.build_id }}
+        run: |
+          python pipeline.py --phase server --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Cache clean server installation
+        if: steps.build.outputs.needed == 'true' && steps.server-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/evrima-assets/server
+          key: evrima-server-v1-${{ steps.build.outputs.build_id }}
+      - name: Restore mappings
+        if: steps.build.outputs.needed == 'true'
+        id: mappings-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/evrima-assets/Mappings.usmap
+            ${{ runner.temp }}/evrima-assets/mapping-provenance.json
+          key: evrima-mappings-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('dump-mappings.lua', 'config.json') }}
+      - name: Generate mappings
+        if: steps.build.outputs.needed == 'true'
+        shell: pwsh
+        env:
+          BUILD_ID: ${{ steps.build.outputs.build_id }}
+        run: |
+          python pipeline.py --phase mappings --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Cache mappings
+        if: steps.build.outputs.needed == 'true' && steps.mappings-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ runner.temp }}/evrima-assets/Mappings.usmap
+            ${{ runner.temp }}/evrima-assets/mapping-provenance.json
+          key: evrima-mappings-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('dump-mappings.lua', 'config.json') }}
+      - uses: actions/setup-dotnet@v5
+        if: steps.build.outputs.needed == 'true'
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore source-built exporter
+        if: steps.build.outputs.needed == 'true'
+        id: cli-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/evrima-cli
+          key: evrima-cli-v1-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
+      - name: Build exporter with ACL
+        if: steps.build.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $src = Join-Path $env:RUNNER_TEMP 'cue4parse-source'
+          $out = Join-Path $env:RUNNER_TEMP 'evrima-cli'
+          git clone --branch cli-0.2.0 --depth 1 --recurse-submodules https://github.com/joric/CUE4Parse.CLI.git $src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $rev = git -C $src rev-parse HEAD
+          if ($rev -ne 'ab447bbcd4e11f426c41c417cacd937fab71c789') { throw 'Exporter source revision mismatch' }
+          if (!(Test-Path (Join-Path $src 'CUE4Parse-Natives/ACL/external/acl/includes'))) { throw 'Missing ACL headers' }
+          dotnet publish (Join-Path $src 'CUE4Parse.CLI/CUE4Parse.CLI.csproj') -c Release -r win-x64 --self-contained false -p:PublishSingleFile=false -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=false -o $out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item (Join-Path $src 'CUE4Parse-Natives/bin/Release/CUE4Parse-Natives.dll') $out -Force
+      - name: Verify native ACL exports
+        if: steps.build.outputs.needed == 'true'
+        shell: pwsh
+        run: |
+          $env:EVRIMA_CLI_DIR = Join-Path $env:RUNNER_TEMP 'evrima-cli'
+          python -c "import ctypes, os; from pathlib import Path; d=Path(os.environ['EVRIMA_CLI_DIR']); os.add_dll_directory(str(d)); lib=ctypes.WinDLL(str(d/'CUE4Parse-Natives.dll')); print(lib.nAllocate, lib.nDeallocate)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Cache verified exporter
+        if: steps.build.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/evrima-cli
+          key: evrima-cli-v1-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
+      - name: Probe and extract assets
+        id: extract
+        if: steps.build.outputs.needed == 'true'
+        shell: pwsh
+        env:
+          BUILD_ID: ${{ steps.build.outputs.build_id }}
           ALLOW_REMOVALS: ${{ inputs.allow_removals || false }}
           DRY_RUN: ${{ github.event_name == 'push' || inputs.dry_run || false }}
         run: |
-          $params = @('--work', (Join-Path $env:RUNNER_TEMP 'evrima-assets'))
-          if ($env:FORCE -eq 'true') { $params += '--force' }
+          $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
+          $params = @('--work', (Join-Path $env:RUNNER_TEMP 'evrima-assets'), '--phase', 'extract', '--build-id', $env:BUILD_ID, '--force')
           if ($env:ALLOW_REMOVALS -eq 'true') { $params += '--allow-removals' }
           if ($env:DRY_RUN -eq 'true') { $params += '--dry-run' }
           python pipeline.py @params
