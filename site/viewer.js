@@ -853,20 +853,16 @@ function editSkinCode(){
   editingCode=true;
   const field=$('skinCode'),error=$('skinCodeError');
   try{
-    const code=decodeSkinCode(field.value),i=entries.findIndex(e=>e.name.toLowerCase()===code.species.toLowerCase());
-    if(i<0)throw Error('Species not available');
-    const entry=entries[i],options=patterns(entry),pattern=options.findIndex(t=>t.nativeIndex===code.pattern);
+    const code=decodeSkinCode(field.value);
+    if(!selected)throw Error('Select a species first');
+    if(code.species.toLowerCase()!==selected.name.toLowerCase())throw Error('This code is for '+code.species+', not '+selected.name+'.');
+    const options=patterns(selected),pattern=options.findIndex(t=>t.nativeIndex===code.pattern);
     if(pattern<0||!options[pattern].row.Value.Theme?.[code.theme])throw Error('No matching native pattern or theme');
     field.removeAttribute('aria-invalid');$('copySkin').disabled=false;
-    if(selected!==entry){
-      $('species').value=String(i);
-      loadSpecies(i,{code,pattern});
-    }else{
-      const changed=Number($('pattern').value)!==pattern;
-      applyCodeValues(code,pattern);
-      showSkinStage();
-      if(changed)applyDefaultSkin();
-    }
+    const changed=Number($('pattern').value)!==pattern;
+    applyCodeValues(code,pattern);
+    showSkinStage();
+    if(changed)applyDefaultSkin();
     error.textContent=code.extraNames===null?'Extra colour blocks preserved.':'';
   }catch(e){
     // Leave incomplete or invalid input alone while the user is typing.
@@ -874,11 +870,10 @@ function editSkinCode(){
     $('copySkin').disabled=true;error.textContent=e.message;
   }
 }
-async function loadSpecies(index,skin=null) {
+async function loadSpecies(index) {
   const id = ++requestId; const entry = entries[index];
   if (!entry) return;
-  loading = true; enableModel(false); disposeModel(); selected = entry; editingCode=!!skin; configureSkin(entry);
-  if(skin)applyCodeValues(skin.code,skin.pattern);
+  loading = true; enableModel(false); disposeModel(); selected = entry; editingCode=false; configureSkin(entry);
   setStatus('Loading '+entry.name+' · '+mb(entry.bytes));
   try {
     const preview=new SkinPreview(entry,renderer,assetURL,palette);skinPreview=preview;
@@ -908,7 +903,7 @@ async function loadSpecies(index,skin=null) {
 }
 function init() {
   renderer = new THREE.WebGLRenderer({antialias:true,alpha:false});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); renderer.setClearColor(0x1b1b1b);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); renderer.setClearColor(0x101010);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
   viewport.prepend(renderer.domElement);
@@ -922,7 +917,7 @@ function init() {
   scene.add(new THREE.HemisphereLight(0xffffff,0x444444,.8));
   const key = new THREE.DirectionalLight(0xffffff,1.6); key.position.set(4,7,5); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffffff,.7); rim.position.set(-5,4,-6); scene.add(rim);
-  grid = new THREE.GridHelper(10,20,0x666666,0x383838); scene.add(grid);
+  grid = new THREE.GridHelper(10,20,0x444444,0x262626); scene.add(grid);
   const resize = () => {
     const w = viewport.clientWidth, h = viewport.clientHeight;
     if (!w || !h) return;
