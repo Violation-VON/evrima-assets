@@ -1,6 +1,6 @@
 // Plan posture changes using complete, real animation sets from the loaded GLB.
 const aliases = {
-  stand:['idle','idlestill','idle2','hatchidle','quadidle'],
+  stand:['idle','idlestill','idle2','quadidle'],
   enter:['standtosit','quadstandtosit'], rest:['sitidle'],
   leave:['sittostand','quadsittostand'],
   sleep:['sittosleep'], sleeping:['sleepidle'], wake:['sleeptosit']

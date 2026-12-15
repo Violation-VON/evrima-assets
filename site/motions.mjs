@@ -2,14 +2,14 @@
 // Every selected motion retains its identity when changing growth.
 const stages=['hatchling','juvenile','subadult','adult','elder'];
 const definitions=[
-  ['idle','Idle',['idle','idlestill','idle2','hatchidle']],
+  ['idle','Idle',['idle','idlestill','idle2']],
   ['walk','Walk',['walkf','walkfv3']],
   ['trot','Trot',['trotf']],
-  ['run','Run',['runf','runfaggressive']],
+  ['run','Run',['runf','runfaggressive','runhopf']],
   ['swim','Swim',['swimf','surfaceswimf','swimsurfacef']],
   ['underwater','Underwater swim',['underwaterswimf']],
   ['swimidle','Swim idle',['swimidle']],
-  ['glide','Glide',['glidef']],
+  ['glide','Glide',['glidef','glideforward']],
   ['quadidle','Ground idle',['quadidle']],
   ['quadwalk','Ground walk',['quadwalkf']],
   ['quadrun','Ground run',['quadrunf']]
@@ -37,4 +37,19 @@ export function resolveMotion(group,age) {
   return [...group.variants].sort((a,b)=>
     Math.abs(stages.indexOf(a.age)-target)-Math.abs(stages.indexOf(b.age)-target)||
     a.priority-b.priority||stages.indexOf(b.age)-stages.indexOf(a.age)||a.index-b.index)[0];
+}
+
+const anchor={hatchling:0,juvenile:.25,subadult:.5,adult:.75,elder:1};
+export function motionBlend(group,growth){
+  if(!group?.variants.length)return [];
+  const variants=stages.map(age=>group.variants.filter(v=>v.age===age).sort((a,b)=>a.priority-b.priority||a.index-b.index)[0]).filter(Boolean);
+  if(growth<=anchor[variants[0].age])return [{...variants[0],weight:1}];
+  for(let i=1;i<variants.length;i++){
+    const a=variants[i-1],b=variants[i],lo=anchor[a.age],hi=anchor[b.age];
+    if(growth<=hi){
+      const t=(growth-lo)/(hi-lo),w=t*t*(3-2*t);
+      return [{...a,weight:1-w},{...b,weight:w}].filter(v=>v.weight>1e-6);
+    }
+  }
+  return [{...variants.at(-1),weight:1}];
 }

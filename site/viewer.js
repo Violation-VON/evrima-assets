@@ -3,7 +3,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { sample, patterns, nativePatternIndex, SkinPreview } from './skin.js';
 import {buildPostureFamilies,selectFamily,identify,planPosture} from './posture.mjs';
-import {ageAt,motionGroups,resolveMotion} from './motions.mjs';
+import {ageAt,motionGroups,resolveMotion,motionBlend} from './motions.mjs';
+import {morphStage,visualGrowth,morphWeights} from './growth.mjs';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {decodeSkinCode,encodeSkinCode} from './skin-code.mjs';
 
 const $ = id => document.getElementById(id);
@@ -14,6 +16,7 @@ let renderer, scene, camera, controls, grid, model, helper, mixer, action, clips
 let selected, currentTexture, requestId = 0, textureRequest = 0, materialRequest = 0;
 let skinPreview=null, preparedSkin=null, skinRequest=0, growthTargets=new Map(), baseScale=null;
 let movements=[], activeMotion=null, animationAge=null, importedCode=null;
+let motionActions=new Map();
 let postureFamilies=[], postureFamily=null, postureState=null, postureTarget=null;
 let postureQueue=[], postureFinished=false, fadingAction=null;
 let palette=structuredClone(sample);
@@ -41,7 +44,7 @@ function clearTexture() {
 function disposeModel() {
   clearTexture(); skinPreview?.dispose(); skinPreview=null; preparedSkin=null;
   if (mixer && model) { mixer.stopAllAction(); mixer.uncacheRoot(model); }
-  mixer=null;action=null;clips=[];movements=[];activeMotion=null;animationAge=null;postureFamilies=[];postureFamily=null;postureState=null;postureTarget=null;
+  mixer=null;action=null;clips=[];movements=[];motionActions.clear();activeMotion=null;animationAge=null;postureFamilies=[];postureFamily=null;postureState=null;postureTarget=null;
   postureQueue=[];postureFinished=false;fadingAction=null;$('loop').disabled=false;updatePostureButtons();
   if (helper) { scene.remove(helper); helper.geometry.dispose(); helper.material.dispose(); helper = null; }
   if (model) {
@@ -105,8 +108,10 @@ function syncTimeline() {
 }
 function setLoop() {
   if(!action||postureTarget)return;
-  action.setLoop($('loop').checked?THREE.LoopRepeat:THREE.LoopOnce,$('loop').checked?Infinity:1);
-  action.clampWhenFinished=!$('loop').checked;
+  for(const a of new Set([action,...motionActions.values()])){
+    a.setLoop($('loop').checked?THREE.LoopRepeat:THREE.LoopOnce,$('loop').checked?Infinity:1);
+    a.clampWhenFinished=!$('loop').checked;
+  }
 }
 function familyFor(target){
   if(postureState==='resting'||postureState==='sleeping')return postureFamily;
@@ -119,6 +124,11 @@ function updatePostureButtons(){
     $(id).disabled=!mixer||!!postureTarget||!available||postureState===target;
     $(id).setAttribute('aria-pressed',String(postureState===target));
   }
+}
+function clearMotionActions(keep=null){
+  for(const a of motionActions.values())if(a!==keep)a.stop();
+  motionActions.clear();
+  if(keep)keep.stopFading().setEffectiveWeight(1).setEffectiveTimeScale(1);
 }
 function cancelPosture(){
   postureQueue=[];postureTarget=null;postureFinished=false;
@@ -153,14 +163,14 @@ function requestPosture(target){
   if(!mixer||postureTarget)return;
   const f=familyFor(target),steps=planPosture(f,postureState??'standing',target);
   if(!steps)return;
-  activeMotion=null;postureFamily=f;postureTarget=target;postureQueue=steps;advancePosture();
+  clearMotionActions(action);activeMotion=null;postureFamily=f;postureTarget=target;postureQueue=steps;advancePosture();
 }
 function startClip(index,{preserve=false,motion=null}={}) {
   if(!mixer||!clips[index])return;
   const previous=action,wasPlaying=playing;
   const phase=preserve&&previous?previous.time/Math.max(previous.getClip().duration,.001):0;
   if(preserve&&previous?.getClip()===clips[index])return;
-  cancelPosture();
+  cancelPosture();clearMotionActions(previous);
   const found=identify(postureFamilies,index);
   postureState=found?.state??null;postureFamily=found?.family??null;
   activeMotion=motion;
@@ -175,18 +185,49 @@ function startClip(index,{preserve=false,motion=null}={}) {
   $('motion').value=motion??'';$('clip').value=String(index);$('scrub').disabled=false;$('play').disabled=false;
   mixer.update(0);syncTimeline();updatePostureButtons();
 }
-function selectMotion(id,preserve=false){
+function blendMotionGrowth(growth){
+  if(!mixer||!activeMotion||postureTarget)return;
+  const blend=motionBlend(movements.find(m=>m.id===activeMotion),growth);
+  if(!blend.length)return;
+  const primary=blend.reduce((a,b)=>b.weight>a.weight?b:a);
+  const duration=blend.reduce((sum,v)=>sum+clips[v.index].duration*v.weight,0);
+  const phase=action?THREE.MathUtils.clamp(action.time/Math.max(action.getClip().duration,.001),0,1):0;
+  if(fadingAction){fadingAction.action.stop();fadingAction=null;}
+  const wanted=new Set(blend.map(v=>v.index));
+  for(const [index,a] of motionActions)if(!wanted.has(index)){a.stop();motionActions.delete(index);}
+  if(action&&!blend.some(v=>clips[v.index]===action.getClip()))action.stop();
+  for(const v of blend){
+    let a=motionActions.get(v.index);
+    if(!a){
+      a=mixer.clipAction(clips[v.index]);
+      if(a!==action)a.reset();
+      a.play();motionActions.set(v.index,a);
+    }
+    a.stopFading().stopWarping();
+    a.enabled=true;a.paused=false;
+    a.time=phase*clips[v.index].duration;
+    a.setEffectiveWeight(v.weight).setEffectiveTimeScale(clips[v.index].duration/Math.max(duration,.001));
+  }
+  action=motionActions.get(primary.index);
+  setLoop();
+  $('clip').value=String(primary.index);
+  $('clipAge').textContent=blend.map(v=>v.age).join(' → ');
+  postureState='standing';postureFamily=null;
+  mixer.update(0);syncTimeline();
+}
+function selectMotion(id){
   const age=ageAt(Number($('growth').value)/100);
   const variant=resolveMotion(movements.find(m=>m.id===id),age);
   if(!variant)return;
-  animationAge=age;startClip(variant.index,{preserve,motion:id});
-  $('clipAge').textContent=variant.age===age?'':variant.age+' variant';
+  animationAge=age;startClip(variant.index,{motion:id});
+  blendMotionGrowth(Number($('growth').value)/100);
 }
 function syncMotionGrowth(growth){
+  if(postureTarget)return;
   const age=ageAt(growth);
-  if(age===animationAge||postureTarget)return;
+  if(activeMotion){animationAge=age;blendMotionGrowth(growth);return;}
+  if(age===animationAge)return;
   animationAge=age;
-  if(activeMotion){selectMotion(activeMotion,true);return;}
   if(postureState==='resting'||postureState==='sleeping'){
     const family=selectFamily(postureFamilies,age,postureState);
     const index=family?.[postureState==='resting'?'rest':'sleeping'];
@@ -195,19 +236,13 @@ function syncMotionGrowth(growth){
 }
 function restPose() {
   if(!mixer)return;
-  cancelPosture();mixer.stopAllAction();action=null;playing=false;
+  cancelPosture();clearMotionActions();mixer.stopAllAction();action=null;playing=false;
   postureState=null;postureFamily=null;activeMotion=null;$('motion').value='';$('clipAge').textContent='';
   for(const mesh of meshes)if(mesh.isSkinnedMesh)mesh.pose();
   $('clip').value='';$('scrub').disabled=true;$('play').disabled=true;
   syncTimeline();updatePostureButtons();
 }
-function growthKind(name) {
-  if(/gore|wound|damage|injur|blood|corpse|death/i.test(name))return 'hidden';
-  if(/elder|senior/i.test(name))return 'elder';
-  if(/hatch|hatcl|baby/i.test(name))return 'hatchling';
-  if(/juvenile|juvie|(?:^|_)juv(?:_|$)/i.test(name))return 'juvenile';
-  return null;
-}
+function growthKind(name){return morphStage(name);}
 function morphControls() {
   const all = new Map(); growthTargets=new Map(); sexTargets=[];
   for (const mesh of meshes) for (const [name,index] of Object.entries(mesh.morphTargetDictionary ?? {})) {
@@ -246,22 +281,21 @@ function updateSex(){
   skinPreview?.setSex(female);
   // Preserve the saved male colour (including its native code) when previewing females.
   $('skin-maleDisplay').disabled=female;
+  const mature=THREE.MathUtils.smoothstep(Number($('growth').value)/100,.25,.75);
   for(const {sex,targets} of sexTargets)
-    for(const [mesh,i] of targets)mesh.morphTargetInfluences[i]=sex===$('sex').value?1:0;
+    for(const [mesh,i] of targets)mesh.morphTargetInfluences[i]=sex===$('sex').value?mature:0;
 }
 function updateGrowth() {
   if(!model)return;
   const value=Number($('growth').value),g=value/100;
   const stage=value<25?'hatchling':value<50?'juvenile':value<75?'subadult':value<87.5?'adult':'elder';
-  const hasHatch=growthTargets.has('hatchling');
-  const hatch=hasHatch?1-THREE.MathUtils.smoothstep(g,0,.25):0;
-  const juvenile=(1-hatch)*(1-THREE.MathUtils.smoothstep(g,.25,.75));
-  const elder=THREE.MathUtils.smoothstep(g,.75,1);
-  for(const [kind,weight] of Object.entries({hatchling:hatch,juvenile,elder}))
+  const visual=visualGrowth(g,selected?.visualGrowthCurve);
+  const weights=morphWeights(growthTargets,visual);
+  for(const [kind,weight] of Object.entries(weights))
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
-  model.scale.copy(baseScale).multiplyScalar(.18+.82*Math.min(1,g/.75));
+  model.scale.copy(baseScale).multiplyScalar(.18+.82*Math.min(1,visual/.75));
   $('growthValue').textContent=value+'% · '+stage[0].toUpperCase()+stage.slice(1);
-  skinPreview?.setGrowth(g);
+  skinPreview?.setGrowth(g);updateSex();
   syncMotionGrowth(g);
   updatePostureButtons();
 }
@@ -384,7 +418,6 @@ async function loadSpecies(index) {
     setOptions($('motion'),movements.map(m=>[m.id,m.label]),'Raw / pose');
     enableModel(true); updateGrowth(); frameModel();
     if(movements.length)selectMotion(movements.find(m=>m.id==='idle')?.id??movements[0].id);
-    else if(clips.length)startClip(0);
     else restPose();
     setStatus('');refreshSkinCode();
     if(index!==Number($('pattern').value))applyDefaultSkin();
@@ -427,11 +460,15 @@ function init() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
   viewport.prepend(renderer.domElement);
   scene = new THREE.Scene();
+  // Preview lighting, not a reconstruction of the game's environment.
+  const pmrem=new THREE.PMREMGenerator(renderer),room=new RoomEnvironment();
+  scene.environment=pmrem.fromScene(room,.04).texture;scene.environmentIntensity=.38;
+  room.dispose();pmrem.dispose();
   camera = new THREE.PerspectiveCamera(42,1,.01,1000); camera.position.set(6,3,8);
   controls = new OrbitControls(camera,renderer.domElement); controls.enableDamping = true;
-  scene.add(new THREE.HemisphereLight(0xddeeff,0x444437,1.35));
-  const key = new THREE.DirectionalLight(0xfff3dc,2.0); key.position.set(4,7,5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xb4d7ff,1.0); rim.position.set(-5,4,-6); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xddeeff,0x444437,.8));
+  const key = new THREE.DirectionalLight(0xfff3dc,1.6); key.position.set(4,7,5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xb4d7ff,.7); rim.position.set(-5,4,-6); scene.add(rim);
   grid = new THREE.GridHelper(10,20,0x5c7662,0x35473d); scene.add(grid);
   const resize = () => {
     const w = viewport.clientWidth, h = viewport.clientHeight;
@@ -469,9 +506,9 @@ colourControls();
 $('flat').addEventListener('change',applyMaterialMode);
 $('motion').addEventListener('change',()=>{if($('motion').value)selectMotion($('motion').value);else restPose();});
 $('clip').addEventListener('change',()=>{if($('clip').value==='')restPose();else {$('clipAge').textContent='';startClip(Number($('clip').value));}});
-$('play').addEventListener('click',()=>{if(!action)return;if(action.paused && !playing && action.time>=action.getClip().duration){startClip(Number($('clip').value),{motion:activeMotion});return;}playing=!playing;syncTimeline();});
+$('play').addEventListener('click',()=>{if(!action)return;if(action.paused && !playing && action.time>=action.getClip().duration){if(activeMotion)selectMotion(activeMotion);else startClip(Number($('clip').value));return;}playing=!playing;syncTimeline();});
 $('loop').addEventListener('change',setLoop);
-$('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);mixer.update(0);syncTimeline();});
+$('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);const phase=action.time/Math.max(action.getClip().duration,.001);for(const a of motionActions.values()){a.paused=false;a.enabled=true;a.time=phase*a.getClip().duration;}mixer.update(0);syncTimeline();});
 $('textures').addEventListener('change',()=>{
   textureRequest++;
   const t = selectedTexture(), enabled = !!t;

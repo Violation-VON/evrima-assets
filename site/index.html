@@ -13,6 +13,18 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}he
 @media(max-width:780px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,60%) minmax(0,40%);min-height:0}.stage{min-height:0}#viewport{min-height:0}aside{height:auto;min-height:0;overflow-y:auto;padding-bottom:16px}.playback{padding:8px 10px;gap:6px}.toolbar{gap:5px}.toolbar button,.toolbar select{padding:6px 8px}.hint,footer{display:none}header{padding:10px 12px}.timeline{gap:6px}}
 /* Compact diagnostic UI. */ .toolbar{padding:7px 10px;gap:7px}.playback{padding:9px 10px;gap:7px}button,select{padding:5px 8px;border-radius:4px}aside{padding:0 12px 12px}section{padding:11px 0}h2{margin:0 0 8px;font-size:12px;letter-spacing:0;text-transform:none}#build{margin-left:auto}#status{font-size:12px}main{height:100dvh}
 button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+@media(max-width:780px){
+  main{height:100dvh;grid-template-rows:minmax(0,1fr) minmax(0,30dvh)}
+  .stage{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+  .toolbar,.playback .row{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none}
+  .toolbar>* ,.playback .row>*{flex:none}
+  .toolbar select,.playback .row select{min-width:0;max-width:48vw}
+  .toolbar #build,.playback #clipAge{display:none}
+  .playback{min-width:0;padding:5px 8px;gap:4px}
+  .toolbar{padding:5px 8px}
+  #viewport{min-height:0;min-width:0}
+  aside{height:auto;min-height:0;overflow-y:auto}
+}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
@@ -29,9 +41,9 @@ button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 
 </div>
 <aside>
-<section><h2>Model information</h2><dl><dt>Species</dt><dd id="modelName">—</dd><dt>Triangles</dt><dd id="triangles">—</dd><dt>Skeleton joints</dt><dd id="joints">—</dd><dt>Animation clips</dt><dd id="clipCount">—</dd><dt>GLB size</dt><dd id="size">—</dd><dt>Materials</dt><dd id="matCount">—</dd></dl><p class="note"><a id="download" hidden>Download original animated GLB</a></p></section>
 <section><h2>Growth</h2><div class="growthrow"><label for="growth">Growth preview <strong id="growthValue">75% · Adult</strong></label><input id="growth" type="range" min="0" max="100" step="1" value="75" disabled><span id="growthInfo" class="note"></span><p class="note">Approximate growth curve.</p></div></section>
 <section><h2>Skin</h2><div class="stack"><label for="pattern">Pattern</label><select id="pattern" aria-label="Skin pattern" disabled></select><span id="skinInfo" class="note"></span><div id="skinColours"></div><details><summary>Native skin code</summary><div class="stack"><div class="row"><label>Variation <input id="skinVariation" type="number" min="0" max="9" value="1" style="width:48px"></label><label>Theme <input id="skinTheme" type="number" min="0" max="9" value="0" style="width:48px"></label></div><textarea id="skinCode" rows="3" spellcheck="false" aria-label="Native skin code" style="width:100%;font:12px monospace;overflow-wrap:anywhere"></textarea><div class="row"><button id="importSkin">Import</button><button id="copySkin" disabled>Copy</button></div><span class="note" id="skinCodeError" role="status"></span></div></details><button id="clearTexture">Restore skin preview</button><label><input type="checkbox" id="flat"> Unlit material</label></div></section>
+<section><h2>Model information</h2><dl><dt>Species</dt><dd id="modelName">—</dd><dt>Triangles</dt><dd id="triangles">—</dd><dt>Skeleton joints</dt><dd id="joints">—</dd><dt>Animation clips</dt><dd id="clipCount">—</dd><dt>GLB size</dt><dd id="size">—</dd><dt>Materials</dt><dd id="matCount">—</dd></dl><p class="note"><a id="download" hidden>Download original animated GLB</a></p></section>
 <section><details><summary>Raw animation clip</summary><select id="clip" aria-label="Raw animation clip" disabled><option>Bind pose</option></select></details></section>
 <section><details><summary>Advanced morph targets <span id="morphCount"></span></summary><div id="morphs" class="stack"><p class="note">No model loaded.</p></div></details></section>
 <section><h2>Textures <span id="texCount"></span></h2><div class="stack"><select id="textures" aria-label="Extracted textures" disabled><option>Select texture</option></select><img id="texture" alt="Selected exported texture" hidden><div id="texInfo" class="note"></div><div class="row"><button id="applyColour" disabled>Use as colour</button><button id="applyNormal" disabled>Use as normal</button></div></div></section>
