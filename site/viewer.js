@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { sample, patterns, createSkin } from './skin.js';
+import { sample, patterns, SkinPreview } from './skin.js';
 
 const $ = id => document.getElementById(id);
 const viewport = $('viewport'), status = $('status');
@@ -9,7 +9,7 @@ const fmt = n => new Intl.NumberFormat('en-GB').format(n);
 const mb = n => (n / 1048576).toFixed(1) + ' MiB';
 let renderer, scene, camera, controls, grid, model, helper, mixer, action, clips = [], entries = [];
 let selected, currentTexture, requestId = 0, textureRequest = 0, materialRequest = 0;
-let skinResources=[], skinRequest=0, growthTargets=new Map(), growthStage='adult', baseScale=null;
+let skinPreview=null, preparedSkin=null, skinRequest=0, growthTargets=new Map(), growthStage='adult', baseScale=null;
 let palette=structuredClone(sample);
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now(), loading = false;
 const loader = new GLTFLoader(), textureLoader = new THREE.TextureLoader();
@@ -25,12 +25,12 @@ function setOptions(select, items, placeholder) {
   select.disabled = items.length === 0;
 }
 function clearTexture() {
-  textureRequest++; skinRequest++;
+  textureRequest++; skinRequest++; skinPreview?.disable();
   for (const mat of materialSet) { mat.map = null; mat.normalMap = null; mat.roughnessMap=null; mat.needsUpdate = true; }
-  currentTexture?.dispose(); currentTexture = null; skinResources.forEach(t=>t.dispose()); skinResources=[];
+  currentTexture?.dispose(); currentTexture = null;
 }
 function disposeModel() {
-  clearTexture();
+  clearTexture(); skinPreview?.dispose(); skinPreview=null; preparedSkin=null;
   if (mixer && model) { mixer.stopAllAction(); mixer.uncacheRoot(model); }
   mixer = null; action = null; clips = [];
   if (helper) { scene.remove(helper); helper.geometry.dispose(); helper.material.dispose(); helper = null; }
@@ -154,43 +154,27 @@ function updateGrowth() {
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
   model.scale.copy(baseScale).multiplyScalar(.18+.82*Math.min(1,g/.75));
   $('growthValue').textContent=value+'% · '+stage[0].toUpperCase()+stage.slice(1);
+  const skinStage=value<25?'hatchling':value<50?'juvenile':'adult';
+  if(skinStage!==growthStage){growthStage=skinStage;showSkinStage();}
 }
-function finishGrowth(){
-  if(!model)return;
-  const g=Number($('growth').value);
-  const stage=g<25?'hatchling':g<50?'juvenile':'adult';
-  if(stage===growthStage)return;
-  growthStage=stage;
-  // Keep the camera and playing animation stable while inspecting growth.
-  // Skin changes only once after the slider is released.
-  applyDefaultSkin();
+function showSkinStage() {
+  if(!model||!skinPreview||!preparedSkin)return;
+  currentTexture?.dispose();currentTexture=null;
+  const name=skinPreview.show(preparedSkin,growthStage,materialSet,palette);
+  $('skinInfo').textContent=name?name.replace(/\.png$/i,''):'Base colour';
 }
 async function applyDefaultSkin() {
-  if(!model||!selected)return;
-  const id=++skinRequest, current=model, entry=selected;
-  $('skinInfo').textContent='Preparing skin…';
-  try{
-    const skin=await createSkin(entry,growthStage,Number($('pattern').value),palette,assetURL);
-    if(id!==skinRequest||current!==model){skin.owned.forEach(t=>t.dispose());return;}
-    skinResources.forEach(t=>t.dispose());skinResources=skin.owned;
-    currentTexture?.dispose();currentTexture=null;
-    for(const mat of materialSet){
-      const eye=mat.userData.role==='eyes';
-      mat.color.setRGB(...(eye?palette.eyes:skin.map?[1,1,1]:palette.body));
-      mat.map=eye?null:skin.map;
-      if(mat.isMeshStandardMaterial){
-        mat.normalMap=eye?null:skin.normalMap;mat.roughnessMap=eye?null:skin.roughnessMap;
-        mat.roughness=eye?.38:.96;mat.metalness=0;
-      }
-      mat.needsUpdate=true;
-    }
-    $('skinInfo').textContent=skin.pattern?'Pattern: '+skin.pattern.replace(/\.png$/i,''):'No matching pattern; using base colour.';
-  }catch(e){if(id===skinRequest)$('skinInfo').textContent='Skin preview failed: '+e.message;}
+  if(!model||!skinPreview)return;
+  const id=++skinRequest, preview=skinPreview;
+  const prepared=await preview.prepare(Number($('pattern').value));
+  if(id!==skinRequest||preview!==skinPreview||!prepared)return;
+  preparedSkin=prepared;
+  showSkinStage();
 }
 function configureSkin(entry){
   const options=patterns(entry);
   setOptions($('pattern'),options.map((p,i)=>[String(i),p.name.replace(/\.png$/i,'')]));
-  const third=options.findIndex(t=>/pattern_?3(?:\D|$)/i.test(t.name));
+  const third=options.findIndex(t=>/pattern_?(?:adult_?)?3(?:\D|$)/i.test(t.name));
   $('pattern').value=String(third>=0?third:0);
   $('growth').value='75';growthStage='adult';
 }
@@ -200,7 +184,7 @@ function colourControls(){
     const title=document.createElement('span');title.textContent=name.replace(/([A-Z])/g,' $1');
     const input=document.createElement('input');input.type='color';
     input.value='#'+new THREE.Color(...values).getHexString();
-    input.addEventListener('change',()=>{palette[name]=new THREE.Color(input.value).toArray();applyDefaultSkin();});
+    input.addEventListener('input',()=>{palette[name]=new THREE.Color(input.value).toArray();showSkinStage();});
     label.append(title,input);$('skinColours').append(label);
   }
 }
@@ -233,20 +217,26 @@ async function loadSpecies(index) {
   $('download').hidden = true; $('morphs').textContent = 'Loading…';
   setStatus('Loading '+entry.name+' · '+mb(entry.bytes));
   try {
-    const gltf = await loader.loadAsync(assetURL(entry.model),e => {
-      if (id === requestId && e.total) setStatus('Loading '+entry.name+' · '+Math.floor(100*e.loaded/e.total)+'%');
-    });
+    const preview=new SkinPreview(entry,renderer,assetURL,palette);skinPreview=preview;
+    const index=Number($('pattern').value);
+    const [gltf,prepared]=await Promise.all([
+      loader.loadAsync(assetURL(entry.model),e => {
+        if (id === requestId && e.total) setStatus('Loading '+entry.name+' · '+Math.floor(100*e.loaded/e.total)+'%');
+      }),preview.prepare(index)
+    ]);
     if (id !== requestId) {
       gltf.scene.traverse(n => { n.geometry?.dispose(); if (n.isSkinnedMesh) n.skeleton.dispose(); for (const m of [n.material].flat()) m?.dispose(); });
       return;
     }
-    adoptModel(gltf); stats(entry); morphControls();
+    preparedSkin=prepared;
+    adoptModel(gltf); stats(entry); morphControls(); showSkinStage();
     setOptions($('clip'),clips.map((clip,i) => [String(i),clip.name]),'Rest pose');
     enableModel(true); updateGrowth(); frameModel();
     const idle = clips.findIndex(c => /_adult_idle$/i.test(c.name));
     if (clips.length) { $('clip').value = String(idle < 0 ? 0 : idle); startClip(Number($('clip').value)); }
     else restPose();
-    setStatus(''); applyDefaultSkin();
+    setStatus('');
+    if(index!==Number($('pattern').value))applyDefaultSkin();
     history.replaceState(null,'','#'+encodeURIComponent(entry.name));
   } catch (err) {
     if (id === requestId) setStatus('Model could not be loaded: '+err.message);
@@ -274,14 +264,14 @@ function applyMaterialMode() {
   for (const old of materialSet) {
     const next = unlit ? new THREE.MeshBasicMaterial({color:old.color,map:old.map,side:old.side,wireframe:old.wireframe})
       : new THREE.MeshStandardMaterial({color:old.color,map:old.map,side:old.side,roughness:.82,wireframe:old.wireframe});
-    next.name=old.name;next.userData={...old.userData};replaced.set(old,next);
+    next.name=old.name;next.userData={role:old.userData.role};replaced.set(old,next);
   }
   for (const mesh of meshes) mesh.material = Array.isArray(mesh.material) ? mesh.material.map(m=>replaced.get(m)) : replaced.get(mesh.material);
-  materialSet.forEach(m => m.dispose()); materialSet = new Set(replaced.values()); applyDefaultSkin();
+  materialSet.forEach(m => m.dispose()); materialSet = new Set(replaced.values()); showSkinStage();
 }
 function init() {
   renderer = new THREE.WebGLRenderer({antialias:true,alpha:false});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setClearColor(0x161d19);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); renderer.setClearColor(0x161d19);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
   viewport.prepend(renderer.domElement);
@@ -299,9 +289,14 @@ function init() {
   };
   new ResizeObserver(resize).observe(viewport); resize();
   renderer.domElement.addEventListener('webglcontextlost',e => {e.preventDefault(); setStatus('WebGL context lost; reload the page.');});
+  let lastTimeline=0;
   renderer.setAnimationLoop(now => {
     const dt = Math.min((now-lastTick)/1000,.1); lastTick = now;
-    if (mixer && action && playing) { mixer.update(dt*Number($('speed').value)); if (!$('loop').checked && action.paused) playing=false; syncTimeline(); }
+    if (mixer && action && playing) {
+      mixer.update(dt*Number($('speed').value));
+      if (!$('loop').checked && action.paused){playing=false;syncTimeline();}
+      else if(now-lastTimeline>=100){lastTimeline=now;syncTimeline();}
+    }
     controls.update(); renderer.render(scene,camera);
   });
 }
@@ -311,7 +306,6 @@ $('grid').addEventListener('change',()=>grid.visible=$('grid').checked);
 $('bones').addEventListener('change',()=>{if(helper)helper.visible=$('bones').checked;});
 $('wire').addEventListener('change',()=>materialSet.forEach(m=>m.wireframe=$('wire').checked));
 $('growth').addEventListener('input',updateGrowth);
-$('growth').addEventListener('change',finishGrowth);
 $('pattern').addEventListener('change',applyDefaultSkin);
 colourControls();
 $('flat').addEventListener('change',applyMaterialMode);

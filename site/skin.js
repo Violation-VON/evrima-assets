@@ -14,7 +14,7 @@ export const sample = {
 };
 const local = entry => entry.textures.filter(t=>!t.name.startsWith('Shared / '));
 const stem = t => t.name.replace(/\.png$/i,'');
-const patternNumber = t => Number(stem(t).match(/pattern_?(\d+)/i)?.[1] ?? 0);
+const patternNumber = t => Number(stem(t).match(/pattern_?(?:adult_?)?(\d+)/i)?.[1] ?? 0);
 export function patterns(entry) {
   return local(entry).filter(t=>/pattern/i.test(t.name) && !/palette|mask|hatch|hatcl|juv/i.test(t.name))
     .sort((a,b)=>patternNumber(a)-patternNumber(b)||a.name.localeCompare(b.name));
@@ -27,67 +27,145 @@ export function choosePattern(entry,stage,index) {
   return list[index]??list.find(t=>patternNumber(t)===3)??list[0];
 }
 function choose(entry,regex) {return local(entry).find(t=>regex.test(stem(t)));}
-function loadImage(url){
-  return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Image unavailable'));img.src=url;});
-}
-function pixels(img,w,h){
-  const c=document.createElement('canvas');c.width=w;c.height=h;
-  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
-  return ctx.getImageData(0,0,w,h);
-}
-const toSRGB=v=>255*(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055);
-const clamp=v=>Math.min(1,Math.max(0,v));
-
-// Preview of the observed red/display, green/belly, blue/flank,
-// cyan/body, magenta/markings and yellow/detail mask convention.
-// Continuous trilinear weights preserve anti-aliased transitions.
-// This is not Unreal's original material graph or pattern-variation logic.
-export async function createSkin(entry,stage,index,palette,url) {
-  const pattern=choosePattern(entry,stage,index);
-  const normal=choose(entry,new RegExp('^T_'+entry.name+'_N$','i'))??choose(entry,/_N$/i);
-  const rac=choose(entry,/_RAC$/i);
-  const tmc=choose(entry,/(?:_Mask_TMC|_TMC|_MaskTMC)$/i);
-  const owned=[];
-  const [pat,racImage,tmcImage,norm]=await Promise.all([
-    pattern?loadImage(url(pattern.path)).catch(()=>null):null,
-    rac?loadImage(url(rac.path)).catch(()=>null):null,
-    tmc?loadImage(url(tmc.path)).catch(()=>null):null,
-    normal?new THREE.TextureLoader().loadAsync(url(normal.path)).catch(()=>null):null
-  ]);
-  if(norm){norm.flipY=false;norm.colorSpace=THREE.NoColorSpace;owned.push(norm);}
-  const cube=[palette.body,palette.maleDisplay,palette.underbelly,palette.detail,
-    palette.flank,palette.markings,palette.body,palette.body];
-  let map=null, roughnessMap=null;
-  if(pat||racImage||tmcImage){
-    const source=pat??racImage??tmcImage;
-    const scale=Math.min(1,2048/Math.max(source.width,source.height));
-    const w=Math.max(1,Math.round(source.width*scale)),h=Math.max(1,Math.round(source.height*scale));
-    const p=pat?pixels(pat,w,h):null, a=racImage?pixels(racImage,w,h):null, m=tmcImage?pixels(tmcImage,w,h):null;
-    const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
-    const result=ctx.createImageData(w,h), d=result.data;
-    for(let i=0;i<d.length;i+=4){
-      let r=0,g=0,b=0;
-      if(p){r=p.data[i]/255;g=p.data[i+1]/255;b=p.data[i+2]/255;}
-      const weights=[(1-r)*(1-g)*(1-b),r*(1-g)*(1-b),(1-r)*g*(1-b),r*g*(1-b),
-        (1-r)*(1-g)*b,r*(1-g)*b,(1-r)*g*b,r*g*b];
-      const cavity=a? .38+.62*(a.data[i+1]/255)*(a.data[i+2]/255):1;
-      for(let k=0;k<3;k++){
-        let value=0;for(let j=0;j<8;j++)value+=cube[j][k]*weights[j];
-        if(m)for(const [j,key] of ['teeth','mouth','claws'].entries()){
-          const weight=m.data[i+j]/255;value=value*(1-weight)+palette[key][k]*weight;
-        }
-        d[i+k]=toSRGB(clamp(value*cavity));
-      }
-      d[i+3]=255;
-    }
-    ctx.putImageData(result,0,0);
-    map=new THREE.CanvasTexture(c);map.flipY=false;map.colorSpace=THREE.SRGBColorSpace;owned.push(map);
-    if(a){
-      const c2=document.createElement('canvas');c2.width=w;c2.height=h;const ctx2=c2.getContext('2d');
-      const rough=ctx2.createImageData(w,h);
-      for(let i=0;i<d.length;i+=4){const v=a.data[i];rough.data[i]=rough.data[i+1]=rough.data[i+2]=v;rough.data[i+3]=255;}
-      ctx2.putImageData(rough,0,0);roughnessMap=new THREE.CanvasTexture(c2);roughnessMap.flipY=false;roughnessMap.colorSpace=THREE.NoColorSpace;owned.push(roughnessMap);
-    }
+// Keep the raw masks resident on the GPU. Recolour directly in linear RGB
+// in the fragment shader instead of creating and uploading CPU-baked canvases.
+const declarations = /* glsl */`
+uniform float evrimaEnabled;
+uniform sampler2D evrimaPattern;
+uniform sampler2D evrimaRac;
+uniform sampler2D evrimaTmc;
+uniform vec3 evrimaBody;
+uniform vec3 evrimaFlank;
+uniform vec3 evrimaBelly;
+uniform vec3 evrimaMarkings;
+uniform vec3 evrimaDisplay;
+uniform vec3 evrimaDetail;
+uniform vec3 evrimaTeeth;
+uniform vec3 evrimaMouth;
+uniform vec3 evrimaClaws;
+`;
+const mapFragment = /* glsl */`
+#ifdef USE_MAP
+  if (evrimaEnabled > 0.5) {
+    vec3 mask = texture2D(evrimaPattern, vMapUv).rgb;
+    vec3 low = mix(mix(evrimaBody, evrimaDisplay, mask.r),
+                   mix(evrimaBelly, evrimaDetail, mask.r), mask.g);
+    vec3 high = mix(mix(evrimaFlank, evrimaMarkings, mask.r),
+                    evrimaBody, mask.g);
+    vec3 skin = mix(low, high, mask.b);
+    vec3 tmc = texture2D(evrimaTmc, vMapUv).rgb;
+    skin = mix(skin, evrimaTeeth, tmc.r);
+    skin = mix(skin, evrimaMouth, tmc.g);
+    skin = mix(skin, evrimaClaws, tmc.b);
+    vec3 rac = texture2D(evrimaRac, vMapUv).rgb;
+    diffuseColor.rgb *= skin * (0.38 + 0.62 * rac.g * rac.b);
+  } else {
+    #include <map_fragment>
   }
-  return {map,normalMap:norm,roughnessMap,owned,pattern:pattern?.name??null};
+#endif
+`;
+
+function solidTexture(value) {
+  const t = new THREE.DataTexture(new Uint8Array([value,value,value,255]),1,1);
+  t.colorSpace=THREE.NoColorSpace; t.needsUpdate=true;
+  return t;
+}
+const stages=['adult','juvenile','hatchling'];
+const paletteKeys={
+  evrimaBody:'body',evrimaFlank:'flank',evrimaBelly:'underbelly',
+  evrimaMarkings:'markings',evrimaDisplay:'maleDisplay',evrimaDetail:'detail',
+  evrimaTeeth:'teeth',evrimaMouth:'mouth',evrimaClaws:'claws'
+};
+
+export class SkinPreview {
+  constructor(entry,renderer,url,palette) {
+    this.entry=entry;this.renderer=renderer;this.url=url;
+    this.loader=new THREE.TextureLoader();this.cache=new Map();this.disposed=false;
+    this.black=solidTexture(0);this.white=solidTexture(255);
+    this.uniforms={
+      evrimaEnabled:{value:1},evrimaPattern:{value:this.black},
+      evrimaRac:{value:this.white},evrimaTmc:{value:this.black}
+    };
+    for(const key of Object.keys(paletteKeys))this.uniforms[key]={value:new THREE.Vector3()};
+    this.setPalette(palette);
+  }
+  setPalette(palette) {
+    for(const [uniform,key] of Object.entries(paletteKeys))this.uniforms[uniform].value.fromArray(palette[key]);
+  }
+  texture(asset) {
+    if(!asset||this.disposed)return Promise.resolve(null);
+    if(!this.cache.has(asset.path)){
+      const promise=this.loader.loadAsync(this.url(asset.path)).then(t=>{
+        if(this.disposed){t.dispose();return null;}
+        t.flipY=false;t.colorSpace=THREE.NoColorSpace;
+        // Force upload before the growth control becomes interactive.
+        this.renderer.initTexture(t);
+        return t;
+      }).catch(e=>{console.warn('Skin texture unavailable:',asset.name,e);return null;});
+      this.cache.set(asset.path,promise);
+    }
+    return this.cache.get(asset.path);
+  }
+  async prepare(index) {
+    const entry=this.entry;
+    const normal=choose(entry,new RegExp('^T_'+entry.name+'_N$','i'))??choose(entry,/_N$/i);
+    const rac=choose(entry,/_RAC$/i);
+    const tmc=choose(entry,/(?:_Mask_TMC|_TMC|_MaskTMC)$/i)??choose(entry,/mouth[-_].*(?:claw|teeth)/i);
+    const sources=stages.map(stage=>choosePattern(entry,stage,index));
+    const [normalMap,racMap,tmcMap,...maps]=await Promise.all([
+      this.texture(normal),this.texture(rac),this.texture(tmc),...sources.map(t=>this.texture(t))
+    ]);
+    if(this.disposed)return null;
+    return {
+      normalMap,racMap,tmcMap,
+      variants:Object.fromEntries(stages.map((stage,i)=>[stage,{map:maps[i],name:maps[i]?sources[i]?.name:null}]))
+    };
+  }
+  install(material) {
+    if(material.userData.role==='eyes'||material.userData.evrimaShader)return;
+    const uniforms=this.uniforms;
+    material.onBeforeCompile=shader=>{
+      Object.assign(shader.uniforms,uniforms);
+      shader.fragmentShader=declarations+shader.fragmentShader
+        .replace('#include <map_fragment>',mapFragment)
+        .replace('#include <roughnessmap_fragment>',
+          THREE.ShaderChunk.roughnessmap_fragment.replace('texelRoughness.g',
+            '(evrimaEnabled > 0.5 ? texelRoughness.r : texelRoughness.g)'));
+    };
+    material.customProgramCacheKey=()=> 'evrima-mask-v1';
+    material.userData.evrimaShader=true;
+    material.needsUpdate=true;
+  }
+  show(prepared,stage,materials,palette) {
+    if(this.disposed||!prepared)return null;
+    const variant=prepared.variants[stage]??prepared.variants.adult;
+    this.setPalette(palette);
+    this.uniforms.evrimaEnabled.value=1;
+    this.uniforms.evrimaPattern.value=variant.map??this.black;
+    this.uniforms.evrimaRac.value=prepared.racMap??this.white;
+    this.uniforms.evrimaTmc.value=prepared.tmcMap??this.black;
+    for(const mat of materials){
+      const eye=mat.userData.role==='eyes';
+      this.install(mat);
+      mat.color.setRGB(...(eye?palette.eyes:[1,1,1]));
+      const map=eye?null:this.black;
+      const normal=eye?null:prepared.normalMap;
+      const rough=eye?null:prepared.racMap;
+      const changed=!!mat.map!==!!map || (mat.isMeshStandardMaterial &&
+        (!!mat.normalMap!==!!normal || !!mat.roughnessMap!==!!rough));
+      mat.map=map;
+      if(mat.isMeshStandardMaterial){
+        mat.normalMap=normal;mat.roughnessMap=rough;
+        mat.roughness=eye?.38:.96;mat.metalness=0;
+      }
+      if(changed)mat.needsUpdate=true;
+    }
+    return variant.name;
+  }
+  disable(){this.uniforms.evrimaEnabled.value=0;}
+  dispose(){
+    this.disposed=true;this.black.dispose();this.white.dispose();
+    for(const p of this.cache.values())p.then(t=>t?.dispose());
+    this.cache.clear();
+  }
 }
