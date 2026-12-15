@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {colourNames,materialPalette,initialPalette,resetOmittedColours,applyPaletteOverrides} from './skin-palette.mjs';
+import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
 
 const {nativePatternIndex,patterns,choosePattern,SkinPreview,installSkinTable} = (()=>{
 
@@ -489,6 +489,7 @@ let editingCode=false;
 let motionActions=new Map();
 let postureFamilies=[], postureFamily=null, postureState=null, postureTarget=null;
 let postureQueue=[], postureFinished=false, fadingAction=null;
+const selections={}; // User input overrides survive all species, pattern and theme changes.
 let defaults={},palette=initialPalette(defaults);
 let sexTargets=[];
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now(), loading = false;
@@ -789,7 +790,8 @@ function themeRegions(theme=themeChoice()){
   return new Set((theme?.Value?.ColorsBySection??[]).map(c=>codeSections[c.Key.toLowerCase()]).filter(Boolean));
 }
 function syncColourInputs(){
-  for(const key of colourNames)$('skin-'+key).value='#'+new THREE.Color(...palette[key]).getHexString();
+  const inputs=inputPalette(defaults,selections);
+  for(const key of colourNames)$('skin-'+key).value='#'+new THREE.Color(...inputs[key]).getHexString();
 }
 function optionalSections(theme=themeChoice()){
   const sections=themeRegions(theme);
@@ -800,7 +802,7 @@ function updateThemes(preferred=0){
   setOptions($('skinTheme'),themes.map((t,i)=>[String(i),t.Key]),themes.length?undefined:'Unavailable');
   if(themes.length)$('skinTheme').value=String(themes[preferred]?preferred:0);
   const regions=themeRegions();
-  resetOmittedColours(palette,defaults,regions);
+  palette=effectivePalette(defaults,selections,regions);
   for(const name of colourNames)$('skin-'+name).parentElement.hidden=!regions.has(name);
   syncColourInputs();
 }
@@ -824,7 +826,7 @@ function colourControls(){
     const input=document.createElement('input');input.type='color';input.id='skin-'+name;
     label.hidden=true;
     input.value='#ffffff';
-    const update=()=>{if(label.hidden)return;palette[name]=new THREE.Color(input.value).toArray();syncCodeFromControls();showSkinStage();};
+    const update=()=>{if(label.hidden)return;selections[name]=new THREE.Color(input.value).toArray();palette=effectivePalette(defaults,selections,themeRegions());syncCodeFromControls();showSkinStage();};
     input.addEventListener('input',update);input.addEventListener('change',update);
     label.append(title,input);$('skinColours').append(label);
   }
@@ -868,8 +870,11 @@ function applyCodeValues(code,pattern,theme,sourceTheme,sameSpecies){
   const targetExtras=optionalSections();
   importedCode=sameSpecies?code:{...code,species:selected.name,pattern:nativePatternIndex(patternChoice()),theme,
     extraNames:targetExtras,extra:[]};
-  // Imports are independent of previous edits, even when the new code omits a channel.
-  palette=applyPaletteOverrides(defaults,code.colours,themeRegions());
+  // Import only explicitly represented, editable colours; never erase saved input values.
+  const regions=themeRegions();
+  const sourceRegions=sourceTheme?themeRegions(sourceTheme):new Set(Object.keys(code.colours));
+  mergeSelections(selections,code.colours,new Set([...regions].filter(key=>sourceRegions.has(key))));
+  palette=effectivePalette(defaults,selections,regions);
   syncColourInputs();
 }
 function editSkinCode(){
@@ -928,8 +933,7 @@ async function loadSpecies(index) {
     adoptModel(gltf); morphControls(); updateSex(); showSkinStage();
     setOptions($('motion'),movements.map(m=>[m.id,m.label]),'Static pose');
     enableModel(true); updateGrowth(); frameModel();
-    if(movements.length)selectMotion(movements.find(m=>m.id==='idle')?.id??movements[0].id);
-    else restPose();
+    restPose();
     setStatus('');refreshSkinCode();
     if(index!==Number($('pattern').value))applyDefaultSkin();
     history.replaceState(null,'','#'+encodeURIComponent(entry.name));

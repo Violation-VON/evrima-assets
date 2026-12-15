@@ -18,14 +18,20 @@ export function materialPalette(entry){
 export function initialPalette(defaults){
   return Object.fromEntries(colourNames.map(key=>[key,[...(defaults[key]??[1,1,1])]]));
 }
-export function resetOmittedColours(palette,defaults,regions){
-  for(const key of colourNames)if(!regions.has(key))palette[key]=[...(defaults[key]??[1,1,1])];
-}
-export function applyPaletteOverrides(defaults,colours,regions){
+// Selected input values are independent of material defaults and visibility.
+export function inputPalette(defaults,selections){
   const palette=initialPalette(defaults);
+  for(const key of colourNames)if(selections[key])palette[key]=[...selections[key]];
+  return palette;
+}
+export function effectivePalette(defaults,selections,regions){
+  const palette=initialPalette(defaults);
+  for(const key of colourNames)if(regions.has(key)&&selections[key])palette[key]=[...selections[key]];
+  return palette;
+}
+export function mergeSelections(selections,colours,regions){
   for(const key of colourNames){
     const value=colours[key];
-    if(regions.has(key)&&Array.isArray(value)&&value.length===3&&value.every(Number.isFinite))palette[key]=[...value];
+    if(regions.has(key)&&Array.isArray(value)&&value.length===3&&value.every(Number.isFinite))selections[key]=[...value];
   }
-  return palette;
 }
