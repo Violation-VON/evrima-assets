@@ -2,21 +2,10 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {colourNames,materialPalette,initialPalette,resetOmittedColours,applyPaletteOverrides} from './skin-palette.mjs';
 
-const {sample,nativePatternIndex,patterns,choosePattern,SkinPreview,installSkinTable} = (()=>{
+const {nativePatternIndex,patterns,choosePattern,SkinPreview,installSkinTable} = (()=>{
 
-// Example player colours are linear RGB, not sRGB hex values.
-const sample = {
-  body:[0.68668532371521,0.44520118832588,0.27889427542686],
-  flank:[0.3662526011467,0.27049779891968,0.18447498977184],
-  underbelly:[0.76052451133728,0.59061884880066,0.47353148460388],
-  markings:[0.10224173218012,0.078187420964241,0.068478167057037],
-  maleDisplay:[0.39675521850586,0.130136474967,0.093058958649635],
-  detail:[0,0,0], eyes:[0,0,0],
-  teeth:[0.34999999403954,0.25226068496704,0.17499999701977],
-  mouth:[0.40000000596046,0.22304730117321,0.17946799099445],
-  claws:[0.10000000149012,0.089582003653049,0.065104000270367]
-};
 const local = entry => entry.textures.filter(t=>!t.name.startsWith('Shared / '));
 const stem = t => t.name.replace(/\.png$/i,'');
 let nativeRows={};
@@ -261,7 +250,7 @@ class SkinPreview {
   }
 }
 
-return {sample,nativePatternIndex,patterns,choosePattern,SkinPreview,installSkinTable};
+return {nativePatternIndex,patterns,choosePattern,SkinPreview,installSkinTable};
 })();
 
 const {evaluateCurve,morphStage,visualGrowth,morphWeights} = (()=>{
@@ -500,7 +489,7 @@ let editingCode=false;
 let motionActions=new Map();
 let postureFamilies=[], postureFamily=null, postureState=null, postureTarget=null;
 let postureQueue=[], postureFinished=false, fadingAction=null;
-let palette=structuredClone(sample);
+let defaults={},palette=initialPalette(defaults);
 let sexTargets=[];
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now(), loading = false;
 const loader = new GLTFLoader(), textureLoader = new THREE.TextureLoader();
@@ -796,24 +785,24 @@ async function applyDefaultSkin() {
 const codeSections={'male display':'maleDisplay',markings:'markings',flank:'flank',body:'body',underbelly:'underbelly',teeth:'teeth',mouth:'mouth',claws:'claws',accents:'detail',accent:'detail',detail:'detail',eyes:'eyes'};
 function patternChoice(){return selected?patterns(selected)[Number($('pattern').value)]:null;}
 function themeChoice(){return patternChoice()?.row?.Value?.Theme?.[Number($('skinTheme').value)];}
+function themeRegions(theme=themeChoice()){
+  return new Set((theme?.Value?.ColorsBySection??[]).map(c=>codeSections[c.Key.toLowerCase()]).filter(Boolean));
+}
+function syncColourInputs(){
+  for(const key of colourNames)$('skin-'+key).value='#'+new THREE.Color(...palette[key]).getHexString();
+}
 function optionalSections(theme=themeChoice()){
-  const sections=new Set((theme?.Value?.ColorsBySection??[]).map(c=>codeSections[c.Key.toLowerCase()]));
+  const sections=themeRegions(theme);
   return ['detail','claws','mouth','teeth','eyes'].filter(k=>sections.has(k));
 }
 function updateThemes(preferred=0){
   const themes=patternChoice()?.row?.Value?.Theme??[];
   setOptions($('skinTheme'),themes.map((t,i)=>[String(i),t.Key]),themes.length?undefined:'Unavailable');
   if(themes.length)$('skinTheme').value=String(themes[preferred]?preferred:0);
-  const regions=new Set((themeChoice()?.Value?.ColorsBySection??[]).map(c=>codeSections[c.Key.toLowerCase()]));
-  // A native theme controls which colours are stored in the code, not which
-  // uniforms the material uses. Keep preview-only channels editable.
-  for(const name of Object.keys(sample)){
-    const label=$('skin-'+name).parentElement;
-    const native=!themeChoice()||regions.has(name);
-    label.hidden=false;
-    label.classList.toggle('preview-only',!native);
-    label.title=native?'Colour exposed by this native theme':'Preview colour: not exposed by the selected native theme';
-  }
+  const regions=themeRegions();
+  resetOmittedColours(palette,defaults,regions);
+  for(const name of colourNames)$('skin-'+name).parentElement.hidden=!regions.has(name);
+  syncColourInputs();
 }
 function configureSkin(entry){
   const options=patterns(entry);
@@ -822,25 +811,20 @@ function configureSkin(entry){
   const base=entry.skinBindings?.Adult_Base_ColorOverlay?.path;
   const preferred=options.findIndex(t=>base&&t.adult?.path==='assets/'+base),first=options.findIndex(t=>t.adult);
   $('pattern').value=String(preferred>=0?preferred:Math.max(0,first));
-  const fields={maleDisplay:'Color1_RedLayer',underbelly:'Color2_GreenLayer',flank:'Color3_BlueLayer',
-    body:'Color4_CyanLayer',markings:'Color5_MagentaLayer',detail:'Color6_YellowLayer',
-    teeth:'TeethColor',mouth:'MouthColor',claws:'ClawColor',eyes:'EyeColor'};
-  palette=structuredClone(sample);
-  for(const [key,field] of Object.entries(fields)){
-    const c=entry.skinColors?.[field];
-    if(c&&[c.R,c.G,c.B].every(Number.isFinite))palette[key]=[c.R,c.G,c.B];
-    $('skin-'+key).value='#'+new THREE.Color(...palette[key]).getHexString();
-  }
+  defaults=materialPalette(entry);
+  palette=initialPalette(defaults);
+  $('skinDefaultNote').textContent=defaults.body?'':'Native material colours unavailable; showing a neutral preview.';
   $('growth').value='75';importedCode=null;$('skinVariation').value='1';
   updateThemes();refreshSkinCode();
 }
 function colourControls(){
-  for(const [name,values] of Object.entries(sample)){
+  for(const name of colourNames){
     const label=document.createElement('label');label.className='swatch';
     const title=document.createElement('span');title.textContent=name==='detail'?'Accents':name.replace(/([A-Z])/g,' $1');
     const input=document.createElement('input');input.type='color';input.id='skin-'+name;
-    input.value='#'+new THREE.Color(...values).getHexString();
-    const update=()=>{palette[name]=new THREE.Color(input.value).toArray();syncCodeFromControls();showSkinStage();};
+    label.hidden=true;
+    input.value='#ffffff';
+    const update=()=>{if(label.hidden)return;palette[name]=new THREE.Color(input.value).toArray();syncCodeFromControls();showSkinStage();};
     input.addEventListener('input',update);input.addEventListener('change',update);
     label.append(title,input);$('skinColours').append(label);
   }
@@ -856,7 +840,8 @@ function refreshSkinCode(){
   const variation=Number($('skinVariation').value),theme=Number($('skinTheme').value);
   const previous=importedCode?.species.toLowerCase()===selected.name.toLowerCase()&&importedCode.pattern===pattern&&importedCode.theme===theme?importedCode:null;
   try{
-    output.value=encodeSkinCode({species:selected.name,pattern,variation,theme,colours:palette,alpha:previous?.alpha,extra:previous?.extra,extraNames:previous?.extraNames===null?null:optionalSections()});
+    const alpha=Object.fromEntries(Object.entries(previous?.alpha??{}).filter(([key])=>themeRegions().has(key)));
+    output.value=encodeSkinCode({species:selected.name,pattern,variation,theme,colours:palette,alpha,extra:previous?.extra,extraNames:previous?.extraNames===null?null:optionalSections()});
     $('copySkin').disabled=false;error.textContent=previous?.extraNames===null?'Extra colour blocks preserved.':'';
   }catch(e){output.value='Cannot encode current skin';error.textContent=e.message;$('copySkin').disabled=true;}
 }
@@ -883,12 +868,9 @@ function applyCodeValues(code,pattern,theme,sourceTheme,sameSpecies){
   const targetExtras=optionalSections();
   importedCode=sameSpecies?code:{...code,species:selected.name,pattern:nativePatternIndex(patternChoice()),theme,
     extraNames:targetExtras,extra:[]};
-  const base=new Set(['body','flank','underbelly','markings','maleDisplay']);
-  for(const [key,value] of Object.entries(code.colours)){
-    if(!(key in palette)||(!sameSpecies&&!base.has(key)&&!targetExtras.includes(key)))continue;
-    palette[key]=value;
-    $('skin-'+key).value='#'+new THREE.Color(...value).getHexString();
-  }
+  // Imports are independent of previous edits, even when the new code omits a channel.
+  palette=applyPaletteOverrides(defaults,code.colours,themeRegions());
+  syncColourInputs();
 }
 function editSkinCode(){
   editingCode=true;
@@ -918,10 +900,8 @@ function editSkinCode(){
     applyCodeValues(code,pattern,theme,sourceTheme,sameSpecies);
     showSkinStage();
     if(changed)applyDefaultSkin();
-    if(!sameSpecies){
-      // A pasted code always belongs to the currently selected model after transfer.
-      editingCode=false;refreshSkinCode();
-    }else error.textContent=code.extraNames===null?'Extra colour blocks preserved.':'';
+    // Re-encode the rendered palette so omitted channels cannot retain stale code values.
+    editingCode=false;refreshSkinCode();
   }catch(e){
     field.setAttribute('aria-invalid','true');
     $('copySkin').disabled=true;error.textContent=e.message;
@@ -1002,8 +982,8 @@ for(const [id,target] of [['stand','standing'],['sit','resting'],['sleep','sleep
 
 $('growth').addEventListener('input',updateGrowth);
 $('sex').addEventListener('change',updateSex);
-$('pattern').addEventListener('change',()=>{updateThemes();syncCodeFromControls();applyDefaultSkin();});
-$('skinVariation').addEventListener('input',syncCodeFromControls);$('skinTheme').addEventListener('change',()=>{updateThemes(Number($('skinTheme').value));syncCodeFromControls();});
+$('pattern').addEventListener('change',()=>{updateThemes();syncCodeFromControls();showSkinStage();applyDefaultSkin();});
+$('skinVariation').addEventListener('input',syncCodeFromControls);$('skinTheme').addEventListener('change',()=>{updateThemes(Number($('skinTheme').value));syncCodeFromControls();showSkinStage();});
 $('skinCode').addEventListener('input',editSkinCode);
 $('copySkin').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('skinCode').value);}catch{$('skinCode').select();}});
 colourControls();
