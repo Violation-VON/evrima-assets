@@ -6,39 +6,14 @@ local function mark(status)
     file:close()
 end
 
-local function loadBlueprints()
-    local helpers = StaticFindObject("/Script/AssetRegistry.Default__AssetRegistryHelpers")
-    assert(helpers:IsValid(), "AssetRegistryHelpers is unavailable")
-    local registry = helpers:GetAssetRegistry()
-    assert(registry:IsValid(), "Asset registry is unavailable")
-    local assets = {}
-    local success = registry:GetAssetsByClass({
-        PackageName = FName("/Script/Engine"),
-        AssetName = FName("BlueprintGeneratedClass")
-    }, assets, true)
-    assert(success and #assets > 0, "Blueprint asset enumeration failed")
-    local paths = {}
-    for _, entry in ipairs(assets) do
-        local asset = entry:get()
-        paths[#paths + 1] = asset.PackageName:ToString() .. "." .. asset.AssetName:ToString()
-    end
-    table.sort(paths)
-    for _, path in ipairs(paths) do
-        if not StaticFindObject(path):IsValid() then
-            local _, found, loaded = LoadAsset(path)
-            assert(found and loaded, "Failed to load " .. path)
-        end
-    end
-    print(string.format("[AutoMappingsDumper] Loaded or verified %d Blueprint assets\n", #paths))
-end
-
 RegisterLoadMapPostHook(function()
     if dumped then return end
     dumped = true
+    print("[AutoMappingsDumper] Map loaded; scheduling mapping dump\n")
     ExecuteInGameThread(function()
         local ok, err = pcall(function()
-            loadBlueprints()
-            DumpUSMAP(true)
+            print("[AutoMappingsDumper] Starting native USMAP dump\n")
+            DumpUSMAP(false)
         end)
         if ok then
             mark("ok")
