@@ -1,8 +1,10 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { sample, patterns, SkinPreview } from './skin.js';
+import { sample, patterns, nativePatternIndex, SkinPreview } from './skin.js';
 import {buildPostureFamilies,selectFamily,identify,planPosture} from './posture.mjs';
+import {ageAt,motionGroups,resolveMotion} from './motions.mjs';
+import {decodeSkinCode,encodeSkinCode} from './skin-code.mjs';
 
 const $ = id => document.getElementById(id);
 const viewport = $('viewport'), status = $('status');
@@ -11,6 +13,7 @@ const mb = n => (n / 1048576).toFixed(1) + ' MiB';
 let renderer, scene, camera, controls, grid, model, helper, mixer, action, clips = [], entries = [];
 let selected, currentTexture, requestId = 0, textureRequest = 0, materialRequest = 0;
 let skinPreview=null, preparedSkin=null, skinRequest=0, growthTargets=new Map(), baseScale=null;
+let movements=[], activeMotion=null, animationAge=null, importedCode=null;
 let postureFamilies=[], postureFamily=null, postureState=null, postureTarget=null;
 let postureQueue=[], postureFinished=false, fadingAction=null;
 let palette=structuredClone(sample);
@@ -19,7 +22,7 @@ const loader = new GLTFLoader(), textureLoader = new THREE.TextureLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
 function setStatus(text) { status.textContent = text; }
 function enableModel(enabled) {
-  for (const id of ['frame','rest','clip','play','scrub','growth']) $(id).disabled = !enabled;
+  for (const id of ['frame','rest','clip','motion','play','scrub','growth']) $(id).disabled = !enabled;
   if(!enabled)for(const id of ['stand','sit','sleep'])$(id).disabled=true;
   else updatePostureButtons();
 }
@@ -37,7 +40,7 @@ function clearTexture() {
 function disposeModel() {
   clearTexture(); skinPreview?.dispose(); skinPreview=null; preparedSkin=null;
   if (mixer && model) { mixer.stopAllAction(); mixer.uncacheRoot(model); }
-  mixer=null;action=null;clips=[];postureFamilies=[];postureFamily=null;postureState=null;postureTarget=null;
+  mixer=null;action=null;clips=[];movements=[];activeMotion=null;animationAge=null;postureFamilies=[];postureFamily=null;postureState=null;postureTarget=null;
   postureQueue=[];postureFinished=false;fadingAction=null;$('loop').disabled=false;updatePostureButtons();
   if (helper) { scene.remove(helper); helper.geometry.dispose(); helper.material.dispose(); helper = null; }
   if (model) {
@@ -73,7 +76,7 @@ function adoptModel(gltf) {
   for (const [old,mat] of replacements) { old.dispose(); materialSet.add(mat); }
   scene.add(model);
   mixer = new THREE.AnimationMixer(model);
-  postureFamilies=buildPostureFamilies(clips);
+  postureFamilies=buildPostureFamilies(clips);movements=motionGroups(clips);
   mixer.addEventListener('finished',e=>{if(e.action===action&&postureTarget)postureFinished=true;});
   helper = new THREE.SkeletonHelper(model); helper.visible = $('bones').checked; scene.add(helper);
 }
@@ -106,7 +109,7 @@ function setLoop() {
 }
 function familyFor(target){
   if(postureState==='resting'||postureState==='sleeping')return postureFamily;
-  const g=Number($('growth').value),age=g<25?'hatchling':g<50?'juvenile':g<75?'subadult':'adult';
+  const age=ageAt(Number($('growth').value)/100);
   return selectFamily(postureFamilies,age,target);
 }
 function updatePostureButtons(){
@@ -137,9 +140,11 @@ function advancePosture(){
     else previous.stop();
   }
   action=next;playing=true;
-  $('clip').value=String(step.index);$('loop').checked=!step.once;$('loop').disabled=step.once;
+  $('clip').value=String(step.index);$('motion').value='';$('loop').checked=!step.once;$('loop').disabled=step.once;
   $('scrub').disabled=step.once;$('play').disabled=false;
-  if(!step.once){postureState=postureTarget;postureTarget=null;postureQueue=[];}
+  if(!step.once){postureState=postureTarget;postureTarget=null;postureQueue=[];
+    if(postureState==='standing'){activeMotion=movements.find(m=>m.variants.some(v=>v.index===step.index))?.id??null;$('motion').value=activeMotion??'';}
+  }
   else postureState=null;
   syncTimeline();updatePostureButtons();
 }
@@ -147,22 +152,50 @@ function requestPosture(target){
   if(!mixer||postureTarget)return;
   const f=familyFor(target),steps=planPosture(f,postureState??'standing',target);
   if(!steps)return;
-  postureFamily=f;postureTarget=target;postureQueue=steps;advancePosture();
+  activeMotion=null;postureFamily=f;postureTarget=target;postureQueue=steps;advancePosture();
 }
-function startClip(index) {
+function startClip(index,{preserve=false,motion=null}={}) {
   if(!mixer||!clips[index])return;
-  cancelPosture();mixer.stopAllAction();
+  const previous=action,wasPlaying=playing;
+  const phase=preserve&&previous?previous.time/Math.max(previous.getClip().duration,.001):0;
+  if(preserve&&previous?.getClip()===clips[index])return;
+  cancelPosture();
   const found=identify(postureFamilies,index);
   postureState=found?.state??null;postureFamily=found?.family??null;
-  action=mixer.clipAction(clips[index]).reset();
-  setLoop();action.play();playing=true;
-  $('clip').value=String(index);$('scrub').disabled=false;$('play').disabled=false;
+  activeMotion=motion;
+  const next=mixer.clipAction(clips[index]).reset();
+  next.time=Math.min(phase,1)*clips[index].duration;
+  next.setEffectiveWeight(1).setEffectiveTimeScale(1);
+  if(preserve&&previous&&previous!==next&&wasPlaying){
+    const fade=Math.min(.18,clips[index].duration*.25);
+    previous.fadeOut(fade);next.fadeIn(fade);fadingAction={action:previous,end:mixer.time+fade};
+  }else if(previous&&previous!==next){previous.stop();}
+  action=next;setLoop();action.play();playing=preserve?wasPlaying:true;
+  $('motion').value=motion??'';$('clip').value=String(index);$('scrub').disabled=false;$('play').disabled=false;
   mixer.update(0);syncTimeline();updatePostureButtons();
+}
+function selectMotion(id,preserve=false){
+  const age=ageAt(Number($('growth').value)/100);
+  const variant=resolveMotion(movements.find(m=>m.id===id),age);
+  if(!variant)return;
+  animationAge=age;startClip(variant.index,{preserve,motion:id});
+  $('clipAge').textContent=variant.age===age?'':variant.age+' variant';
+}
+function syncMotionGrowth(growth){
+  const age=ageAt(growth);
+  if(age===animationAge||postureTarget)return;
+  animationAge=age;
+  if(activeMotion){selectMotion(activeMotion,true);return;}
+  if(postureState==='resting'||postureState==='sleeping'){
+    const family=selectFamily(postureFamilies,age,postureState);
+    const index=family?.[postureState==='resting'?'rest':'sleeping'];
+    if(index!==undefined)startClip(index,{preserve:true});
+  }
 }
 function restPose() {
   if(!mixer)return;
   cancelPosture();mixer.stopAllAction();action=null;playing=false;
-  postureState=null;postureFamily=null;
+  postureState=null;postureFamily=null;activeMotion=null;$('motion').value='';$('clipAge').textContent='';
   for(const mesh of meshes)if(mesh.isSkinnedMesh)mesh.pose();
   $('clip').value='';$('scrub').disabled=true;$('play').disabled=true;
   syncTimeline();updatePostureButtons();
@@ -211,6 +244,7 @@ function updateGrowth() {
   model.scale.copy(baseScale).multiplyScalar(.18+.82*Math.min(1,g/.75));
   $('growthValue').textContent=value+'% · '+stage[0].toUpperCase()+stage.slice(1);
   skinPreview?.setGrowth(g);
+  syncMotionGrowth(g);
   updatePostureButtons();
 }
 function showSkinStage() {
@@ -233,16 +267,57 @@ function configureSkin(entry){
   const third=options.findIndex(t=>/pattern_?(?:adult_?)?3(?:\D|$)/i.test(t.name));
   $('pattern').value=String(third>=0?third:0);
   $('growth').value='75';
+  importedCode=null;$('skinCodeError').textContent='';$('skinVariation').value='1';$('skinTheme').value='0';
 }
 function colourControls(){
   for(const [name,values] of Object.entries(sample)){
     const label=document.createElement('label');label.className='swatch';
     const title=document.createElement('span');title.textContent=name.replace(/([A-Z])/g,' $1');
-    const input=document.createElement('input');input.type='color';
+    const input=document.createElement('input');input.type='color';input.id='skin-'+name;
     input.value='#'+new THREE.Color(...values).getHexString();
-    input.addEventListener('input',()=>{palette[name]=new THREE.Color(input.value).toArray();showSkinStage();});
+    input.addEventListener('input',()=>{palette[name]=new THREE.Color(input.value).toArray();showSkinStage();refreshSkinCode();});
     label.append(title,input);$('skinColours').append(label);
   }
+}
+function selectedNativePattern(){
+  const p=patterns(selected??{textures:[]})[Number($('pattern').value)];
+  return p?nativePatternIndex(p):null;
+}
+function refreshSkinCode(){
+  if(!selected)return;
+  const pattern=selectedNativePattern();
+  if(pattern===null){
+    $('skinCodeError').textContent='This texture has no verified native pattern index.';
+    $('skinCode').value='';$('copySkin').disabled=true;return;
+  }
+  const variation=Number($('skinVariation').value),theme=Number($('skinTheme').value);
+  const previous=importedCode?.species.toLowerCase()===selected.name.toLowerCase()&&importedCode.pattern===pattern&&importedCode.theme===theme?importedCode:null;
+  try{
+    $('skinCode').value=encodeSkinCode({species:selected.name,pattern,variation,theme,colours:palette,
+      alpha:previous?.alpha,extra:previous?.extra,extraNames:previous?.extraNames});
+    $('copySkin').disabled=false;
+    $('skinCodeError').textContent=previous?.unknownExtras?'Extra native colour blocks retained; mapping unknown.':'Code format supported; game validation not checked.';
+  }catch(e){$('skinCodeError').textContent=e.message;$('copySkin').disabled=true;}
+}
+async function importSkinCode(){
+  try{
+    const code=decodeSkinCode($('skinCode').value);
+    const i=entries.findIndex(e=>e.name.toLowerCase()===code.species.toLowerCase());
+    if(i<0)throw Error('Species not available in this export');
+    const entry=entries[i],options=patterns(entry);
+    const pattern=options.findIndex(t=>nativePatternIndex(t)===code.pattern);
+    if(pattern<0)throw Error('No verified texture mapping for native pattern '+code.pattern);
+    if(selected!==entry){$('species').value=String(i);await loadSpecies(i);}
+    if(selected!==entry||!model)throw Error('Model unavailable');
+    importedCode=code;
+    for(const [key,value] of Object.entries(code.colours)){
+      if(!(key in palette))continue;
+      palette[key]=value;
+      const input=$('skin-'+key);if(input)input.value='#'+new THREE.Color(...value).getHexString();
+    }
+    $('pattern').value=String(pattern);$('skinVariation').value=String(code.variation);$('skinTheme').value=String(code.theme);
+    await applyDefaultSkin();refreshSkinCode();
+  }catch(e){$('skinCodeError').textContent=e.message;}
 }
 function stats(entry) {
   const joints = new Set();
@@ -287,11 +362,12 @@ async function loadSpecies(index) {
     preparedSkin=prepared;
     adoptModel(gltf); stats(entry); morphControls(); showSkinStage();
     setOptions($('clip'),clips.map((clip,i) => [String(i),clip.name]),'Bind pose');
+    setOptions($('motion'),movements.map(m=>[m.id,m.label]),'Raw / pose');
     enableModel(true); updateGrowth(); frameModel();
-    const idle = clips.findIndex(c => /_adult_idle$/i.test(c.name));
-    if (clips.length) { $('clip').value = String(idle < 0 ? 0 : idle); startClip(Number($('clip').value)); }
+    if(movements.length)selectMotion(movements.find(m=>m.id==='idle')?.id??movements[0].id);
+    else if(clips.length)startClip(0);
     else restPose();
-    setStatus('');
+    setStatus('');refreshSkinCode();
     if(index!==Number($('pattern').value))applyDefaultSkin();
     history.replaceState(null,'','#'+encodeURIComponent(entry.name));
   } catch (err) {
@@ -351,7 +427,7 @@ function init() {
     if (mixer && action && playing) {
       mixer.update(dt*Number($('speed').value));
       if(fadingAction&&mixer.time>=fadingAction.end){fadingAction.action.stop();fadingAction=null;}
-      if(postureFinished)advancePosture();
+      if(postureFinished){advancePosture();if(!postureTarget)syncMotionGrowth(Number($('growth').value)/100);}
       if (!postureTarget && !$('loop').checked && action?.paused){playing=false;syncTimeline();}
       else if(now-lastTimeline>=100){lastTimeline=now;syncTimeline();}
     }
@@ -365,11 +441,15 @@ $('grid').addEventListener('change',()=>grid.visible=$('grid').checked);
 $('bones').addEventListener('change',()=>{if(helper)helper.visible=$('bones').checked;});
 $('wire').addEventListener('change',()=>materialSet.forEach(m=>m.wireframe=$('wire').checked));
 $('growth').addEventListener('input',updateGrowth);
-$('pattern').addEventListener('change',applyDefaultSkin);
+$('pattern').addEventListener('change',()=>{applyDefaultSkin();refreshSkinCode();});
+$('skinVariation').addEventListener('change',refreshSkinCode);$('skinTheme').addEventListener('change',refreshSkinCode);
+$('importSkin').addEventListener('click',importSkinCode);
+$('copySkin').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('skinCode').value);}catch{$('skinCode').select();}});
 colourControls();
 $('flat').addEventListener('change',applyMaterialMode);
-$('clip').addEventListener('change',()=>{if($('clip').value==='')restPose();else startClip(Number($('clip').value));});
-$('play').addEventListener('click',()=>{if(!action)return;if(action.paused && !playing && action.time>=action.getClip().duration){startClip(Number($('clip').value));return;}playing=!playing;syncTimeline();});
+$('motion').addEventListener('change',()=>{if($('motion').value)selectMotion($('motion').value);else restPose();});
+$('clip').addEventListener('change',()=>{if($('clip').value==='')restPose();else {$('clipAge').textContent='';startClip(Number($('clip').value));}});
+$('play').addEventListener('click',()=>{if(!action)return;if(action.paused && !playing && action.time>=action.getClip().duration){startClip(Number($('clip').value),{motion:activeMotion});return;}playing=!playing;syncTimeline();});
 $('loop').addEventListener('change',setLoop);
 $('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);mixer.update(0);syncTimeline();});
 $('textures').addEventListener('change',()=>{

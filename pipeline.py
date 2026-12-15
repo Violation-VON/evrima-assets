@@ -352,7 +352,7 @@ def select_preview_assets(paths):
         animations = []
         for p in paths:
             name = PurePosixPath(p).stem
-            match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling)_(.+)', name, re.I)
+            match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling|subadult|elder)_(.+)', name, re.I)
             if match and match[1].casefold() in clips:
                 animations.append(p)
         if not animations:
@@ -363,8 +363,7 @@ def select_preview_assets(paths):
             match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling|subadult)_(.+)', name, re.I)
             if (match and match[1].casefold() in rest_clips) or name.casefold() == f'a_{species.casefold()}_sit_idle':
                 animations.append(p)
-            elif re.fullmatch(rf'a_{re.escape(species)}_subadult_(?:idle|idlestill|idle_still|idle2|quad_idle)', name, re.I):
-                animations.append(p)
+
         skeletons = [p for p in paths if '/mesh/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('skel_')]
         materials = [p for p in paths if '/materials/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('mi_')]
         textures = [p for p in paths if '/textures/' in p.casefold() and not re.search(r'test|gore|(?:^|_)v?fx(?:_|$)', PurePosixPath(p).stem, re.I)]
@@ -531,9 +530,18 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
         base.extend(['-k', key])
     probe_client_assets(base, tool, work, logs)
     # The CLI also tries a zero key; unencrypted archives need no discovered key.
-    output = run([*base, '-l', '-f', 'auto', *[a for p in cfg['package_patterns'] for a in ('-p', p)]],
+    discovery = dict(cfg, package_patterns=[*cfg['package_patterns'],
+        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*Visual*Growth*.uasset'])
+    output = run([*base, '-l', '-f', 'auto', *[a for p in discovery['package_patterns'] for a in ('-p', p)]],
                  cwd=tool, timeout=300, log=logs/'packages.log', quiet=True)
-    packages = select_preview_assets(package_list(output, cfg))
+    available = package_list(output, discovery)
+    packages = select_preview_assets(available)
+    species = {PurePosixPath(p).stem[3:].casefold() for p in packages if PurePosixPath(p).stem.casefold().startswith('sk_')}
+    curve_packages = [p for p in available if '/core/characters/dinosaurs/' in p.casefold()
+                      and re.fullmatch(r'curve_.*visual_?growth', PurePosixPath(p).stem, re.I)
+                      and (PurePosixPath(p).parent.name.casefold() in species
+                           or PurePosixPath(p).parent.name.casefold() == 'dinosaurs')]
+    print(f'Located {len(curve_packages)} visual growth curve assets', flush=True)
     if not packages:
         raise RuntimeError('No dinosaur packages mounted: check archive encryption, engine version, and package scope')
     print(f'Discovered {len(packages)} matching asset packages.', flush=True)
@@ -556,6 +564,13 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
                        '--material-depth', 'AllLayersNoRef', '--mesh-quality', 'Highest', '-v'],
                       cwd=tool, timeout=1800, log=logs/f'{fmt}-export-{i}.log', quiet=True)
             ensure_export_ok(out)
+    if curve_packages:
+        curve_list = work/'growth-curve-packages.txt'
+        curve_list.write_text('\n'.join(curve_packages)+'\n', encoding='utf-8')
+        out = run([*base, '-c', curve_list, '-o', stage, '-y', '-f', 'json'],
+                  cwd=tool, timeout=300, log=logs/'growth-curves.log', quiet=True)
+        ensure_export_ok(out)
+        packages = sorted(set(packages + curve_packages), key=str.casefold)
     run(['node', ROOT/'animations.mjs', stage, len(animations), len(models)],
         timeout=1200, log=logs/'animation-conversion.log')
     # No cooked packages, intermediate mesh formats, or raw animations are published.
@@ -656,8 +671,7 @@ def main():
     logs.mkdir(exist_ok=True)
     cfg = CONFIG
     previous_path = ROOT/'manifest.json'
-    comparison_path = ROOT/'pages-state.json' if os.environ.get('EVRIMA_PAGES_ONLY') == 'true' else previous_path
-    previous = json.loads(comparison_path.read_text(encoding='utf-8')) if comparison_path.exists() else {}
+    previous = json.loads(previous_path.read_text(encoding='utf-8')) if previous_path.exists() else {}
     if args.phase == 'client':
         download_client(work, cfg, args.client_manifest)
         return
@@ -705,7 +719,8 @@ def main():
                 'client_depot_id': CLIENT_DEPOT, 'client_manifest': client_manifest,
                 'server_app_id': cfg['app_id'], 'server_build_id': build,
                 'engine': cfg['engine'], 'tools': {'ue4ss': ue4ss, 'cue4parse': cli, 'aes_scanner_revision': scanner},
-                'package_count': len(packages), 'packages': packages, 'counts': counts, 'skinned_glbs': skinned, 'animation_count': animation_count, 'files': files}
+                'package_count': len(packages), 'packages': packages, 'counts': counts, 'skinned_glbs': skinned, 'animation_count': animation_count,
+                'extraction_fingerprint': os.environ.get('EVRIMA_EXTRACT_FINGERPRINT'), 'files': files}
     print(f'Validated exports: {counts}; skinned GLBs: {skinned}; glTF animations: {animation_count}', flush=True)
     write_json(work/'export-manifest.json', manifest)
     if args.dry_run:

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 from PIL import Image
@@ -37,6 +38,7 @@ def build(stage, manifest_path, three, dest):
     if None in groups:
         raise ValueError('Primary GLB outside dinosaur directory')
     shared = {'textures':[], 'materials':[]}
+    curves = []
     pngs = []
     for item in manifest['files']:
         relative = Path(item['path'])
@@ -60,6 +62,8 @@ def build(stage, manifest_path, three, dest):
             if 'model' in entry:
                 raise ValueError('More than one primary mesh for '+name)
             entry.update(model=url,bytes=item['bytes'])
+        elif re.fullmatch(r'curve_.*visual_?growth',relative.stem,re.I):
+            curves.append({'name':relative.stem,'species':name if name in groups else None,'path':url})
         else:
             entry['materials'].append({'name':relative.name,'path':url})
     if len(groups) != manifest['skinned_glbs'] or any('model' not in e for e in groups.values()):
@@ -102,7 +106,8 @@ def build(stage, manifest_path, three, dest):
         entry['materials'].sort(key=lambda t:t['name'].casefold())
     catalog = {'build_id':manifest['build_id'],'server_build_id':manifest['server_build_id'],
                'animation_count':manifest['animation_count'],'client_manifest':manifest['client_manifest'],
-               'viewer_revision':os.environ.get('GITHUB_SHA','local'),'species':sorted(groups.values(),key=lambda e:e['name'].casefold())}
+               'viewer_revision':os.environ.get('EVRIMA_VIEWER_FINGERPRINT',os.environ.get('GITHUB_SHA','local')),
+               'extraction_fingerprint':manifest.get('extraction_fingerprint'), 'growth_curves':curves,'species':sorted(groups.values(),key=lambda e:e['name'].casefold())}
     (dest/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     (dest/'.nojekyll').touch()
     size = file_bytes(dest)

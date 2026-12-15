@@ -14,7 +14,8 @@ export const sample = {
 };
 const local = entry => entry.textures.filter(t=>!t.name.startsWith('Shared / '));
 const stem = t => t.name.replace(/\.png$/i,'');
-const patternNumber = t => Number(stem(t).match(/pattern_?(?:adult_?)?(\d+)/i)?.[1] ?? 0);
+export const nativePatternIndex = t => {const n=stem(t).match(/pattern_?(?:adult_?)?(\d+)/i)?.[1];return n&&Number(n)>0?Number(n)-1:null;};
+const patternNumber = t => (nativePatternIndex(t)??-1)+1;
 export function patterns(entry) {
   return local(entry).filter(t=>/pattern/i.test(t.name) && !/palette|mask|hatch|hatcl|juv/i.test(t.name))
     .sort((a,b)=>patternNumber(a)-patternNumber(b)||a.name.localeCompare(b.name));
