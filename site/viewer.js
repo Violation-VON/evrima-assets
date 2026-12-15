@@ -101,6 +101,45 @@ function solidTexture(value) {
   t.colorSpace=THREE.NoColorSpace; t.needsUpdate=true;
   return t;
 }
+// The cooked export exposes eye textures and material parameters, not the
+// complete Unreal eye graph. Reconstruct the visible iris/pupil/sclera layers.
+const eyeDeclarations=/* glsl */`
+uniform sampler2D evrimaPupilMap;
+uniform vec3 evrimaIrisPrimary;
+uniform vec3 evrimaIrisSecondary;
+uniform vec3 evrimaSclera;
+uniform float evrimaIrisScale;
+uniform float evrimaPupilScale;
+uniform float evrimaIrisOutline;
+`;
+const eyeFragment=/* glsl */`
+#ifdef USE_MAP
+  vec2 centred=vMapUv-vec2(0.5);
+  vec2 irisUv=centred/max(evrimaIrisScale,0.01)+vec2(0.5);
+  vec3 irisDetail=texture2D(map,irisUv).rgb;
+  float radius=length(irisUv-vec2(0.5));
+  float irisMask=1.0-smoothstep(0.475,0.5,radius);
+  float detail=clamp(irisDetail.g*2.0,0.0,1.0);
+  vec3 iris=mix(evrimaIrisPrimary,evrimaIrisSecondary,detail);
+  iris*=mix(0.45,1.0,clamp(irisDetail.r*2.0,0.0,1.0));
+  iris*=mix(0.35,1.0,1.0-smoothstep(evrimaIrisOutline*0.5,0.5,radius));
+  vec3 eye=mix(evrimaSclera,iris,irisMask);
+  // The exported pupil masks have a neutral 0.5 exterior and a dark
+  // pupil in the red channel; preserve each texture's native shape.
+  vec2 pupilUv=centred/max(evrimaPupilScale,0.01)+vec2(0.5);
+  float pupilSample=texture2D(evrimaPupilMap,pupilUv).r;
+  float pupil=(1.0-smoothstep(0.05,0.40,pupilSample))*irisMask;
+  diffuseColor.rgb*=mix(eye,vec3(0.002),pupil);
+#else
+  #include <map_fragment>
+#endif
+`;
+function eyeColour(value,fallback){
+  return value&&[value.R,value.G,value.B].every(Number.isFinite)?[value.R,value.G,value.B]:fallback;
+}
+function eyeScalar(value,fallback){
+  return Number.isFinite(value)&&value>0?THREE.MathUtils.clamp(value,0.01,0.99):fallback;
+}
 const stages=['adult','juvenile','hatchling'];
 const paletteKeys={
   evrimaBody:'body',evrimaFlank:'flank',evrimaBelly:'underbelly',
@@ -122,10 +161,21 @@ class SkinPreview {
       evrimaDetailNormal:{value:this.black},evrimaDetailScale:{value:1},evrimaDetailEnabled:{value:0}
     };
     for(const key of Object.keys(paletteKeys))this.uniforms[key]={value:new THREE.Vector3()};
+    const colors=entry.eyeColors??{}, scalars=entry.eyeScalars??{};
+    this.eyeUniforms={
+      evrimaPupilMap:{value:this.white},
+      evrimaIrisPrimary:{value:new THREE.Vector3(...palette.eyes)},
+      evrimaIrisSecondary:{value:new THREE.Vector3(...eyeColour(colors.Color_Iris_Secondary,palette.eyes))},
+      evrimaSclera:{value:new THREE.Vector3(...eyeColour(colors.Color_Sclera,[0.015,0.015,0.015]))},
+      evrimaIrisScale:{value:eyeScalar(scalars.Iris_Scale,0.6)},
+      evrimaPupilScale:{value:eyeScalar(scalars['Pupil Scale'],0.4)},
+      evrimaIrisOutline:{value:eyeScalar(scalars.Iris_Outline_Scale,0.8)}
+    };
     this.setPalette(palette);
   }
   setPalette(palette) {
     for(const [uniform,key] of Object.entries(paletteKeys))this.uniforms[uniform].value.fromArray(palette[key]);
+    this.eyeUniforms.evrimaIrisPrimary.value.fromArray(palette.eyes);
   }
   texture(asset) {
     if(!asset||this.disposed)return Promise.resolve(null);
@@ -172,15 +222,32 @@ class SkinPreview {
       const key=stage[0].toUpperCase()+stage.slice(1)+'_Base_ColorOverlay';
       return choosePattern(entry,stage,index)??referenced(key);
     });
-    const [normalMap,racMap,tmcMap,detailMap,...maps]=await Promise.all([
-      this.texture(normal),this.texture(rac),this.texture(tmc),this.texture(detail),...sources.map(t=>this.texture(t))
+    const eyeReference=key=>{
+      const name=entry.eyeTextures?.[key]?.split('.').pop()?.toLowerCase();
+      return name?entry.textures.find(t=>stem(t).replace(/^Shared \/ /,'').toLowerCase()===name):null;
+    };
+    const [normalMap,racMap,tmcMap,detailMap,irisMap,pupilMap,...maps]=await Promise.all([
+      this.texture(normal),this.texture(rac),this.texture(tmc),this.texture(detail),
+      this.texture(eyeReference('Iris Texture')),this.texture(eyeReference('Pupil Texture')),
+      ...sources.map(t=>this.texture(t))
     ]);
     if(detailMap){detailMap.wrapS=detailMap.wrapT=THREE.RepeatWrapping;detailMap.needsUpdate=true;this.renderer.initTexture(detailMap);}
     if(this.disposed)return null;
     return {
-      normalMap,racMap,tmcMap,detailMap,detailScale:Number.isFinite(detailScale)&&detailScale>0?detailScale:1,juvenilePoint,
+      normalMap,racMap,tmcMap,detailMap,irisMap,pupilMap,detailScale:Number.isFinite(detailScale)&&detailScale>0?detailScale:1,juvenilePoint,
       variants:Object.fromEntries(stages.map((stage,i)=>[stage,{map:maps[i],name:maps[i]?sources[i]?.name:null}]))
     };
+  }
+  installEye(material){
+    if(material.userData.evrimaEyeShader)return;
+    const uniforms=this.eyeUniforms;
+    material.onBeforeCompile=shader=>{
+      Object.assign(shader.uniforms,uniforms);
+      shader.fragmentShader=eyeDeclarations+shader.fragmentShader.replace('#include <map_fragment>',eyeFragment);
+    };
+    material.customProgramCacheKey=()=> 'evrima-eye-v1';
+    material.userData.evrimaEyeShader=true;
+    material.needsUpdate=true;
   }
   install(material) {
     if(material.userData.role==='eyes'||material.userData.evrimaShader)return;
@@ -226,9 +293,13 @@ class SkinPreview {
     this.uniforms.evrimaDetailEnabled.value=prepared.detailMap?1:0;
     for(const mat of materials){
       const eye=mat.userData.role==='eyes';
-      this.install(mat);
-      mat.color.setRGB(...(eye?palette.eyes:[1,1,1]));
-      const map=eye?null:this.black;
+      const texturedEye=eye&&prepared.irisMap&&prepared.pupilMap;
+      if(texturedEye){
+        this.eyeUniforms.evrimaPupilMap.value=prepared.pupilMap;
+        this.installEye(mat);
+      }else this.install(mat);
+      mat.color.setRGB(...(eye&&!texturedEye?palette.eyes:[1,1,1]));
+      const map=eye?(texturedEye?prepared.irisMap:null):this.black;
       const normal=eye?null:prepared.normalMap;
       const rough=eye?null:prepared.racMap;
       const changed=!!mat.map!==!!map || (mat.isMeshStandardMaterial &&

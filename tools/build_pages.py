@@ -47,8 +47,12 @@ def build(stage, manifest_path, three, dest):
         if len(eye_materials)==1:
             eye=json.loads((stage/eye_materials[0]['path']).read_text(encoding='utf-8-sig'))
             entry['eyeColors']=eye.get('Parameters',{}).get('Colors',{})
+            entry['eyeScalars']=eye.get('Parameters',{}).get('Scalars',{})
+            entry['eyeTextures']=eye.get('Textures',{})
         else:
             entry['eyeColors']={}
+            entry['eyeScalars']={}
+            entry['eyeTextures']={}
         entry['skinMasked']=index['skin'].get('parameters',{}).get('Switches',{}).get('IsOpacity') is True
         native=[m for m in index['metadata'] if m.get('kind')=='visualGrowthCurve']
         if len(native)==1: entry['visualGrowthCurve']=native[0]['keys']
