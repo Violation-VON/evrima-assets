@@ -885,7 +885,7 @@ async function loadSpecies(index) {
 }
 function init() {
   renderer = new THREE.WebGLRenderer({antialias:true,alpha:false});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); renderer.setClearColor(0x161d19);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); renderer.setClearColor(0x1b1b1b);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
   viewport.prepend(renderer.domElement);
@@ -896,10 +896,10 @@ function init() {
   room.dispose();pmrem.dispose();
   camera = new THREE.PerspectiveCamera(42,1,.01,1000); camera.position.set(6,3,8);
   controls = new OrbitControls(camera,renderer.domElement); controls.enableDamping = true;
-  scene.add(new THREE.HemisphereLight(0xddeeff,0x444437,.8));
-  const key = new THREE.DirectionalLight(0xfff3dc,1.6); key.position.set(4,7,5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xb4d7ff,.7); rim.position.set(-5,4,-6); scene.add(rim);
-  grid = new THREE.GridHelper(10,20,0x5c7662,0x35473d); scene.add(grid);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x444444,.8));
+  const key = new THREE.DirectionalLight(0xffffff,1.6); key.position.set(4,7,5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff,.7); rim.position.set(-5,4,-6); scene.add(rim);
+  grid = new THREE.GridHelper(10,20,0x666666,0x383838); scene.add(grid);
   const resize = () => {
     const w = viewport.clientWidth, h = viewport.clientHeight;
     if (!w || !h) return;
