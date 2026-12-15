@@ -1,5 +1,5 @@
 {
-  "animation_count": 216,
+  "animation_count": 415,
   "app_id": 376210,
   "branch": "evrima",
   "build_id": "26990233",
@@ -28,9 +28,9 @@
       "sha256": "a7235296e25d05a2cab285fa682b7ffc5e4be20264226a30aaf826565c698b8e"
     },
     {
-      "bytes": 4450956,
+      "bytes": 5505564,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Mesh/SK_Allosaurus.glb",
-      "sha256": "4d2810b28a2663593ce79c5743cb31d199b8f7983aae61a4bcf449017e8f0ec1"
+      "sha256": "97ba1c2b4b5b4c50f88c30b269252ce672d8c952bb61b49c3de8b6c7cb045c41"
     },
     {
       "bytes": 394,
@@ -183,9 +183,9 @@
       "sha256": "e3542a60cb8de5d0dcec444efa20b20540765fa9f2cf94adb8be89e177e55964"
     },
     {
-      "bytes": 4984224,
+      "bytes": 6101368,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Mesh/SK_Austroraptor.glb",
-      "sha256": "67091c7becab8c36943add4ffc340f7d9ff4e900c48e9c3cec3c7ea2cec916c9"
+      "sha256": "0919eebecbb4763c29b7f1149115763e50899c1ee0c55a2081b469d9aefbdc1d"
     },
     {
       "bytes": 536,
@@ -418,9 +418,9 @@
       "sha256": "449ab16a25340e799fa56e01d73c150143d5e43d1b636c2705f7fdadde2cd569"
     },
     {
-      "bytes": 4538816,
+      "bytes": 6347840,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Mesh/SK_Beipiaosaurus.glb",
-      "sha256": "581717ddadc2ccf2877b0b04dda91eb26894f9aa3375db38496a4a5babfc1afe"
+      "sha256": "2b80b735a2d4b84edfe9011065df4f47852b98b2cb6939c8b93cdb972d60d8f3"
     },
     {
       "bytes": 6194611,
@@ -588,9 +588,9 @@
       "sha256": "5abe83aefbdf8f37af66aa53662383d8480304f6394c296fd920ae69b5de2d1a"
     },
     {
-      "bytes": 4123200,
+      "bytes": 4815952,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Mesh/SK_Carnotaurus.glb",
-      "sha256": "92ba691f21f86f382fcbed8c7ffad06604da365413969198fb35c2eee34e0495"
+      "sha256": "8c60e6f7f3908c9f7aa9fc162b2853ea71806ede920fbae9ea4c3fe12dc02569"
     },
     {
       "bytes": 424,
@@ -783,9 +783,9 @@
       "sha256": "27469365f5fefeb5a077c5f50addc7727e81bb77af67d68987742a04fe4c5a8e"
     },
     {
-      "bytes": 3465380,
+      "bytes": 4316948,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Mesh/SK_Ceratosaurus.glb",
-      "sha256": "094a4dad64d0fcd689ce592eb0cbca7d7868edbe171ce17c6da7df6e14e714f1"
+      "sha256": "bb88a143282b78ed6a132f705d62d2f17a7a21bf5caed590543c49a4fff58ca3"
     },
     {
       "bytes": 560,
@@ -948,9 +948,9 @@
       "sha256": "57d2c062a8c4416a98449e85d73f17e9bac12dbe397990621e1ce0dcfce4a63f"
     },
     {
-      "bytes": 4291824,
+      "bytes": 4709860,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Mesh/SK_Deinosuchus.glb",
-      "sha256": "575ba4d986bb046e2f9000dd0f78a16f5a2ddf1a110c614dddf715bbb5768d6a"
+      "sha256": "100d107e439f0b6eee07811e4442656cdee8ac27c695595229ee84d7a5c0de2c"
     },
     {
       "bytes": 604378,
@@ -1083,9 +1083,9 @@
       "sha256": "e98ba67e1aece6539b1142f86e55ece7befdfac901e982673d79da65955d69e5"
     },
     {
-      "bytes": 3018400,
+      "bytes": 3676108,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Mesh/SK_Diabloceratops.glb",
-      "sha256": "d68866f87af4ad27edad2faa63194f4f5c06bbdf8e789ec58361bba31bd8472e"
+      "sha256": "95e283e6cb880b4b31a8fc23b225f45e047b8a8fa488989314ad89d00e0df197"
     },
     {
       "bytes": 593,
@@ -1258,9 +1258,9 @@
       "sha256": "318e07fafc659f4a66ed69727073850114f59d9d320e06f854a048f274338509"
     },
     {
-      "bytes": 4074912,
+      "bytes": 4578704,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Mesh/SK_Dilophosaurus.glb",
-      "sha256": "e09a5aef233f4064e07675537e7cc22a301421d5534e24c4068bf138c8a5856e"
+      "sha256": "144a19ee2902c89cf952507ca9b9fc983f9a081311e7ce37e1636e1aacc34869"
     },
     {
       "bytes": 511,
@@ -1403,9 +1403,9 @@
       "sha256": "9e2716fb0e3608147285c630b1bbe8107c608ca9be8a03236c28fadd5d04ab3d"
     },
     {
-      "bytes": 1573248,
+      "bytes": 2219848,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Mesh/SK_Dryosaurus.glb",
-      "sha256": "20665b05519ae681bfe34e7e6fb292134041683e0bbb510ca9d02637fbbc53bf"
+      "sha256": "9778e9c22d1dbc9c41f1835a3a43043866563a4efc54e241d6b31546c1a37b02"
     },
     {
       "bytes": 481,
@@ -1573,9 +1573,9 @@
       "sha256": "fb7dbeb4768b9359c224f704dfc32f536cf3563d4e4f478acd5bfe0d21b921a6"
     },
     {
-      "bytes": 2244744,
+      "bytes": 2982200,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Mesh/SK_Gallimimus.glb",
-      "sha256": "061fe9415e23ee5973f8fb141f66ddf07d7cd67fd48d24a7465669a07b1aef96"
+      "sha256": "b6a7add3c5a78398f702aea5323cad9888fa2fd1aa3f8018420c49ea25f1a54e"
     },
     {
       "bytes": 587,
@@ -1728,9 +1728,9 @@
       "sha256": "408a8a811765a117214e5e5ca5b4cd3378d8daec086bd188a824c33033fd8835"
     },
     {
-      "bytes": 3665344,
+      "bytes": 4217080,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Mesh/SK_Herrerasaurus.glb",
-      "sha256": "a7a9788549cd05e82c9a92a6993791be50c9746d3882848eb97cedbec48a0d3e"
+      "sha256": "1cf8b3d40d55753850b6185accec67ea6d0c45c0f5e52ee4d18cf91632a75a91"
     },
     {
       "bytes": 524,
@@ -1998,9 +1998,9 @@
       "sha256": "4cffd07ebf85eb4d8f7e6145a4de188b6bb48c4186b593360777695019608bb0"
     },
     {
-      "bytes": 2044716,
+      "bytes": 2673988,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Mesh/SK_Hypsilophodon.glb",
-      "sha256": "6503098adb4c611e9d5a450c04a9dfb8204486d7b4e40e0af1bb2761687cec27"
+      "sha256": "95646487e072aec1b58c68e3b0ce29e34d9f583373441c281fc952ed347a73c7"
     },
     {
       "bytes": 821,
@@ -2163,9 +2163,9 @@
       "sha256": "f513593a34f528cb0f4f47383089fae3db7cf96f76238ea4638bc460fb1b3a7d"
     },
     {
-      "bytes": 2359460,
+      "bytes": 3874884,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Mesh/SK_Kentrosaurus.glb",
-      "sha256": "68c7aa740831d4be35aded466d299f059ca368b8917e34f27600cefd69e8c704"
+      "sha256": "e889030d341dfcd90d41593af4d4a53a95039565992ad4b1bf779775e8f8b97f"
     },
     {
       "bytes": 489,
@@ -2298,9 +2298,9 @@
       "sha256": "ac3516ffc7bc9a80cdfa92b161f8d42afa552aba12e82ad58c46b76b25a15464"
     },
     {
-      "bytes": 2020068,
+      "bytes": 2826516,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Mesh/SK_Maiasaura.glb",
-      "sha256": "2b931fe6e6507cf3123a8dcc9883403822c042ff2ea375ac21c29b5146d76d67"
+      "sha256": "484760911bf53a884900604b216cd0596802ae13d7cadc57b9903f3adcf41614"
     },
     {
       "bytes": 648,
@@ -2443,9 +2443,9 @@
       "sha256": "03eaef7eaaca42f1c9832ca3634bd73e7eb20a56d2ff184655e6b40487bbc639"
     },
     {
-      "bytes": 4249884,
+      "bytes": 5894392,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Mesh/SK_Omniraptor.glb",
-      "sha256": "b09bf956ef2ebb7cc49ff112645ad36dceff28cf4666cf02271e86440732f6f6"
+      "sha256": "e3b7e50e1818349c4d9322e76e2ef817e842bd1c234fc5047327df125ff79c53"
     },
     {
       "bytes": 776,
@@ -2703,9 +2703,9 @@
       "sha256": "896233fc3438ae64ff13ef78995c0fa97cc42a5d5f15a8fc49afbe0bab6c4686"
     },
     {
-      "bytes": 3824772,
+      "bytes": 5490504,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Mesh/SK_Oviraptor.glb",
-      "sha256": "7d65906bc45505653013a45a90e071367a570c9ecb24e76549630fc02e67a164"
+      "sha256": "5dfb54f94ee6e9217220849cf4903f5a0fbf27b75d0d8954b1b38a9b2e7a4005"
     },
     {
       "bytes": 762,
@@ -2843,9 +2843,9 @@
       "sha256": "aa89215da603d9a5ab9a6833e36e9210d4ceb07ac2727cb8e26c9966c5ee507d"
     },
     {
-      "bytes": 4707592,
+      "bytes": 5352960,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Mesh/SK_Pachycephalosaurus.glb",
-      "sha256": "ea0a1a36f952e8fa2f3b0ed78cccd4fbd7f6a12684b74ca5017e40bb09798ba7"
+      "sha256": "cfac5d23be5cb6546ad8a29945aa57149bf37e1a400c09bf16088114100d9072"
     },
     {
       "bytes": 335,
@@ -3053,9 +3053,9 @@
       "sha256": "41d38b643edf656f32a0bfe4f2150ae6c28dc2d9714de855d323abe17c973cb9"
     },
     {
-      "bytes": 2420844,
+      "bytes": 3155284,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Mesh/SK_Pteranodon.glb",
-      "sha256": "ab66c1e517f71023c37e0992c4e91ebcb3ec1872974b01a5f41ca01749b07699"
+      "sha256": "6314e692cb555eaed9ead90a93fcebdf99b20029611625d8d0b355c9394b1a9d"
     },
     {
       "bytes": 488,
@@ -3188,9 +3188,9 @@
       "sha256": "5b339834754bd32962338721e2c579932cd59a8b06afa07e657676fb4cddb0b0"
     },
     {
-      "bytes": 4165924,
+      "bytes": 6372524,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Mesh/SK_Stegosaurus.glb",
-      "sha256": "5d1ccc105605e75d038df6400a74a90090f558a2a39821d647ec443b2cdd2b73"
+      "sha256": "32ea180a5f457e9635765acd195db1add77705bb84620e8c61ebc860a32ed6cd"
     },
     {
       "bytes": 576,
@@ -3378,9 +3378,9 @@
       "sha256": "a174160c1f3735d75da912c0deb6d86a57e366c9d140d7c3ef5688418647b80c"
     },
     {
-      "bytes": 4203008,
+      "bytes": 5449844,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Mesh/SK_Tenontosaurus.glb",
-      "sha256": "e0621514a04ee3947a872deda7d4c88425237c174f0cbc4f21a96f69266a7e40"
+      "sha256": "450966b0b430692f2309de39df2d6d35cf80f92d0caca0c3639c22bcd663f984"
     },
     {
       "bytes": 391,
@@ -3553,9 +3553,9 @@
       "sha256": "43966beeb028491d94723ed21826718b1f8d18b6ef44d0c245e8c4fe98e738cd"
     },
     {
-      "bytes": 3651204,
+      "bytes": 7682472,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Mesh/SK_Triceratops.glb",
-      "sha256": "a6ad5aa6f49d441ba5ee40b73e557ea28337d9a1b98a8b5bdc1b123a642f6782"
+      "sha256": "9fcd9c7356507ac9b1eaa78b6a0707ef828f3c45014275c52df2ac6c2795fa70"
     },
     {
       "bytes": 409,
@@ -3778,9 +3778,9 @@
       "sha256": "164e2bb786f42af0cdb339efc55661daed8a12af28e8dcc93128c6fba6787c9f"
     },
     {
-      "bytes": 2031520,
+      "bytes": 2598384,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Mesh/SK_Troodon.glb",
-      "sha256": "4eaf85d666a0df6275b5a6bc844f9510194588541c40173a55159155bd52440b"
+      "sha256": "71095054e770acaea1155c92cb36cc774a1bc2e9fc4315c804c28018717fdcc3"
     },
     {
       "bytes": 566,
@@ -3948,9 +3948,9 @@
       "sha256": "a8685bb18d60bdb3d2591dee7d0257625427b5c92c93da6f3fe70634f2f2c796"
     },
     {
-      "bytes": 9540316,
+      "bytes": 17885792,
       "path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Mesh/SK_Tyrannosaurus.glb",
-      "sha256": "d47d1af86ced72cf6ca165a8d078426c7f0abd611587c3cd3b2c45ff7fdbd73b"
+      "sha256": "d2a733157e8dd4d134ca4ee9970ed29404847a4bfad1ac577e2ffae713824475"
     },
     {
       "bytes": 496,
@@ -4223,15 +4223,21 @@
       "sha256": "ab5416a07d56ec43ce89fd3bb819b48130896855db6c7fdca686d5bc49de510e"
     }
   ],
-  "package_count": 1032,
+  "package_count": 1231,
   "packages": [
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_WalkF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Hatchling_Hatch_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Juvenile_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Sit_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Materials/MI_Allosaurus_Body.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Materials/MI_Allosaurus_Eye.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Mesh/SK_Allosaurus.uasset",
@@ -4265,6 +4271,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_Surface_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Animations/A_Austroraptor_Adult_Underwater_SwimF.uasset",
@@ -4318,12 +4330,24 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_Surface_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_Swim_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Adult_WalkF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Juvenile_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Juvenile_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Juvenile_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Juvenile_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Juvenile_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Juvenile_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Juvenile_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Juvenile_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Juvenile_Surface_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Juvenile_Swim_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Animations/A_Beipiaosaurus_Juvenile_TrotF.uasset",
@@ -4364,6 +4388,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_IdleStill.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_SwimIdle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Animations/A_Carnotaurus_Adult_TrotF.uasset",
@@ -4412,6 +4442,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carnotaurus_Adult_Pattern_3.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Animations/A_Ceratosaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Animations/A_Ceratosaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Animations/A_Ceratosaurus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Animations/A_Ceratosaurus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Animations/A_Ceratosaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Animations/A_Ceratosaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Animations/A_Ceratosaurus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Animations/A_Ceratosaurus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Animations/A_Ceratosaurus_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Animations/A_Ceratosaurus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Animations/A_Ceratosaurus_Adult_WalkF.uasset",
@@ -4453,12 +4489,24 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Textures/T_Ceratosaurus_Juvenile_Pattern.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Adult_SittoSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Adult_SittoStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Adult_SleeptoSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Adult_StandtoSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Adult_Swim_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Adult_WalkF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Hatchling_Hatch_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Juvenile_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Juvenile_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Juvenile_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Juvenile_SittoSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Juvenile_SittoStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Juvenile_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Juvenile_SleeptoSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Juvenile_StandtoSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Juvenile_Swim_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Juvenile_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Animations/A_Deinosuchus_Juvenile_WalkF.uasset",
@@ -4490,6 +4538,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Textures/T_Deinosuchus_RAC.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Animations/A_Diabloceratops_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Animations/A_Diabloceratops_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Animations/A_Diabloceratops_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Animations/A_Diabloceratops_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Animations/A_Diabloceratops_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Animations/A_Diabloceratops_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Animations/A_Diabloceratops_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Animations/A_Diabloceratops_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Animations/A_Diabloceratops_Adult_Swim_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Animations/A_Diabloceratops_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Animations/A_Diabloceratops_Adult_TrotF.uasset",
@@ -4533,6 +4587,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Animations/A_Dilophosaurus_Adult_WalkF.uasset",
@@ -4569,12 +4629,21 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Textures/T_Dilophosaurus_M.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Adult_WalkF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Hatchling_Hatch_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Juvenile_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Juvenile_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Juvenile_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Juvenile_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Animations/A_Dryosaurus_Juvenile_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Materials/MI_Dryosaurus_Body.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Materials/MI_Dryosaurus_Eye.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Mesh/SK_Dryosaurus.uasset",
@@ -4610,6 +4679,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dyosaurus_Juvenile_Pattern.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Animations/A_Gallimimus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Animations/A_Gallimimus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Animations/A_Gallimimus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Animations/A_Gallimimus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Animations/A_Gallimimus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Animations/A_Gallimimus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Animations/A_Gallimimus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Animations/A_Gallimimus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Animations/A_Gallimimus_Adult_Swim_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Animations/A_Gallimimus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Animations/A_Gallimimus_Adult_WalkF.uasset",
@@ -4651,6 +4726,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_Idle2.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_Surface_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_Swim_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Animations/A_Herrerasaurus_Adult_SwimF.uasset",
@@ -4715,6 +4796,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_RAC.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Animations/A_Hypsilophodon_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Animations/A_Hypsilophodon_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Animations/A_Hypsilophodon_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Animations/A_Hypsilophodon_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Animations/A_Hypsilophodon_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Animations/A_Hypsilophodon_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Animations/A_Hypsilophodon_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Animations/A_Hypsilophodon_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Animations/A_Hypsilophodon_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Animations/A_Hypsilophodon_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Animations/A_Hypsilophodon_Adult_WalkF.uasset",
@@ -4753,6 +4840,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Textures/T_Hypsilophodon_RAC.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Animations/A_Kentrosaurus_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Animations/A_Kentrosaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Animations/A_Kentrosaurus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Animations/A_Kentrosaurus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Animations/A_Kentrosaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Animations/A_Kentrosaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Animations/A_Kentrosaurus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Animations/A_Kentrosaurus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Animations/A_Kentrosaurus_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Animations/A_Kentrosaurus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Animations/A_Kentrosaurus_Adult_WalkF.uasset",
@@ -4785,6 +4878,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Textures/T_Kentrosaurus_Normal.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Animations/A_Maiasaura_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Animations/A_Maiasaura_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Animations/A_Maiasaura_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Animations/A_Maiasaura_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Animations/A_Maiasaura_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Animations/A_Maiasaura_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Animations/A_Maiasaura_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Animations/A_Maiasaura_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Animations/A_Maiasaura_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Animations/A_Maiasaura_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Animations/A_Maiasaura_Adult_WalkF.uasset",
@@ -4807,8 +4906,8 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette3/T_Maiasaura_palette3_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette3/T_Maiasaura_palette3_MagentaLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette3/T_Maiasaura_palette3_RedLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette4simple/T_Maiasaura_palette4_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette4Simple/T_Maiasaura_palette4_CyanLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette4simple/T_Maiasaura_palette4_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette4simple/T_Maiasaura_palette4_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette4Simple/T_Maiasaura_palette4_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_M.uasset",
@@ -4824,12 +4923,21 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_Idle2.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Adult_WalkF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Hatchling_Hatch_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Juvenile_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Juvenile_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Juvenile_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Juvenile_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Juvenile_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Juvenile_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Animations/A_Omniraptor_Juvenile_WalkF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Materials/MI_Omniraptor_Body.uasset",
@@ -4853,8 +4961,8 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette3/T_Omniraptor_palette3_RedLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4simple/T_Omniraptor_palettesimple_CyanLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4simple/T_Omniraptor_palettesimple_GreenLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_CyanLayer.uasset",
@@ -4888,12 +4996,19 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_Idle2.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_Swim_Surface_F.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Adult_WalkF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Hatchling_Hatch_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Juvenile_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Juvenile_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Juvenile_SitIdle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Juvenile_Swim_Surface_F.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Juvenile_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Animations/A_Oviraptor_Juvenile_WalkF.uasset",
@@ -4927,6 +5042,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_SittoSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_SleeptoSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Animations/A_Pachycephalosaurus_Adult_WalkF.uasset",
@@ -4979,7 +5100,14 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_Quad_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_Quad_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_Quad_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_Quad_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_Quad_WalkF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_SleeptoSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_SwimIdle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Hatchling_Hatch_Idle.uasset",
@@ -5011,12 +5139,24 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Textures/T_Pteranodon_RAC.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Adult_WalkF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Hatchling_Hatch_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Juvenile_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Juvenile_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Juvenile_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Juvenile_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Juvenile_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Juvenile_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Juvenile_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Juvenile_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Juvenile_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Juvenile_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Animations/A_Stegosaurus_Juvenile_WalkF.uasset",
@@ -5060,11 +5200,19 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_Idle2.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_StandtoSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Adult_WalkF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Hatchling_Hatch_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Juvenile_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Juvenile_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Animations/A_Tenontosaurus_Juvenile_StandtoSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Materials/MI_Tenontosaurus_Body.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Materials/MI_Tenontosaurus_Eye.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Mesh/SK_Tenontosaurus.uasset",
@@ -5101,14 +5249,33 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Adult_WalkF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Hatchling_Hatch_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Juvenile_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Juvenile_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Juvenile_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Juvenile_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Juvenile_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Juvenile_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Juvenile_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Juvenile_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Juvenile_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Juvenile_WalkF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_SubAdult_Idle_Still.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Subadult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Subadult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Subadult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Subadult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Subadult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Animations/A_Triceratops_Subadult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Materials/MI_Triceratops_Body.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Materials/MI_Triceratops_Eye.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Mesh/SK_Triceratops.uasset",
@@ -5159,6 +5326,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Animations/A_Troodon_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Animations/A_Troodon_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Animations/A_Troodon_Adult_RunF_Aggressive.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Animations/A_Troodon_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Animations/A_Troodon_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Animations/A_Troodon_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Animations/A_Troodon_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Animations/A_Troodon_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Animations/A_Troodon_Adult_StandtoSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Animations/A_Troodon_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Animations/A_Troodon_Adult_WalkF_V3.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Materials/MI_Troodon_Body.uasset",
@@ -5197,18 +5370,44 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Adult_WalkF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Hatchling_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Hatchling_Idle_Still.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Hatchling_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Hatchling_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Hatchling_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Hatchling_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Hatchling_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Hatchling_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Hatchling_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_Idle_Still.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_RunF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_SwimF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_TrotF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Juvenile_WalkF.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_SubAdult_Idle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Subadult_Idle_Still.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_SubAdult_SitIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Subadult_SitToSleep.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_SubAdult_SitToStand.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Subadult_SleepIdle.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_Subadult_SleepToSit.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Animations/A_Tyrannosaurus_SubAdult_StandToSit.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Materials/MI_Tyrannosaurus_Body.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Materials/MI_Tyrannosaurus_Eye.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Mesh/SK_Tyrannosaurus.uasset",
@@ -5232,8 +5431,8 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-simple/T_Tyrannosaurus_paletteSimple_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-simple/T_Tyrannosaurus_paletteSimple_CyanLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-simple/T_Tyrannosaurus_paletteSimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_GreenLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-simple/T_Tyrannosaurus_paletteSimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_GreenLayer.uasset",
