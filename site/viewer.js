@@ -211,7 +211,7 @@ function updateGrowth() {
   model.scale.copy(baseScale).multiplyScalar(.18+.82*Math.min(1,g/.75));
   $('growthValue').textContent=value+'% · '+stage[0].toUpperCase()+stage.slice(1);
   skinPreview?.setGrowth(g);
-  if(!restPhase)updatePostureButtons();
+  updatePostureButtons();
 }
 function showSkinStage() {
   if(!model||!skinPreview||!preparedSkin)return;
