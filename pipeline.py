@@ -200,16 +200,12 @@ def scanner_keys(text):
 
 
 def get_keys(shipping, work, cfg, logs):
-    source = work/'aes-dumper-rs'
-    if not source.exists():
-        run(['git', 'clone', '--depth', '1', '--branch', cfg['aes_scanner_ref'],
-             'https://github.com/chadlrnsn/aes-dumper-rs.git', source], log=logs/'scanner-clone.log')
-    revision = run(['git', 'rev-parse', 'HEAD'], cwd=source, quiet=True).strip()
-    run(['cargo', 'build', '--locked', '--release', '-p', 'aes-dumper-cli'], cwd=source,
-        timeout=1200, log=logs/'scanner-build.log')
-    # The scanner prompts for Enter and writes a local JSON file. Closed stdin
-    # handles the prompt. No scanner output or JSON is committed or uploaded.
-    out = run([source/'target/release/aes-dumper.exe', shipping], cwd=work, timeout=300, quiet=True)
+    revision = '1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b'
+    scanner = os.environ.get('EVRIMA_SCANNER')
+    if not scanner or not Path(scanner).is_file():
+        raise RuntimeError('EVRIMA_SCANNER must point to the source-built AES scanner')
+    # Never cache, upload or commit scanner output or generated JSON.
+    out = run([Path(scanner), shipping], cwd=work, timeout=300, quiet=True)
     keys = scanner_keys(out)
     print(f'Scanner reported {len(keys)} candidates; archive mounting will validate them.', flush=True)
     return keys, revision

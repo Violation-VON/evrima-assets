@@ -153,6 +153,41 @@ jobs:
         with:
           path: ${{ runner.temp }}/evrima-cli
           key: evrima-cli-v2-probe-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
+      - name: Restore AES scanner
+        if: steps.build.outputs.needed == 'true'
+        id: scanner-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
+          key: evrima-scanner-v1-1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b-${{ runner.os }}-${{ runner.arch }}
+      - name: Build AES scanner
+        if: steps.build.outputs.needed == 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $src = Join-Path $env:RUNNER_TEMP 'scanner-source'
+          $out = Join-Path $env:RUNNER_TEMP 'evrima-scanner'
+          git init $src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C $src fetch --depth 1 https://github.com/chadlrnsn/aes-dumper-rs.git 1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C $src checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git -C $src rev-parse HEAD) -ne '1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b') { throw 'Scanner revision mismatch' }
+          Push-Location $src
+          try {
+            cargo build --locked --release -p aes-dumper-cli
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            Pop-Location
+          }
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Copy-Item (Join-Path $src 'target/release/aes-dumper.exe') $out -ErrorAction Stop
+      - name: Cache compiled scanner
+        if: steps.build.outputs.needed == 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
+          key: evrima-scanner-v1-1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b-${{ runner.os }}-${{ runner.arch }}
       - name: Probe and extract assets
         id: extract
         if: steps.build.outputs.needed == 'true'
@@ -162,6 +197,7 @@ jobs:
           ALLOW_REMOVALS: ${{ inputs.allow_removals || false }}
           DRY_RUN: ${{ github.event_name == 'push' || inputs.dry_run || false }}
         run: |
+          $env:EVRIMA_SCANNER = Join-Path $env:RUNNER_TEMP 'evrima-scanner/aes-dumper.exe'
           $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
           $params = @('--work', (Join-Path $env:RUNNER_TEMP 'evrima-assets'), '--phase', 'extract', '--build-id', $env:BUILD_ID, '--force')
           if ($env:ALLOW_REMOVALS -eq 'true') { $params += '--allow-removals' }
