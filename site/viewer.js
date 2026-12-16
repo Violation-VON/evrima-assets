@@ -32,10 +32,9 @@ let postureQueue=[], postureFinished=false, fadingAction=null;
 const selections={}; // User input overrides survive all species, pattern and theme changes.
 let defaults={},palette=initialPalette(defaults);
 let sexTargets=[];
-let framePoints=null,frameZoom=1,lastDistance=0,lastAspect=0,groundOffset=0;
+let frameDistance=0,groundOffset=0;
 let posePreference={motion:null,posture:null,variant:'',phase:0,playing:false};
 const defaultView=new THREE.Vector3(1,.34,1).normalize();
-const lastDirection=new THREE.Vector3();
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now();
 const loader = new GLTFLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
@@ -96,34 +95,14 @@ function adoptModel(gltf) {
   mixer.addEventListener('finished',e=>{if(e.action===action&&postureTarget)postureFinished=true;});
 
 }
-function orbitFit(direction){
-  const right=new THREE.Vector3().crossVectors(camera.up,direction).normalize();
-  const up=new THREE.Vector3().crossVectors(direction,right);
-  return fitDistance(framePoints,right.toArray(),up.toArray(),direction.toArray(),
-    THREE.MathUtils.degToRad(camera.fov),camera.aspect);
-}
-function fitOrbit(){
-  if(!model||!framePoints)return;
-  const direction=camera.position.clone().sub(controls.target);
-  const distance=direction.length();
-  direction.normalize();
-  // OrbitControls changes radius only for manual zoom; angle-dependent
-  // fitting changes it separately. Preserve the user's zoom multiplier.
-  if(lastDistance>0)frameZoom*=distance/lastDistance;
-  if(direction.distanceToSquared(lastDirection)>1e-10||camera.aspect!==lastAspect){
-    const next=orbitFit(direction)*frameZoom;
-    camera.position.copy(controls.target).addScaledVector(direction,next);
-    lastDistance=next;lastDirection.copy(direction);lastAspect=camera.aspect;
-  }else lastDistance=distance;
-}
 function frameModel({reset=false,keepZoom=true}={}){
   if(!model)return;
   model.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(model,true);
   if(box.isEmpty())return;
   const centre=box.getCenter(new THREE.Vector3()),point=new THREE.Vector3();
-  const direction=framePoints&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
-  if(!keepZoom)frameZoom=1;
+  const direction=frameDistance&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
+  const zoom=frameDistance&&keepZoom?camera.position.distanceTo(controls.target)/frameDistance:1;
   const points=new Float32Array(meshes.reduce((n,m)=>n+(m.geometry?.attributes.position?.count??0)*3,0));
   let offset=0;
   for(const mesh of meshes){
@@ -132,13 +111,15 @@ function frameModel({reset=false,keepZoom=true}={}){
       offset+=3;
     }
   }
-  framePoints=points;
+  const right=new THREE.Vector3().crossVectors(camera.up,direction).normalize();
+  const up=new THREE.Vector3().crossVectors(direction,right);
+  frameDistance=fitDistance(points,right.toArray(),up.toArray(),direction.toArray(),
+    THREE.MathUtils.degToRad(camera.fov),camera.aspect);
   const size=Math.max(box.getSize(new THREE.Vector3()).length(),.01);
-  const fit=orbitFit(direction)*frameZoom;
+  const fit=frameDistance*zoom;
   camera.position.copy(centre).addScaledVector(direction,fit);
   camera.near=Math.max(size/2000,.0001);camera.far=Math.max(size*100,fit*5);camera.updateProjectionMatrix();
   controls.target.copy(centre);controls.minDistance=size*.05;controls.maxDistance=Math.max(size*30,fit*2);controls.update();
-  lastDistance=camera.position.distanceTo(controls.target);lastDirection.copy(direction);lastAspect=camera.aspect;
   grid.position.set(centre.x,0,centre.z);grid.scale.setScalar(size*.22);
 }
 function groundPose(){
@@ -587,7 +568,7 @@ function init() {
     const w = viewport.clientWidth, h = viewport.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w,h,false);camera.aspect=w/h;
-    camera.updateProjectionMatrix();fitOrbit();
+    camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(viewport); resize();
   renderer.domElement.addEventListener('webglcontextlost',e => {e.preventDefault(); setStatus('WebGL context lost; reload the page.');});
@@ -602,7 +583,7 @@ function init() {
       if (!postureTarget && !$('loop').checked && action?.paused){playing=false;syncTimeline();}
       else if(now-lastTimeline>=100){lastTimeline=now;syncTimeline();}
     }
-    controls.update();fitOrbit();renderer.render(scene,camera);
+    controls.update();renderer.render(scene,camera);
   });
 }
 $('species').addEventListener('change',()=>loadSpecies(Number($('species').value)));

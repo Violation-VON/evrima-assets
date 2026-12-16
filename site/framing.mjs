@@ -1,4 +1,4 @@
-// Perspective fit of actual vertices around an orbit target.
+// One-time perspective fit of actual vertices around the selected orbit target.
 // Coordinates are relative to the model centre; axes are unit vectors.
 export function fitDistance(points,right,up,forward,fov,aspect,fill=.92){
   const tanY=Math.tan(fov/2)*fill,tanX=tanY*Math.max(aspect,.01);
