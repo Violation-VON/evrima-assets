@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {retargetAnimations} from './retarget.mjs';
 import animationRules from './animation-rules.json' with {type:'json'};
-import {frameEnvelope,orbitDistance,postureDistance} from './framing.mjs';
+import {frameEnvelope,orbitDistance} from './framing.mjs';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
 
@@ -34,7 +34,7 @@ let defaults={},palette=initialPalette(defaults);
 let sexTargets=[];
 let frameDistance=0;
 let posePreference={motion:null,posture:null,variant:'',phase:0,playing:false};
-const defaultView=new THREE.Vector3(1,.15,.28).normalize();
+const defaultView=new THREE.Vector3(1,.26,.53).normalize();
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now();
 const loader = new GLTFLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
@@ -131,13 +131,12 @@ function referenceEnvelope(){
 }
 function frameModel({reset=false,keepZoom=true}={}){
   if(!model)return;
-  const {centre:coords,radius,postures}=referenceEnvelope();
+  const {centre:coords,radius,samples}=referenceEnvelope();
   const centre=new THREE.Vector3(...coords);
   const direction=frameDistance&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
   const zoom=frameDistance&&keepZoom?camera.position.distanceTo(controls.target)/frameDistance:1;
   const fov=THREE.MathUtils.degToRad(camera.fov);
-  frameDistance=Math.max(orbitDistance(radius,fov,camera.aspect),
-    postureDistance(postures,coords,Math.asin(direction.y),fov,camera.aspect));
+  frameDistance=orbitDistance(samples,coords,Math.asin(direction.y),fov,camera.aspect);
   const distance=frameDistance*zoom,size=Math.max(radius*2,.01);
   camera.position.copy(centre).addScaledVector(direction,distance);
   camera.near=Math.max(size/2000,.0001);camera.far=Math.max(size*100,distance*5);camera.updateProjectionMatrix();
