@@ -77,7 +77,7 @@ def import_batch(config):
         "geometry_nodes_objects":sum(any(m.type=="NODES" for m in o.modifiers) for o in col.all_objects)})
     Path(config["report"]).write_text(json.dumps(report,indent=2))
     bpy.ops.wm.save_as_mainfile(filepath=config["output"],compress=True)
-def assemble(root):
+def assemble(root,pilot=False):
     clear();scene=bpy.context.scene
     scene.unit_settings.system="METRIC";scene.unit_settings.scale_length=1
     for file in sorted((root/"libraries").glob("*.blend")):
@@ -95,6 +95,16 @@ def assemble(root):
     p.inputs["Roughness"].default_value=.22
     ocean.data.materials.append(mat)
     camera(scene,12192,12192)
+    if pilot:
+        bounds=mesh_bounds([o for o in scene.objects if o != ocean])
+        if bounds["min"] is None:raise RuntimeError("No imported pilot meshes")
+        lo,hi=Vector(bounds["min"]),Vector(bounds["max"])
+        center=(lo+hi)/2
+        scene.camera.location=(center.x,center.y,12000)
+        scene.camera.data.ortho_scale=max(hi.x-lo.x,hi.y-lo.y,1)*1.1
+        scene.render.resolution_x=scene.render.resolution_y=1600
+        ocean.hide_render=True
+
     scene.world=bpy.data.worlds.new("Daylight");scene.world.use_nodes=True
     scene.world.node_tree.nodes.get("Background").inputs[0].default_value=(.45,.55,.7,1)
     scene.world.node_tree.nodes.get("Background").inputs[1].default_value=.5
@@ -106,7 +116,7 @@ def assemble(root):
     bpy.ops.wm.save_as_mainfile(filepath=str(root/"Gateway.blend"),compress=True)
     # Render a smaller independently inspectable preview, leaving saved full
     # camera setup at 12192 pixels square. Use CPU for hosted runners.
-    scene.render.resolution_percentage=12
+    scene.render.resolution_percentage=100 if pilot else 12
     scene.render.filepath=str(root/"Gateway-preview.png")
     bpy.ops.render.render(write_still=True)
     (root/"scene-report.json").write_text(json.dumps({"camera_scale_m":12192,"render_px":[12192,12192],
@@ -116,4 +126,5 @@ if __name__=="__main__":
     cmd,arg=sys.argv[sys.argv.index("--")+1:]
     if cmd=="import":import_batch(json.loads(Path(arg).read_text()))
     elif cmd=="assemble":assemble(Path(arg))
+    elif cmd=="pilot":assemble(Path(arg),pilot=True)
     else:raise ValueError(cmd)

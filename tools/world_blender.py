@@ -8,6 +8,37 @@ from pipeline import CONFIG,client_files,get_keys,run,ensure_export_ok
 
 def patch(source):
     patch_index(source)
+    # Each successful conversion is reusable within this build/options-specific
+    # export directory. Never reuse world/landscape/spline exports across batches.
+    replace(source/"CUE4Parse.CLI/Program.cs",
+        "MaxDegreeOfParallelism = verbose ? 1 : Environment.ProcessorCount",
+        "MaxDegreeOfParallelism = format == \"world\" ? Math.Min(2, Environment.ProcessorCount) : (verbose ? 1 : Environment.ProcessorCount)")
+    replace(source/"CUE4Parse-Conversion/Exporters/ExporterBase.cs",
+        "            var files = BuildExportFiles(ct);",'''            string? gatewayCache = null;
+            if (System.Environment.GetEnvironmentVariable("GATEWAY_REUSE_EXPORTS") == "1"
+                && (this is StaticMeshExporter or MaterialExporter or TextureExporter)
+                && !SavePath.Contains("/Maps/Game/Gateway/", System.StringComparison.OrdinalIgnoreCase))
+            {
+                var hash = System.Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(ObjectPath)));
+                var cacheDir = System.IO.Path.Combine(Session.BaseDirectory.FullName, ".gateway-export-cache");
+                System.IO.Directory.CreateDirectory(cacheDir);
+                gatewayCache = System.IO.Path.Combine(cacheDir, hash + ".json");
+                if (System.IO.File.Exists(gatewayCache))
+                {
+                    var existing = System.Text.Json.JsonSerializer.Deserialize<string[]>(System.IO.File.ReadAllText(gatewayCache));
+                    if (existing is { Length: > 0 } && existing.All(System.IO.File.Exists))
+                    {
+                        Log.Information("Reusing converted Gateway asset");
+                        return new ExportResult(true, ObjectPath, existing);
+                    }
+                }
+            }
+            var files = BuildExportFiles(ct);''')
+    replace(source/"CUE4Parse-Conversion/Exporters/ExporterBase.cs",
+        "            return new ExportResult(true, ObjectPath, paths);",
+        '''            if (gatewayCache != null)
+                System.IO.File.WriteAllText(gatewayCache, System.Text.Json.JsonSerializer.Serialize(paths));
+            return new ExportResult(true, ObjectPath, paths);''')
     conv=source/"CUE4Parse-Conversion"
     file=conv/"Dto/ComponentDto.cs"
     s=file.read_text(encoding="utf-8-sig")
@@ -68,17 +99,29 @@ def plan(audit,out):
     file=out/"excluded-object-paths.txt";file.write_text("\n".join(sorted(exclude)),encoding="utf-8")
     return packages,file
 
-def extract(work,audit,output,blender,batch_size):
+def extract(work,audit,output,blender,batch_size,pilot=False):
     output.mkdir(parents=True,exist_ok=False)
     (output/"libraries").mkdir()
     selected,exclude=plan(audit,output)
+    if pilot:
+        # Representative cooked packages from the previous geometry pilot.
+        # Avoid the 27-minute persistent root until sample materials work.
+        ids={"14XKCQRA386UVBTAXPJE8HLY2","4NEKNECM9G04JHDLIWRDAZZ7D",
+             "641X9FNA8755ATEERILOPQ496","8B32HM6GVXFKBRT3VTQVG7KWX",
+             "8VHGCWF49FEA6LMM6LG8Z8CBL","A8AE2MP7TW2PRKJ15MG2H8WJ9",
+             "BCRITMQXJKQ3I66KPT8R8IV7I","BHKK0IF8Y8WCVJ83EIHVRV6U4","CZP47HI0RH1W9ZK1JFBJR95S6"}
+        selected=[p for p in selected if Path(p).stem in ids]
+        batch_size=3
+    os.environ["GATEWAY_REUSE_EXPORTS"]="1"
     os.environ["GATEWAY_EXCLUDE_PATHS"]=str(exclude.resolve())
     script=Path(__file__).with_name("gateway_blender_scene.py").resolve()
     cli=Path(os.environ["EVRIMA_CLI"]).resolve()
     shipping,paks=client_files(work);keys,_=get_keys(shipping,work,CONFIG,work/"logs")
     mount=work/"blender-mount";mount.mkdir();logs=work/"blender-logs";logs.mkdir()
     temp=work/"blender-usd";results=[]
-    batches=[[selected[0]]]+[selected[i:i+batch_size] for i in range(1,len(selected),batch_size)]
+    temp.mkdir()
+    batches=([selected[i:i+batch_size] for i in range(0,len(selected),batch_size)] if pilot else
+        [[selected[0]]]+[selected[i:i+batch_size] for i in range(1,len(selected),batch_size)])
     try:
         for p in paks.iterdir():
             if p.is_file() and p.suffix.lower() in {".pak",".utoc",".ucas",".sig"}:os.link(p,mount/p.name)
@@ -87,7 +130,6 @@ def extract(work,audit,output,blender,batch_size):
         for i,batch in enumerate(batches):
             print(f"Blender source batch {i+1}/{len(batches)} ({len(batch)} packages)",flush=True)
             package_file=logs/f"{i:04d}.txt";package_file.write_text("\n".join(batch)+"\n")
-            temp.mkdir()
             try:
                 result=run([*base,"-c",package_file,"-o",temp,"-y","-v","-f","world",
                     "--mesh-format","USD","--mesh-quality","Highest","--nanite-format","NaniteFirst",
@@ -107,18 +149,21 @@ def extract(work,audit,output,blender,batch_size):
                     "report":str((output/f"batch-{i:04d}.json").resolve()),"collection":f"Gateway_{i:04d}"}))
                 subprocess.run([str(blender),"--background","--factory-startup","--python-exit-code","1",
                     "--python",str(script),"--","import",str(config)],check=True,timeout=5400)
-                results.append({"batch":i,"packages":len(batch),"library":library.name})
+                results.append({"batch":i,"packages":len(batch),"library":library.name,
+                    "reused_assets":result.count("Reusing converted Gateway asset") if isinstance(result,str) else None,
+                    "library_bytes":library.stat().st_size})
             except Exception as e:
                 results.append({"batch":i,"error":str(e)[:800]});raise
             finally:
                 (output/"extraction-status.json").write_text(json.dumps({"selected":len(selected),
                     "batches":results,"complete":False},indent=2))
-                shutil.rmtree(temp,ignore_errors=True)
-        subprocess.run([str(blender),"--background","--factory-startup","--python-exit-code","1",
-            "--python",str(script),"--","assemble",str(output.resolve())],check=True,timeout=3600)
-        (output/"extraction-status.json").write_text(json.dumps({"selected":len(selected),
+                # Retain shared asset geometry and textures; only remove unique map stages.
+                shutil.rmtree(temp/"TheIsle/Content/TheIsle/Maps/Game/Gateway",ignore_errors=True)
+        (output/"extraction-status.json").write_text(json.dumps({"selected":len(selected),"pilot":pilot,
             "batches":results,"complete":True},indent=2))
-    finally:shutil.rmtree(mount,ignore_errors=True)
+    finally:
+        shutil.rmtree(mount,ignore_errors=True)
+        shutil.rmtree(temp,ignore_errors=True)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();sub=p.add_subparsers(dest="cmd",required=True)
@@ -126,6 +171,7 @@ if __name__=="__main__":
     s=sub.add_parser("extract")
     for x in ("work","audit","output","blender"):s.add_argument("--"+x,type=Path,required=True)
     s.add_argument("--batch-size",type=int,default=128)
+    s.add_argument("--pilot",action="store_true")
     a=p.parse_args()
     if a.cmd=="patch-cli":patch(a.source)
-    else:extract(a.work,a.audit,a.output,a.blender,a.batch_size)
+    else:extract(a.work,a.audit,a.output,a.blender,a.batch_size,a.pilot)

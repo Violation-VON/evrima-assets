@@ -8,6 +8,11 @@ on:
       - 'tools/world_blender.py'
       - 'tools/gateway_blender_scene.py'
   workflow_dispatch:
+    inputs:
+      full_world:
+        description: Explicitly request full world extraction (otherwise nine-cell pilot)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,7 +26,7 @@ jobs:
   probe:
     if: github.ref_name == 'research/world-extraction'
     runs-on: windows-2025
-    timeout-minutes: 330
+    timeout-minutes: ${{ inputs.full_world && 180 || 20 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -269,14 +274,18 @@ jobs:
           if (!$exe) { throw 'Blender executable not found' }
           "GATEWAY_BLENDER=$($exe.FullName)" >> $env:GITHUB_ENV
           & $exe.FullName --version
-      - name: Export textured world and assemble Blender libraries
+      - name: Export reusable Blender libraries
         shell: pwsh
-        timeout-minutes: 240
+        timeout-minutes: ${{ inputs.full_world && 150 || 12 }}
+        env:
+          FULL_WORLD: ${{ inputs.full_world }}
         run: |
           $env:EVRIMA_SCANNER = Join-Path $env:RUNNER_TEMP 'evrima-scanner/aes-dumper.exe'
           $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          python tools/world_blender.py extract --work $work --audit (Join-Path $work 'cooked-audit') --output (Join-Path $work 'gateway-blender') --blender $env:GATEWAY_BLENDER
+          $mode = @()
+          if ($env:FULL_WORLD -ne "true") { $mode += "--pilot" }
+          python tools/world_blender.py extract --work $work --audit (Join-Path $work 'cooked-audit') --output (Join-Path $work 'gateway-blender') --blender $env:GATEWAY_BLENDER @mode
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Upload render and diagnostics separately
         if: always()
@@ -288,13 +297,46 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/gateway-blender/*.json
             ${{ runner.temp }}/evrima-assets/gateway-blender/*.png
-      - name: Upload Blender scene and linked libraries
-        if: success()
+      - name: Retain extracted Blender libraries even if a later batch fails
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gateway-blender-scene
+          name: gateway-blender-libraries
           retention-days: 7
           compression-level: 0
           path: |
-            ${{ runner.temp }}/evrima-assets/gateway-blender/Gateway.blend
             ${{ runner.temp }}/evrima-assets/gateway-blender/libraries/
+
+  preview:
+    needs: probe
+    if: success() && !inputs.full_world
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: gateway-blender-libraries
+          path: preview/libraries
+      - name: Install Blender
+        shell: pwsh
+        run: |
+          choco install blender --version=4.5.3 -y --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = Get-ChildItem 'C:/Program Files/Blender Foundation' -Filter blender.exe -Recurse | Select-Object -First 1
+          if (!$exe) { throw 'Blender executable not found' }
+          "GATEWAY_BLENDER=$($exe.FullName)" >> $env:GITHUB_ENV
+      - name: Render only extracted pilot libraries
+        shell: pwsh
+        run: |
+          & $env:GATEWAY_BLENDER --background --factory-startup --python-exit-code 1 --python tools/gateway_blender_scene.py -- pilot (Resolve-Path preview).Path
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gateway-blender-pilot-render
+          path: preview/*.png
+          retention-days: 7
+          if-no-files-found: warn
