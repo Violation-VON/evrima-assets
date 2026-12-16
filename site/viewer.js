@@ -7,7 +7,7 @@ import {CameraFramer} from './camera.mjs';
 import {disposeScene, prepareScene} from './model.mjs';
 
 import {patterns} from './skin-renderer.mjs';
-import {ageAt,morphStage,visualGrowth,morphWeights,scaleAt,adultGrowth,growthAnchors} from './growth.mjs';
+import {hasElderRamp,visualGrowth,morphWeights,scaleAt,adultGrowth} from './growth.mjs';
 
 import {$} from './ui.mjs';
 import {createAnimationController} from './animation-controller.mjs';
@@ -76,49 +76,40 @@ function frameModel(options) {
 }
 
 function morphControls() {
-  const all = new Map(); growthTargets=new Map(); sexTargets=[];
-  for (const mesh of meshes) for (const [name,index] of Object.entries(mesh.morphTargetDictionary ?? {})) {
-    if (!all.has(name)) all.set(name,[]);
-    all.get(name).push([mesh,index]);
-  }
-
-  for (const [name,targets] of all) {
-    const kind=morphStage(name);
-    if(kind==='hidden'){for(const [m,i] of targets)m.morphTargetInfluences[i]=0;continue;}
-    // Only apply explicitly named sex morphs; never infer dimorphism from anatomy.
-    const sex=sexMorphKind(name);
-    if(sex&&!kind){sexTargets.push({sex,targets});continue;}
-    if(kind){
-      if(!growthTargets.has(kind))growthTargets.set(kind,[]);
-      growthTargets.get(kind).push(...targets);continue;
+  const bindings=selected.nativeGrowth?.morphs??{};
+  growthTargets=new Map(); sexTargets=[];
+  for(const mesh of meshes) {
+    for(const [name,index] of Object.entries(mesh.morphTargetDictionary??{})) {
+      mesh.morphTargetInfluences[index]=0;
+      for(const [stage,target] of Object.entries(bindings)) {
+        if(name!==target)continue;
+        if(stage==='female')sexTargets.push([mesh,index]);
+        else {
+          if(!growthTargets.has(stage))growthTargets.set(stage,[]);
+          growthTargets.get(stage).push([mesh,index]);
+        }
+      }
     }
   }
-}
-function sexMorphKind(name){
-  const n=name.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase();
-  if(/(?:^|[^a-z])female(?:[^a-z]|$)/.test(n))return 'female';
-  if(/(?:^|[^a-z])male(?:[^a-z]|$)/.test(n))return 'male';
-  return null;
 }
 function updateSex(){
   const female=$('sex').value==='female';
   skin.setSex(female);
-  const mature=THREE.MathUtils.smoothstep(Number($('growth').value)/100,growthAnchors.juvenile,adultGrowth);
-  for(const {sex,targets} of sexTargets)
-    for(const [mesh,i] of targets)mesh.morphTargetInfluences[i]=sex===$('sex').value?mature:0;
+  for(const [mesh,i] of sexTargets)mesh.morphTargetInfluences[i]=female?1:0;
 }
 function updateGrowth() {
   if(!model)return;
   const value=Number($('growth').value),g=value/100;
-  const stage = ageAt(g);
-  const prime=$('elderVariant').value==='prime';
-  const visual=visualGrowth(g,selected?.visualGrowthCurve,prime);
-  $('elderVariant').disabled=!growthTargets.has('elder')||g<=adultGrowth;
+  const elderAvailable=hasElderRamp(selected.nativeGrowth)&&growthTargets.has('elder')&&g>adultGrowth;
+  $('elderVariant').disabled=!elderAvailable;
+  const prime=elderAvailable&&$('elderVariant').value==='prime';
+  const visual=visualGrowth(g,selected.nativeGrowth,prime);
   const weights=morphWeights(growthTargets,visual,prime);
   for(const [kind,weight] of Object.entries(weights))
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
   model.scale.copy(baseScale).multiplyScalar(scaleAt(g,selected?.scaleCurves,prime));
-  $('growthValue').textContent=value+'% · '+(g>adultGrowth&&growthTargets.has('elder')?(prime?'Prime preview':'Frail preview'):stage[0].toUpperCase()+stage.slice(1));
+  $('growthValue').textContent=value+'%';
+  if(g>adultGrowth&&growthTargets.has('elder')&&!elderAvailable) $('growthValue').textContent += ' · Native elder progression unavailable';
   if (!selected?.scaleCurves) $('growthValue').textContent += ' · Native scale unavailable';
   skin.setGrowth(g);
   updateSex();

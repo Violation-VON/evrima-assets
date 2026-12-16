@@ -5,8 +5,7 @@ export const adultGrowth = growthAnchors.adult;
 export const smoothBlend = t => t * t * (3 - 2 * t);
 
 export function ageAt(growth) {
-  const elderBoundary = (growthAnchors.adult + growthAnchors.elder) / 2;
-  if (growth >= elderBoundary) return 'elder';
+  if (growth >= growthAnchors.elder) return 'elder';
   return growthStages.slice(0, -1).reverse().find(stage => growth >= growthAnchors[stage]) ?? 'hatchling';
 }
 
@@ -54,27 +53,17 @@ function evaluateCurve(keys, x) {
   }
   return keys.at(-1).Value;
 }
-function morphStage(name){
-  const n=name.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase();
-  if(/gore|wound|damage|injur|blood|corpse|death/.test(n))return 'hidden';
-  if(/(?:^|_)female(?:_|$)|(?:^|_)male(?:_|$)/.test(n))return null;
-  if(/elder|senior/.test(n))return 'elder';
-  if(/hatch|hatcl|baby/.test(n))return 'hatchling';
-  if(/sub_?adult|(?:^|_)sub(?:_|$)/.test(n))return 'subadult';
-  if(/juvenile|juvie|(?:^|_)juv(?:_|$)/.test(n))return 'juvenile';
-  if(/(?:^|_)adult(?:_|$)/.test(n))return 'adult';
-  return null;
+function hasElderRamp(native) {
+  const keys = native?.curve;
+  return native?.flags?.bHasElderStage === true && native.morphs?.elder &&
+    keys?.length > 0 && Math.abs(evaluateCurve(keys, adultGrowth) - adultGrowth) < 1e-6 &&
+    evaluateCurve(keys, 1) > adultGrowth;
 }
-function visualGrowth(g,keys,prime=true){
-  const visual=Math.max(0,Math.min(1,evaluateCurve(keys,g)));
-  // Native curves describe morph progression, not rescaled chronological age.
-  // Never enter the elder blend before the adult threshold, or on Frail.
-  if(g<=adultGrowth||!prime)return Math.min(adultGrowth,visual);
-  const start=evaluateCurve(keys,adultGrowth),end=evaluateCurve(keys,1);
-  // Some visual curves already finish at adulthood. They provide no
-  // separate elder ramp; use chronological growth for that preview.
-  if(end-start<1e-6)return g;
-  return adultGrowth+(1-adultGrowth)*Math.max(0,Math.min(1,(visual-start)/(end-start)));
+function visualGrowth(g, native, prime = false) {
+  const visual = Math.max(0, Math.min(1, evaluateCurve(native?.curve, g)));
+  // Never synthesise elder progression when the referenced curve has no ramp.
+  return prime && hasElderRamp(native) && g > adultGrowth
+    ? visual : Math.min(adultGrowth, visual);
 }
 function scaleAt(g,curves,prime=true){
   const keys=(prime?curves?.prime:curves?.ordinary);
@@ -92,11 +81,11 @@ function morphWeights(available,g,prime=true){
   for(let i=1;i<points.length;i++){
     const [lo,a]=points[i-1],[hi,b]=points[i];
     if(g>hi)continue;
-    const t = (g - lo) / (hi - lo), w = smoothBlend(t);
+    const w = (g - lo) / (hi - lo);
     if(a)result[a]+=1-w;if(b)result[b]+=w;
     break;
   }
   return result;
 }
 
-export {evaluateCurve,morphStage,visualGrowth,morphWeights,scaleAt};
+export {evaluateCurve,hasElderRamp,visualGrowth,morphWeights,scaleAt};

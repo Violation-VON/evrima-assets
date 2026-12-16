@@ -373,7 +373,7 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     species = {name.casefold() for name in roster}
     print(f'Client skin roster: {len(species)} species', flush=True)
     assets = [asset for asset in assets
-              if asset['kind'] != 'model' or
+              if asset['kind'] not in {'model', 'character'} or
               (species_part(asset['package']) or '').casefold() in species]
     known = {asset['package'].casefold() for asset in assets}
     # Keep animations on the skeletons referenced by the roster's skin meshes.
@@ -455,6 +455,8 @@ def visual_growth_keys(data, name):
 
 
 def normalise(stage):
+    character_classes = [asset for asset in read_json(Path(stage).parent / 'native-index.json')
+                         if asset['kind'] == 'character']
     stage = Path(stage)
     dest = stage.with_name(stage.name + '-library')
     shutil.rmtree(dest, ignore_errors=True)
@@ -560,9 +562,29 @@ def normalise(stage):
                     item.update(keys=keys, kind='visualGrowthCurve')
 
     for entry in groups.values():
+        native_classes = [asset for asset in character_classes
+                          if (species_part(asset['package']) or '').casefold() == entry['id']]
         materials = [(item, material_data[item['path']]) for item in
                      [*entry['materials'], *shared['materials']]]
         for variant in entry['models']:
+            # Match the class's configured morph references to the actual mesh.
+            variant['nativeGrowth'] = None
+            targets = set(variant['morphTargets'])
+            bindings = []
+            for character in native_classes:
+                morphs = {stage: name for stage, name in character['morphs'].items()
+                          if name in targets}
+                if not morphs:
+                    continue
+                curve = (character.get('visualCurve') or {}).get('Properties', {}).get('FloatCurve', {}).get('Keys', [])
+                data = {'morphs': morphs, 'flags': character['flags'],
+                        'curve': sorted(curve, key=lambda key: key['Time'])}
+                if data not in bindings:
+                    bindings.append(data)
+            if len(bindings) == 1:
+                variant['nativeGrowth'] = bindings[0]
+                if variant['model'] == entry['model']:
+                    entry['nativeGrowth'] = bindings[0]
             body = material_for_role(materials, variant['materialSlots'], 'body')
             variant['skin'] = {
                 'bindings': {

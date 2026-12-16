@@ -78,7 +78,9 @@ const mapFragment = /* glsl */`
       vec3 adult = evrimaDecode(texture2D(evrimaAdultPattern, vMapUv).rgb);
       skin = mix(juvenile, adult, smoothstep(evrimaJuvenilePoint, ${adultGrowth}, evrimaGrowth));
     }
-    vec3 tmc = texture2D(evrimaTmc, vMapUv).rgb;
+    vec4 maskSample = texture2D(evrimaTmc, vMapUv);
+    if (evrimaMaskedTmc > 0.5) diffuseColor.a *= maskSample.a;
+    vec3 tmc = maskSample.rgb;
     if (evrimaMaskedTmc > 0.5) {
       // Masked materials use secondary colours (magenta/cyan) on ordinary
       // skin. Only the excess of a primary channel identifies a TMC region.
@@ -249,7 +251,7 @@ class SkinPreview {
             mapN = normalize(vec3(mapN.xy + detailN.xy * 0.35,mapN.z * max(0.1,detailN.z)));
           }`));
     };
-    material.customProgramCacheKey=()=> 'evrima-mask-v7-two-colour';
+    material.customProgramCacheKey=()=> 'evrima-mask-v8-alpha';
     material.userData.evrimaShader=true;
     material.needsUpdate=true;
   }
@@ -289,6 +291,9 @@ class SkinPreview {
       const changed=!!mat.map!==!!map || (mat.isMeshStandardMaterial &&
         (!!mat.normalMap!==!!normal || !!mat.roughnessMap!==!!rough));
       mat.map=map;
+      if(!eye&&this.entry.skinMasked&&Number.isFinite(this.entry.opacityMaskClipValue)){
+        mat.alphaTest=this.entry.opacityMaskClipValue;
+      }
       if(mat.isMeshStandardMaterial){
         mat.normalMap=normal;mat.roughnessMap=rough;
         mat.roughness=eye?.38:.96;mat.metalness=0;

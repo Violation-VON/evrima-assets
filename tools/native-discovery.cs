@@ -5,6 +5,52 @@
                 {
                     var pointer = new FPackageIndex(pkg, i + 1).ResolvedObject;
                     if (pointer?.Object is null) continue;
+                    // The client character class defines the actual morph bindings.
+                    if (targetFormat == "evrima-index" &&
+                        pointer.Class?.Name.Text == "BlueprintGeneratedClass" &&
+                        pointer.Object.Value is UClass characterClass)
+                    {
+                        var morphs = new Dictionary<string, string>(StringComparer.Ordinal);
+                        var flags = new Dictionary<string, bool>(StringComparer.Ordinal);
+                        UObject? visualCurve = null;
+                        bool hasVisualCurve = false;
+                        for (UClass? current = characterClass; current != null;
+                             current = current.SuperStruct?.Load<UClass>())
+                        {
+                            var defaults = current.ClassDefaultObject?.Load();
+                            if (defaults == null) continue;
+                            foreach (var stage in new[] { "Hatchling", "Juvenile", "Subadult", "Elder", "Female" })
+                            {
+                                if (!morphs.ContainsKey(stage.ToLowerInvariant()) &&
+                                    defaults.TryGetValue(out FName morph, stage + "MorphTarget"))
+                                    morphs[stage.ToLowerInvariant()] = morph.Text;
+                            }
+                            foreach (var flag in new[] { "bHasSubadultStage", "bHasElderStage" })
+                            {
+                                if (!flags.ContainsKey(flag) && defaults.TryGetValue(out bool enabled, flag))
+                                    flags[flag] = enabled;
+                            }
+                            if (!hasVisualCurve &&
+                                defaults.TryGetValue(out FPackageIndex curve, "VisualGrowthCurve"))
+                            {
+                                visualCurve = curve?.Load();
+                                hasVisualCurve = true;
+                            }
+                        }
+                        if (morphs.Count > 0)
+                        {
+                            Console.WriteLine("EVRIMA_ASSET " + JsonConvert.SerializeObject(new
+                            {
+                                package = package.Path,
+                                name = pointer.Name.Text,
+                                kind = "character",
+                                exportPath = package.Path.SubstringBeforeLast('.') + "/" + pointer.Name.Text,
+                                nativeType = pointer.Class.Name.Text,
+                                skeleton = (string?)null,
+                                morphs, flags, visualCurve
+                            }));
+                        }
+                    }
                     var dummy = ((AbstractUePackage)pkg).ConstructObject(pointer.Class, pkg);
                     var kind = dummy switch
                     {

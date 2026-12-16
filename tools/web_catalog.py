@@ -30,6 +30,8 @@ def species_entry(stage, species, file_sizes, objects, skin_rows, shared_materia
         'skinScalars': parameters.get('Scalars', {}),
         'skinColors': parameters.get('Colors', {}),
         'skinMasked': parameters.get('BlendMode') == 1 or parameters.get('Switches', {}).get('IsOpacity', False),
+        'opacityMaskClipValue': parameters.get('Properties', {}).get('OpacityMaskClipValue'),
+        'nativeGrowth': species.get('nativeGrowth'),
     }
     materials = [(item, read_json(stage / item['path'])) for item in [*species['materials'], *shared_materials]]
     slots = species.get('materialSlots') or material_slots(read_glb(stage / model))
@@ -43,10 +45,6 @@ def species_entry(stage, species, file_sizes, objects, skin_rows, shared_materia
     entry['eyeScalars'] = eye.get('Parameters', {}).get('Scalars', {})
     entry['eyeTextures'] = {name: texture_path(reference, objects)
                             for name, reference in eye.get('Textures', {}).items()}
-    growth = next((item['keys'] for item in species['metadata']
-                   if item.get('kind') == 'visualGrowthCurve'), None)
-    if growth:
-        entry['visualGrowthCurve'] = growth
     entry['scaleCurves'] = species.get('scaleCurves') or scale_curves(stage, species)
     row = skin_rows.get(species['name'].casefold(), {})
     entry['skinPatterns'] = []
