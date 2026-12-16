@@ -22,7 +22,7 @@ function reset(entries){
     node.position.copy(position);node.quaternion.copy(quaternion);node.scale.copy(scale);
   }
 }
-export function retargetAnimations(source,target){
+export function retargetAnimations(source,target,targetName){
   const from=bones(source.scene),to=bones(target.scene);
   const pairs=[...to].filter(([key])=>from.has(key)).map(([key,b])=>{
     const a=from.get(key);
@@ -74,7 +74,7 @@ export function retargetAnimations(source,target){
         new THREE.VectorKeyframeTrack(d.b.node.name+'.position',times,d.position),
         new THREE.QuaternionKeyframeTrack(d.b.node.name+'.quaternion',times,d.rotation),
         new THREE.VectorKeyframeTrack(d.b.node.name+'.scale',times,d.scale)]);
-      const mapped=new THREE.AnimationClip(clip.name.replace(/^A_Allosaurus_/i,'A_Baryonyx_'),clip.duration,tracks);
+      const mapped=new THREE.AnimationClip(clip.name.replace(/^A_[^_]+_/i,'A_'+targetName+'_'),clip.duration,tracks);
       if(!mapped.validate()||!tracks.every(t=>t.values.every(Number.isFinite)))throw Error('Invalid retargeted clip '+mapped.name);
       result.push(mapped);
     }

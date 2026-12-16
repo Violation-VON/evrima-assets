@@ -1,0 +1,146 @@
+{
+  "motions": [
+    [
+      "idle",
+      "Idle",
+      [
+        "idle",
+        "idlestill",
+        "idle2"
+      ]
+    ],
+    [
+      "walk",
+      "Walk",
+      [
+        "walkf",
+        "walkfv3"
+      ]
+    ],
+    [
+      "trot",
+      "Trot",
+      [
+        "trotf"
+      ]
+    ],
+    [
+      "run",
+      "Run",
+      [
+        "runf",
+        "runfaggressive",
+        "runhopf"
+      ]
+    ],
+    [
+      "swim",
+      "Swim",
+      [
+        "swimf",
+        "surfaceswimf",
+        "swimsurfacef"
+      ]
+    ],
+    [
+      "underwater",
+      "Underwater swim",
+      [
+        "underwaterswimf"
+      ]
+    ],
+    [
+      "swimidle",
+      "Swim idle",
+      [
+        "swimidle"
+      ]
+    ],
+    [
+      "fly",
+      "Fly",
+      [
+        "flyf",
+        "flightf",
+        "flyforward",
+        "flightforward",
+        "fly",
+        "flight",
+        "flapf",
+        "flap",
+        "flapforward",
+        "flyidle",
+        "flightidle"
+      ]
+    ],
+    [
+      "glide",
+      "Glide",
+      [
+        "glidef",
+        "glideforward",
+        "glideidle",
+        "glide"
+      ]
+    ],
+    [
+      "nativesleep",
+      "Native sleep",
+      [
+        "nativesleepidle"
+      ]
+    ],
+    [
+      "quadidle",
+      "Ground idle",
+      [
+        "quadidle"
+      ]
+    ],
+    [
+      "quadwalk",
+      "Ground walk",
+      [
+        "quadwalkf"
+      ]
+    ],
+    [
+      "quadrun",
+      "Ground run",
+      [
+        "quadrunf"
+      ]
+    ]
+  ],
+  "posture": {
+    "stand": [
+      "idle",
+      "idlestill",
+      "idle2",
+      "quadidle"
+    ],
+    "enter": [
+      "standtosit",
+      "quadstandtosit"
+    ],
+    "rest": [
+      "sitidle"
+    ],
+    "leave": [
+      "sittostand",
+      "quadsittostand"
+    ],
+    "sleep": [
+      "sittosleep"
+    ],
+    "sleeping": [
+      "sleepidle"
+    ],
+    "wake": [
+      "sleeptosit"
+    ]
+  },
+  "animationSources": {
+    "baryonyx": "allosaurus"
+  }
+}

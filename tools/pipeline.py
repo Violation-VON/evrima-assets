@@ -338,15 +338,9 @@ def select_preview_assets(paths):
             if len(parts) >= 2:
                 groups[parts[0]].append(path)
     selected = set()
-    clips = {'idle', 'idlestill', 'idle_still', 'idle2', 'walkf', 'walkf_v3',
-             'runf', 'runf_aggressive', 'trotf', 'quad_idle', 'quad_walkf',
-             'quad_runf', 'glidef', 'swimf', 'surface_swimf', 'underwater_swimf',
-             'swim_surface_f', 'swim_idle', 'swimidle', 'idle_2', 'glide_forward', 'run_hopf'}
-    flight_clips = {'flyf', 'flightf', 'flyforward', 'flightforward', 'fly', 'flight',
-                    'flapf', 'flap', 'flapforward', 'flyidle', 'flightidle',
-                    'glideidle', 'glide'}
-    rest_clips = {'standtosit', 'sittostand', 'sitidle', 'sit_idle', 'sittosleep',
-                  'sleepidle', 'sleeptosit', 'quad_standtosit', 'quad_sittostand'}
+    rules = json.loads((ROOT/'site'/'animation-rules.json').read_text(encoding='utf-8'))
+    clips = {alias for _, _, aliases in rules['motions'] for alias in aliases}
+    clips.update(alias for aliases in rules['posture'].values() for alias in aliases)
     for species, paths in sorted(groups.items()):
         body = [p for p in paths if PurePosixPath(p).stem.casefold() == f'sk_{species.casefold()}']
         if not body:
@@ -355,40 +349,13 @@ def select_preview_assets(paths):
         for p in paths:
             name = PurePosixPath(p).stem
             match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling|subadult|elder)_(.+)', name, re.I)
-            if match and (match[1].casefold() in clips or
-                          species.casefold() == 'pteranodon' and match[1].casefold().replace('_','') in flight_clips):
+            if (match and match[1].casefold().replace('_', '') in clips) or name.casefold() == f'a_{species.casefold()}_sit_idle':
                 animations.append(p)
-        # Also include primary meshes with no usable locomotion clips. Asset
-        # presence does not imply a species is enabled as a playable.
-        for p in paths:
-            name = PurePosixPath(p).stem
-            match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling|subadult)_(.+)', name, re.I)
-            if (match and match[1].casefold() in rest_clips) or name.casefold() == f'a_{species.casefold()}_sit_idle':
-                animations.append(p)
-
-        skeletons = [p for p in paths if '/mesh/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('skel_')]
         materials = [p for p in paths if '/materials/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('mi_')]
         textures = [p for p in paths if '/textures/' in p.casefold() and not re.search(r'test|gore|(?:^|_)v?fx(?:_|$)', PurePosixPath(p).stem, re.I)]
         selected.update(body + animations + materials + textures)
-        print(f'{species}: {len(body)} meshes, {len(animations)} preview clips, {len(textures)} textures, {len(materials)} materials, {len(skeletons)} skeletons', flush=True)
+        print(f'{species}: {len(body)} meshes, {len(animations)} preview clips, {len(textures)} textures, {len(materials)} materials', flush=True)
     return sorted(selected, key=str.casefold)
-
-
-def mesh_packages(output, packages):
-    # The pinned CLI reports types with package.Name (usually basename).
-    # Reject ambiguous names instead of accidentally exporting an animation or skeleton as GLB.
-    matches = collections.defaultdict(list)
-    for package in packages:
-        matches[PurePosixPath(package).name.lower()].append(package)
-        matches[PurePosixPath(package).stem.lower()].append(package)
-    result = set()
-    for name in re.findall(r'\b(?:USkeletalMesh|UStaticMesh|SkeletalMesh|StaticMesh) found in ([^\r\n]+)', output):
-        leaf = PurePosixPath(name.strip().replace('\\', '/')).name.lower()
-        candidates = matches.get(leaf, [])
-        if len(candidates) != 1:
-            raise RuntimeError(f'Cannot unambiguously map mesh package {leaf} to archive path')
-        result.add(candidates[0])
-    return sorted(result, key=str.casefold)
 
 
 def batches(items, size):
@@ -458,54 +425,6 @@ def download_client(work, cfg, manifest):
     print(f'Client archives downloaded: {sum(p.stat().st_size for p in paks.iterdir() if p.is_file()):,} bytes', flush=True)
 
 
-def probe_client_assets(base, tool, work, logs):
-    os.environ['EVRIMA_PROBE'] = '1'
-    root = 'TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/'
-    samples = [
-        ('mesh', root+'Mesh/SK_Pteranodon.uasset', 'Gltf2', '.glb'),
-        ('texture', root+'Textures/T_Pteranodon_N.uasset', 'UEFormat', '.png'),
-        ('animation', root+'Animations/A_Pteranodon_Adult_Idle.uasset', 'UEFormat', '.ueanim'),
-    ]
-    failed = []
-    for kind, package, fmt, extension in samples:
-        dest = work/'probe'/kind
-        if dest.exists():
-            shutil.rmtree(dest)
-        dest.mkdir(parents=True)
-        print(f'Probing {kind}: {PurePosixPath(package).name}', flush=True)
-        run([*base, '-l', '-f', 'csv', '-p', package], cwd=tool,
-            timeout=120, log=logs/f'probe-{kind}-size.log', quiet=False)
-        if kind == 'mesh':
-            meta = work/'probe-metadata'
-            meta.mkdir(exist_ok=True)
-            run([*base, '-p', package, '-f', 'json', '-o', meta, '-y'],
-                cwd=tool, timeout=120, log=logs/'probe-mesh-metadata.log', quiet=True, check=False)
-            for path in meta.rglob('SK_Pteranodon.json'):
-                doc = json.loads(path.read_text(encoding='utf-8-sig'))
-                for obj in doc if isinstance(doc, list) else [doc]:
-                    if isinstance(obj, dict) and 'LODModels' in obj:
-                        print(f'Pteranodon parsed LOD count: {len(obj["LODModels"] or [])}', flush=True)
-        try:
-            out = run([*base, '-p', package, '-o', dest, '-y', '-v',
-                       '--mesh-format', fmt, '--export-materials', 'false',
-                       '--texture-format', 'Png'], cwd=tool, timeout=180,
-                      log=logs/f'probe-{kind}.log', quiet=False)
-            ensure_export_ok(out)
-            exports = list(dest.rglob('*'+extension))
-            if not exports or not all(p.stat().st_size for p in exports):
-                raise RuntimeError(f'No non-empty {extension} export')
-            if kind == 'mesh' and not any(read_glb(p).get('skins') for p in exports):
-                raise RuntimeError('No skinned GLB')
-            print(f'Probe passed: {kind}', flush=True)
-        except (RuntimeError, subprocess.TimeoutExpired) as exc:
-            failed.append(kind)
-            print(f'Probe failed: {kind}: {redact(str(exc))}', flush=True)
-    os.environ.pop('EVRIMA_PROBE', None)
-    if failed:
-        raise RuntimeError('Client asset probe failed: '+', '.join(failed)+
-                           '. Inspect payload size and LOD/mip diagnostics before another bulk export.')
-
-
 def export_assets(paks, mappings, keys, work, cfg, logs):
     cli_path = os.environ.get('EVRIMA_CLI')
     if not cli_path:
@@ -530,7 +449,6 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     base = [cli, '-i', mount, '-g', cfg['engine'], '-m', mappings]
     for key in keys:
         base.extend(['-k', key])
-    probe_client_assets(base, tool, work, logs)
     # The CLI also tries a zero key; unencrypted archives need no discovered key.
     discovery = dict(cfg, package_patterns=[*cfg['package_patterns'],
         'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*Growth*.uasset',
@@ -742,34 +660,6 @@ def normalise(stage):
     return source_paths, list(groups.values()), shared
 
 
-def compact_manifest(work):
-    """One-time schema migration of the already validated snapshot, without Steam."""
-    stage = work/'staged-assets'
-    path = work/'export-manifest.json'
-    manifest = json.loads(path.read_text(encoding='utf-8'))
-    if manifest.get('schema_version') != 3 or manifest.get('extraction_fingerprint') != 'v4-morph-seams-6e8d56a6d93c1cb1b4ede1026a4bd066bbf00ed760ada949e6e6f3aef1305850':
-        raise RuntimeError('Unexpected legacy snapshot; do not migrate an unverified export')
-    for item in manifest['files']:
-        p = stage/item['path']
-        if p.stat().st_size != item['bytes'] or sha256(p) != item['sha256']:
-            raise RuntimeError('Legacy snapshot checksum mismatch: '+item['path'])
-    index = json.loads((stage/'index.json').read_text(encoding='utf-8'))
-    manifest['species'] = [json.loads((stage/s['index']).read_text(encoding='utf-8')) for s in index['species']]
-    manifest['shared'] = json.loads((stage/index['shared']).read_text(encoding='utf-8'))
-    generated = {'index.json',index['shared'],*(s['index'] for s in index['species'])}
-    for item in manifest['files']:
-        if item['path'] in generated and item.get('source_path'):
-            raise RuntimeError('Refusing to delete native metadata')
-    for p in generated:
-        (stage/p).unlink()
-    manifest['files'] = [f for f in manifest['files'] if f['path'] not in generated]
-    manifest['counts'] = dict(sorted(collections.Counter(PurePosixPath(f['path']).suffix.lower() for f in manifest['files']).items()))
-    manifest['schema_version'] = 4
-    manifest['extraction_fingerprint'] = os.environ['EVRIMA_EXTRACT_FINGERPRINT']
-    write_json(path, manifest)
-    print(f"Consolidated {len(generated)} generated indexes into the manifest; preserved {len(manifest['species'])} species", flush=True)
-
-
 def inventory(stage, source_paths):
     files = []
     counts = collections.Counter()
@@ -834,14 +724,11 @@ def main():
     parser.add_argument('--force', action='store_true')
     parser.add_argument('--allow-removals', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--phase', choices=('build', 'server', 'mappings', 'client', 'extract', 'compact'), default='extract')
+    parser.add_argument('--phase', choices=('build', 'server', 'mappings', 'client', 'extract'), default='extract')
     parser.add_argument('--build-id')
     parser.add_argument('--client-build-id')
     parser.add_argument('--client-manifest')
     args = parser.parse_args()
-    if args.phase == 'compact':
-        compact_manifest(args.work.resolve())
-        return
     if os.name != 'nt':
         raise RuntimeError('Full extraction requires a Windows runner')
     work = args.work.resolve()

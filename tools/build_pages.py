@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import hashlib
 import os
 import re
 from pathlib import Path
@@ -17,11 +16,6 @@ LIMIT = 950_000_000  # Leave room below the published-site 1 GB limit.
 
 def file_bytes(root):
     return sum(p.stat().st_size for p in root.rglob('*') if p.is_file())
-
-
-def species_name(path):
-    parts = Path(path).parts
-    return next((parts[i+1] for i, part in enumerate(parts[:-1]) if part.casefold() == 'dinosaurs'), None)
 
 
 def build(stage, manifest_path, three, dest):
@@ -86,25 +80,6 @@ def build(stage, manifest_path, three, dest):
                 if magic != b'glTF' or version != 2 or chunk != 0x4e4f534a:
                     raise ValueError('Invalid GLB header: '+relative.name)
                 doc=json.loads(glb.read(length))
-            if name in ('tenontosaurus','omniraptor'):
-                # Fingerprint actual sampler data, not GLB names or accessor offsets.
-                with src.open('rb') as binary:
-                    binary.seek(20+length)
-                    bin_length,bin_kind=struct.unpack('<II',binary.read(8))
-                    if bin_kind!=0x004e4942: raise ValueError('Missing GLB binary chunk')
-                    base=binary.tell()
-                    for clip in doc.get('animations',[]):
-                        if not re.search(r'_(?:sleepidle|sittosleep|sleeptosit)$',clip['name'],re.I): continue
-                        digest=hashlib.sha256()
-                        for sampler in clip['samplers']:
-                            for key in ('input','output'):
-                                accessor=doc['accessors'][sampler[key]]
-                                view=doc['bufferViews'][accessor['bufferView']]
-                                width={'SCALAR':1,'VEC3':3,'VEC4':4}[accessor['type']]
-                                size=accessor['count']*width*4
-                                binary.seek(base+view.get('byteOffset',0)+accessor.get('byteOffset',0))
-                                digest.update(binary.read(size))
-                        print(f"Native clip {clip['name']}: {len(clip['channels'])} channels, sampler SHA256 {digest.hexdigest()}",flush=True)
             names=sorted({n for m in doc.get('meshes',[]) for n in m.get('extras',{}).get('targetNames',[])})
             entry['morphTargets']=names
             print(f"{name} morph targets: {', '.join(names) or '(none)'}",flush=True)
