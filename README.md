@@ -12,3 +12,10 @@ Automatically extracted Three.js-compatible animated GLBs, PNG textures, materia
 - `.github/workflows/`: automated extraction and deployment.
 
 The extraction entry point is `python tools/pipeline.py --help` (full extraction requires Windows). The Pages builder is `python tools/build_pages.py --help` (requires Pillow). Run these commands from the repository root; the default extraction workspace remains the ignored `.work/` directory.
+
+## Maintenance rules
+
+- Use material bindings and native metadata rather than per-species rendering fixes. Grounding and framing are independent and species-agnostic.
+- `site/animation-rules.json` is the shared source of animation roles for extraction and preview. The explicit donor mapping is a requested preview feature, not a native animation claim.
+- Pin supported dependency releases; upgrade the source-patched native exporter and downloader only after validating their patch anchors and real exports.
+- Preserve raw asset bytes, validate every export, and run regression tests before publishing. Unknown native parameters and skin-code blocks remain unknown rather than being guessed.

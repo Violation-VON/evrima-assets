@@ -3,563 +3,25 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {retargetAnimations} from './retarget.mjs';
+import animationRules from './animation-rules.json' with {type:'json'};
+import {shouldGroundPose,groundCorrection} from './grounding.mjs';
 import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
 
-const {nativePatternIndex,patterns,choosePattern,SkinPreview,installSkinTable} = (()=>{
+import {nativePatternIndex,patterns,SkinPreview,installSkinTable} from './skin-renderer.mjs';
 
-const local = entry => entry.textures.filter(t=>!t.name.startsWith('Shared / '));
-const stem = t => t.name.replace(/\.png$/i,'');
-let nativeRows={};
-function installSkinTable(rows){nativeRows=rows??{};}
-function textureReference(entry,ref){
-  const name=ref?.ObjectName?.match(/'([^']+)'/)?.[1]??ref?.ObjectPath?.split('/').pop()?.split('.')[0];
-  return name?entry.textures.find(t=>stem(t).replace(/^Shared \/ /,'').toLowerCase()===name.toLowerCase()):null;
-}
-function patterns(entry){
-  const rows=Object.entries(nativeRows).find(([name])=>name.toLowerCase()===entry.name?.toLowerCase())?.[1]?.SpeciePatterns??[];
-  if(rows.length)return rows.map((row,index)=>({name:row.Key.replace(/^Pattern(\d+)$/,'Pattern $1'),nativeIndex:index,row,adult:textureReference(entry,row.Value.Pattern?.AdultTexture)}));
-  return local(entry).filter(t=>/pattern/i.test(t.name)&&!/palette|mask|hatch|hatcl|juv/i.test(t.name)).map(t=>({name:stem(t),adult:t,nativeIndex:null}));
-}
-function nativePatternIndex(t){return t?.nativeIndex??null;}
-function choosePattern(entry,stage,index){
-  const choice=patterns(entry)[index];
-  if(stage==='adult')return choice?.adult;
-  const key=stage[0].toUpperCase()+stage.slice(1)+'Texture';
-  return textureReference(entry,choice?.row?.Value?.Pattern?.[key])??local(entry).find(t=>(stage==='hatchling'?/hatch|hatcl/i:/juv/i).test(t.name)&&/pattern/i.test(t.name));
-}
-function choose(entry,regex) {return local(entry).find(t=>regex.test(stem(t)));}
-// Keep the raw masks resident on the GPU. Recolour directly in linear RGB
-// in the fragment shader instead of creating and uploading CPU-baked canvases.
-const declarations = /* glsl */`
-uniform float evrimaEnabled;
-uniform sampler2D evrimaHatchlingPattern;
-uniform sampler2D evrimaJuvenilePattern;
-uniform sampler2D evrimaAdultPattern;
-uniform float evrimaGrowth;
-uniform float evrimaIsFemale;
-uniform float evrimaJuvenilePoint;
-uniform sampler2D evrimaRac;
-uniform sampler2D evrimaTmc;
-uniform float evrimaMaskedTmc;
-uniform sampler2D evrimaDetailNormal;
-uniform float evrimaDetailScale;
-uniform float evrimaDetailEnabled;
-uniform vec3 evrimaBody;
-uniform vec3 evrimaFlank;
-uniform vec3 evrimaBelly;
-uniform vec3 evrimaMarkings;
-uniform vec3 evrimaDisplay;
-uniform vec3 evrimaDetail;
-uniform vec3 evrimaTeeth;
-uniform vec3 evrimaMouth;
-uniform vec3 evrimaClaws;
-`;
-const decodePattern = /* glsl */`
-vec3 evrimaDecode(vec3 mask) {
-  // The six skin layers are RGB hues. A dim magenta (e.g. 140,0,140
-  // on Stegosaurus plates) must not introduce red, blue and black layers
-  // simply because its channels are below 1. Normalise non-black masks
-  // before blending adjacent hues; retain a soft transition near black.
-  float peak = max(mask.r, max(mask.g, mask.b));
-  vec3 hue = mask / max(peak, 0.00001);
-  vec3 display = mix(evrimaDisplay, evrimaBody, evrimaIsFemale);
-  vec3 low = mix(mix(evrimaBody, display, hue.r),
-                 mix(evrimaBelly, evrimaDetail, hue.r), hue.g);
-  vec3 high = mix(mix(evrimaFlank, evrimaMarkings, hue.r),
-                  evrimaBody, hue.g);
-  return mix(evrimaBody, mix(low, high, hue.b), smoothstep(0.0, 16.0/255.0, peak));
-}
-`;
-const mapFragment = /* glsl */`
-#ifdef USE_MAP
-  if (evrimaEnabled > 0.5) {
-    // Blend the decoded colours, not the RGB region identifiers.
-    vec3 juvenile = evrimaDecode(texture2D(evrimaJuvenilePattern, vMapUv).rgb);
-    vec3 skin;
-    if (evrimaGrowth < evrimaJuvenilePoint) {
-      vec3 hatchling = evrimaDecode(texture2D(evrimaHatchlingPattern, vMapUv).rgb);
-      skin = mix(hatchling, juvenile, smoothstep(0.0, evrimaJuvenilePoint, evrimaGrowth));
-    } else {
-      vec3 adult = evrimaDecode(texture2D(evrimaAdultPattern, vMapUv).rgb);
-      skin = mix(juvenile, adult, smoothstep(evrimaJuvenilePoint, 0.75, evrimaGrowth));
-    }
-    vec3 tmc = texture2D(evrimaTmc, vMapUv).rgb;
-    if (evrimaMaskedTmc > 0.5) {
-      // Masked materials use secondary colours (magenta/cyan) on ordinary
-      // skin. Only the excess of a primary channel identifies a TMC region.
-      // Subtracting the competing channels preserves smooth mask boundaries.
-      tmc = max(tmc - max(tmc.gbr, tmc.brg), vec3(0.0));
-    }
-    skin = mix(skin, evrimaTeeth, tmc.r);
-    skin = mix(skin, evrimaMouth, tmc.g);
-    skin = mix(skin, evrimaClaws, tmc.b);
-    vec3 rac = texture2D(evrimaRac, vMapUv).rgb;
-    diffuseColor.rgb *= skin * (0.38 + 0.62 * rac.g * rac.b);
-  } else {
-    #include <map_fragment>
-  }
-#endif
-`;
+import {morphStage,visualGrowth,morphWeights} from './growth.mjs';
 
-function solidTexture(value) {
-  const t = new THREE.DataTexture(new Uint8Array([value,value,value,255]),1,1);
-  t.colorSpace=THREE.NoColorSpace; t.needsUpdate=true;
-  return t;
-}
-// The cooked export exposes eye textures and material parameters, not the
-// complete Unreal eye graph. Reconstruct the visible iris/pupil/sclera layers.
-const eyeDeclarations=/* glsl */`
-uniform sampler2D evrimaPupilMap;
-uniform vec3 evrimaIrisPrimary;
-uniform vec3 evrimaIrisSecondary;
-uniform vec3 evrimaSclera;
-uniform float evrimaIrisScale;
-uniform float evrimaPupilScale;
-uniform float evrimaIrisOutline;
-`;
-const eyeFragment=/* glsl */`
-#ifdef USE_MAP
-  vec2 centred=vMapUv-vec2(0.5);
-  vec2 irisUv=centred/max(evrimaIrisScale,0.01)+vec2(0.5);
-  vec3 irisDetail=texture2D(map,irisUv).rgb;
-  float radius=length(irisUv-vec2(0.5));
-  float irisMask=1.0-smoothstep(0.475,0.5,radius);
-  float detail=clamp(irisDetail.g*2.0,0.0,1.0);
-  vec3 iris=mix(evrimaIrisPrimary,evrimaIrisSecondary,detail);
-  iris*=mix(0.45,1.0,clamp(irisDetail.r*2.0,0.0,1.0));
-  iris*=mix(0.35,1.0,1.0-smoothstep(evrimaIrisOutline*0.5,0.5,radius));
-  vec3 eye=mix(evrimaSclera,iris,irisMask);
-  // The exported pupil masks have a neutral 0.5 exterior and a dark
-  // pupil in the red channel; preserve each texture's native shape.
-  vec2 pupilUv=centred/max(evrimaPupilScale,0.01)+vec2(0.5);
-  float pupilSample=texture2D(evrimaPupilMap,pupilUv).r;
-  float pupil=(1.0-smoothstep(0.05,0.40,pupilSample))*irisMask;
-  diffuseColor.rgb*=mix(eye,vec3(0.002),pupil);
-#else
-  #include <map_fragment>
-#endif
-`;
-function eyeColour(value,fallback){
-  return value&&[value.R,value.G,value.B].every(Number.isFinite)?[value.R,value.G,value.B]:fallback;
-}
-function eyeScalar(value,fallback){
-  return Number.isFinite(value)&&value>0?THREE.MathUtils.clamp(value,0.01,0.99):fallback;
-}
-const stages=['adult','juvenile','hatchling'];
-const paletteKeys={
-  evrimaBody:'body',evrimaFlank:'flank',evrimaBelly:'underbelly',
-  evrimaMarkings:'markings',evrimaDisplay:'maleDisplay',evrimaDetail:'detail',
-  evrimaTeeth:'teeth',evrimaMouth:'mouth',evrimaClaws:'claws'
-};
+import {ageAt,motionGroups,resolveMotion,motionBlend} from './motion.mjs';
 
-class SkinPreview {
-  constructor(entry,renderer,url,palette) {
-    this.entry=entry;this.renderer=renderer;this.url=url;
-    this.loader=new THREE.TextureLoader();this.cache=new Map();this.disposed=false;
-    this.black=solidTexture(0);this.white=solidTexture(255);
-    this.uniforms={
-      evrimaEnabled:{value:1},
-      evrimaHatchlingPattern:{value:this.black},evrimaJuvenilePattern:{value:this.black},evrimaAdultPattern:{value:this.black},
-      evrimaGrowth:{value:.75},evrimaJuvenilePoint:{value:.33},evrimaIsFemale:{value:0},
-      evrimaRac:{value:this.white},evrimaTmc:{value:this.black},
-      evrimaMaskedTmc:{value:entry.skinMasked?1:0},
-      evrimaDetailNormal:{value:this.black},evrimaDetailScale:{value:1},evrimaDetailEnabled:{value:0}
-    };
-    for(const key of Object.keys(paletteKeys))this.uniforms[key]={value:new THREE.Vector3()};
-    const colors=entry.eyeColors??{}, scalars=entry.eyeScalars??{};
-    this.eyeUniforms={
-      evrimaPupilMap:{value:this.white},
-      evrimaIrisPrimary:{value:new THREE.Vector3(...palette.eyes)},
-      evrimaIrisSecondary:{value:new THREE.Vector3(...eyeColour(colors.Color_Iris_Secondary,palette.eyes))},
-      evrimaSclera:{value:new THREE.Vector3(...eyeColour(colors.Color_Sclera,[0.015,0.015,0.015]))},
-      evrimaIrisScale:{value:eyeScalar(scalars.Iris_Scale,0.6)},
-      evrimaPupilScale:{value:eyeScalar(scalars['Pupil Scale'],0.4)},
-      evrimaIrisOutline:{value:eyeScalar(scalars.Iris_Outline_Scale,0.8)}
-    };
-    this.setPalette(palette);
-  }
-  setPalette(palette) {
-    for(const [uniform,key] of Object.entries(paletteKeys))this.uniforms[uniform].value.fromArray(palette[key]);
-    this.eyeUniforms.evrimaIrisPrimary.value.fromArray(palette.eyes);
-  }
-  texture(asset) {
-    if(!asset||this.disposed)return Promise.resolve(null);
-    if(!this.cache.has(asset.path)){
-      const promise=this.loader.loadAsync(this.url(asset.path)).then(t=>{
-        if(this.disposed){t.dispose();return null;}
-        t.flipY=false;t.colorSpace=THREE.NoColorSpace;
-        // Force upload before the growth control becomes interactive.
-        this.renderer.initTexture(t);
-        return t;
-      }).catch(e=>{console.warn('Skin texture unavailable:',asset.name,e);return null;});
-      this.cache.set(asset.path,promise);
-    }
-    return this.cache.get(asset.path);
-  }
-  async bodyMaterial() {
-    if(this.entry.skinBindings)return {Textures:Object.fromEntries(Object.entries(this.entry.skinBindings).map(([k,v])=>[k,v.source])),Parameters:{Scalars:this.entry.skinScalars??{}}};
-    if(!this.materialPromise){
-      const asset=this.entry.materials.find(t=>/_body\.json$/i.test(t.name));
-      this.materialPromise=asset?fetch(this.url(asset.path)).then(r=>{
-        if(!r.ok)throw Error('Material HTTP '+r.status);return r.json();
-      }).catch(()=>null):Promise.resolve(null);
-    }
-    return this.materialPromise;
-  }
-  async prepare(index) {
-    const entry=this.entry, material=await this.bodyMaterial();
-    if(this.disposed)return null;
-    const textures=material?.Textures??{};
-    const referenced=key=>{
-      const path=entry.skinBindings?.[key]?.path;
-      if(path){const exact=entry.textures.find(t=>t.path==='assets/'+path);if(exact)return exact;}
-      const name=textures[key]?.split('.').pop()?.toLowerCase();
-      return name?entry.textures.find(t=>stem(t).replace(/^Shared \/ /,'').toLowerCase()===name):null;
-    };
-    const normal=referenced('Base_NormalMap')??choose(entry,new RegExp('^T_'+entry.name+'_N$','i'))??choose(entry,/_N$/i);
-    const rac=referenced('Base_RoughAlbedoCavityMap')??choose(entry,/_RAC$/i);
-    const tmc=referenced('Base_Mask')??choose(entry,/(?:_Mask_TMC|_TMC|_MaskTMC)$/i)??choose(entry,/mouth[-_].*(?:claw|teeth)/i);
-    const detail=referenced('Detail_NormalMap');
-    const detailScale=Number(material?.Parameters?.Scalars?.Detail_Scale);
-    const point=Number(material?.Parameters?.Scalars?.HatchlingToJuvenilePoint);
-    const juvenilePoint=Number.isFinite(point)&&point>0&&point<.75?point:.33;
-    const sources=stages.map(stage=>{
-      const key=stage[0].toUpperCase()+stage.slice(1)+'_Base_ColorOverlay';
-      return choosePattern(entry,stage,index)??referenced(key);
-    });
-    const eyeReference=key=>{
-      const name=entry.eyeTextures?.[key]?.split('.').pop()?.toLowerCase();
-      return name?entry.textures.find(t=>stem(t).replace(/^Shared \/ /,'').toLowerCase()===name):null;
-    };
-    const [normalMap,racMap,tmcMap,detailMap,irisMap,pupilMap,...maps]=await Promise.all([
-      this.texture(normal),this.texture(rac),this.texture(tmc),this.texture(detail),
-      this.texture(eyeReference('Iris Texture')),this.texture(eyeReference('Pupil Texture')),
-      ...sources.map(t=>this.texture(t))
-    ]);
-    if(detailMap){detailMap.wrapS=detailMap.wrapT=THREE.RepeatWrapping;detailMap.needsUpdate=true;this.renderer.initTexture(detailMap);}
-    if(this.disposed)return null;
-    return {
-      normalMap,racMap,tmcMap,detailMap,irisMap,pupilMap,detailScale:Number.isFinite(detailScale)&&detailScale>0?detailScale:1,juvenilePoint,
-      variants:Object.fromEntries(stages.map((stage,i)=>[stage,{map:maps[i],name:maps[i]?sources[i]?.name:null}]))
-    };
-  }
-  installEye(material){
-    if(material.userData.evrimaEyeShader)return;
-    const uniforms=this.eyeUniforms;
-    material.onBeforeCompile=shader=>{
-      Object.assign(shader.uniforms,uniforms);
-      shader.fragmentShader=eyeDeclarations+shader.fragmentShader.replace('#include <map_fragment>',eyeFragment);
-    };
-    material.customProgramCacheKey=()=> 'evrima-eye-v1';
-    material.userData.evrimaEyeShader=true;
-    material.needsUpdate=true;
-  }
-  install(material) {
-    if(material.userData.role==='eyes'||material.userData.evrimaShader)return;
-    const uniforms=this.uniforms;
-    material.onBeforeCompile=shader=>{
-      Object.assign(shader.uniforms,uniforms);
-      shader.fragmentShader=declarations+decodePattern+shader.fragmentShader
-        .replace('#include <map_fragment>',mapFragment)
-        .replace('#include <roughnessmap_fragment>',
-          THREE.ShaderChunk.roughnessmap_fragment.replace('texelRoughness.g',
-            '(evrimaEnabled > 0.5 ? texelRoughness.r : texelRoughness.g)'))
-        .replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(
-          'mapN.xy *= normalScale;',`mapN.xy *= normalScale;
-          if(evrimaEnabled > 0.5 && evrimaDetailEnabled > 0.5){
-            vec3 detailN = texture2D(evrimaDetailNormal, vNormalMapUv * evrimaDetailScale).xyz * 2.0 - 1.0;
-            mapN = normalize(vec3(mapN.xy + detailN.xy * 0.35,mapN.z * max(0.1,detailN.z)));
-          }`));
-    };
-    material.customProgramCacheKey=()=> 'evrima-mask-v6-hue';
-    material.userData.evrimaShader=true;
-    material.needsUpdate=true;
-  }
-  setSex(female) {
-    this.uniforms.evrimaIsFemale.value=female?1:0;
-  }
-  setGrowth(growth) {
-    this.uniforms.evrimaGrowth.value=THREE.MathUtils.clamp(growth,0,1);
-  }
-  show(prepared,growth,materials,palette) {
-    if(this.disposed||!prepared)return;
-    const {adult,juvenile,hatchling}=prepared.variants;
-    this.setPalette(palette);
-    this.setGrowth(growth);
-    this.uniforms.evrimaEnabled.value=1;
-    this.uniforms.evrimaJuvenilePoint.value=prepared.juvenilePoint;
-    this.uniforms.evrimaAdultPattern.value=adult.map??juvenile.map??hatchling.map??this.black;
-    this.uniforms.evrimaJuvenilePattern.value=juvenile.map??adult.map??hatchling.map??this.black;
-    this.uniforms.evrimaHatchlingPattern.value=hatchling.map??juvenile.map??adult.map??this.black;
-    this.uniforms.evrimaRac.value=prepared.racMap??this.white;
-    this.uniforms.evrimaTmc.value=prepared.tmcMap??this.black;
-    this.uniforms.evrimaDetailNormal.value=prepared.detailMap??this.black;
-    this.uniforms.evrimaDetailScale.value=prepared.detailScale;
-    this.uniforms.evrimaDetailEnabled.value=prepared.detailMap?1:0;
-    for(const mat of materials){
-      const eye=mat.userData.role==='eyes';
-      const texturedEye=eye&&prepared.irisMap&&prepared.pupilMap;
-      if(texturedEye){
-        this.eyeUniforms.evrimaPupilMap.value=prepared.pupilMap;
-        this.installEye(mat);
-      }else this.install(mat);
-      mat.color.setRGB(...(eye&&!texturedEye?palette.eyes:[1,1,1]));
-      const map=eye?(texturedEye?prepared.irisMap:null):this.black;
-      const normal=eye?null:prepared.normalMap;
-      const rough=eye?null:prepared.racMap;
-      const changed=!!mat.map!==!!map || (mat.isMeshStandardMaterial &&
-        (!!mat.normalMap!==!!normal || !!mat.roughnessMap!==!!rough));
-      mat.map=map;
-      if(mat.isMeshStandardMaterial){
-        mat.normalMap=normal;mat.roughnessMap=rough;
-        mat.roughness=eye?.38:.96;mat.metalness=0;
-      }
-      if(changed)mat.needsUpdate=true;
-    }
-    return adult.name;
-  }
-  disable(){this.uniforms.evrimaEnabled.value=0;}
-  dispose(){
-    this.disposed=true;this.black.dispose();this.white.dispose();
-    for(const p of this.cache.values())p.then(t=>t?.dispose());
-    this.cache.clear();
-  }
-}
+import {buildPostureFamilies,selectFamily,identify,planPosture} from './posture.mjs';
 
-return {nativePatternIndex,patterns,choosePattern,SkinPreview,installSkinTable};
-})();
-
-const {evaluateCurve,morphStage,visualGrowth,morphWeights} = (()=>{
-// Evaluate extracted Unreal curve keys (linear, constant, unweighted cubic).
-function evaluateCurve(keys,x){
-  if(!keys?.length)return x;
-  if(x<=keys[0].Time)return keys[0].Value;
-  for(let i=1;i<keys.length;i++){
-    const a=keys[i-1],b=keys[i],dt=b.Time-a.Time;
-    if(x>b.Time||dt<=0)continue;
-    const t=(x-a.Time)/dt;
-    if(a.InterpMode==='RCIM_Constant')return a.Value;
-    if(a.InterpMode==='RCIM_Cubic'&&(!a.TangentWeightMode||a.TangentWeightMode==='RCTWM_WeightedNone')&&(!b.TangentWeightMode||b.TangentWeightMode==='RCTWM_WeightedNone')){
-      const t2=t*t,t3=t2*t;
-      return (2*t3-3*t2+1)*a.Value+(t3-2*t2+t)*dt*(a.LeaveTangent??0)+(-2*t3+3*t2)*b.Value+(t3-t2)*dt*(b.ArriveTangent??0);
-    }
-    return a.Value+(b.Value-a.Value)*t;
-  }
-  return keys.at(-1).Value;
-}
-function morphStage(name){
-  const n=name.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase();
-  if(/gore|wound|damage|injur|blood|corpse|death/.test(n))return 'hidden';
-  if(/(?:^|_)female(?:_|$)|(?:^|_)male(?:_|$)/.test(n))return null;
-  if(/elder|senior/.test(n))return 'elder';
-  if(/hatch|hatcl|baby/.test(n))return 'hatchling';
-  if(/sub_?adult|(?:^|_)sub(?:_|$)/.test(n))return 'subadult';
-  if(/juvenile|juvie|(?:^|_)juv(?:_|$)/.test(n))return 'juvenile';
-  if(/(?:^|_)adult(?:_|$)/.test(n))return 'adult';
-  return null;
-}
-function visualGrowth(g,keys){
-  if(!keys?.length||g>=.75)return g;
-  const start=evaluateCurve(keys,0),end=evaluateCurve(keys,.75);
-  if(end-start<1e-6)return g;
-  return .75*Math.max(0,Math.min(1,(evaluateCurve(keys,g)-start)/(end-start)));
-}
-function morphWeights(available,g,prime=true){
-  const has=k=>available.has(k);
-  const adult=has('adult')?'adult':null;
-  const points=[[0,has('hatchling')?'hatchling':has('juvenile')?'juvenile':null],
-                [.25,has('juvenile')?'juvenile':null]];
-  if(has('subadult'))points.push([.5,'subadult']);
-  points.push([.75,adult],[1,prime&&has('elder')?'elder':adult]);
-  const result={hatchling:0,juvenile:0,subadult:0,adult:0,elder:0};
-  g=Math.max(0,Math.min(1,g));
-  for(let i=1;i<points.length;i++){
-    const [lo,a]=points[i-1],[hi,b]=points[i];
-    if(g>hi)continue;
-    const t=(g-lo)/(hi-lo),w=t*t*(3-2*t);
-    if(a)result[a]+=1-w;if(b)result[b]+=w;
-    break;
-  }
-  return result;
-}
-
-return {evaluateCurve,morphStage,visualGrowth,morphWeights};
-})();
-
-const {ageAt,motionGroups,resolveMotion,motionBlend} = (()=>{
-// Semantic locomotion groups, using the original sequence suffixes.
-// Every selected motion retains its identity when changing growth.
-const stages=['hatchling','juvenile','subadult','adult','elder'];
-const definitions=[
-  ['idle','Idle',['idle','idlestill','idle2']],
-  ['walk','Walk',['walkf','walkfv3']],
-  ['trot','Trot',['trotf']],
-  ['run','Run',['runf','runfaggressive','runhopf']],
-  ['swim','Swim',['swimf','surfaceswimf','swimsurfacef']],
-  ['underwater','Underwater swim',['underwaterswimf']],
-  ['swimidle','Swim idle',['swimidle']],
-  ['fly','Fly',['flyf','flightf','flyforward','flightforward','fly','flight','flapf','flap','flapforward','flyidle','flightidle']],
-  ['glide','Glide',['glidef','glideforward','glideidle','glide']],
-  ['quadidle','Ground idle',['quadidle']],
-  ['quadwalk','Ground walk',['quadwalkf']],
-  ['quadrun','Ground run',['quadrunf']]
-];
-function ageAt(growth) {
-  return stages[growth<.25?0:growth<.5?1:growth<.75?2:growth<.875?3:4];
-}
-function motionGroups(clips) {
-  const groups=[];
-  for(const [id,label,aliases] of definitions){
-    const variants=[];
-    for(const [index,clip] of clips.entries()){
-      const match=clip.name.toLowerCase().match(/^a_.+?_(hatchling|juvenile|subadult|adult|elder)_(.+)$/);
-      if(!match)continue;
-      const priority=aliases.indexOf(match[2].replaceAll('_',''));
-      if(priority>=0)variants.push({index,age:match[1],priority,suffix:match[2].replaceAll('_','')});
-    }
-    if(variants.length)groups.push({id,label,variants});
-  }
-  return groups;
-}
-function resolveMotion(group,age,preferred='') {
-  if(!group?.variants.length)return null;
-  const target=stages.indexOf(age);
-  return [...group.variants].sort((a,b)=>
-    Math.abs(stages.indexOf(a.age)-target)-Math.abs(stages.indexOf(b.age)-target)||
-    Number(b.suffix===preferred)-Number(a.suffix===preferred)||a.priority-b.priority||stages.indexOf(b.age)-stages.indexOf(a.age)||a.index-b.index)[0];
-}
-
-const anchor={hatchling:0,juvenile:.25,subadult:.5,adult:.75,elder:1};
-function motionBlend(group,growth,preferred=''){
-  if(!group?.variants.length)return [];
-  const variants=stages.map(age=>group.variants.filter(v=>v.age===age).sort((a,b)=>Number(b.suffix===preferred)-Number(a.suffix===preferred)||a.priority-b.priority||a.index-b.index)[0]).filter(Boolean);
-  if(growth<=anchor[variants[0].age])return [{...variants[0],weight:1}];
-  for(let i=1;i<variants.length;i++){
-    const a=variants[i-1],b=variants[i],lo=anchor[a.age],hi=anchor[b.age];
-    if(growth<=hi){
-      const t=(growth-lo)/(hi-lo),w=t*t*(3-2*t);
-      return [{...a,weight:1-w},{...b,weight:w}].filter(v=>v.weight>1e-6);
-    }
-  }
-  return [{...variants.at(-1),weight:1}];
-}
-
-return {ageAt,motionGroups,resolveMotion,motionBlend};
-})();
-
-const {buildPostureFamilies,selectFamily,identify,planPosture} = (()=>{
-// Plan posture changes using complete, real animation sets from the loaded GLB.
-const aliases = {
-  stand:['idle','idlestill','idle2','quadidle'],
-  enter:['standtosit','quadstandtosit'], rest:['sitidle'],
-  leave:['sittostand','quadsittostand'],
-  sleep:['sittosleep'], sleeping:['sleepidle'], wake:['sleeptosit']
-};
-function buildPostureFamilies(clips) {
-  const groups=new Map();
-  for(const [index,clip] of clips.entries()){
-    const name=clip.name.toLowerCase(), match=name.match(/^a_.+?_(adult|juvenile|hatchling|subadult)_(.+)$/);
-    const age=match?.[1]??(/_sit_idle$/.test(name)?'adult':null);
-    if(!age)continue;
-    const suffix=(match?.[2]??'sit_idle').replaceAll('_','');
-    if(!groups.has(age))groups.set(age,new Map());
-    const group=groups.get(age);
-    if(!group.has(suffix))group.set(suffix,index);
-  }
-  const families=[];
-  for(const [age,group] of groups){
-    const pick=keys=>keys.map(k=>group.get(k)).find(i=>i!==undefined);
-    const family={age};
-    for(const [role,keys] of Object.entries(aliases))family[role]=pick(keys);
-    if(group.has('quadstandtosit')&&group.has('quadsittostand')){
-      family.stand=pick(['quadidle','idle','idlestill']);
-      family.enter=group.get('quadstandtosit');family.leave=group.get('quadsittostand');
-    }
-    const exists=k=>family[k]!==undefined;
-    family.canRest=['stand','enter','rest','leave'].every(exists);
-    family.canSleep=family.canRest&&['sleep','sleeping','wake'].every(exists);
-    if(family.canRest)families.push(family);
-  }
-  return families;
-}
-function selectFamily(families,age,target){
-  const capable=f=>target==='sleeping'?f.canSleep:f.canRest;
-  return families.find(f=>f.age===age&&capable(f))??families.find(f=>f.age==='adult'&&capable(f))??families.find(capable);
-}
-function identify(families,index){
-  for(const f of families)for(const [state,role] of [['standing','stand'],['resting','rest'],['sleeping','sleeping']])
-    if(f[role]===index)return {state,family:f};
-  return null;
-}
-function planPosture(f,from,to){
-  if(!f?.canRest||!['standing','resting','sleeping'].includes(from)||!['standing','resting','sleeping'].includes(to)||
-    ((from==='sleeping'||to==='sleeping')&&!f.canSleep))return null;
-  const steps=[], once=role=>steps.push({index:f[role],once:true});
-  if(from==='sleeping'&&to!=='sleeping'){once('wake');from='resting';}
-  if(from==='standing'&&to!=='standing'){once('enter');from='resting';}
-  if(from==='resting'&&to==='standing')once('leave');
-  if(from==='resting'&&to==='sleeping')once('sleep');
-  steps.push({index:f[{standing:'stand',resting:'rest',sleeping:'sleeping'}[to]],once:false});
-  return steps;
-}
-
-return {buildPostureFamilies,selectFamily,identify,planPosture};
-})();
-
-const {decodeSkinCode,encodeSkinCode} = (()=>{
-// Publicly documented Evrima skin-code structure:
-// species + pattern digit + variation digit + theme digit + RRGGBBAA blocks.
-// Base order is invariant; optional sections precede it in reverse UI order.
-// References: basic-experimental/The-Isle-Skin-Creator (index.html), Ultr4Dev/dino-game (README).
-// The current game may add pattern/theme-specific sections. Do not guess their meaning.
-const base=['underbelly','body','flank','markings','maleDisplay'];
-const schemas={
-  'carnotaurus:3':['teeth'],
-  'omniraptor:0':['claws','mouth','teeth'],
-  'beipiaosaurus:0':['detail'],
-  'beipiaosaurus:1':['detail'],
-  'beipiaosaurus:2':['detail']
-};
-const toLinear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
-const toSrgb=v=>v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055;
-const byte=v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0').toUpperCase();
-const validBlock=v=>typeof v==='string'&&/^[0-9a-f]{8}$/i.test(v);
-const digit=v=>Number.isInteger(v)&&v>=0&&v<=9;
-function schema(species,pattern){return schemas[species.toLowerCase()+':'+pattern]??[];}
-function decodeColour(block){return [0,2,4].map(i=>toLinear(parseInt(block.slice(i,i+2),16)/255));}
-function encodeColour(rgb,alpha='FF'){
-  if(!Array.isArray(rgb)||rgb.length!==3||!rgb.every(Number.isFinite))throw Error('Invalid linear RGB colour');
-  return rgb.map(v=>byte(toSrgb(Math.max(0,Math.min(1,v))))).join('')+alpha.toUpperCase();
-}
-function decodeSkinCode(input){
-  const match=input.trim().match(/^([A-Za-z]+)(\d)(\d)(\d)((?:[0-9a-fA-F]{8}){5,10})$/);
-  if(!match)throw Error('Invalid native skin code: expected species, three digits and 5–10 RGBA blocks.');
-  const [,species,p,v,t,payload]=match;
-  const pattern=Number(p),variation=Number(v),theme=Number(t);
-  const blocks=payload.toUpperCase().match(/.{8}/g), extra=blocks.slice(0,-5);
-  const known=schema(species,pattern), mapped=known.length===extra.length?known:null;
-  const names=[...(mapped??extra.map((_,i)=>'extra'+i)),...base];
-  const colours={},alpha={};
-  names.forEach((name,i)=>{colours[name]=decodeColour(blocks[i]);alpha[name]=blocks[i].slice(6,8);});
-  return {species,pattern,variation,theme,colours,alpha,extra,extraNames:mapped,unknownExtras:!mapped&&extra.length>0};
-}
-function encodeSkinCode({species,pattern,variation,theme,colours,alpha={},extra,extraNames}){
-  if(!/^[A-Za-z]+$/.test(species)||![pattern,variation,theme].every(digit))throw Error('Invalid skin-code header');
-  const names=extraNames===undefined?schema(species,pattern):extraNames;
-  const prefix=names===null?(extra??[]):names.map(name=>encodeColour(colours[name],alpha[name]??'FF'));
-  if(prefix.some(x=>!validBlock(x))||prefix.length>5)throw Error('Invalid extra colour blocks');
-  return species+pattern+variation+theme+[...prefix,...base.map(name=>encodeColour(colours[name],alpha[name]??'FF'))].join('');
-}
-
-return {decodeSkinCode,encodeSkinCode};
-})();
+import {decodeSkinCode,encodeSkinCode} from './skin-code.mjs';
 
 const $ = id => document.getElementById(id);
 const viewport = $('viewport'), status = $('status');
-const fmt = n => new Intl.NumberFormat('en-GB').format(n);
 const mb = n => (n / 1048576).toFixed(1) + ' MiB';
-let renderer, scene, camera, controls, grid, model, helper, mixer, action, clips = [], entries = [];
-let selected, currentTexture, requestId = 0, textureRequest = 0, materialRequest = 0;
+let renderer, scene, camera, controls, grid, model, mixer, action, clips = [], entries = [];
+let selected, requestId=0;
 let skinPreview=null, preparedSkin=null, skinRequest=0, growthTargets=new Map(), baseScale=null;
 let movements=[], activeMotion=null, animationAge=null, importedCode=null, activeVariant='';
 let editingCode=false;
@@ -571,8 +33,8 @@ let defaults={},palette=initialPalette(defaults);
 let sexTargets=[];
 let framed=false,frameRadius=0,groundOffset=0,posePreference={motion:null,posture:null,variant:'',phase:0,playing:false};
 const defaultView=new THREE.Vector3(1,.20,.45).normalize();
-let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now(), loading = false;
-const loader = new GLTFLoader(), textureLoader = new THREE.TextureLoader();
+let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now();
+const loader = new GLTFLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
 function setStatus(text) { status.textContent = text; }
 function enableModel(enabled) {
@@ -586,17 +48,11 @@ function setOptions(select, items, placeholder) {
   for (const [value,label] of items) select.add(new Option(label,value));
   select.disabled = items.length === 0;
 }
-function clearTexture() {
-  textureRequest++; skinRequest++; skinPreview?.disable();
-  for (const mat of materialSet) { mat.map = null; mat.normalMap = null; mat.roughnessMap=null; mat.needsUpdate = true; }
-  currentTexture?.dispose(); currentTexture = null;
-}
 function disposeModel() {
-  clearTexture(); skinPreview?.dispose(); skinPreview=null; preparedSkin=null;
+  skinRequest++;skinPreview?.dispose();skinPreview=null;preparedSkin=null;
   if (mixer && model) { mixer.stopAllAction(); mixer.uncacheRoot(model); }
   mixer=null;action=null;clips=[];movements=[];motionActions.clear();activeMotion=null;animationAge=null;postureFamilies=[];postureFamily=null;postureState=null;postureTarget=null;
   postureQueue=[];postureFinished=false;fadingAction=null;$('loop').disabled=false;updatePostureButtons();
-  if (helper) { scene.remove(helper); helper.geometry.dispose(); helper.material.dispose(); helper = null; }
   if (model) {
     scene.remove(model);
     const geometries = new Set();
@@ -649,12 +105,21 @@ function frameModel({reset=false,keepZoom=true}={}) {
   model.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(model,true);
   if(box.isEmpty())return;
-  const sphere=box.getBoundingSphere(new THREE.Sphere()),centre=sphere.center;
+  const centre=box.getCenter(new THREE.Vector3()),point=new THREE.Vector3();
+  let radiusSquared=0;
+  // Actual posed vertices give a tighter orbit sphere than AABB corners.
+  for(const mesh of meshes){
+    const count=mesh.geometry?.attributes.position?.count??0;
+    for(let i=0;i<count;i++){
+      mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld);
+      radiusSquared=Math.max(radiusSquared,point.distanceToSquared(centre));
+    }
+  }
   const size=Math.max(box.getSize(new THREE.Vector3()).length(),.01);
   const oldDistance=camera.position.distanceTo(controls.target);
   const zoom=framed&&frameRadius>0&&keepZoom?oldDistance/orbitFit(frameRadius):1;
   const direction=framed&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
-  frameRadius=Math.max(sphere.radius,.01);
+  frameRadius=Math.max(Math.sqrt(radiusSquared)||size/2,.01);
   const fit=orbitFit(frameRadius)*zoom;
   camera.position.copy(centre).addScaledVector(direction,fit);
   camera.near=Math.max(size/2000,.0001);camera.far=Math.max(size*100,fit*5);camera.updateProjectionMatrix();
@@ -662,18 +127,19 @@ function frameModel({reset=false,keepZoom=true}={}) {
   grid.position.set(centre.x,0,centre.z);grid.scale.setScalar(size*.22);
   framed=true;
 }
-function groundPteranodon(){
-  if(!model||selected?.id!=='pteranodon')return;
-  const motion=activeMotion;
-  const grounded=!!action&&(!!postureTarget||['standing','resting','sleeping'].includes(postureState))
-    && !['fly','glide','swim','swimidle','underwater'].includes(motion);
-  // Root-motion and the game capsule's height adjustment are not exported.
-  // Align the actual deformed ground pose to y=0, without moving the grid.
+function groundPose(){
+  if(!model)return;
+  const grounded=shouldGroundPose({hasAction:!!action,motion:activeMotion,
+    posture:postureState,transition:postureTarget});
+  if(!grounded&&!groundOffset)return;
+  // Remove only the previous preview correction before sampling the current
+  // animated, morphed and scaled geometry. Never use the inspection pose's
+  // bounds as a floor reference. The grid remains at world y=0.
   model.position.y-=groundOffset;groundOffset=0;
   if(grounded){
     model.updateMatrixWorld(true);
     const box=new THREE.Box3().setFromObject(model,true);
-    if(!box.isEmpty()&&Number.isFinite(box.min.y))groundOffset=-box.min.y;
+    if(!box.isEmpty())groundOffset=groundCorrection(box.min.y);
     model.position.y+=groundOffset;
   }
   model.updateMatrixWorld(true);
@@ -695,7 +161,7 @@ function restorePose(preference){
     for(const a of new Set([action,...motionActions.values()]))a.time=THREE.MathUtils.clamp(phase,0,.999)*a.getClip().duration;
     playing=preference.playing;mixer.update(0);syncTimeline();
   }
-  groundPteranodon();
+  groundPose();
 }
 function syncTimeline() {
   const duration = action?.getClip().duration ?? 0;
@@ -756,7 +222,7 @@ function advancePosture(){
     if(postureState==='standing'){const group=movements.find(m=>m.variants.some(v=>v.index===step.index));activeMotion=group?.id??null;$('motion').value=activeMotion??'';configureVariants(group,group?.variants.find(v=>v.index===step.index)?.suffix);}
   }
   else postureState=null;
-  syncTimeline();updatePostureButtons();
+  mixer.update(0);groundPose();syncTimeline();updatePostureButtons();
 }
 function requestPosture(target){
   if(!mixer||postureTarget)return;
@@ -782,7 +248,7 @@ function startClip(index,{preserve=false,motion=null}={}) {
   }else if(previous&&previous!==next){previous.stop();}
   action=next;setLoop();action.play();playing=preserve?wasPlaying:true;
   $('motion').value=motion??'';$('scrub').disabled=false;$('play').disabled=false;
-  mixer.update(0);syncTimeline();updatePostureButtons();
+  mixer.update(0);groundPose();syncTimeline();updatePostureButtons();
 }
 function blendMotionGrowth(growth){
   if(!mixer||!activeMotion||postureTarget)return;
@@ -811,7 +277,7 @@ function blendMotionGrowth(growth){
   setLoop();
 
   postureState='standing';postureFamily=null;
-  mixer.update(0);syncTimeline();
+  mixer.update(0);groundPose();syncTimeline();
 }
 function configureVariants(group,preferred=''){
   const labels={idle:'Idle',idlestill:'Idle still',idle2:'Idle 2',walkf:'Walk',walkfv3:'Walk v3',runf:'Run',runfaggressive:'Aggressive run',runhopf:'Hop run',trotf:'Trot',swimf:'Swim',surfaceswimf:'Surface swim',swimsurfacef:'Surface swim (alternate)',underwaterswimf:'Underwater swim',swimidle:'Swim idle',glidef:'Glide',glideforward:'Glide forward',quadidle:'Ground idle',quadwalkf:'Ground walk',quadrunf:'Ground run'};
@@ -844,10 +310,10 @@ function restPose() {
   cancelPosture();clearMotionActions();mixer.stopAllAction();action=null;playing=false;
   postureState=null;postureFamily=null;activeMotion=null;$('motion').value='';setOptions($('variant'),[],'Variant');
   for(const mesh of meshes)if(mesh.isSkinnedMesh)mesh.pose();
+  groundPose(); // Clear the animated correction; inspection remains ungrounded.
   $('scrub').disabled=true;$('play').disabled=true;
   syncTimeline();updatePostureButtons();
 }
-function growthKind(name){return morphStage(name);}
 function morphControls() {
   const all = new Map(); growthTargets=new Map(); sexTargets=[];
   for (const mesh of meshes) for (const [name,index] of Object.entries(mesh.morphTargetDictionary ?? {})) {
@@ -856,7 +322,7 @@ function morphControls() {
   }
 
   for (const [name,targets] of all) {
-    const kind=growthKind(name);
+    const kind=morphStage(name);
     if(kind==='hidden'){for(const [m,i] of targets)m.morphTargetInfluences[i]=0;continue;}
     // Only apply explicitly named sex morphs; never infer dimorphism from anatomy.
     const sex=sexMorphKind(name);
@@ -900,10 +366,8 @@ function updateGrowth() {
 }
 function showSkinStage() {
   if(!model||!skinPreview||!preparedSkin)return;
-  currentTexture?.dispose();currentTexture=null;
   skinPreview.setSex($('sex').value==='female');
-  const name=skinPreview.show(preparedSkin,Number($('growth').value)/100,materialSet,palette);
-
+  skinPreview.show(preparedSkin,Number($('growth').value)/100,materialSet,palette);
 }
 async function applyDefaultSkin() {
   if(!model||!skinPreview)return;
@@ -990,8 +454,6 @@ function applyCodeValues(code,pattern,theme,sourceTheme,sameSpecies){
       code.colours[names[j]]=new THREE.Color('#'+code.extra[j].slice(0,6)).toArray();
       code.alpha[names[j]]=code.extra[j].slice(6,8);
     }
-  }else if(!names&&code.extraNames!==null&&code.extraNames.length===code.extra.length){
-    // Use only recognised codec fields when no source theme metadata is available.
   }else{
     code.extraNames=null;
     // Do not transfer optional colours inferred using an incompatible schema.
@@ -1047,7 +509,7 @@ async function loadSpecies(index) {
   if (!entry) return;
   if(model)posePreference=capturePose();
   const preference={...posePreference};
-  loading = true; enableModel(false); disposeModel(); selected = entry; editingCode=false; configureSkin(entry);
+  enableModel(false); disposeModel(); selected = entry; editingCode=false; configureSkin(entry);
   $('animationNote').textContent='';
   setStatus('Loading '+entry.name+' · '+mb(entry.bytes));
   try {
@@ -1062,21 +524,20 @@ async function loadSpecies(index) {
       gltf.scene.traverse(n => { n.geometry?.dispose(); if (n.isSkinnedMesh) n.skeleton.dispose(); for (const m of [n.material].flat()) m?.dispose(); });
       return;
     }
-    if(entry.id==='baryonyx'){
-      const donor=entries.find(e=>e.id==='allosaurus');
-      if(donor){
+    const donor=entries.find(e=>e.id===animationRules.animationSources[entry.id]);
+    if(donor){
         let source;
         try{
           source=await loader.loadAsync(assetURL(donor.model));
           if(id===requestId){
-            const borrowed=retargetAnimations(source,gltf);
+            const borrowed=retargetAnimations(source,gltf,entry.name);
             // Borrow a coherent posture family; retain the native clip separately.
+            for(const native of gltf.animations)if(/_SleepIdle$/i.test(native.name))native.name=native.name.replace(/_SleepIdle$/i,'_NativeSleepIdle');
             gltf.animations=[...borrowed,...gltf.animations];
-            $('animationNote').textContent='Locomotion and posture: retargeted Allosaurus preview.';
+            $('animationNote').textContent='Locomotion and posture: retargeted '+donor.name+' preview.';
           }
-        }catch(e){console.warn('Baryonyx retarget unavailable',e);if(id===requestId)$('animationNote').textContent='Allosaurus retarget unavailable; native clips only.';}
+        }catch(e){console.warn('Animation retarget unavailable',e);if(id===requestId)$('animationNote').textContent=donor.name+' retarget unavailable; native clips only.';}
         finally{if(source)source.scene.traverse(n=>{n.geometry?.dispose();if(n.isSkinnedMesh)n.skeleton.dispose();for(const m of [n.material].flat())m?.dispose();});}
-      }
     }
     if(id!==requestId){gltf.scene.traverse(n=>{n.geometry?.dispose();if(n.isSkinnedMesh)n.skeleton.dispose();for(const m of [n.material].flat())m?.dispose();});return;}
     preparedSkin=prepared;
@@ -1089,7 +550,7 @@ async function loadSpecies(index) {
   } catch (err) {
     if (id === requestId) setStatus('Model could not be loaded: '+err.message);
     console.error(err);
-  } finally { if (id === requestId) loading = false; }
+  }
 }
 function init() {
   renderer = new THREE.WebGLRenderer({antialias:true,alpha:false});
@@ -1123,12 +584,12 @@ function init() {
     const dt = Math.min((now-lastTick)/1000,.1); lastTick = now;
     if (mixer && action && playing) {
       mixer.update(dt*Number($('speed').value));
+      groundPose();
       if(fadingAction&&mixer.time>=fadingAction.end){fadingAction.action.stop();fadingAction=null;}
       if(postureFinished){advancePosture();if(!postureTarget)syncMotionGrowth(Number($('growth').value)/100);}
       if (!postureTarget && !$('loop').checked && action?.paused){playing=false;syncTimeline();}
       else if(now-lastTimeline>=100){lastTimeline=now;syncTimeline();}
     }
-    groundPteranodon();
     controls.update(); renderer.render(scene,camera);
   });
 }
@@ -1137,9 +598,9 @@ $('frame').addEventListener('click',()=>frameModel({reset:true,keepZoom:false}))
 $('rest').addEventListener('click',restPose);
 for(const [id,target] of [['stand','standing'],['sit','resting'],['sleep','sleeping']])$(id).addEventListener('click',()=>requestPosture(target));
 
-$('growth').addEventListener('input',()=>{updateGrowth();groundPteranodon();});
-$('elderVariant').addEventListener('change',()=>{updateGrowth();groundPteranodon();});
-$('sex').addEventListener('change',updateSex);
+$('growth').addEventListener('input',()=>{updateGrowth();groundPose();});
+$('elderVariant').addEventListener('change',()=>{updateGrowth();groundPose();});
+$('sex').addEventListener('change',()=>{updateSex();groundPose();});
 $('pattern').addEventListener('change',()=>{updateThemes();syncCodeFromControls();showSkinStage();applyDefaultSkin();});
 $('skinVariation').addEventListener('input',syncCodeFromControls);$('skinTheme').addEventListener('change',()=>{updateThemes(Number($('skinTheme').value));syncCodeFromControls();showSkinStage();});
 $('skinCode').addEventListener('input',editSkinCode);
@@ -1149,7 +610,7 @@ $('motion').addEventListener('change',()=>{if($('motion').value)selectMotion($('
 $('variant').addEventListener('change',()=>{if(activeMotion)selectMotion(activeMotion,$('variant').value);});
 $('play').addEventListener('click',()=>{if(!action)return;if(action.paused && !playing && action.time>=action.getClip().duration){if(activeMotion)selectMotion(activeMotion,activeVariant);else startClip(clips.indexOf(action.getClip()));return;}playing=!playing;syncTimeline();});
 $('loop').addEventListener('change',setLoop);
-$('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);const phase=action.time/Math.max(action.getClip().duration,.001);for(const a of motionActions.values()){a.paused=false;a.enabled=true;a.time=phase*a.getClip().duration;}mixer.update(0);syncTimeline();});
+$('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);const phase=action.time/Math.max(action.getClip().duration,.001);for(const a of motionActions.values()){a.paused=false;a.enabled=true;a.time=phase*a.getClip().duration;}mixer.update(0);groundPose();syncTimeline();});
 try {
   init();
   const response = await fetch('./catalog.json',{cache:'no-cache'});

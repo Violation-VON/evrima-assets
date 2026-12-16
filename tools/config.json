@@ -26,9 +26,5 @@
     "-nullrhi",
     "-nosound"
   ],
-  "ue4ss_tag": "experimental-latest",
-  "aes_scanner_ref": "main",
-  "cue4parse_tag": "cli-0.2.0",
-  "cue4parse_asset": "CUE4Parse.CLI-0.2.0-Win64-bin.zip",
-  "cue4parse_sha256": "547f3c584fafb9ea0e0628eceb6a680f9ef0d71814605f4a8896612adaf8347e"
+  "ue4ss_tag": "experimental-latest"
 }

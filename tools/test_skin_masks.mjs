@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 // Exercise the RGB layer weights encoded in the viewer's shader.
-const src=readFileSync(new URL('../site/viewer.js',import.meta.url),'utf8');
+const src=readFileSync(new URL('../site/skin-renderer.mjs',import.meta.url),'utf8');
 const glsl=src.match(/vec3 evrimaDecode\(vec3 mask\) \{([\s\S]*?)\n\}/)?.[1];
 const weights=rgb=>{
   const peak=Math.max(...rgb),[r,g,b]=rgb.map(v=>v/Math.max(peak,.00001));
