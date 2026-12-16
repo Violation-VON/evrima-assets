@@ -359,8 +359,24 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     # Discover native classes in the dinosaur namespaces and shared metadata scope.
     patterns = [*cfg['package_patterns'], *cfg['metadata_patterns']]
     assets = discover_assets(base, patterns, tool, logs)
+    stage = work/'staged-assets'
+    stage.mkdir()
+    # Read the client skin editor's roster before selecting models or skeletons.
+    skin_table = next(asset for asset in assets
+                      if asset['nativeType'] == 'DataTable' and asset['name'] == 'DT_SkinDataList')
+    table_packages = work/'skin-table-package.txt'
+    table_packages.write_text(skin_table['package'] + '\n', encoding='utf-8')
+    run([*base, '-c', table_packages, '-o', stage, '-y', '-f', 'json', '-v'],
+        cwd=tool, timeout=600, log=logs/'skin-table.log', quiet=True)
+    table = read_json(next(stage.rglob('DT_SkinDataList.json')))
+    roster = next(obj['Rows'] for obj in table if obj['Name'] == 'DT_SkinDataList')
+    species = {name.casefold() for name in roster}
+    print(f'Client skin roster: {len(species)} species', flush=True)
+    assets = [asset for asset in assets
+              if asset['kind'] != 'model' or
+              (species_part(asset['package']) or '').casefold() in species]
     known = {asset['package'].casefold() for asset in assets}
-    # The native index only returns character skin meshes as models.
+    # Keep animations on the skeletons referenced by the roster's skin meshes.
     skeletons = {asset['skeleton'].casefold() for asset in assets
                  if asset['kind'] == 'model' and asset.get('skeleton')}
     assets = [asset for asset in assets
@@ -388,9 +404,6 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
                    for asset in assets}.values())
     index_path = work/'native-index.json'
     write_json(index_path, assets)
-    stage = work/'staged-assets'
-    stage.mkdir()
-
     # Each native class is routed to its own exporter. Mesh and material
     # export sessions also follow their actual material/texture dependencies.
     formats = {
@@ -401,7 +414,8 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
         'metadata': ('json', 'Gltf2'),
     }
     for kind, (target_format, mesh_format) in formats.items():
-        packages = sorted({asset['package'] for asset in assets if asset['kind'] == kind},
+        packages = sorted({asset['package'] for asset in assets if asset['kind'] == kind
+                           and asset['package'] != skin_table['package']},
                           key=str.casefold)
         print(f'{kind}: {len(packages)} native packages', flush=True)
         for i, batch in enumerate(batches(packages, cfg['batch_size'])):
