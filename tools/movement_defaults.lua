@@ -43,6 +43,21 @@ local function dumpMovement()
                         row("value", name, declaring, prop, value)
                     else
                         row(ok and "non_scalar" or "unreadable", name, declaring, prop, ok and type(value) or value)
+                        -- These four settings are structured, not scalar angles.
+                        -- Read their reflected member names and values without invoking native code on a CDO.
+                        if ok and (prop == "HillSlide" or prop == "CrouchedHillSlide" or prop == "JuvenileHillSlide" or prop == "JuvenileCrouchedHillSlide") then
+                            local nestedOk, nestedErr = pcall(function()
+                                local struct = p:GetStruct()
+                                assert(struct and struct:IsValid(), "No reflected struct")
+                                struct:ForEachProperty(function(member)
+                                    local field = member:GetFName():ToString()
+                                    local fieldOk, fieldValue = pcall(function() return value[field] end)
+                                    local scalar = type(fieldValue) == "number" or type(fieldValue) == "boolean" or type(fieldValue) == "string"
+                                    row(fieldOk and scalar and "value" or "struct_member", name, declaring, prop .. "." .. field, fieldOk and scalar and fieldValue or (fieldOk and type(fieldValue) or fieldValue))
+                                end)
+                            end)
+                            if not nestedOk then row("struct_error", name, declaring, prop, nestedErr) end
+                        end
                     end
                 end
             end)
