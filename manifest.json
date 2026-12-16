@@ -1,17 +1,17 @@
 {
-  "animation_count": 8576,
+  "animation_count": 8497,
   "app_id": 376210,
   "branch": "evrima",
   "build_id": "26990233",
   "client_depot_id": 376212,
   "client_manifest": "4447233542586093770",
   "counts": {
-    ".glb": 8602,
+    ".glb": 8521,
     ".png": 1,
     ".webp": 884
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v7-248deb1f1511afafc114b4ab3465afaca8cf08eccc134f4695f572fcd801c99b-three-0.187.0",
+  "extraction_fingerprint": "v7-7f28e642859edfe822cc6845bcda0be1867deb42610efe2c5d6f0c41675aec37-three-0.187.0",
   "files": [
     {
       "bytes": 1157980,
@@ -8789,171 +8789,6 @@
       "source_path": "animations/4821379d001b74b937ba844366415a0243dd5c96af61d02f4112860b703c8450/ffdeaad9b5c59cb85989b075bf58cfd33f41305e9eb504a786cd013c421d6b91.glb"
     },
     {
-      "bytes": 27700,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/04e97cef87566b6ed42ff3d10d062ccb5b0f5db11c921c2c0b7ba110eb06f27a.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/04e97cef87566b6ed42ff3d10d062ccb5b0f5db11c921c2c0b7ba110eb06f27a.glb"
-    },
-    {
-      "bytes": 46460,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/0572aef9c0a936c9bf6874522e974735182d2376e66922a934b87feb3c7737e8.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/0572aef9c0a936c9bf6874522e974735182d2376e66922a934b87feb3c7737e8.glb"
-    },
-    {
-      "bytes": 27884,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/10fc09d20b1cd557decb645ee94a243f71c72ba3ed34745d4d269f11f33e8b62.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/10fc09d20b1cd557decb645ee94a243f71c72ba3ed34745d4d269f11f33e8b62.glb"
-    },
-    {
-      "bytes": 27876,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/18656be877db564ff020ece9a12caa7243bfdc340aeadcc1983f8b8256fd9d2f.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/18656be877db564ff020ece9a12caa7243bfdc340aeadcc1983f8b8256fd9d2f.glb"
-    },
-    {
-      "bytes": 27892,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/1c1d508d5cfccd5048281a9987506202dc6bec687f742df8ff241302bbba2974.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/1c1d508d5cfccd5048281a9987506202dc6bec687f742df8ff241302bbba2974.glb"
-    },
-    {
-      "bytes": 49220,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/2f07cff498804b8f3952f20c15de156d1c2de99be761e65d2160ab7de2a0b482.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/2f07cff498804b8f3952f20c15de156d1c2de99be761e65d2160ab7de2a0b482.glb"
-    },
-    {
-      "bytes": 27884,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/3616cfac44381e7a958d0373cebded24f1dd51b0afb0df011eb243d0a39bf7f5.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/3616cfac44381e7a958d0373cebded24f1dd51b0afb0df011eb243d0a39bf7f5.glb"
-    },
-    {
-      "bytes": 27888,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/441f46cd85933a69522662f85dc0d0766cbc63ae5337c7f5e0b4fce3311bcb45.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/441f46cd85933a69522662f85dc0d0766cbc63ae5337c7f5e0b4fce3311bcb45.glb"
-    },
-    {
-      "bytes": 34848,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/4d1e0cecc642e8693e79485a00784922f81b8a3d235e26764c41f84053012e7c.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/4d1e0cecc642e8693e79485a00784922f81b8a3d235e26764c41f84053012e7c.glb"
-    },
-    {
-      "bytes": 39540,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/5bf09249070cefe3029a2cd3bf1bc8e4ca2bee45ea07e02244d53aeea7126a11.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/5bf09249070cefe3029a2cd3bf1bc8e4ca2bee45ea07e02244d53aeea7126a11.glb"
-    },
-    {
-      "bytes": 41052,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/668506de03082849edbd8841887c3c695457ea3d3cef14e6703d73c0f8d342f1.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/668506de03082849edbd8841887c3c695457ea3d3cef14e6703d73c0f8d342f1.glb"
-    },
-    {
-      "bytes": 41152,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6df1c21f6a979c67f87d479469683fae538ddaac98b61d2891a31a0792515f14.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6df1c21f6a979c67f87d479469683fae538ddaac98b61d2891a31a0792515f14.glb"
-    },
-    {
-      "bytes": 110372,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6e380d881cc78fd1aedecc61714c7b1b6a70fbf6ec80878997a203b4cded704b.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6e380d881cc78fd1aedecc61714c7b1b6a70fbf6ec80878997a203b4cded704b.glb"
-    },
-    {
-      "bytes": 36684,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6ecc8481c24b67503add68e9e100b4dd6bf3664d71a3a1799bc0ec747cee5b56.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6ecc8481c24b67503add68e9e100b4dd6bf3664d71a3a1799bc0ec747cee5b56.glb"
-    },
-    {
-      "bytes": 27884,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6ee0df35ba9b21b44fa980d1efe34cedac526630f8a3f5b287896f2a68e74664.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6ee0df35ba9b21b44fa980d1efe34cedac526630f8a3f5b287896f2a68e74664.glb"
-    },
-    {
-      "bytes": 47124,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/75ae4883df2386960a472f6d053a5fca6181ec42e34f5f9281a5da7e9cb5245f.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/75ae4883df2386960a472f6d053a5fca6181ec42e34f5f9281a5da7e9cb5245f.glb"
-    },
-    {
-      "bytes": 38932,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/8706939dc861cacba1bb6e85b1958a8c6caca09eb2ad0925e5e8f07264b0f42c.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/8706939dc861cacba1bb6e85b1958a8c6caca09eb2ad0925e5e8f07264b0f42c.glb"
-    },
-    {
-      "bytes": 46544,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/8d043da983291b8eb7c5b9a766b2d150325f1ce068ab147eb5a9b8aa10e70d1f.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/8d043da983291b8eb7c5b9a766b2d150325f1ce068ab147eb5a9b8aa10e70d1f.glb"
-    },
-    {
-      "bytes": 41060,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/9820f40647c0eb342e23117b6bd0a6052348648f046be25b2d1462719421b407.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/9820f40647c0eb342e23117b6bd0a6052348648f046be25b2d1462719421b407.glb"
-    },
-    {
-      "bytes": 27884,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/9b10fae68185fccb4a0e39c51a325456be50083fee5d7fa3b08fdea7021d83a3.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/9b10fae68185fccb4a0e39c51a325456be50083fee5d7fa3b08fdea7021d83a3.glb"
-    },
-    {
-      "bytes": 37128,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/adcfa26301933fa5fd65dbe42017eff99ee7453e52b0110701534080511b490f.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/adcfa26301933fa5fd65dbe42017eff99ee7453e52b0110701534080511b490f.glb"
-    },
-    {
-      "bytes": 130236,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/ae3ba417156ecb44e9c310b764bc68b9e09e555c023b77bfcde57b419538fdef.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/ae3ba417156ecb44e9c310b764bc68b9e09e555c023b77bfcde57b419538fdef.glb"
-    },
-    {
-      "bytes": 37132,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/b72810f18086a17da421fdaba1853b731661d0a9aa6ce0133c83b3cafdccbfe0.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/b72810f18086a17da421fdaba1853b731661d0a9aa6ce0133c83b3cafdccbfe0.glb"
-    },
-    {
-      "bytes": 38136,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/bdb68f8f1be2bc8fc0a089aa01caae640bce55213a0b95c00979dba88f74b988.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/bdb68f8f1be2bc8fc0a089aa01caae640bce55213a0b95c00979dba88f74b988.glb"
-    },
-    {
-      "bytes": 37704,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/c3c6b1105aee71ef6793f941ed047cffc041e73780249f689f4b0677d4e51215.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/c3c6b1105aee71ef6793f941ed047cffc041e73780249f689f4b0677d4e51215.glb"
-    },
-    {
-      "bytes": 38764,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/cdc65139c603cee4ea2c9e7582eea5f30892e5992ae724504e57f46610ec1113.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/cdc65139c603cee4ea2c9e7582eea5f30892e5992ae724504e57f46610ec1113.glb"
-    },
-    {
-      "bytes": 41408,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/d8c6d9cab788a321c2b0be8a75e0e77e637eb71a224371eed0cdc2fdc9f6012e.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/d8c6d9cab788a321c2b0be8a75e0e77e637eb71a224371eed0cdc2fdc9f6012e.glb"
-    },
-    {
-      "bytes": 39760,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/da35bad3dfc47d3547c8bea3858c5dda02166227e61ad2ed00c9c15194a369be.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/da35bad3dfc47d3547c8bea3858c5dda02166227e61ad2ed00c9c15194a369be.glb"
-    },
-    {
-      "bytes": 46112,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/dcb04e9ec5c9a6f68e74c1cbbfeef4b2d2cbc0e4298890bbfba93234b0e2ed75.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/dcb04e9ec5c9a6f68e74c1cbbfeef4b2d2cbc0e4298890bbfba93234b0e2ed75.glb"
-    },
-    {
-      "bytes": 42460,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/dd0fd1c21d02dd903e37332609de11ac12f8a260f0313355d00a9a5ed947d55a.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/dd0fd1c21d02dd903e37332609de11ac12f8a260f0313355d00a9a5ed947d55a.glb"
-    },
-    {
-      "bytes": 110380,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/df580b02a6f4b8f7e41bcb8418e66c84e3aac5e527dea70bbf979508c69a4021.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/df580b02a6f4b8f7e41bcb8418e66c84e3aac5e527dea70bbf979508c69a4021.glb"
-    },
-    {
-      "bytes": 27876,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/e7ae8b310cce3894f03cec4636ba31d573cdcf950d335fe50dfc8d65f2fff9fb.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/e7ae8b310cce3894f03cec4636ba31d573cdcf950d335fe50dfc8d65f2fff9fb.glb"
-    },
-    {
-      "bytes": 27884,
-      "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/f924e95211a1a70b73cb89ddb1af58339d94f92fa5c57d815fc7f20604509213.glb",
-      "source_path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/f924e95211a1a70b73cb89ddb1af58339d94f92fa5c57d815fc7f20604509213.glb"
-    },
-    {
       "bytes": 50848,
       "path": "animations/5e4a62b3cee1aeaa1af7992dc58e934631ee2aad206c0905a907b400d650e69f/01c7c1d15d99c78f8e68f2b61c5442d9cee75269958e0324a18aa39f58f5caf6.glb",
       "source_path": "animations/5e4a62b3cee1aeaa1af7992dc58e934631ee2aad206c0905a907b400d650e69f/01c7c1d15d99c78f8e68f2b61c5442d9cee75269958e0324a18aa39f58f5caf6.glb"
@@ -11542,236 +11377,6 @@
       "bytes": 38332,
       "path": "animations/60993e1a6bbcb4e2473702786e23bf833076170c45c34f5c0490f9ab70c51799/ff8819220115fdd28d63f5ba1e3d74933c7dd1d360c2a844e51b3307a841e6fb.glb",
       "source_path": "animations/60993e1a6bbcb4e2473702786e23bf833076170c45c34f5c0490f9ab70c51799/ff8819220115fdd28d63f5ba1e3d74933c7dd1d360c2a844e51b3307a841e6fb.glb"
-    },
-    {
-      "bytes": 117340,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/06cd38aac681c5603791e37ad6aa153d2b57637a7454b9265b645a69bdffbc0b.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/06cd38aac681c5603791e37ad6aa153d2b57637a7454b9265b645a69bdffbc0b.glb"
-    },
-    {
-      "bytes": 35512,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/0b75c118a257ad2f79ca0db4341231a629ebe3de6317fe63d5fb93f9d6491101.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/0b75c118a257ad2f79ca0db4341231a629ebe3de6317fe63d5fb93f9d6491101.glb"
-    },
-    {
-      "bytes": 42232,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/137a1d2e6316182133ac9406f73bb872aaf0b8cb1b123c5cb8d85def1ae1d389.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/137a1d2e6316182133ac9406f73bb872aaf0b8cb1b123c5cb8d85def1ae1d389.glb"
-    },
-    {
-      "bytes": 36580,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/158a1ca4b6e86e85e5d55481363921a8eac8e2712f12b5075caa9e6ea973cf45.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/158a1ca4b6e86e85e5d55481363921a8eac8e2712f12b5075caa9e6ea973cf45.glb"
-    },
-    {
-      "bytes": 39220,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/1b7596a26f5173e422e8db0cd2b65cfd0969840283f7d13785eeecc4402d59f4.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/1b7596a26f5173e422e8db0cd2b65cfd0969840283f7d13785eeecc4402d59f4.glb"
-    },
-    {
-      "bytes": 66464,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/20e9a137f0b837814f41e4a520c3e7f2e66a207fc8ee9e1d38e0da6d568786f5.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/20e9a137f0b837814f41e4a520c3e7f2e66a207fc8ee9e1d38e0da6d568786f5.glb"
-    },
-    {
-      "bytes": 33424,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/214b6aa9b2d72bc37cad23360d814d2f162400170698de1761a63198ceac38a4.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/214b6aa9b2d72bc37cad23360d814d2f162400170698de1761a63198ceac38a4.glb"
-    },
-    {
-      "bytes": 35512,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/26718aa1d288617f47a97973662e1292f0848f8b090fcabde5a52f79050d1594.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/26718aa1d288617f47a97973662e1292f0848f8b090fcabde5a52f79050d1594.glb"
-    },
-    {
-      "bytes": 33616,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/293293c801db7a6f8643e56caaec861698fe14bc687c08164e8ec7492165e6c9.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/293293c801db7a6f8643e56caaec861698fe14bc687c08164e8ec7492165e6c9.glb"
-    },
-    {
-      "bytes": 43684,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/2c0274f5bf22945b753ea85419af2b15c8f5268b3861985dc9c8b7cb0c7ddc6f.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/2c0274f5bf22945b753ea85419af2b15c8f5268b3861985dc9c8b7cb0c7ddc6f.glb"
-    },
-    {
-      "bytes": 107252,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/33993cfe743a934f729b29e925ba4e217be3397342e7729983347e29283c25c7.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/33993cfe743a934f729b29e925ba4e217be3397342e7729983347e29283c25c7.glb"
-    },
-    {
-      "bytes": 30452,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/44d6d4e5f67994b5b3dc5e187898dd4aed736262c7a7331a014687ebf66a3687.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/44d6d4e5f67994b5b3dc5e187898dd4aed736262c7a7331a014687ebf66a3687.glb"
-    },
-    {
-      "bytes": 46392,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/4562dec158b2af16cfe06efa8efb29c8fd495ec7f8d72af81abcacdfba35c36d.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/4562dec158b2af16cfe06efa8efb29c8fd495ec7f8d72af81abcacdfba35c36d.glb"
-    },
-    {
-      "bytes": 30644,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/557675f99080545b73fdc7aaf073204214ee37bb8b8abc5b9ebdde65ad363917.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/557675f99080545b73fdc7aaf073204214ee37bb8b8abc5b9ebdde65ad363917.glb"
-    },
-    {
-      "bytes": 36072,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/57845d60bce5388256f3d049323873fc8cc835c3f75c59d3c0c58bc249e4578d.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/57845d60bce5388256f3d049323873fc8cc835c3f75c59d3c0c58bc249e4578d.glb"
-    },
-    {
-      "bytes": 35672,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/584f9a4238368b0b296a8d5c6a48664c3ee3ae915097700a99e05efd0bfc1eed.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/584f9a4238368b0b296a8d5c6a48664c3ee3ae915097700a99e05efd0bfc1eed.glb"
-    },
-    {
-      "bytes": 71960,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/5f96ef177bed1e2627419b55987a3bc7a95f3f1ba53e991b9c381992cd1210ce.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/5f96ef177bed1e2627419b55987a3bc7a95f3f1ba53e991b9c381992cd1210ce.glb"
-    },
-    {
-      "bytes": 38264,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/6057de8bc362da1f00d55d81fd9e777643364b5ad17db708d600d47f983f1b21.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/6057de8bc362da1f00d55d81fd9e777643364b5ad17db708d600d47f983f1b21.glb"
-    },
-    {
-      "bytes": 30444,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/65134b5cd8474baaff7010eb1ea02e370f6b5dcd4316ff27fb9471be0509beae.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/65134b5cd8474baaff7010eb1ea02e370f6b5dcd4316ff27fb9471be0509beae.glb"
-    },
-    {
-      "bytes": 30432,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/66268864029f585c8b195200566f34db4383c991a7be2dcb85cb56559675fa1d.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/66268864029f585c8b195200566f34db4383c991a7be2dcb85cb56559675fa1d.glb"
-    },
-    {
-      "bytes": 67096,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/684255fe169bcca8bf18f58d185f5c2d3cf8a082c6b61c70b479c598753f3172.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/684255fe169bcca8bf18f58d185f5c2d3cf8a082c6b61c70b479c598753f3172.glb"
-    },
-    {
-      "bytes": 30448,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/6b1e4a7771882eaccbbfd1a44381211b0fde2f89b18dbcc2019331a19ba611a5.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/6b1e4a7771882eaccbbfd1a44381211b0fde2f89b18dbcc2019331a19ba611a5.glb"
-    },
-    {
-      "bytes": 107608,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/75519468877058eff92aef194b8e4e2cfdef3fdb05469e0b71e1af35607d3ca8.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/75519468877058eff92aef194b8e4e2cfdef3fdb05469e0b71e1af35607d3ca8.glb"
-    },
-    {
-      "bytes": 30452,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/7739fe490e66d421c9551e69580b587c56cdfe9a3a631208eac2e242aee9c241.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/7739fe490e66d421c9551e69580b587c56cdfe9a3a631208eac2e242aee9c241.glb"
-    },
-    {
-      "bytes": 30452,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/81ad9a19f44d35155435703d6f1e71ac3232ae6394975071cda1681837fc49ea.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/81ad9a19f44d35155435703d6f1e71ac3232ae6394975071cda1681837fc49ea.glb"
-    },
-    {
-      "bytes": 30424,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/a2207e72ea30d077ce8bc0077c63f366998a02b58496962fd1dc1e336800c25f.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/a2207e72ea30d077ce8bc0077c63f366998a02b58496962fd1dc1e336800c25f.glb"
-    },
-    {
-      "bytes": 39220,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/a51ff19a066611911a1452b9b57b716cc0540d5c17f4d966335dd1b52cc23ccb.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/a51ff19a066611911a1452b9b57b716cc0540d5c17f4d966335dd1b52cc23ccb.glb"
-    },
-    {
-      "bytes": 36076,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/a55a43f2e6b8471ed16be9350e80e505844ce33348b0c2b7f02afd6d18ba4abe.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/a55a43f2e6b8471ed16be9350e80e505844ce33348b0c2b7f02afd6d18ba4abe.glb"
-    },
-    {
-      "bytes": 35684,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/aac75ff0ba97b1f791605df137930b7cc9d4de8416628d204b43bfda9532f80e.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/aac75ff0ba97b1f791605df137930b7cc9d4de8416628d204b43bfda9532f80e.glb"
-    },
-    {
-      "bytes": 39768,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/b279d0ab26adc473ca9fb91cfa141f9bcd78630d77cccae8625bb8588b96e993.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/b279d0ab26adc473ca9fb91cfa141f9bcd78630d77cccae8625bb8588b96e993.glb"
-    },
-    {
-      "bytes": 40052,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/bc68e221b2729fa5e1cfdfb9dd61c3e149f6eedd0ccfd18d89dd702ad3f7e088.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/bc68e221b2729fa5e1cfdfb9dd61c3e149f6eedd0ccfd18d89dd702ad3f7e088.glb"
-    },
-    {
-      "bytes": 71960,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/c70c47271a438d3d061153ac8c61707811640f1e02e5f2734f119bf333fc81c0.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/c70c47271a438d3d061153ac8c61707811640f1e02e5f2734f119bf333fc81c0.glb"
-    },
-    {
-      "bytes": 36580,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/cfb3a8dfcd15ae6f6c8cc07aec0f4eb55489fd63c0a1b85398595687e8cf65c1.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/cfb3a8dfcd15ae6f6c8cc07aec0f4eb55489fd63c0a1b85398595687e8cf65c1.glb"
-    },
-    {
-      "bytes": 42240,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d2e6bdc05de2c29f23cd0d70f8b15891f7945b0ee17c8f4553d2cba80dba9885.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d2e6bdc05de2c29f23cd0d70f8b15891f7945b0ee17c8f4553d2cba80dba9885.glb"
-    },
-    {
-      "bytes": 46544,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d454e019f15ced7da5f8064b697fe8ec2dbf362a58719b48dd24610ee292250c.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d454e019f15ced7da5f8064b697fe8ec2dbf362a58719b48dd24610ee292250c.glb"
-    },
-    {
-      "bytes": 66708,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d7c661608aa0a8b498dd8b9699a54bd6fe58f9e84c4d9f5b947001213a44c215.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d7c661608aa0a8b498dd8b9699a54bd6fe58f9e84c4d9f5b947001213a44c215.glb"
-    },
-    {
-      "bytes": 53068,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d81f1680fd887cecc96b21a7ac6c23b5fab3dbfba1f9d24105dd8a927c2627f7.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d81f1680fd887cecc96b21a7ac6c23b5fab3dbfba1f9d24105dd8a927c2627f7.glb"
-    },
-    {
-      "bytes": 36596,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d8786c1a32b28509c406c834a0264846c6800b66c0d6040cdc54fc78891081a7.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d8786c1a32b28509c406c834a0264846c6800b66c0d6040cdc54fc78891081a7.glb"
-    },
-    {
-      "bytes": 33468,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/e5d360e6691060a26d327e687aa62759d3396f36e625546175b7a1755d483a7f.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/e5d360e6691060a26d327e687aa62759d3396f36e625546175b7a1755d483a7f.glb"
-    },
-    {
-      "bytes": 66700,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/e61ff9791e37f9c7a8606b1b1a1649c4df8b85d32f7459a172242a892aebeb2d.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/e61ff9791e37f9c7a8606b1b1a1649c4df8b85d32f7459a172242a892aebeb2d.glb"
-    },
-    {
-      "bytes": 30384,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/e927806dacee5735230674f86e1bc1abb0859206c5f50c4bb062d17ef715355f.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/e927806dacee5735230674f86e1bc1abb0859206c5f50c4bb062d17ef715355f.glb"
-    },
-    {
-      "bytes": 33580,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/eae34210fa451e71ad1a074a5da70775e7ee15b3f3b3283dfa8e6382ca49cef6.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/eae34210fa451e71ad1a074a5da70775e7ee15b3f3b3283dfa8e6382ca49cef6.glb"
-    },
-    {
-      "bytes": 39768,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/ec35a42989455e078dd9555e73d837fdc454f5394db2d2b11a418178711f4260.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/ec35a42989455e078dd9555e73d837fdc454f5394db2d2b11a418178711f4260.glb"
-    },
-    {
-      "bytes": 67204,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/f2826d7d17dac999f2f1f805f946c35ee09215838499e43f83d164a3ed8ed7c4.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/f2826d7d17dac999f2f1f805f946c35ee09215838499e43f83d164a3ed8ed7c4.glb"
-    },
-    {
-      "bytes": 67196,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/f433fc5bc93c4078b108d4cf41dfda8235dcb61420c994897b8bc5e4d1bb1324.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/f433fc5bc93c4078b108d4cf41dfda8235dcb61420c994897b8bc5e4d1bb1324.glb"
-    },
-    {
-      "bytes": 30456,
-      "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/f96234cea6f5c840f75789cfcc12ddb01c0d2873e7cd111347c3b3f9e3db3e7f.glb",
-      "source_path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/f96234cea6f5c840f75789cfcc12ddb01c0d2873e7cd111347c3b3f9e3db3e7f.glb"
     },
     {
       "bytes": 68152,
@@ -43819,36 +43424,6 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Textures/T_Ceratosaurus_Juvenile_Pattern.webp"
     },
     {
-      "bytes": 279144,
-      "path": "compsognathus/model.glb",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Mesh/SK_Compsognathus.glb"
-    },
-    {
-      "bytes": 445810,
-      "path": "compsognathus/textures/Compy_Mask_Gore.webp",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Textures/Compy_Mask_Gore.webp"
-    },
-    {
-      "bytes": 209000,
-      "path": "compsognathus/textures/T_Compsognathus_Adult_Pattern_M.webp",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Textures/T_Compsognathus_Adult_Pattern_M.webp"
-    },
-    {
-      "bytes": 23014,
-      "path": "compsognathus/textures/T_Compsognathus_Detail_M.webp",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Textures/T_Compsognathus_Detail_M.webp"
-    },
-    {
-      "bytes": 4203134,
-      "path": "compsognathus/textures/T_Compsognathus_N.webp",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Textures/T_Compsognathus_N.webp"
-    },
-    {
-      "bytes": 3242044,
-      "path": "compsognathus/textures/T_Compsognathus_RAC.webp",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Textures/T_Compsognathus_RAC.webp"
-    },
-    {
       "bytes": 1465348,
       "path": "deinosuchus/model.glb",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Mesh/SK_Deinosuchus.glb"
@@ -45964,36 +45539,6 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Textures/T_Pteranodon_RAC.webp"
     },
     {
-      "bytes": 372644,
-      "path": "pterodactylus/model.glb",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/SK_Pterodactylus.glb"
-    },
-    {
-      "bytes": 1951914,
-      "path": "pterodactylus/textures/T_Pterodactlyus_Mask_RAC.webp",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactlyus_Mask_RAC.webp"
-    },
-    {
-      "bytes": 838904,
-      "path": "pterodactylus/textures/T_Pterodactlyus_Mask_VFX.webp",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactlyus_Mask_VFX.webp"
-    },
-    {
-      "bytes": 984330,
-      "path": "pterodactylus/textures/T_Pterodactylus_N.webp",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_N.webp"
-    },
-    {
-      "bytes": 160590,
-      "path": "pterodactylus/textures/T_Pterodactylus_Pattern_Adult.webp",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_Pattern_Adult.webp"
-    },
-    {
-      "bytes": 13926,
-      "path": "pterodactylus/textures/T_Pterodactylus_Teeth-Mouth-Claws.webp",
-      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_Teeth-Mouth-Claws.webp"
-    },
-    {
       "bytes": 13868,
       "path": "shared/textures/53726A38-56C3-45CA-A29E-680487553ED1.webp",
       "source_path": "TheIsle/Content/TheIsle/UI/Menu/SkinPalette/Skins/Omniraptor/Sand/53726A38-56C3-45CA-A29E-680487553ED1.webp"
@@ -46079,6 +45624,11 @@
       "source_path": "TheIsle/Content/ThirdParty/VFX_Weather/VFX_Weather_Textures/Clouds.webp"
     },
     {
+      "bytes": 445810,
+      "path": "shared/textures/Compy_Mask_Gore.webp",
+      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Textures/Compy_Mask_Gore.webp"
+    },
+    {
       "bytes": 9160,
       "path": "shared/textures/DefaultTexture.webp",
       "source_path": "Engine/Content/EngineResources/DefaultTexture.webp"
@@ -46097,6 +45647,26 @@
       "bytes": 4283326,
       "path": "shared/textures/T_Albedo_Tiled_Rock_009.webp",
       "source_path": "TheIsle/Content/TheIsle/MaterialLibrary/Landscape/Templates/JungleForest/Textures/T_Albedo_Tiled_Rock_009.webp"
+    },
+    {
+      "bytes": 209000,
+      "path": "shared/textures/T_Compsognathus_Adult_Pattern_M.webp",
+      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Textures/T_Compsognathus_Adult_Pattern_M.webp"
+    },
+    {
+      "bytes": 23014,
+      "path": "shared/textures/T_Compsognathus_Detail_M.webp",
+      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Textures/T_Compsognathus_Detail_M.webp"
+    },
+    {
+      "bytes": 4203134,
+      "path": "shared/textures/T_Compsognathus_N.webp",
+      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Textures/T_Compsognathus_N.webp"
+    },
+    {
+      "bytes": 3242044,
+      "path": "shared/textures/T_Compsognathus_RAC.webp",
+      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Textures/T_Compsognathus_RAC.webp"
     },
     {
       "bytes": 5360034,
@@ -46412,6 +45982,31 @@
       "bytes": 822960,
       "path": "shared/textures/T_Psittaco_Male_BC.webp",
       "source_path": "TheIsle/Content/TheIsle_Old/Characters/Dinosaurs/Psittaco/Textures/T_Psittaco_Male_BC.webp"
+    },
+    {
+      "bytes": 1951914,
+      "path": "shared/textures/T_Pterodactlyus_Mask_RAC.webp",
+      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactlyus_Mask_RAC.webp"
+    },
+    {
+      "bytes": 838904,
+      "path": "shared/textures/T_Pterodactlyus_Mask_VFX.webp",
+      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactlyus_Mask_VFX.webp"
+    },
+    {
+      "bytes": 984330,
+      "path": "shared/textures/T_Pterodactylus_N.webp",
+      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_N.webp"
+    },
+    {
+      "bytes": 160590,
+      "path": "shared/textures/T_Pterodactylus_Pattern_Adult.webp",
+      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_Pattern_Adult.webp"
+    },
+    {
+      "bytes": 13926,
+      "path": "shared/textures/T_Pterodactylus_Teeth-Mouth-Claws.webp",
+      "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_Teeth-Mouth-Claws.webp"
     },
     {
       "bytes": 5290,
@@ -56082,173 +55677,6 @@
           "path": "animations/4821379d001b74b937ba844366415a0243dd5c96af61d02f4112860b703c8450/21044ebdb6f3c5bee46ec52268d071fdf3b6f61e087bf7f51783bb7e8b1ddea2.glb"
         }
       ],
-      "56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f": [
-        {
-          "duration": 0.032679736614227295,
-          "name": "A_Compsognathus_Adult_Aim_Down",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/e7ae8b310cce3894f03cec4636ba31d573cdcf950d335fe50dfc8d65f2fff9fb.glb"
-        },
-        {
-          "duration": 0.032679736614227295,
-          "name": "A_Compsognathus_Adult_Aim_Forward",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/1c1d508d5cfccd5048281a9987506202dc6bec687f742df8ff241302bbba2974.glb"
-        },
-        {
-          "duration": 0.032679736614227295,
-          "name": "A_Compsognathus_Adult_Aim_Left",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/9b10fae68185fccb4a0e39c51a325456be50083fee5d7fa3b08fdea7021d83a3.glb"
-        },
-        {
-          "duration": 0.032679736614227295,
-          "name": "A_Compsognathus_Adult_Aim_LeftDown",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/f924e95211a1a70b73cb89ddb1af58339d94f92fa5c57d815fc7f20604509213.glb"
-        },
-        {
-          "duration": 0.032679736614227295,
-          "name": "A_Compsognathus_Adult_Aim_LeftUp",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/10fc09d20b1cd557decb645ee94a243f71c72ba3ed34745d4d269f11f33e8b62.glb"
-        },
-        {
-          "duration": 0.032679736614227295,
-          "name": "A_Compsognathus_Adult_Aim_Right",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/3616cfac44381e7a958d0373cebded24f1dd51b0afb0df011eb243d0a39bf7f5.glb"
-        },
-        {
-          "duration": 0.032679736614227295,
-          "name": "A_Compsognathus_Adult_Aim_RightDown",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/441f46cd85933a69522662f85dc0d0766cbc63ae5337c7f5e0b4fce3311bcb45.glb"
-        },
-        {
-          "duration": 0.032679736614227295,
-          "name": "A_Compsognathus_Adult_Aim_RightUp",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6ee0df35ba9b21b44fa980d1efe34cedac526630f8a3f5b287896f2a68e74664.glb"
-        },
-        {
-          "duration": 0.032679736614227295,
-          "name": "A_Compsognathus_Adult_Aim_Up",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/18656be877db564ff020ece9a12caa7243bfdc340aeadcc1983f8b8256fd9d2f.glb"
-        },
-        {
-          "duration": 1,
-          "name": "A_Compsognathus_Adult_Attack",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/668506de03082849edbd8841887c3c695457ea3d3cef14e6703d73c0f8d342f1.glb"
-        },
-        {
-          "duration": 1,
-          "name": "A_Compsognathus_Adult_Attack_Montage",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/9820f40647c0eb342e23117b6bd0a6052348648f046be25b2d1462719421b407.glb"
-        },
-        {
-          "duration": 0.03333333507180214,
-          "name": "A_Compsognathus_Adult_Carry_Dead",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/04e97cef87566b6ed42ff3d10d062ccb5b0f5db11c921c2c0b7ba110eb06f27a.glb"
-        },
-        {
-          "duration": 6.933333396911621,
-          "name": "A_Compsognathus_Adult_Eat_CA",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6e380d881cc78fd1aedecc61714c7b1b6a70fbf6ec80878997a203b4cded704b.glb"
-        },
-        {
-          "duration": 6.933333396911621,
-          "name": "A_Compsognathus_Adult_Eat_CA_Montage",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/df580b02a6f4b8f7e41bcb8418e66c84e3aac5e527dea70bbf979508c69a4021.glb"
-        },
-        {
-          "duration": 0.6666666865348816,
-          "name": "A_Compsognathus_Adult_HopF",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6ecc8481c24b67503add68e9e100b4dd6bf3664d71a3a1799bc0ec747cee5b56.glb"
-        },
-        {
-          "duration": 0.6666666865348816,
-          "name": "A_Compsognathus_Adult_HopL",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/b72810f18086a17da421fdaba1853b731661d0a9aa6ce0133c83b3cafdccbfe0.glb"
-        },
-        {
-          "duration": 0.6666666865348816,
-          "name": "A_Compsognathus_Adult_HopR",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/adcfa26301933fa5fd65dbe42017eff99ee7453e52b0110701534080511b490f.glb"
-        },
-        {
-          "duration": 10,
-          "name": "A_Compsognathus_Adult_Idle",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/ae3ba417156ecb44e9c310b764bc68b9e09e555c023b77bfcde57b419538fdef.glb"
-        },
-        {
-          "duration": 0.6666666865348816,
-          "name": "A_Compsognathus_Adult_Pinned_Fall",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/4d1e0cecc642e8693e79485a00784922f81b8a3d235e26764c41f84053012e7c.glb"
-        },
-        {
-          "duration": 2,
-          "name": "A_Compsognathus_Adult_Pinned_Loop",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/8d043da983291b8eb7c5b9a766b2d150325f1ce068ab147eb5a9b8aa10e70d1f.glb"
-        },
-        {
-          "duration": 1.2000000476837158,
-          "name": "A_Compsognathus_Adult_Pinned_Recover",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/dd0fd1c21d02dd903e37332609de11ac12f8a260f0313355d00a9a5ed947d55a.glb"
-        },
-        {
-          "duration": 0.36666667461395264,
-          "name": "A_Compsognathus_Adult_RunL_Alt",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/8706939dc861cacba1bb6e85b1958a8c6caca09eb2ad0925e5e8f07264b0f42c.glb"
-        },
-        {
-          "duration": 0.36666667461395264,
-          "name": "A_Compsognathus_Adult_RunR_Alt",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/cdc65139c603cee4ea2c9e7582eea5f30892e5992ae724504e57f46610ec1113.glb"
-        },
-        {
-          "duration": 1,
-          "name": "A_Compsognathus_Adult_Run_HopF",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/6df1c21f6a979c67f87d479469683fae538ddaac98b61d2891a31a0792515f14.glb"
-        },
-        {
-          "duration": 0.6666666865348816,
-          "name": "A_Compsognathus_Adult_Swallowed",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/d8c6d9cab788a321c2b0be8a75e0e77e637eb71a224371eed0cdc2fdc9f6012e.glb"
-        },
-        {
-          "duration": 2,
-          "name": "A_Compsognathus_Adult_SwimF",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/2f07cff498804b8f3952f20c15de156d1c2de99be761e65d2160ab7de2a0b482.glb"
-        },
-        {
-          "duration": 1,
-          "name": "A_Compsognathus_Adult_TurnL180",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/5bf09249070cefe3029a2cd3bf1bc8e4ca2bee45ea07e02244d53aeea7126a11.glb"
-        },
-        {
-          "duration": 0.8333333134651184,
-          "name": "A_Compsognathus_Adult_TurnL90",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/bdb68f8f1be2bc8fc0a089aa01caae640bce55213a0b95c00979dba88f74b988.glb"
-        },
-        {
-          "duration": 1,
-          "name": "A_Compsognathus_Adult_TurnR180",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/da35bad3dfc47d3547c8bea3858c5dda02166227e61ad2ed00c9c15194a369be.glb"
-        },
-        {
-          "duration": 0.8333333134651184,
-          "name": "A_Compsognathus_Adult_TurnR90",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/c3c6b1105aee71ef6793f941ed047cffc041e73780249f689f4b0677d4e51215.glb"
-        },
-        {
-          "duration": 1.3333333730697632,
-          "name": "A_Compsognathus_Adult_WalkF",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/dcb04e9ec5c9a6f68e74c1cbbfeef4b2d2cbc0e4298890bbfba93234b0e2ed75.glb"
-        },
-        {
-          "duration": 1.3333333730697632,
-          "name": "A_Compsognathus_Adult_WalkL",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/0572aef9c0a936c9bf6874522e974735182d2376e66922a934b87feb3c7737e8.glb"
-        },
-        {
-          "duration": 1.3333333730697632,
-          "name": "A_Compsognathus_Adult_WalkR",
-          "path": "animations/56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f/75ae4883df2386960a472f6d053a5fca6181ec42e34f5f9281a5da7e9cb5245f.glb"
-        }
-      ],
       "5e4a62b3cee1aeaa1af7992dc58e934631ee2aad206c0905a907b400d650e69f": [
         {
           "duration": 0.30000001192092896,
@@ -58841,238 +58269,6 @@
           "duration": 2.2900431156158447,
           "name": "A_Dryosaurus_Juvenile_Vocal_Threaten",
           "path": "animations/60993e1a6bbcb4e2473702786e23bf833076170c45c34f5c0490f9ab70c51799/b2cd6d32a0e855197cd44838fc0c6df7ac295b2403800e01ea64faa382afd3cd.glb"
-        }
-      ],
-      "6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538": [
-        {
-          "duration": 0.5,
-          "name": "AM_Pterodactylus_Adult_DrinkIn",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/158a1ca4b6e86e85e5d55481363921a8eac8e2712f12b5075caa9e6ea973cf45.glb"
-        },
-        {
-          "duration": 3,
-          "name": "AM_Pterodactylus_Adult_DrinkIn",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/5f96ef177bed1e2627419b55987a3bc7a95f3f1ba53e991b9c381992cd1210ce.glb"
-        },
-        {
-          "duration": 0.6666666865348816,
-          "name": "AM_Pterodactylus_Adult_DrinkIn",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/1b7596a26f5173e422e8db0cd2b65cfd0969840283f7d13785eeecc4402d59f4.glb"
-        },
-        {
-          "duration": 0.6666666865348816,
-          "name": "AM_Pterodactylus_Adult_RecoilH",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/b279d0ab26adc473ca9fb91cfa141f9bcd78630d77cccae8625bb8588b96e993.glb"
-        },
-        {
-          "duration": 0.36666667461395264,
-          "name": "AM_Pterodactylus_Adult_RecoilL",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/0b75c118a257ad2f79ca0db4341231a629ebe3de6317fe63d5fb93f9d6491101.glb"
-        },
-        {
-          "duration": 0.03252032771706581,
-          "name": "A_Pterodactylus_Adult_Aim_Forward",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/6b1e4a7771882eaccbbfd1a44381211b0fde2f89b18dbcc2019331a19ba611a5.glb"
-        },
-        {
-          "duration": 0.06504065543413162,
-          "name": "A_Pterodactylus_Adult_Aim_LeftDown",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/f96234cea6f5c840f75789cfcc12ddb01c0d2873e7cd111347c3b3f9e3db3e7f.glb"
-        },
-        {
-          "duration": 0.03252032771706581,
-          "name": "A_Pterodactylus_Adult_Aim_LeftUp",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/81ad9a19f44d35155435703d6f1e71ac3232ae6394975071cda1681837fc49ea.glb"
-        },
-        {
-          "duration": 0.06504065543413162,
-          "name": "A_Pterodactylus_Adult_Aim_RightDown",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/44d6d4e5f67994b5b3dc5e187898dd4aed736262c7a7331a014687ebf66a3687.glb"
-        },
-        {
-          "duration": 0.03252032771706581,
-          "name": "A_Pterodactylus_Adult_Aim_RightUp",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/7739fe490e66d421c9551e69580b587c56cdfe9a3a631208eac2e242aee9c241.glb"
-        },
-        {
-          "duration": 1,
-          "name": "A_Pterodactylus_Adult_Attack",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/137a1d2e6316182133ac9406f73bb872aaf0b8cb1b123c5cb8d85def1ae1d389.glb"
-        },
-        {
-          "duration": 1,
-          "name": "A_Pterodactylus_Adult_Attack_Montage",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d2e6bdc05de2c29f23cd0d70f8b15891f7945b0ee17c8f4553d2cba80dba9885.glb"
-        },
-        {
-          "duration": 0.03333333507180214,
-          "name": "A_Pterodactylus_Adult_Carried",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/a2207e72ea30d077ce8bc0077c63f366998a02b58496962fd1dc1e336800c25f.glb"
-        },
-        {
-          "duration": 1.6666666269302368,
-          "name": "A_Pterodactylus_Adult_Dive",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/4562dec158b2af16cfe06efa8efb29c8fd495ec7f8d72af81abcacdfba35c36d.glb"
-        },
-        {
-          "duration": 0.5,
-          "name": "A_Pterodactylus_Adult_DrinkIn",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/cfb3a8dfcd15ae6f6c8cc07aec0f4eb55489fd63c0a1b85398595687e8cf65c1.glb"
-        },
-        {
-          "duration": 3,
-          "name": "A_Pterodactylus_Adult_DrinkLoop",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/c70c47271a438d3d061153ac8c61707811640f1e02e5f2734f119bf333fc81c0.glb"
-        },
-        {
-          "duration": 0.6666666865348816,
-          "name": "A_Pterodactylus_Adult_DrinkOut",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/a51ff19a066611911a1452b9b57b716cc0540d5c17f4d966335dd1b52cc23ccb.glb"
-        },
-        {
-          "duration": 3.0333333015441895,
-          "name": "A_Pterodactylus_Adult_Eat",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/f433fc5bc93c4078b108d4cf41dfda8235dcb61420c994897b8bc5e4d1bb1324.glb"
-        },
-        {
-          "duration": 3.0333333015441895,
-          "name": "A_Pterodactylus_Adult_Eat_Alt1",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/684255fe169bcca8bf18f58d185f5c2d3cf8a082c6b61c70b479c598753f3172.glb"
-        },
-        {
-          "duration": 3.0333333015441895,
-          "name": "A_Pterodactylus_Adult_Eat_Montage",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/f2826d7d17dac999f2f1f805f946c35ee09215838499e43f83d164a3ed8ed7c4.glb"
-        },
-        {
-          "duration": 0.3333333432674408,
-          "name": "A_Pterodactylus_Adult_FlapF",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/aac75ff0ba97b1f791605df137930b7cc9d4de8416628d204b43bfda9532f80e.glb"
-        },
-        {
-          "duration": 0.3333333432674408,
-          "name": "A_Pterodactylus_Adult_FlapL",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/a55a43f2e6b8471ed16be9350e80e505844ce33348b0c2b7f02afd6d18ba4abe.glb"
-        },
-        {
-          "duration": 0.3333333432674408,
-          "name": "A_Pterodactylus_Adult_FlapR",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/57845d60bce5388256f3d049323873fc8cc835c3f75c59d3c0c58bc249e4578d.glb"
-        },
-        {
-          "duration": 0.03252032771706581,
-          "name": "A_Pterodactylus_Adult_Glide_Forward",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/66268864029f585c8b195200566f34db4383c991a7be2dcb85cb56559675fa1d.glb"
-        },
-        {
-          "duration": 2.3333332538604736,
-          "name": "A_Pterodactylus_Adult_Harass",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/e61ff9791e37f9c7a8606b1b1a1649c4df8b85d32f7459a172242a892aebeb2d.glb"
-        },
-        {
-          "duration": 2.3333332538604736,
-          "name": "A_Pterodactylus_Adult_Harass_Montage",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d7c661608aa0a8b498dd8b9699a54bd6fe58f9e84c4d9f5b947001213a44c215.glb"
-        },
-        {
-          "duration": 0.8666666746139526,
-          "name": "A_Pterodactylus_Adult_HopF",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/2c0274f5bf22945b753ea85419af2b15c8f5268b3861985dc9c8b7cb0c7ddc6f.glb"
-        },
-        {
-          "duration": 0.3333333432674408,
-          "name": "A_Pterodactylus_Adult_Hop_Fast",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d8786c1a32b28509c406c834a0264846c6800b66c0d6040cdc54fc78891081a7.glb"
-        },
-        {
-          "duration": 6.666666507720947,
-          "name": "A_Pterodactylus_Adult_Idle",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/33993cfe743a934f729b29e925ba4e217be3397342e7729983347e29283c25c7.glb"
-        },
-        {
-          "duration": 6.666666507720947,
-          "name": "A_Pterodactylus_Adult_Idle_Excited",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/75519468877058eff92aef194b8e4e2cfdef3fdb05469e0b71e1af35607d3ca8.glb"
-        },
-        {
-          "duration": 7.433333396911621,
-          "name": "A_Pterodactylus_Adult_Latch_Idle",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/06cd38aac681c5603791e37ad6aa153d2b57637a7454b9265b645a69bdffbc0b.glb"
-        },
-        {
-          "duration": 2.633333444595337,
-          "name": "A_Pterodactylus_Adult_LookRight",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/65134b5cd8474baaff7010eb1ea02e370f6b5dcd4316ff27fb9471be0509beae.glb"
-        },
-        {
-          "duration": 0.44999998807907104,
-          "name": "A_Pterodactylus_Adult_Pinned_Fall",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/6057de8bc362da1f00d55d81fd9e777643364b5ad17db708d600d47f983f1b21.glb"
-        },
-        {
-          "duration": 2.0833332538604736,
-          "name": "A_Pterodactylus_Adult_Pinned_Loop",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/20e9a137f0b837814f41e4a520c3e7f2e66a207fc8ee9e1d38e0da6d568786f5.glb"
-        },
-        {
-          "duration": 1.5833333730697632,
-          "name": "A_Pterodactylus_Adult_Pinned_Recover",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d81f1680fd887cecc96b21a7ac6c23b5fab3dbfba1f9d24105dd8a927c2627f7.glb"
-        },
-        {
-          "duration": 0.6666666865348816,
-          "name": "A_Pterodactylus_Adult_RecoilH",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/ec35a42989455e078dd9555e73d837fdc454f5394db2d2b11a418178711f4260.glb"
-        },
-        {
-          "duration": 0.36666667461395264,
-          "name": "A_Pterodactylus_Adult_RecoilL",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/26718aa1d288617f47a97973662e1292f0848f8b090fcabde5a52f79050d1594.glb"
-        },
-        {
-          "duration": 0.6000000238418579,
-          "name": "A_Pterodactylus_Adult_Swallowed",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/584f9a4238368b0b296a8d5c6a48664c3ee3ae915097700a99e05efd0bfc1eed.glb"
-        },
-        {
-          "duration": 0.1666666716337204,
-          "name": "A_Pterodactylus_Adult_SwimF",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/e5d360e6691060a26d327e687aa62759d3396f36e625546175b7a1755d483a7f.glb"
-        },
-        {
-          "duration": 0.1666666716337204,
-          "name": "A_Pterodactylus_Adult_SwimL",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/293293c801db7a6f8643e56caaec861698fe14bc687c08164e8ec7492165e6c9.glb"
-        },
-        {
-          "duration": 0.1666666716337204,
-          "name": "A_Pterodactylus_Adult_SwimR",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/eae34210fa451e71ad1a074a5da70775e7ee15b3f3b3283dfa8e6382ca49cef6.glb"
-        },
-        {
-          "duration": 2.1666667461395264,
-          "name": "A_Pterodactylus_Adult_Swim_Idle",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/d454e019f15ced7da5f8064b697fe8ec2dbf362a58719b48dd24610ee292250c.glb"
-        },
-        {
-          "duration": 0.23333333432674408,
-          "name": "A_Pterodactylus_Adult_Takeoff",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/214b6aa9b2d72bc37cad23360d814d2f162400170698de1761a63198ceac38a4.glb"
-        },
-        {
-          "duration": 0.3647959530353546,
-          "name": "A_Pterodactylus_Land",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/bc68e221b2729fa5e1cfdfb9dd61c3e149f6eedd0ccfd18d89dd702ad3f7e088.glb"
-        },
-        {
-          "duration": 8.233333587646484,
-          "name": "A_Pterodacylus_Dive_Down",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/e927806dacee5735230674f86e1bc1abb0859206c5f50c4bb062d17ef715355f.glb"
-        },
-        {
-          "duration": 1.9333332777023315,
-          "name": "A_Pterodacytlus_Adult_LookLeft",
-          "path": "animations/6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538/557675f99080545b73fdc7aaf073204214ee37bb8b8abc5b9ebdde65ad363917.glb"
         }
       ],
       "6bc6bd1d28181d6e05a13e71ed8774502e05930209dbd277a431a7e591feb386": [
@@ -90481,8 +89677,48 @@
         "path": "shared/textures/T_Nest_Mound_N.webp"
       },
       {
+        "name": "Compy_Mask_Gore.webp",
+        "path": "shared/textures/Compy_Mask_Gore.webp"
+      },
+      {
+        "name": "T_Compsognathus_Adult_Pattern_M.webp",
+        "path": "shared/textures/T_Compsognathus_Adult_Pattern_M.webp"
+      },
+      {
+        "name": "T_Compsognathus_Detail_M.webp",
+        "path": "shared/textures/T_Compsognathus_Detail_M.webp"
+      },
+      {
+        "name": "T_Compsognathus_N.webp",
+        "path": "shared/textures/T_Compsognathus_N.webp"
+      },
+      {
+        "name": "T_Compsognathus_RAC.webp",
+        "path": "shared/textures/T_Compsognathus_RAC.webp"
+      },
+      {
         "name": "T_Parasaurolophus_Adult_Pattern_M.webp",
         "path": "shared/textures/T_Parasaurolophus_Adult_Pattern_M.webp"
+      },
+      {
+        "name": "T_Pterodactlyus_Mask_RAC.webp",
+        "path": "shared/textures/T_Pterodactlyus_Mask_RAC.webp"
+      },
+      {
+        "name": "T_Pterodactlyus_Mask_VFX.webp",
+        "path": "shared/textures/T_Pterodactlyus_Mask_VFX.webp"
+      },
+      {
+        "name": "T_Pterodactylus_N.webp",
+        "path": "shared/textures/T_Pterodactylus_N.webp"
+      },
+      {
+        "name": "T_Pterodactylus_Pattern_Adult.webp",
+        "path": "shared/textures/T_Pterodactylus_Pattern_Adult.webp"
+      },
+      {
+        "name": "T_Pterodactylus_Teeth-Mouth-Claws.webp",
+        "path": "shared/textures/T_Pterodactylus_Teeth-Mouth-Claws.webp"
       },
       {
         "name": "T_MicroNormalSkin.webp",
@@ -90794,7 +90030,7 @@
       }
     ]
   },
-  "skinned_glbs": 26,
+  "skinned_glbs": 24,
   "species": [
     {
       "animationBank": "be2d22dc67f894363619ecda566fd7361d7beb6edc00387cdb638ee3f4313f98",
@@ -90849,9 +90085,14 @@
         "m_masterskin_dinosaur": "body",
         "mi_allosaurus_body": "body",
         "mi_allosaurus_eye": "eyes",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "allosaurus/model.glb",
       "morphTargets": [
@@ -91742,9 +90983,14 @@
         "m_masterskin_dinosaur": "body",
         "mi_austroraptor_body": "body",
         "mi_austroraptor_eye": "eyes",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "austroraptor/model.glb",
       "morphTargets": [
@@ -92833,9 +92079,14 @@
         "m_masterskin_dinosaur": "body",
         "mi_baryonyx_body": "body",
         "mi_baryonyx_eye": "eyes",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "baryonyx/model.glb",
       "morphTargets": [
@@ -93147,9 +92398,14 @@
         "m_masterskin_dinosaur": "body",
         "mi_beipiaosaurus_body": "body",
         "mi_beipiaosaurus_eye": "eyes",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "beipiaosaurus/model.glb",
       "morphTargets": [
@@ -94071,9 +93327,14 @@
         "m_masterskin_dinosaur": "body",
         "mi_carnotaurus_body": "body",
         "mi_carnotaurus_eye": "eyes",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "carnotaurus/model.glb",
       "morphTargets": [
@@ -95177,9 +94438,14 @@
         "m_masterskin_dinosaur": "body",
         "mi_cerato_adult_male": "body",
         "mi_cerato_default_eye": "eyes",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "ceratosaurus/model.glb",
       "morphTargets": [
@@ -96069,341 +95335,6 @@
       ]
     },
     {
-      "animationBank": "56f948b62c4eb9b3c90a3ace10ee26e9dda80e349ed16562f210f27ac8120d8f",
-      "bytes": 279144,
-      "displayName": "Compsognathus",
-      "eyeColors": {
-        "Color_Iris_Primary": {
-          "A": 1.0,
-          "B": 0.011375,
-          "G": 0.011369,
-          "Hex": "AA1B1B",
-          "R": 0.401042
-        },
-        "Color_Iris_Secondary": {
-          "A": 1.0,
-          "B": 0.056696,
-          "G": 0.13164,
-          "Hex": "FF6543",
-          "R": 2.0
-        },
-        "Color_Sclera": {
-          "A": 0.0,
-          "B": 0.00375,
-          "G": 0.005511,
-          "Hex": "20100C",
-          "R": 0.015
-        },
-        "EyeCarcassColor": {
-          "A": 0.0,
-          "B": 0.650833,
-          "G": 0.71,
-          "Hex": "CADCD3",
-          "R": 0.591667
-        }
-      },
-      "eyeScalars": {
-        "Blink": 1.0,
-        "Iris_Blur": 5.0,
-        "Iris_Outline_Scale": 0.75,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0.0,
-        "Pupil Scale": 0.5,
-        "RefractionDepthBias": 0.0
-      },
-      "eyeTextures": {
-        "Iris Texture": "shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "Pupil Texture": "shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp",
-        "T_AnimalEyes_Iris_2": "shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "T_AnimalEyes_Pupil_1": "shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp"
-      },
-      "id": "compsognathus",
-      "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
-      },
-      "model": "compsognathus/model.glb",
-      "morphTargets": [],
-      "name": "Compsognathus",
-      "scaleCurves": {
-        "ordinary": [
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.0,
-            "InterpMode": "RCIM_Linear",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_Auto",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 0.0,
-            "Value": 1.0
-          },
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.0,
-            "InterpMode": "RCIM_Linear",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_Auto",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 0.6667,
-            "Value": 1.0
-          },
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.1111,
-            "InterpMode": "RCIM_Cubic",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_User",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 1.0,
-            "Value": 1.0
-          }
-        ],
-        "prime": [
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.0,
-            "InterpMode": "RCIM_Linear",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_Auto",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 0.0,
-            "Value": 1.0
-          },
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.0,
-            "InterpMode": "RCIM_Linear",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_Auto",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 0.6667,
-            "Value": 1.0
-          },
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.1111,
-            "InterpMode": "RCIM_Cubic",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_User",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 1.0,
-            "Value": 1.0
-          }
-        ]
-      },
-      "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-          "path": "compsognathus/textures/T_Compsognathus_Adult_Pattern_M.webp"
-        },
-        "Base_Mask": {
-          "path": "compsognathus/textures/T_Compsognathus_Detail_M.webp"
-        },
-        "Base_NormalMap": {
-          "path": "compsognathus/textures/T_Compsognathus_N.webp"
-        },
-        "Base_RoughAlbedoCavityMap": {
-          "path": "compsognathus/textures/T_Compsognathus_RAC.webp"
-        },
-        "Base_VFX_Mask": {
-          "path": "compsognathus/textures/Compy_Mask_Gore.webp"
-        },
-        "BonePositionTexture": {
-          "path": "shared/textures/DefaultTexture.webp"
-        },
-        "BoneRotationTexture": {
-          "path": "shared/textures/DefaultTexture.webp"
-        },
-        "BoneWeightsTexture": {
-          "path": "shared/textures/DefaultTexture.webp"
-        },
-        "Compy_Mask_Gore": {
-          "path": "compsognathus/textures/Compy_Mask_Gore.webp"
-        },
-        "Detail_NormalMap": {
-          "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
-        },
-        "Hatchling_Base_ColorOverlay": {
-          "path": "compsognathus/textures/T_Compsognathus_Adult_Pattern_M.webp"
-        },
-        "Juvenile_Base_ColorOverlay": {
-          "path": "omniraptor/textures/T_Omniraptor_Adult_Pattern_M.webp"
-        },
-        "PM_Diffuse": {
-          "path": "compsognathus/textures/T_Compsognathus_RAC.webp"
-        },
-        "PM_Normals": {
-          "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
-        },
-        "T_Compsognathus_Detail_M": {
-          "path": "compsognathus/textures/T_Compsognathus_Detail_M.webp"
-        }
-      },
-      "skinColors": {
-        "ClawColor": {
-          "A": 1.0,
-          "B": 0.065104,
-          "G": 0.089582,
-          "Hex": "595448",
-          "R": 0.1
-        },
-        "Color1_RedLayer": {
-          "A": 1.0,
-          "B": 0.095455,
-          "G": 0.15,
-          "Hex": "176C57",
-          "R": 0.008523
-        },
-        "Color2_GreenLayer": {
-          "A": 1.0,
-          "B": 0.223611,
-          "G": 0.337847,
-          "Hex": "A09D82",
-          "R": 0.35
-        },
-        "Color3_BlueLayer": {
-          "A": 1.0,
-          "B": 0.060484,
-          "G": 0.15,
-          "Hex": "536C45",
-          "R": 0.087097
-        },
-        "Color4_CyanLayer": {
-          "A": 1.0,
-          "B": 0.0875,
-          "G": 0.210558,
-          "Hex": "897F53",
-          "R": 0.25
-        },
-        "Color5_MagentaLayer": {
-          "A": 1.0,
-          "B": 0.035,
-          "G": 0.035,
-          "Hex": "1C3434",
-          "R": 0.011666
-        },
-        "Color6_YellowLayer": {
-          "A": 1.0,
-          "B": 0.0,
-          "G": 0.0,
-          "Hex": "000000",
-          "R": 0.0
-        },
-        "Detail_Normal_Intensity": {
-          "A": 1.0,
-          "B": 1.0,
-          "G": 2.0,
-          "Hex": "FFFFFF",
-          "R": 2.0
-        },
-        "MinBBox": {
-          "A": 0.0,
-          "B": 0.0,
-          "G": 0.0,
-          "Hex": "000000",
-          "R": 0.0
-        },
-        "MouthColor": {
-          "A": 1.0,
-          "B": 0.112168,
-          "G": 0.139404,
-          "Hex": "89685E",
-          "R": 0.25
-        },
-        "SizeBBox": {
-          "A": 0.0,
-          "B": 0.0,
-          "G": 0.0,
-          "Hex": "000000",
-          "R": 0.0
-        },
-        "TeethColor": {
-          "A": 1.0,
-          "B": 0.16,
-          "G": 0.265958,
-          "Hex": "AA8D6F",
-          "R": 0.4
-        }
-      },
-      "skinMasked": false,
-      "skinPatterns": [],
-      "skinScalars": {
-        "BloodAmount": 0.0,
-        "BoneWeightsRowsPerFrame": 0.0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 12.0,
-        "DirectionWet": 0.0,
-        "DirtAmount": 0.0,
-        "DryBloodAmount": 0.0,
-        "DryDuckweedAmount": 0.0,
-        "DryMudAmount": 0.0,
-        "DuckweedAmount": 0.0,
-        "DustAmount": 0.0,
-        "EndFrame": 0.0,
-        "Frame": 0.0,
-        "FullWetAmount": 0.0,
-        "GrowthAmount": 1.0,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0.0,
-        "IsFemale": 0.0,
-        "IsHallucinating": 0.0,
-        "IsSignaling": 0.0,
-        "LowFood": 0.0,
-        "LowHealth": 0.0,
-        "MorphCarcassGore": 0.0,
-        "MouthGore": 0.0,
-        "MudAmount": 0.0,
-        "NumBones": 0.0,
-        "NumFrames": 1.0,
-        "Playrate": 1.0,
-        "PrevFrame": 0.0,
-        "RefractionDepthBias": 0.0,
-        "RottenCarcassGore": 0.0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30.0,
-        "SandAmount": 0.0,
-        "SkinNoiseTiling": 8.0,
-        "StartFrame": 0.0,
-        "TimeOffset": 0.0,
-        "VomitAmount": 0.0
-      },
-      "textures": [
-        {
-          "name": "Compy_Mask_Gore.webp",
-          "path": "compsognathus/textures/Compy_Mask_Gore.webp"
-        },
-        {
-          "name": "T_Compsognathus_Adult_Pattern_M.webp",
-          "path": "compsognathus/textures/T_Compsognathus_Adult_Pattern_M.webp"
-        },
-        {
-          "name": "T_Compsognathus_Detail_M.webp",
-          "path": "compsognathus/textures/T_Compsognathus_Detail_M.webp"
-        },
-        {
-          "name": "T_Compsognathus_N.webp",
-          "path": "compsognathus/textures/T_Compsognathus_N.webp"
-        },
-        {
-          "name": "T_Compsognathus_RAC.webp",
-          "path": "compsognathus/textures/T_Compsognathus_RAC.webp"
-        },
-        {
-          "name": "T_Omniraptor_Adult_Pattern_M.webp",
-          "path": "omniraptor/textures/T_Omniraptor_Adult_Pattern_M.webp"
-        }
-      ]
-    },
-    {
       "animationBank": "b99e84e6820e95b46628dcb1b7cdfce1011c528c790dfe5cf5af785425d55fc3",
       "bytes": 1465348,
       "displayName": "Deinosuchus",
@@ -96454,11 +95385,16 @@
       "id": "deinosuchus",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_deinosuchus_body": "body",
         "mi_deinosuchus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "deinosuchus/model.glb",
       "morphTargets": [
@@ -97288,11 +96224,16 @@
       "id": "diabloceratops",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_diablo_eye_default": "eyes",
         "mi_diabloceratops_body": "body",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "diabloceratops/model.glb",
       "morphTargets": [
@@ -98194,11 +97135,16 @@
       "id": "dilophosaurus",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_dilophosaurus_body": "body",
         "mi_dilophosaurus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "dilophosaurus/model.glb",
       "morphTargets": [
@@ -98997,11 +97943,16 @@
       "id": "dryosaurus",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_dryosaurus_body": "body",
         "mi_dryosaurus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "dryosaurus/model.glb",
       "morphTargets": [
@@ -99930,11 +98881,16 @@
       "id": "gallimimus",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_galliadult_eye": "eyes",
         "mi_gallimimus_body": "body",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "gallimimus/model.glb",
       "morphTargets": [
@@ -100769,11 +99725,16 @@
       "id": "herrerasaurus",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_herrerasaurus_body": "body",
         "mi_herrerasaurus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "herrerasaurus/model.glb",
       "morphTargets": [
@@ -101989,11 +100950,16 @@
       "id": "hypsilophodon",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_hypsilophodon_body": "body",
         "mi_hypsilophodon_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "hypsilophodon/model.glb",
       "morphTargets": [
@@ -102886,11 +101852,16 @@
       "id": "kentrosaurus",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_kentrosaurus_eye": "eyes",
         "mi_kentrosaurusbody": "body",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "kentrosaurus/model.glb",
       "morphTargets": [
@@ -103677,11 +102648,16 @@
       "id": "maiasaura",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_maiasaura_body": "body",
         "mi_maiasaura_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "maiasaura/model.glb",
       "morphTargets": [
@@ -104520,11 +103496,16 @@
       "id": "omniraptor",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_omniraptor_body": "body",
         "mi_omniraptor_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "omniraptor/model.glb",
       "morphTargets": [
@@ -105829,11 +104810,16 @@
       "id": "oviraptor",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_mi_oviraptor_eye": "eyes",
         "mi_oviraptor_body": "body",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "oviraptor/model.glb",
       "morphTargets": [
@@ -106568,11 +105554,16 @@
       "id": "pachycephalosaurus",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_pachy_adult_male_new": "body",
         "mi_pachy_eye_base": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes"
+        "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "pachycephalosaurus/model.glb",
       "morphTargets": [
@@ -108041,11 +107032,16 @@
       "id": "pteranodon",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
         "mi_psittacosaurus_eye": "eyes",
         "mi_pteranodon_body": "body",
-        "mi_pteranodon_eye": "eyes"
+        "mi_pteranodon_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes"
       },
       "model": "pteranodon/model.glb",
       "morphTargets": [
@@ -109140,340 +108136,6 @@
       ]
     },
     {
-      "animationBank": "6472c6ca1b9e7dc267ce070cc8656879b81214efbe097e0953f76158f1e76538",
-      "bytes": 372644,
-      "displayName": "Pterodactylus",
-      "eyeColors": {
-        "Color_Iris_Primary": {
-          "A": 1.0,
-          "B": 0.066626,
-          "G": 0.07036,
-          "Hex": "644B49",
-          "R": 0.127438
-        },
-        "Color_Iris_Secondary": {
-          "A": 1.0,
-          "B": 0.114583,
-          "G": 0.774479,
-          "Hex": "FFE45F",
-          "R": 2.0
-        },
-        "Color_Sclera": {
-          "A": 0.0,
-          "B": 0.005208,
-          "G": 0.005208,
-          "Hex": "3F1010",
-          "R": 0.05
-        },
-        "EyeCarcassColor": {
-          "A": 0.0,
-          "B": 0.650833,
-          "G": 0.71,
-          "Hex": "CADCD3",
-          "R": 0.591667
-        }
-      },
-      "eyeScalars": {
-        "Blink": 1.0,
-        "Iris_Blur": 5.0,
-        "Iris_Outline_Scale": 0.5,
-        "Iris_Scale": 0.9,
-        "IsCarcass": 0.0,
-        "Pupil Scale": 0.31,
-        "RefractionDepthBias": 0.0
-      },
-      "eyeTextures": {
-        "Iris Texture": "shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "Pupil Texture": "shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp",
-        "T_AnimalEyes_Iris_1": "shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "T_AnimalEyes_Pupil_3": "shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp"
-      },
-      "id": "pterodactylus",
-      "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_eye": "eyes"
-      },
-      "model": "pterodactylus/model.glb",
-      "morphTargets": [],
-      "name": "Pterodactylus",
-      "scaleCurves": {
-        "ordinary": [
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.0,
-            "InterpMode": "RCIM_Linear",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_Auto",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 0.0,
-            "Value": 1.0
-          },
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.0,
-            "InterpMode": "RCIM_Linear",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_Auto",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 0.6667,
-            "Value": 1.0
-          },
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.1111,
-            "InterpMode": "RCIM_Cubic",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_User",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 1.0,
-            "Value": 1.0
-          }
-        ],
-        "prime": [
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.0,
-            "InterpMode": "RCIM_Linear",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_Auto",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 0.0,
-            "Value": 1.0
-          },
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.0,
-            "InterpMode": "RCIM_Linear",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_Auto",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 0.6667,
-            "Value": 1.0
-          },
-          {
-            "ArriveTangent": 0.0,
-            "ArriveTangentWeight": 0.1111,
-            "InterpMode": "RCIM_Cubic",
-            "LeaveTangent": 0.0,
-            "LeaveTangentWeight": 0.0,
-            "TangentMode": "RCTM_User",
-            "TangentWeightMode": "RCTWM_WeightedNone",
-            "Time": 1.0,
-            "Value": 1.0
-          }
-        ]
-      },
-      "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-          "path": "pterodactylus/textures/T_Pterodactylus_Pattern_Adult.webp"
-        },
-        "Base_Mask": {
-          "path": "pterodactylus/textures/T_Pterodactylus_Teeth-Mouth-Claws.webp"
-        },
-        "Base_NormalMap": {
-          "path": "pterodactylus/textures/T_Pterodactylus_N.webp"
-        },
-        "Base_RoughAlbedoCavityMap": {
-          "path": "pterodactylus/textures/T_Pterodactlyus_Mask_RAC.webp"
-        },
-        "Base_VFX_Mask": {
-          "path": "pterodactylus/textures/T_Pterodactlyus_Mask_VFX.webp"
-        },
-        "BonePositionTexture": {
-          "path": null
-        },
-        "BoneRotationTexture": {
-          "path": null
-        },
-        "BoneWeightsTexture": {
-          "path": null
-        },
-        "Detail_NormalMap": {
-          "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
-        },
-        "Hatchling_Base_ColorOverlay": {
-          "path": "pterodactylus/textures/T_Pterodactylus_Pattern_Adult.webp"
-        },
-        "Juvenile_Base_ColorOverlay": {
-          "path": "pterodactylus/textures/T_Pterodactylus_Pattern_Adult.webp"
-        },
-        "PM_Diffuse": {
-          "path": "pterodactylus/textures/T_Pterodactlyus_Mask_RAC.webp"
-        },
-        "PM_Normals": {
-          "path": "shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
-        },
-        "T_Pterodactlyus_Mask_VFX": {
-          "path": "pterodactylus/textures/T_Pterodactlyus_Mask_VFX.webp"
-        },
-        "T_Pterodactylus_Teeth-Mouth-Claws": {
-          "path": "pterodactylus/textures/T_Pterodactylus_Teeth-Mouth-Claws.webp"
-        },
-        "VAT_SK_Pterodactylus_BonePositionTexture": {
-          "path": null
-        },
-        "VAT_SK_Pterodactylus_BoneRotation": {
-          "path": null
-        },
-        "VAT_SK_Pterodactylus_BoneWeightsTexture": {
-          "path": null
-        }
-      },
-      "skinColors": {
-        "ClawColor": {
-          "A": 1.0,
-          "B": 0.033334,
-          "G": 0.038419,
-          "Hex": "3F3733",
-          "R": 0.05
-        },
-        "Color1_RedLayer": {
-          "A": 1.0,
-          "B": 0.0,
-          "G": 0.026173,
-          "Hex": "AA2D00",
-          "R": 0.4
-        },
-        "Color2_GreenLayer": {
-          "A": 1.0,
-          "B": 0.341584,
-          "G": 0.436633,
-          "Hex": "BCB19E",
-          "R": 0.5
-        },
-        "Color3_BlueLayer": {
-          "A": 1.0,
-          "B": 0.054167,
-          "G": 0.115278,
-          "Hex": "6C5F42",
-          "R": 0.15
-        },
-        "Color4_CyanLayer": {
-          "A": 1.0,
-          "B": 0.1125,
-          "G": 0.43125,
-          "Hex": "E1B05E",
-          "R": 0.75
-        },
-        "Color5_MagentaLayer": {
-          "A": 1.0,
-          "B": 0.025,
-          "G": 0.03,
-          "Hex": "34302B",
-          "R": 0.035
-        },
-        "Color6_YellowLayer": {
-          "A": 1.0,
-          "B": 0.0,
-          "G": 0.0,
-          "Hex": "000000",
-          "R": 0.0
-        },
-        "MinBBox": {
-          "A": 1.0,
-          "B": -43.696526,
-          "G": -37.48102,
-          "Hex": "000000",
-          "R": -44.852005
-        },
-        "MouthColor": {
-          "A": 1.0,
-          "B": 0.05448,
-          "G": 0.05435,
-          "Hex": "414242",
-          "R": 0.05339
-        },
-        "SizeBBox": {
-          "A": 1.0,
-          "B": 93.47803,
-          "G": 60.671486,
-          "Hex": "FFFFFF",
-          "R": 89.70417
-        },
-        "TeethColor": {
-          "A": 1.0,
-          "B": 0.175,
-          "G": 0.25226068,
-          "Hex": "A08A74",
-          "R": 0.35
-        }
-      },
-      "skinMasked": false,
-      "skinPatterns": [],
-      "skinScalars": {
-        "BloodAmount": 0.0,
-        "BoneWeightsRowsPerFrame": 1.0,
-        "CarcassGoreTiling": 0.2,
-        "Detail_Scale": 16.0,
-        "DirectionWet": 0.0,
-        "DirtAmount": 0.0,
-        "DryBloodAmount": 0.0,
-        "DryDuckweedAmount": 0.0,
-        "DryMudAmount": 0.0,
-        "DuckweedAmount": 0.0,
-        "DustAmount": 0.0,
-        "EndFrame": 21.0,
-        "Frame": 0.0,
-        "FullWetAmount": 0.0,
-        "GrowthAmount": 1.0,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0.0,
-        "IsFemale": 0.0,
-        "IsHallucinating": 0.0,
-        "IsSignaling": 0.0,
-        "LowFood": 0.0,
-        "LowHealth": 0.0,
-        "MorphCarcassGore": 0.0,
-        "MouthGore": 0.0,
-        "MudAmount": 0.0,
-        "NumBones": 46.0,
-        "NumFrames": 430.0,
-        "Playrate": 1.0,
-        "PrevFrame": 0.0,
-        "RefractionDepthBias": 0.0,
-        "RottenCarcassGore": 0.0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30.0,
-        "SandAmount": 0.0,
-        "SkinNoiseTiling": 8.0,
-        "StartFrame": 13.0,
-        "TimeOffset": 0.0,
-        "VomitAmount": 0.0
-      },
-      "textures": [
-        {
-          "name": "T_Pterodactlyus_Mask_RAC.webp",
-          "path": "pterodactylus/textures/T_Pterodactlyus_Mask_RAC.webp"
-        },
-        {
-          "name": "T_Pterodactlyus_Mask_VFX.webp",
-          "path": "pterodactylus/textures/T_Pterodactlyus_Mask_VFX.webp"
-        },
-        {
-          "name": "T_Pterodactylus_N.webp",
-          "path": "pterodactylus/textures/T_Pterodactylus_N.webp"
-        },
-        {
-          "name": "T_Pterodactylus_Pattern_Adult.webp",
-          "path": "pterodactylus/textures/T_Pterodactylus_Pattern_Adult.webp"
-        },
-        {
-          "name": "T_Pterodactylus_Teeth-Mouth-Claws.webp",
-          "path": "pterodactylus/textures/T_Pterodactylus_Teeth-Mouth-Claws.webp"
-        }
-      ]
-    },
-    {
       "animationBank": "ec106290b1cd2888f7346b8a1ca471290df78992482ed25eb35cbd280637b20f",
       "bytes": 903836,
       "displayName": "Stegosaurus",
@@ -109525,9 +108187,14 @@
       "id": "stegosaurus",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
         "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes",
         "mi_stegosaurus_body": "body",
         "mi_stegosaurus_eye": "eyes"
       },
@@ -110569,9 +109236,14 @@
       "id": "tenontosaurus",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
         "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes",
         "mi_tenontosaurus_body": "body",
         "mi_tenontosaurus_eye": "eyes"
       },
@@ -111525,9 +110197,14 @@
       "id": "triceratops",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
         "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes",
         "mi_triceratops_body": "body",
         "mi_triceratops_eye": "eyes"
       },
@@ -112635,9 +111312,14 @@
       "id": "troodon",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
         "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes",
         "mi_troodon_body": "body",
         "mi_troodon_eye": "eyes"
       },
@@ -113535,9 +112217,14 @@
       "id": "tyrannosaurus",
       "materialRoles": {
         "m_masterskin_dinosaur": "body",
+        "mi_compsognathus_body": "body",
+        "mi_compsognathus_eye": "eyes",
         "mi_psittacosaurus_body": "body",
         "mi_psittacosaurus_body_masked": "body",
         "mi_psittacosaurus_eye": "eyes",
+        "mi_pterodactylus_body": "body",
+        "mi_pterodactylus_body_vtx": "body",
+        "mi_pterodactylus_eye": "eyes",
         "mi_tyrannosaurus_body": "body",
         "mi_tyrannosaurus_eye": "eyes"
       },
