@@ -226,7 +226,8 @@ try {
   }
   speciesSelect.disabled=!entries.length;
   const hash=decodeURIComponent(location.hash.slice(1));
-  let index=entries.findIndex(e => e.id.toLowerCase() === hash.toLowerCase() || e.name.toLowerCase() === hash.toLowerCase());
+  let index = entries.findIndex(entry => entry.id.toLowerCase() === hash.toLowerCase());
+  if (index < 0) index = entries.findIndex(entry => entry.name.toLowerCase() === hash.toLowerCase());
   if(index<0)index=0;
   $('species').value=String(index);
   await loadSpecies(index);

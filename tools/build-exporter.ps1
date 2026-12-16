@@ -67,6 +67,7 @@ $code = $code.Replace($anchor, $discovery + $anchor)
 # An unreadable package does not prevent discovery of the remaining packages.
 $anchor = '                Log.Information($"Could not load asset (maybe raw data) {package.Name}");'
 $code = $code.Replace($anchor, $anchor + "`n" + '                if (targetFormat.StartsWith("evrima-", StringComparison.Ordinal)) return;')
+$code = $code.Replace('var needsOutputDir = !list && format != "csv" && format != "json";', 'var needsOutputDir = !list && format != "csv" && format != "json" && format != "evrima-index";')
 $code = $code.Replace('Parallel.ForEach(packages,', 'Parallel.ForEach(packages.DistinctBy(package => package.Path, StringComparer.OrdinalIgnoreCase),')
 [IO.File]::WriteAllText($program, $code)
 dotnet publish (Join-Path $src 'CUE4Parse.CLI/CUE4Parse.CLI.csproj') -c Release -r win-x64 --self-contained false -p:PublishSingleFile=false -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=false -o $out

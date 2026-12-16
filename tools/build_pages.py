@@ -76,7 +76,7 @@ def species_entry(stage, dest, species, file_sizes, objects, skin_rows, shared_m
 
 def model_entries(species):
     models = species.get('models') or [species]
-    for model in models:
+    for model in sorted(models, key=lambda model: model['model'] != species['model']):
         primary = model['model'] == species['model']
         variant = {**species, **model, 'name': species['name']}
         if not primary:
