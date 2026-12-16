@@ -23,7 +23,7 @@ def optimise(stage, manifest_path):
         if len(raw) != item['bytes'] or hashlib.sha256(raw).hexdigest() != item['sha256']:
             raise ValueError(f'Export checksum mismatch: {path}')
         data = compact(raw)
-        if len(data) * 10 > len(raw) * 9:
+        if len(data) >= len(raw):
             continue
         # The token-preserving transformation also preserves numeric precision.
         if json.loads(data) != json.loads(raw.decode('utf-8-sig')):

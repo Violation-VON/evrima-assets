@@ -20,4 +20,4 @@ The extraction entry point is `python tools/pipeline.py --help` (full extraction
 - Pin supported dependency releases; upgrade the source-patched native exporter and downloader only after validating their patch anchors and real exports.
 - Preserve raw asset bytes, validate every export, and run regression tests before publishing. Unknown native parameters and skin-code blocks remain unknown rather than being guessed.
 
-Published JSON metadata is minified when the saving is at least 10%, preserving all JSON tokens (including exact numeric literals and string escapes). The publication step refreshes the byte counts and SHA-256 hashes before committing assets. Original PNG and GLB formats remain unchanged.
+Published JSON metadata is minified whenever the result is smaller, preserving all JSON tokens (including exact numeric literals and string escapes). The publication step refreshes the byte counts and SHA-256 hashes before committing assets. Original PNG and GLB formats remain unchanged.
