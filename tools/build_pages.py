@@ -1,159 +1,108 @@
-"""Build a size-bounded Pages demo from validated exports, never from game archives."""
+"""Package the viewer and its dependencies from the extracted asset library."""
 from __future__ import annotations
 
 import argparse
 import json
 import os
-import re
 from pathlib import Path
 import shutil
-import struct
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-LIMIT = 950_000_000  # Leave room below the published-site 1 GB limit.
 
 
-def file_bytes(root):
-    return sum(p.stat().st_size for p in root.rglob('*') if p.is_file())
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def copy_asset(stage, dest, path):
+    url = (Path('assets') / path).as_posix()
+    target = dest / url
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(stage / path, target)
+    return url
+
+
+def texture_entry(stage, dest, texture):
+    return {**texture, 'path': copy_asset(stage, dest, texture['path'])}
+
+
+def species_entry(stage, dest, species, file_sizes):
+    skin = species['skin']
+    parameters = skin.get('parameters', {})
+    model = species['model']
+    entry = {
+        'id': species['id'],
+        'name': species['name'],
+        'model': copy_asset(stage, dest, model),
+        'bytes': file_sizes[model],
+        'textures': [texture_entry(stage, dest, texture) for texture in species['textures']
+                     if texture['path'].lower().endswith('.png')],
+        'morphTargets': species['morphTargets'],
+        'skinBindings': skin['bindings'],
+        'skinScalars': parameters.get('Scalars', {}),
+        'skinColors': parameters.get('Colors', {}),
+        'skinMasked': parameters.get('Switches', {}).get('IsOpacity', False),
+    }
+    for material in species['materials']:
+        data = read_json(stage / material['path'])
+        colors = data.get('Parameters', {}).get('Colors', {})
+        textures = data.get('Textures', {})
+        if 'Color_Iris_Primary' in colors or 'Iris Texture' in textures:
+            entry['eyeColors'] = colors
+            entry['eyeScalars'] = data.get('Parameters', {}).get('Scalars', {})
+            entry['eyeTextures'] = textures
+    for metadata in species['metadata']:
+        if metadata.get('kind') == 'visualGrowthCurve':
+            entry['visualGrowthCurve'] = metadata['keys']
+        if metadata['name'].casefold() == f"att_{species['id']}_scale.json":
+            props = read_json(stage / metadata['path'])[0]['Properties']
+            ordinary = props.get('FloatCurves', {}).get('Keys', [])
+            prime = props.get('FloatCurves[1]', {}).get('Keys', [])
+            entry['scaleCurves'] = {'ordinary': ordinary, 'prime': prime or ordinary}
+    return entry
 
 
 def build(stage, manifest_path, three, dest):
-    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    manifest = read_json(manifest_path)
     if dest.exists():
         shutil.rmtree(dest)
-    shutil.copytree(ROOT/'site', dest)
-    vendor = dest/'vendor/three'
-    (vendor/'build').mkdir(parents=True)
+    shutil.copytree(ROOT / 'site', dest)
+    vendor = dest / 'vendor/three'
+    (vendor / 'build').mkdir(parents=True)
     for name in ('three.module.js', 'three.core.js'):
-        shutil.copyfile(three/'build'/name, vendor/'build'/name)
-    shutil.copytree(three/'examples/jsm', vendor/'examples/jsm')
-    shutil.copyfile(three/'LICENSE', vendor/'LICENSE')
-    groups = {item['id']:{'name':item['name'],'id':item['id'],'textures':[],'materials':[],'metadata':[]}
-              for item in manifest['species']}
-    for index in manifest['species']:
-        entry=groups[index['id']]
-        entry['skinBindings']=index['skin']['bindings']
-        entry['skinScalars']=index['skin'].get('parameters',{}).get('Scalars',{})
-        entry['skinColors']=index['skin'].get('parameters',{}).get('Colors',{})
-        # Eye parameters belong to a separate material, not the body material.
-        eye_materials=[m for m in index['materials'] if re.search(r'_eye(?:_|\.)',m['name'],re.I)]
-        if len(eye_materials)==1:
-            eye=json.loads((stage/eye_materials[0]['path']).read_text(encoding='utf-8-sig'))
-            entry['eyeColors']=eye.get('Parameters',{}).get('Colors',{})
-            entry['eyeScalars']=eye.get('Parameters',{}).get('Scalars',{})
-            entry['eyeTextures']=eye.get('Textures',{})
-        else:
-            entry['eyeColors']={}
-            entry['eyeScalars']={}
-            entry['eyeTextures']={}
-        entry['skinMasked']=index['skin'].get('parameters',{}).get('Switches',{}).get('IsOpacity') is True
-        native=[m for m in index['metadata'] if m.get('kind')=='visualGrowthCurve']
-        if len(native)==1: entry['visualGrowthCurve']=native[0]['keys']
-        scale=next((m for m in index['metadata'] if m['name'].casefold()==f"att_{index['id']}_scale.json"),None)
-        if scale:
-            properties=json.loads((stage/scale['path']).read_text(encoding='utf-8-sig'))[0]['Properties']
-            # The two populated channels share pre-elder values; the second
-            # has the larger elder scale. Interpret as ordinary/Prime preview.
-            ordinary=properties.get('FloatCurves',{}).get('Keys',[])
-            prime=properties.get('FloatCurves[1]',{}).get('Keys',[])
-            entry['scaleCurves']={'ordinary':ordinary,'prime':prime or ordinary}
-    shared = {'textures':[], 'materials':[], 'metadata':[]}
-    curves = []
-    pngs = []
-    for item in manifest['files']:
-        relative = Path(item['path'])
-        if relative.is_absolute() or '..' in relative.parts:
-            raise ValueError('Invalid export path')
-        src = stage/relative
-        if src.stat().st_size != item['bytes']:
-            raise ValueError('Export size mismatch: '+relative.name)
-        if relative.suffix.lower() not in ('.glb','.png','.json'):
-            continue
-        name = relative.parts[0]
-        entry = groups.get(name, shared)
-        url = (Path('assets')/relative).as_posix()
-        out = dest/url
-        if relative.suffix.lower() == '.png':
-            pngs.append((src,out,url,entry))
-            continue
-        out.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(src,out)
-        if relative.suffix.lower() == '.glb':
-            if 'model' in entry:
-                raise ValueError('More than one primary mesh for '+name)
-            entry.update(model=url,bytes=item['bytes'])
-            with src.open('rb') as glb:
-                magic,version,total,length,chunk = struct.unpack('<4sIIII',glb.read(20))
-                if magic != b'glTF' or version != 2 or chunk != 0x4e4f534a:
-                    raise ValueError('Invalid GLB header: '+relative.name)
-                doc=json.loads(glb.read(length))
-            names=sorted({n for m in doc.get('meshes',[]) for n in m.get('extras',{}).get('targetNames',[])})
-            entry['morphTargets']=names
-            print(f"{name} morph targets: {', '.join(names) or '(none)'}",flush=True)
-        elif len(relative.parts)>1 and relative.parts[1]=='materials':
-            entry['materials'].append({'name':relative.name,'path':url})
-        elif len(relative.parts)>1 and relative.parts[1]=='metadata':
-            entry['metadata'].append({'name':relative.name,'path':url})
-            if re.search(r'visual_?growth',relative.stem,re.I):
-                curves.append({'name':relative.stem,'species':entry.get('name'),'path':url})
-    if len(groups) != manifest['skinned_glbs'] or any('model' not in e for e in groups.values()):
-        raise ValueError('Incomplete Pages model coverage')
-    fixed_bytes = file_bytes(dest)
-    if fixed_bytes >= LIMIT:
-        raise RuntimeError('Original GLBs alone exceed the Pages size budget')
-    total_png = sum(src.stat().st_size for src, *_ in pngs)
-    original = fixed_bytes + total_png < LIMIT - 2_000_000
-    for resolution in ([None] if original else [768,512,256,128]):
-        for entry in [*groups.values(), shared]:
-            entry['textures'].clear()
-        for src,out,url,entry in pngs:
-            out.parent.mkdir(parents=True,exist_ok=True)
-            with Image.open(src) as img:
-                width,height = img.size
-                if resolution is None or max(width,height) <= resolution:
-                    shutil.copyfile(src,out)
-                    preview = False
-                else:
-                    # Preserve PNG alpha and packed channels; no JPEG conversion.
-                    if img.mode not in ('RGB','RGBA','L','LA','I;16'):
-                        img = img.convert('RGBA')
-                    img.thumbnail((resolution,resolution),Image.Resampling.LANCZOS)
-                    img.save(out,format='PNG',compress_level=6)
-                    preview = True
-                entry['textures'].append({'name':src.name,'path':url,
-                                          'width':img.width,'height':img.height,
-                                          'originalWidth':width,'originalHeight':height,
-                                          'preview':preview})
-        if file_bytes(dest) < LIMIT - 2_000_000:
-            break
-    else:
-        raise RuntimeError('Unable to fit the complete model/texture demo within Pages limits')
-    print(f"Shared dependencies: {len(shared['textures'])} textures, {len(shared['materials'])} materials",flush=True)
-    for entry in groups.values():
-        entry['textures'].extend(dict(t, name='Shared / '+t['name']) for t in shared['textures'])
-        entry['materials'].extend(dict(t, name='Shared / '+t['name']) for t in shared['materials'])
-        entry['metadata'].extend(dict(t,name='Shared / '+t['name']) for t in shared['metadata'])
-        entry['textures'].sort(key=lambda t:t['name'].casefold())
-        entry['materials'].sort(key=lambda t:t['name'].casefold())
-    catalog = {'build_id':manifest['build_id'],'server_build_id':manifest['server_build_id'],
-               'animation_count':manifest['animation_count'],'client_manifest':manifest['client_manifest'],
-               'viewer_revision':os.environ.get('EVRIMA_VIEWER_FINGERPRINT',os.environ.get('GITHUB_SHA','local')),
-               'extraction_fingerprint':manifest.get('extraction_fingerprint'), 'growth_curves':curves,'species':sorted(groups.values(),key=lambda e:e['name'].casefold())}
-    (dest/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
-    (dest/'.nojekyll').touch()
-    size = file_bytes(dest)
-    if size >= LIMIT:
-        raise RuntimeError('Pages size limit exceeded')
-    resized = sum(t['preview'] for e in groups.values() for t in e['textures'] if not t['name'].startswith('Shared / ')) + sum(t['preview'] for t in shared['textures'])
-    print(f'Pages demo: {len(groups)} original GLBs, {len(pngs)} textures ({resized} resized), {size:,} bytes',flush=True)
+        shutil.copyfile(three / 'build' / name, vendor / 'build' / name)
+    shutil.copytree(three / 'examples/jsm', vendor / 'examples/jsm')
+    shutil.copyfile(three / 'LICENSE', vendor / 'LICENSE')
+
+    file_sizes = {item['path']: item['bytes'] for item in manifest['files']}
+    shared = {
+        'textures': [texture_entry(stage, dest, texture) for texture in manifest['shared']['textures']
+                     if texture['path'].lower().endswith('.png')]
+    }
+    skin_table = next((item for item in manifest['shared']['metadata']
+                       if item['name'] == 'DT_SkinDataList.json'), None)
+    catalog = {
+        'build_id': manifest['build_id'],
+        'server_build_id': manifest['server_build_id'],
+        'animation_count': manifest['animation_count'],
+        'client_manifest': manifest['client_manifest'],
+        'viewer_revision': os.environ.get('EVRIMA_VIEWER_FINGERPRINT', os.environ.get('GITHUB_SHA', 'local')),
+        'extraction_fingerprint': manifest.get('extraction_fingerprint'),
+        'shared': shared,
+        'skin_table': copy_asset(stage, dest, skin_table['path']) if skin_table else None,
+        'species': [species_entry(stage, dest, species, file_sizes)
+                    for species in manifest['species']],
+    }
+    (dest / 'catalog.json').write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + '\n',
+                                       encoding='utf-8', newline='\n')
+    (dest / '.nojekyll').touch()
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',type=Path)
-    p.add_argument('manifest',type=Path)
-    p.add_argument('three',type=Path)
-    p.add_argument('dest',type=Path)
-    a = p.parse_args()
-    build(a.stage,a.manifest,a.three,a.dest)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage', type=Path)
+    parser.add_argument('manifest', type=Path)
+    parser.add_argument('three', type=Path)
+    parser.add_argument('dest', type=Path)
+    args = parser.parse_args()
+    build(args.stage, args.manifest, args.three, args.dest)

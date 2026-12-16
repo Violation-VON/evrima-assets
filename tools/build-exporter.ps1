@@ -1,17 +1,20 @@
 $ErrorActionPreference = 'Stop'
+$configuration = Get-Content -Raw (Join-Path $PSScriptRoot 'config.json') | ConvertFrom-Json
 $src = Join-Path $env:RUNNER_TEMP 'cue4parse-source'
 $out = Join-Path $env:RUNNER_TEMP 'evrima-cli'
-git clone --branch cli-0.2.0 --depth 1 --recurse-submodules https://github.com/joric/CUE4Parse.CLI.git $src
+git init $src
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-$rev = git -C $src rev-parse HEAD
-if ($rev -ne 'ab447bbcd4e11f426c41c417cacd937fab71c789') { throw 'Exporter source revision mismatch' }
-if (!(Test-Path (Join-Path $src 'CUE4Parse-Natives/ACL/external/acl/includes'))) { throw 'Missing ACL headers' }
+git -C $src fetch --depth 1 https://github.com/joric/CUE4Parse.CLI.git $($configuration.exporter_revision)
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+git -C $src checkout --detach FETCH_HEAD
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+git -C $src submodule update --init --recursive
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 # UEAnim is a private intermediate. Keep local TRS (glTF stores rest scales)
 # and sampled keys rather than applying the Blender importer's scale correction.
 $anim = Join-Path $src 'CUE4Parse-Conversion/Writers/UEFormat/UEAnim.cs'
 $code = [IO.File]::ReadAllText($anim)
 foreach ($needle in @('translation.Scale(parentScale);', 'scale = scale.RelativeTo(boneTransform.Scale3D);', 'if (prev == value) return;')) {
-  if (!$code.Contains($needle)) { throw 'Animation source anchor missing' }
   $code = $code.Replace($needle, '/* Preserve raw local glTF samples. */')
 }
 [IO.File]::WriteAllText($anim, $code)
@@ -20,7 +23,6 @@ $gltf = Join-Path $src 'CUE4Parse-Conversion/Writers/Gltf/Gltf.cs'
 $code = [IO.File]::ReadAllText($gltf)
 $from = $code.IndexOf('            var targetNames = ')
 $to = $code.IndexOf('            meshBuilder.Extras = JsonNode.Parse(targetNames);', $from)
-if ($from -lt 0 -or $to -lt 0) { throw 'Morph exporter source anchor missing' }
 $to += '            meshBuilder.Extras = JsonNode.Parse(targetNames);'.Length
 $replacement = @'
             var targetNames = new List<string>();

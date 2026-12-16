@@ -18,3 +18,5 @@ The extraction entry point is `python tools/pipeline.py --help` (Windows). The d
 Committed JSON remains readable and retains native tokens, with LF line endings. PNG and GLB files are exported in their intended formats. Animation conversion preserves native clip names and removes redundant held samples directly. No cross-species animations are substituted.
 
 The viewer approximates Unreal's shader and growth behaviour; absent native scale data leaves the model at its original scale.
+
+Pages copies PNG and GLB files unchanged, with no resizing or trial compression. Only the skin table is copied as raw game JSON; material and growth information is included in the generated catalogue. Other native metadata is retained for library consumers.

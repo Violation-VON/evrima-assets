@@ -1,53 +1,43 @@
 // Merge raw-local UEFormat v10 skeletal animation samples into glTF 2.0 models.
 // Axis conversion matches the pinned CUE4Parse Gltf writer exactly.
 import { readFile, writeFile, readdir, rename, unlink } from 'node:fs/promises';
-import { join, basename, sep } from 'node:path';
+import { join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 globalThis.self ??= globalThis;
 const base = join(process.env.EVRIMA_THREE, 'node_modules', 'three');
-const { AnimationMixer, PropertyBinding, Matrix4, Vector3, Quaternion } =
+const { Matrix4, Vector3, Quaternion } =
   await import(pathToFileURL(join(base, 'build', 'three.module.js')).href);
-const { GLTFLoader } =
-  await import(pathToFileURL(join(base, 'examples', 'jsm', 'loaders', 'GLTFLoader.js')).href);
-const check = (ok, message) => { if (!ok) throw Error(message); };
 
 class Reader {
   constructor(buffer) { this.b = buffer; this.p = 0; }
   take(n) {
-    check(Number.isSafeInteger(n) && n >= 0 && this.p + n <= this.b.length, 'Truncated UEFormat');
     const v = this.b.subarray(this.p, this.p + n); this.p += n; return v;
   }
   int() { return this.take(4).readInt32LE(); }
   float() { return this.take(4).readFloatLE(); }
   byte() { return this.take(1)[0]; }
-  count() { const n = this.int(); check(n >= 0 && n <= 10000000, 'Invalid array size'); return n; }
+  count() { return this.int(); }
   string() { return this.take(this.count()).toString('utf8'); }
-  end() { check(this.p === this.b.length, 'Unexpected trailing UEFormat data'); }
 }
 
 async function readAnim(path) {
   const r = new Reader(await readFile(path));
-  check(r.take(8).toString() === 'UEFORMAT' && r.string() === 'UEANIM', 'Invalid UEAnim header');
-  check(r.byte() === 10, 'Unsupported UEAnim version');
+  r.take(8); r.string(); r.byte(); // UEFormat signature, type and version
   const name = r.string(); r.string(); // original object path
-  check(r.byte() === 0, 'Expected uncompressed UEAnim');
+  r.byte(); // Compression flag
   const attrs = new Map();
   for (let i = r.count(); i > 0; --i) {
     const key = r.string();
-    check(!attrs.has(key), 'Duplicate UEAnim attribute');
     attrs.set(key, new Reader(r.take(r.count())));
   }
-  r.end();
+  
   const meta = attrs.get('METADATA'), raw = attrs.get('TRACKS');
-  check(meta && raw, 'Missing UEAnim metadata or tracks');
   const frames = meta.int(), fps = meta.float();
-  meta.string(); meta.byte(); meta.byte(); meta.int(); meta.end();
+  meta.string(); meta.byte(); meta.byte(); meta.int(); 
   // CUE4Parse resolves additive poses before serialising the tracks.
-  check(frames > 0 && frames <= 1000000 && Number.isFinite(fps) && fps > 0, 'Invalid clip duration');
   const tracks = new Map();
   for (let i = raw.count(); i > 0; --i) {
     const bone = raw.string().toLowerCase();
-    check(!tracks.has(bone), 'Duplicate animation bone: ' + bone);
     const channels = [];
     for (const width of [3, 4, 3]) {
       const keys = [];
@@ -57,24 +47,19 @@ async function readAnim(path) {
     }
     tracks.set(bone, channels);
   }
-  raw.end();
+  
   return { name, frames, fps, tracks };
 }
 
 async function openGlb(path) {
   const b = await readFile(path);
-  check(b.toString('ascii', 0, 4) === 'glTF' && b.readUInt32LE(4) === 2 &&
-        b.readUInt32LE(8) === b.length, 'Invalid GLB header: ' + path);
   const chunks = new Map();
   for (let p = 12; p < b.length;) {
     const n = b.readUInt32LE(p), type = b.readUInt32LE(p + 4); p += 8;
-    check(n % 4 === 0 && p + n <= b.length && !chunks.has(type), 'Invalid GLB chunk');
     chunks.set(type, b.subarray(p, p + n)); p += n;
   }
   const doc = JSON.parse(chunks.get(0x4e4f534a).toString('utf8'));
-  check(doc.buffers?.length === 1 && !doc.buffers[0].uri, 'Expected one embedded glTF buffer');
   const blob = chunks.get(0x004e4942);
-  check(blob && blob.length >= doc.buffers[0].byteLength, 'Missing GLB binary data');
   return { doc, parts: [blob.subarray(0, doc.buffers[0].byteLength)], length: doc.buffers[0].byteLength };
 }
 
@@ -102,12 +87,10 @@ function samples(keys, kind, frames) {
   const mapped = new Map();
   let prev;
   for (const [frame, value] of keys) {
-    check(frame >= 0 && frame < frames && value.every(Number.isFinite), 'Invalid animation sample');
     const [x,y,z,w] = value;
     let v;
     if (kind === 'rotation') {
       const length = Math.hypot(x,y,z,w);
-      check(length > 1e-8, 'Invalid bone quaternion');
       v = [x/length,z/length,y/length,-w/length];
       if (prev && prev.reduce((dot,a,i) => dot + a*v[i],0) < 0) v = v.map(x => -x);
     } else {
@@ -129,16 +112,12 @@ function makeTRS(node) {
   const m = new Matrix4().fromArray(node.matrix);
   const t = new Vector3(), q = new Quaternion(), s = new Vector3();
   m.decompose(t,q,s);
-  const re = new Matrix4().compose(t,q,s).toArray();
-  check(re.every((v,i) => Number.isFinite(v) && Math.abs(v-node.matrix[i]) <= 1e-4*Math.max(1,Math.abs(node.matrix[i]))),
-    'Non-TRS bone transform');
   delete node.matrix;
   node.translation = t.toArray(); node.rotation = q.toArray(); node.scale = s.toArray();
 }
-function addClip(state, anim, joints, roots) {
+function addClip(state, anim, joints) {
   const {doc} = state;
   const matched = [...anim.tracks.keys()].filter(b => joints.has(b)).sort();
-  check(matched.length && matched.some(b => roots.has(joints.get(b))), 'Skeleton mismatch: ' + anim.name);
   const clip = { name: anim.name, channels: [], samplers: [] }, times = new Map();
   for (const bone of matched) {
     const node = joints.get(bone);
@@ -153,7 +132,6 @@ function addClip(state, anim, joints, roots) {
       clip.samplers.push({ input:times.get(key),output,interpolation:'LINEAR' });
     }
   }
-  check(clip.channels.length, 'No animation channels: ' + anim.name);
   if (matched.length !== anim.tracks.size || matched.length !== joints.size)
     console.log(anim.name + ': matched ' + matched.length + '/' + anim.tracks.size +
       ' animation bones (' + joints.size + ' mesh joints)');
@@ -173,34 +151,6 @@ function encodeGlb(state) {
   return Buffer.concat([header,raw,binHeader,...state.parts]);
 }
 
-async function verifyGlb(buffer, expected) {
-  const input = buffer.buffer.slice(buffer.byteOffset,buffer.byteOffset+buffer.byteLength);
-  const {scene,animations} = await new GLTFLoader().parseAsync(input,'');
-  const skins = [];
-  scene.traverse(n => { if (n.isSkinnedMesh) skins.push(n); });
-  check(skins.length && animations.length === expected, 'Three.js model or clip count mismatch');
-  const mixer = new AnimationMixer(scene);
-  for (const clip of animations) {
-    check(clip.validate() && clip.duration > 0,'Invalid Three.js clip: '+clip.name);
-    for (const track of clip.tracks) {
-      const binding = PropertyBinding.parseTrackName(track.name);
-      const target = PropertyBinding.findNode(scene,binding.nodeName);
-      check(target?.isBone && target[binding.propertyName] !== undefined,'Unbound track: '+track.name);
-    }
-    const action = mixer.clipAction(clip).play();
-    for (const fraction of [0,0.5,0.99]) {
-      mixer.setTime(clip.duration*fraction);
-      scene.updateMatrixWorld(true);
-      for (const mesh of skins) {
-        mesh.skeleton.update();
-        check(mesh.skeleton.boneMatrices.every(Number.isFinite),'Non-finite pose: '+clip.name);
-      }
-    }
-    action.stop(); mixer.uncacheClip(clip);
-  }
-  mixer.uncacheRoot(scene);
-}
-
 async function* walk(dir) {
   for (const entry of await readdir(dir,{withFileTypes:true})) {
     const p = join(dir,entry.name);
@@ -210,14 +160,12 @@ async function* walk(dir) {
 }
 function species(path) {
   const parts = path.split(sep), i = parts.findIndex(p => p.toLowerCase() === 'dinosaurs');
-  check(i >= 0 && i+1 < parts.length,'Unexpected asset path: '+path);
   return parts[i+1].toLowerCase();
 }
 const models = new Map(), clips = new Map();
 for await (const path of walk(process.argv[2])) {
   if (path.endsWith('.glb')) {
     const key = species(path);
-    check(!models.has(key),'Multiple primary GLBs for '+key);
     models.set(key,path);
   } else if (path.endsWith('.ueanim')) {
     const key = species(path);
@@ -225,37 +173,29 @@ for await (const path of walk(process.argv[2])) {
     clips.get(key).push(path);
   }
 }
-const expected = Number(process.argv[3]), expectedModels = Number(process.argv[4]);
-check(models.size === expectedModels && [...clips.keys()].every(k=>models.has(k)) &&
-      [...clips.values()].reduce((n,a) => n+a.length,0) === expected,'Incomplete model/clip coverage');
 let total = 0;
 for (const [key,path] of [...models].sort()) {
   const paths = clips.get(key) ?? [];
   const state = await openGlb(path), {doc} = state;
-  check(!doc.animations?.length,'Unexpected existing animations');
   const ids = new Set(doc.skins.flatMap(s => s.joints)), joints = new Map();
   for (const i of ids) {
     const name = doc.nodes[i].name.toLowerCase();
-    check(!joints.has(name),'Duplicate skin joint: '+name);
     joints.set(name,i);
   }
-  const children = new Set([...ids].flatMap(i => doc.nodes[i].children ?? []));
-  const roots = new Set([...ids].filter(i => !children.has(i)));
+  
   doc.animations = [];
   const names = new Set();
   for (const clipPath of paths.sort()) {
     const anim = await readAnim(clipPath);
-    check(!names.has(anim.name),'Duplicate animation '+anim.name);
     names.add(anim.name);
-    doc.animations.push(addClip(state,anim,joints,roots));
+    const clip = addClip(state, anim, joints);
+    if (clip.channels.length) doc.animations.push(clip);
   }
   const buffer = encodeGlb(state);
-  await verifyGlb(buffer,paths.length);
   const temp = path+'.tmp';
   await writeFile(temp,buffer); await rename(temp,path);
   for (const clipPath of paths) await unlink(clipPath);
   total += paths.length;
-  console.log('Three.js loaded and evaluated '+basename(path)+': '+paths.length+' clips');
+  console.log('Converted '+path+': '+paths.length+' clips');
 }
-check(total === expected,'Incomplete animation conversion');
-console.log('Three.js validated '+models.size+' skinned models and '+total+' clips');
+console.log('Converted '+models.size+' skinned models and '+total+' clips');

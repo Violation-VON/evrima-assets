@@ -1,12 +1,18 @@
 import * as THREE from 'three';
 
-const local = entry => entry.textures.filter(t=>!t.name.startsWith('Shared / '));
+const local = entry => entry.textures.filter(t=>!t.shared);
 const stem = t => t.name.replace(/\.png$/i,'');
 let nativeRows={};
 function installSkinTable(rows){nativeRows=rows??{};}
-function textureReference(entry,ref){
-  const name=ref?.ObjectName?.match(/'([^']+)'/)?.[1]??ref?.ObjectPath?.split('/').pop()?.split('.')[0];
-  return name?entry.textures.find(t=>stem(t).replace(/^Shared \/ /,'').toLowerCase()===name.toLowerCase()):null;
+function objectPath(source) {
+  return source?.replace(/\.[^/.]+$/, '')
+    .replace(/^TheIsle\/Content\//i, '/Game/')
+    .replace(/^Engine\/Content\//i, '/Engine/')
+    .toLowerCase();
+}
+function textureReference(entry, ref) {
+  const path = objectPath(typeof ref === 'string' ? ref : ref?.ObjectPath);
+  return path ? entry.textures.find(texture => objectPath(texture.source) === path) : null;
 }
 function patterns(entry){
   const rows=Object.entries(nativeRows).find(([name])=>name.toLowerCase()===entry.name?.toLowerCase())?.[1]?.SpeciePatterns??[];
@@ -18,9 +24,8 @@ function choosePattern(entry,stage,index){
   const choice=patterns(entry)[index];
   if(stage==='adult')return choice?.adult;
   const key=stage[0].toUpperCase()+stage.slice(1)+'Texture';
-  return textureReference(entry,choice?.row?.Value?.Pattern?.[key])??local(entry).find(t=>(stage==='hatchling'?/hatch|hatcl/i:/juv/i).test(t.name)&&/pattern/i.test(t.name));
+  return textureReference(entry, choice?.row?.Value?.Pattern?.[key]);
 }
-function choose(entry,regex) {return local(entry).find(t=>regex.test(stem(t)));}
 // Keep the raw masks resident on the GPU. Recolour directly in linear RGB
 // in the fragment shader instead of creating and uploading CPU-baked canvases.
 const declarations = /* glsl */`
@@ -198,9 +203,9 @@ class SkinPreview {
     const entry=this.entry;
     if(this.disposed)return null;
     const referenced=key=>entry.textures.find(t=>t.path==='assets/'+entry.skinBindings?.[key]?.path);
-    const normal=referenced('Base_NormalMap')??choose(entry,new RegExp('^T_'+entry.name+'_N$','i'))??choose(entry,/_N$/i);
-    const rac=referenced('Base_RoughAlbedoCavityMap')??choose(entry,/_RAC$/i);
-    const tmc=referenced('Base_Mask')??choose(entry,/(?:_Mask_TMC|_TMC|_MaskTMC)$/i)??choose(entry,/mouth[-_].*(?:claw|teeth)/i);
+    const normal = referenced('Base_NormalMap');
+    const rac = referenced('Base_RoughAlbedoCavityMap');
+    const tmc = referenced('Base_Mask');
     const detail=referenced('Detail_NormalMap');
     const detailScale=Number(entry.skinScalars?.Detail_Scale);
     const point=Number(entry.skinScalars?.HatchlingToJuvenilePoint);
@@ -212,10 +217,7 @@ class SkinPreview {
       const key=stage[0].toUpperCase()+stage.slice(1)+'_Base_ColorOverlay';
       return choosePattern(entry,stage,index)??referenced(key);
     });
-    const eyeReference=key=>{
-      const name=entry.eyeTextures?.[key]?.split('.').pop()?.toLowerCase();
-      return name?entry.textures.find(t=>stem(t).replace(/^Shared \/ /,'').toLowerCase()===name):null;
-    };
+    const eyeReference = key => textureReference(entry, entry.eyeTextures?.[key]);
     const [normalMap,racMap,tmcMap,detailMap,irisMap,pupilMap,...maps]=await Promise.all([
       this.texture(normal),this.texture(rac),this.texture(tmc),this.texture(detail),
       this.texture(eyeReference('Iris Texture')),this.texture(eyeReference('Pupil Texture')),

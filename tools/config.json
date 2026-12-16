@@ -26,5 +26,9 @@
     "-nullrhi",
     "-nosound"
   ],
-  "ue4ss_tag": "experimental-latest"
+  "ue4ss_tag": "v4.0.0",
+  "ue4ss_asset": "UE4SS_v4.0.0.zip",
+  "exporter_revision": "ab447bbcd4e11f426c41c417cacd937fab71c789",
+  "scanner_revision": "1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b",
+  "downloader_revision": "c553ef4d60c00a4f5fd16c9fe017f569001589ff"
 }

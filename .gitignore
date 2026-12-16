@@ -5,3 +5,7 @@ __pycache__/
 *.pak
 *.utoc
 *.ucas
+
+.work-assets-next/
+.work-assets-previous/
+.work-manifest-next.json

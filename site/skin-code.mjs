@@ -12,7 +12,7 @@ const digit=v=>Number.isInteger(v)&&v>=0&&v<=9;
 function decodeColour(block){return [0,2,4].map(i=>toLinear(parseInt(block.slice(i,i+2),16)/255));}
 function encodeColour(rgb,alpha='FF'){
   if(!Array.isArray(rgb)||rgb.length!==3||!rgb.every(Number.isFinite))throw Error('Invalid linear RGB colour');
-  return rgb.map(v=>byte(toSrgb(Math.max(0,Math.min(1,v))))).join('')+alpha.toUpperCase();
+  return rgb.map(v => byte(toSrgb(Math.max(0, Math.min(1, v))))).join('') + byte((Number.parseInt(alpha, 16) || (alpha === '00' ? 0 : 255)) / 255);
 }
 function decodeSkinCode(input){
   const match=input.trim().match(/^([A-Za-z]+)(\d)(\d)(\d)((?:[0-9a-fA-F]{8}){5,10})$/);

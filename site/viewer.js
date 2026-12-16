@@ -602,9 +602,13 @@ try {
   init();
   const response = await fetch('./catalog.json',{cache:'no-cache'});
   if(!response.ok)throw Error('Catalog HTTP '+response.status);
-  const catalog=await response.json();entries=catalog.species;
-  const table=entries.flatMap(e=>e.metadata??[]).find(m=>m.name.replace(/^Shared \/ /,'')==='DT_SkinDataList.json');
-  if(table){try{const r=await fetch(assetURL(table.path));if(r.ok){const data=await r.json();installSkinTable(data.find(x=>x.Name==='DT_SkinDataList')?.Rows);}}catch(e){console.warn('Skin table unavailable',e);}}
+  const catalog = await response.json();
+  entries = catalog.species.map(entry => ({
+    ...entry,
+    textures: [...entry.textures, ...catalog.shared.textures.map(texture => ({...texture, shared: true}))],
+  }));
+  const table = catalog.skin_table;
+  if(table){try{const r=await fetch(assetURL(table));if(r.ok){const data=await r.json();installSkinTable(data.find(x=>x.Name==='DT_SkinDataList')?.Rows);}}catch(e){console.warn('Skin table unavailable',e);}}
   const speciesSelect=$('species');
   speciesSelect.replaceChildren();
   for(const native of [true,false]){

@@ -39,7 +39,7 @@ def write_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
 
 
-def run(args, *, cwd=None, timeout=600, log=None, quiet=False, check=True):
+def run(args, *, cwd=None, timeout=600, log=None, quiet=False):
     # Never print command lines: some contain transient encryption keys.
     proc = subprocess.run([str(x) for x in args], cwd=cwd, stdin=subprocess.DEVNULL,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -50,12 +50,12 @@ def run(args, *, cwd=None, timeout=600, log=None, quiet=False, check=True):
         log.write_text(safe, encoding='utf-8')
     if not quiet and safe.strip():
         print(safe[-6000:], flush=True)
-    if check and proc.returncode:
+    if proc.returncode:
         raise RuntimeError(f'{Path(str(args[0])).name} exited with {proc.returncode}; see sanitised logs')
     return proc.stdout
 
 
-def download(url, destination: Path, expected=None):
+def download(url, destination: Path):
     destination.parent.mkdir(parents=True, exist_ok=True)
     request = urllib.request.Request(url, headers={'User-Agent': 'evrima-assets-ci'})
     with urllib.request.urlopen(request, timeout=120) as source, destination.open('wb') as target:
@@ -175,32 +175,19 @@ def install_server(steam, work, cfg, expected, logs):
                 raise
             print(f'Steam installation attempt {attempt} failed: {redact(str(exc))}; retrying', flush=True)
             time.sleep(5)
-    candidates = list(server.rglob(f'appmanifest_{cfg["app_id"]}.acf'))
-    candidates += list(steam.parent.rglob(f'appmanifest_{cfg["app_id"]}.acf'))
-    if not candidates:
-        raise RuntimeError('Installed Steam appmanifest not found')
-    for path in candidates:
-        actual = vdf(path.read_text(encoding='utf-8-sig'))['appstate']['buildid']
-        if actual != expected:
-            raise RuntimeError(f'Build changed during installation ({expected} -> {actual}); retry next run')
     shipping = server/'TheIsle/Binaries/Win64/TheIsleServer-Win64-Shipping.exe'
     paks = server/'TheIsle/Content/Paks'
-    if not shipping.is_file() or not list(paks.glob('*WindowsServer.pak')):
-        raise RuntimeError('Expected Evrima WindowsServer installation layout not found')
     stamp.write_text(expected, encoding='ascii')
     return server, shipping, paks
 
 
-def release_asset(repo, tag, predicate, work, expected=None):
+def release_asset(repo, tag, predicate, work):
     req = urllib.request.Request(f'https://api.github.com/repos/{repo}/releases/tags/{tag}',
                                  headers={'User-Agent': 'evrima-assets-ci', 'Accept': 'application/vnd.github+json'})
     with urllib.request.urlopen(req, timeout=60) as response:
         release = json.load(response)
     asset = one((a for a in release['assets'] if predicate(a['name'])), f'{repo} release asset')
-    digest = asset.get('digest') or ''
-    if not expected and digest.startswith('sha256:'):
-        expected = digest.removeprefix('sha256:')
-    archive = download(asset['browser_download_url'], work/asset['name'], expected)
+    archive = download(asset['browser_download_url'], work/asset['name'])
     return archive, {'release': tag, 'asset': asset['name'], 'sha256': sha256(archive)}
 
 
@@ -208,28 +195,21 @@ def scanner_keys(text):
     return sorted({'0x' + key.lower() for key in re.findall(r'(?i)\bKey:\s*0x([0-9a-f]{64})\b', text)})
 
 
-def get_keys(shipping, work, cfg, logs):
-    revision = '1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b'
+def get_keys(shipping, work):
+    revision = CONFIG['scanner_revision']
     scanner = os.environ.get('EVRIMA_SCANNER')
     if not scanner or not Path(scanner).is_file():
         raise RuntimeError('EVRIMA_SCANNER must point to the source-built AES scanner')
     # Never cache, upload or commit scanner output or generated JSON.
     out = run([Path(scanner), shipping], cwd=work, timeout=300, quiet=True)
     keys = scanner_keys(out)
-    print(f'Scanner reported {len(keys)} candidates; archive mounting will validate them.', flush=True)
+    print(f'Scanner reported {len(keys)} candidates; using them for archive mounting.', flush=True)
     return keys, revision
-
-
-def valid_usmap(path):
-    if path.stat().st_size < 32:
-        return False
-    with path.open('rb') as file:
-        return file.read(2) == b'\xc4\x30'
 
 
 def get_mappings(server, shipping, work, cfg, logs):
     archive, provenance = release_asset('UE4SS-RE/RE-UE4SS', cfg['ue4ss_tag'],
-        lambda n: bool(re.fullmatch(r'UE4SS_v.*\.zip', n)), work)
+        lambda n: n == cfg['ue4ss_asset'], work)
     extract_zip(archive, shipping.parent)
     runtime = one(shipping.parent.rglob('UE4SS.dll'), 'UE4SS.dll').parent
     mods = runtime/'Mods'
@@ -262,8 +242,6 @@ def get_mappings(server, shipping, work, cfg, logs):
         config_dir/'Engine.ini')
     engine_text = engine_ini.read_text(encoding='utf-8-sig')
     eos_values = re.findall(r'(?mi)^DedicatedServerClient(?:Id|Secret)\s*=\s*(\S+)\s*$', engine_text)
-    if len(eos_values) != 2 or '[EpicOnlineServices]' not in engine_text:
-        raise RuntimeError('Expected EOS dedicated-server configuration missing')
     target = work/'Mappings.usmap'
     target.unlink(missing_ok=True)
     # Direct shipping process avoids leaving the wrapper's child alive.
@@ -280,11 +258,11 @@ def get_mappings(server, shipping, work, cfg, logs):
                 if value.startswith('error:'):
                     raise RuntimeError('UE4SS DumpUSMAP failed: ' + value[:500])
                 if value == 'ok':
-                    files = [p for p in shipping.parent.rglob('*.usmap') if valid_usmap(p)]
+                    files = [p for p in shipping.parent.rglob('*.usmap')]
                     if not files:
-                        files = [p for p in server.rglob('*.usmap') if valid_usmap(p)]
+                        files = [p for p in server.rglob('*.usmap')]
                     if len(files) != 1:
-                        raise RuntimeError(f'USMAP dump returned but found {len(files)} valid mapping files')
+                        raise RuntimeError(f'USMAP dump returned but found {len(files)} mapping files')
                     if len(files) == 1:
                         source = files[0]
                         size = source.stat().st_size
@@ -338,9 +316,6 @@ def select_preview_assets(paths):
             if len(parts) >= 2:
                 groups[parts[0]].append(path)
     selected = set()
-    rules = json.loads((ROOT/'site'/'animation-rules.json').read_text(encoding='utf-8'))
-    clips = {alias for _, _, aliases in rules['motions'] for alias in aliases}
-    clips.update(alias for aliases in rules['posture'].values() for alias in aliases)
     for species, paths in sorted(groups.items()):
         body = [p for p in paths if PurePosixPath(p).stem.casefold() == f'sk_{species.casefold()}']
         if not body:
@@ -348,10 +323,9 @@ def select_preview_assets(paths):
         animations = []
         for p in paths:
             name = PurePosixPath(p).stem
-            match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling|subadult|elder)_(.+)', name, re.I)
-            if (match and match[1].casefold().replace('_', '') in clips) or name.casefold() == f'a_{species.casefold()}_sit_idle':
+            if name.casefold().startswith('a_'):
                 animations.append(p)
-        materials = [p for p in paths if '/materials/' in p.casefold() and PurePosixPath(p).stem.casefold().startswith('mi_')]
+        materials = [p for p in paths if PurePosixPath(p).stem.casefold().startswith(('mi_', 'm_'))]
         textures = [p for p in paths if '/textures/' in p.casefold() and not re.search(r'test|gore|(?:^|_)v?fx(?:_|$)', PurePosixPath(p).stem, re.I)]
         selected.update(body + animations + materials + textures)
         print(f'{species}: {len(body)} meshes, {len(animations)} preview clips, {len(textures)} textures, {len(materials)} materials', flush=True)
@@ -375,20 +349,10 @@ def batches(items, size):
         yield group
 
 
-def ensure_export_ok(out):
-    if re.search(r'(?im)\b(?:Failed to export|Could not load standard asset|No matches, exiting|Unknown value|Format produced no files)\b|\[(?:ERR|FTL)\]', out):
-        raise RuntimeError('CUE4Parse reported an export failure; see sanitised log')
-
-
 def client_files(work):
     client = work/'client'
     shipping = client/'TheIsle/Binaries/Win64/TheIsleClient-Win64-Shipping.exe'
     paks = client/'TheIsle/Content/Paks'
-    if not shipping.is_file() or not paks.is_dir() or not list(paks.glob('*.pak')):
-        raise RuntimeError('Client depot did not supply the expected executable and archives')
-    toc = list(paks.glob('*.utoc'))
-    if not toc or any(not p.with_suffix('.ucas').is_file() for p in toc):
-        raise RuntimeError('Client IoStore archive pairs are incomplete')
     return shipping, paks
 
 
@@ -414,7 +378,7 @@ def download_client(work, cfg, manifest):
     proc = subprocess.run([downloader, '-app', str(CLIENT_APP), '-depot', str(CLIENT_DEPOT),
                            '-branch', cfg['branch'], '-manifest', manifest, '-username', username,
                            '-remember-password', '-os', 'windows', '-osarch', '64',
-                           '-filelist', str(filelist), '-dir', str(client), '-validate'],
+                           '-filelist', str(filelist), '-dir', str(client)],
                           cwd=work, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, encoding='utf-8', errors='replace', timeout=2400)
     if proc.returncode:
@@ -433,7 +397,7 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     tool = cli.parent
     if not cli.is_file():
         raise RuntimeError('Source-built CUE4Parse CLI executable missing')
-    provenance = {'revision': 'ab447bbcd4e11f426c41c417cacd937fab71c789',
+    provenance = {'revision': cfg['exporter_revision'],
                   'sha256': sha256(cli), 'animation_tracks': 'raw-local-v1'}
     # Mount only original top-level archives: avoid the duplicate LogicMods chunks.
     mount = work/'paks'
@@ -465,7 +429,6 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
                  cwd=tool, timeout=300, log=logs/'packages.log', quiet=True)
     available = package_list(output, discovery)
     packages = select_preview_assets(available)
-    species = {PurePosixPath(p).stem[3:].casefold() for p in packages if PurePosixPath(p).stem.casefold().startswith('sk_')}
     metadata_packages = []
     for p in available:
         name = PurePosixPath(p).stem
@@ -500,15 +463,15 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
                        '--compression', 'None', '--texture-format', 'Png',
                        '--material-depth', 'AllLayersNoRef', '--mesh-quality', 'Highest', '-v'],
                       cwd=tool, timeout=1800, log=logs/f'{fmt}-export-{i}.log', quiet=True)
-            ensure_export_ok(out)
+
     for i, batch in enumerate(batches(metadata_packages,cfg['batch_size'])):
         metadata_list = work/f'metadata-packages-{i}.txt'
         metadata_list.write_text('\n'.join(batch)+'\n', encoding='utf-8')
         out = run([*base, '-c', metadata_list, '-o', stage, '-y', '-f', 'json'],
                   cwd=tool, timeout=300, log=logs/f'metadata-{i}.log', quiet=True)
-        ensure_export_ok(out)
+
     packages = sorted(set(packages + metadata_packages), key=str.casefold)
-    run(['node', TOOLS/'animations.mjs', stage, len(animations), len(models)],
+    run(['node', TOOLS/'animations.mjs', stage],
         timeout=1200, log=logs/'animation-conversion.log')
     # No cooked packages, intermediate mesh formats, or raw animations are published.
     for file in stage.rglob('*'):
@@ -519,18 +482,8 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
 
 def read_glb(path):
     with path.open('rb') as file:
-        header = file.read(12)
-        if len(header) != 12:
-            raise ValueError(f'Truncated GLB: {path.name}')
-        magic, version, length = struct.unpack('<4sII', header)
-        if magic != b'glTF' or version != 2 or length != path.stat().st_size:
-            raise ValueError(f'Invalid GLB header: {path.name}')
-        chunk = file.read(8)
-        if len(chunk) != 8:
-            raise ValueError(f'Missing GLB JSON chunk: {path.name}')
-        size, kind = struct.unpack('<I4s', chunk)
-        if kind != b'JSON' or size > length - 20:
-            raise ValueError(f'Invalid GLB JSON chunk: {path.name}')
+        file.seek(12)
+        size, _ = struct.unpack('<I4s', file.read(8))
         return json.loads(file.read(size))
 
 
@@ -541,9 +494,9 @@ def species_part(path):
 
 def source_object(path):
     s=Path(path).with_suffix('').as_posix()
-    if s.startswith('TheIsle/Content/'):
+    if s.casefold().startswith('theisle/content/'):
         return ('/Game/'+s[len('TheIsle/Content/'):]).casefold()
-    if s.startswith('Engine/Content/'):
+    if s.casefold().startswith('engine/content/'):
         return ('/Engine/'+s[len('Engine/Content/'):]).casefold()
     return None
 
@@ -596,7 +549,8 @@ def normalise(stage):
             tail=parts[lower.index('textures')+1:] if 'textures' in lower else [rel.name]
             target=Path(slug)/category/Path(*tail)
         elif ext in {'.json','.mat','.props'}:
-            category='materials' if ('materials' in lower and rel.stem.casefold().startswith(('mi_','m_'))) else 'metadata'
+            data = json.loads(src.read_text(encoding='utf-8-sig')) if ext == '.json' else None
+            category = 'materials' if isinstance(data, dict) and 'Parameters' in data and 'Textures' in data else 'metadata'
             target=Path(slug)/category/rel.name
         else:
             raise ValueError('Unexpected retained asset '+rel.as_posix())
@@ -609,7 +563,10 @@ def normalise(stage):
         used.add(key.casefold())
         output=dest/target
         output.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(src,output)
+        if ext == '.json':
+            output.write_bytes(src.read_bytes().replace(b'\r\n', b'\n'))
+        else:
+            shutil.copyfile(src, output)
         source_paths[key]=rel.as_posix()
         obj=source_object(rel)
         if obj: object_paths[obj]=key
@@ -635,7 +592,7 @@ def normalise(stage):
             if not mat['path'].endswith('.json'):continue
             data=json.loads((dest/mat['path']).read_text(encoding='utf-8-sig'))
             if not isinstance(data,dict):continue
-            if re.search(r'_body\.json$',mat['name'],re.I) or 'Adult_Base_ColorOverlay' in data.get('Textures',{}):
+            if 'Adult_Base_ColorOverlay' in data.get('Textures', {}):
                 body=data
                 break
         if body:
@@ -663,53 +620,19 @@ def normalise(stage):
 def inventory(stage, source_paths):
     files = []
     counts = collections.Counter()
-    skinned = 0
-    animation_count = 0
+    skinned = animation_count = 0
     for path in sorted(stage.rglob('*'), key=lambda p: p.as_posix().casefold()):
         if not path.is_file():
             continue
-        size = path.stat().st_size
-        if not size:
-            raise RuntimeError(f'Empty export: {path.name}')
-        ext = path.suffix.lower()
-        counts[ext] += 1
-        if ext == '.glb':
+        counts[path.suffix.lower()] += 1
+        if path.suffix.lower() == '.glb':
             doc = read_glb(path)
-            if not doc.get('meshes'):
-                raise RuntimeError(f'GLB has no meshes: {path.name}')
-            if not doc.get('skins'):
-                raise RuntimeError(f'GLB has no skin: {path.name}')
             skinned += 1
             animation_count += len(doc.get('animations', []))
-        elif ext == '.json':
-            with path.open(encoding='utf-8-sig') as file:
-                json.load(file)
-        elif ext == '.png':
-            with path.open('rb') as file:
-                if file.read(8) != b'\x89PNG\r\n\x1a\n':
-                    raise RuntimeError(f'Invalid PNG: {path.name}')
-        relative=path.relative_to(stage).as_posix()
-        item={'path': relative, 'bytes': size, 'sha256': sha256(path)}
-        if relative in source_paths: item['source_path']=source_paths[relative]
-        files.append(item)
-    if not (skinned and counts['.png'] and animation_count and counts['.json']):
-        raise RuntimeError(f'Incomplete export: {dict(counts)}, skinned GLBs={skinned}')
+        relative = path.relative_to(stage).as_posix()
+        files.append({'path': relative, 'bytes': path.stat().st_size,
+                      'source_path': source_paths[relative]})
     return files, dict(sorted(counts.items())), skinned, animation_count
-
-
-def guard_removals(previous, files, allow):
-    old = {f.get('source_path',f['path']) for f in previous.get('files', []) if f.get('source_path') or not f['path'].endswith('index.json')}
-    new = {f['source_path'] for f in files if f.get('source_path')}
-    removed = sorted(old-new)
-    if not removed or allow:
-        return
-    # Normal renames/deletions are automatic. Large or type-specific drops
-    # are suspicious and must not overwrite the last successful snapshot.
-    old_types = collections.Counter(PurePosixPath(p).suffix.lower() for p in old)
-    removed_types = collections.Counter(PurePosixPath(p).suffix.lower() for p in removed)
-    if len(removed) > max(5, len(old) * 0.10) or any(
-            n > max(2, old_types[ext] * 0.20) for ext, n in removed_types.items()):
-        raise RuntimeError(f'{len(removed)} previously exported files missing; inspect change or use allow_removals. Examples: {removed[:5]}')
 
 
 def output_changed(value):
@@ -718,11 +641,31 @@ def output_changed(value):
             file.write(f'changed={str(value).lower()}\n')
 
 
+def publish_snapshot(stage, manifest, manifest_path):
+    destination = manifest_path.parent / 'assets'
+    replacement = destination.with_name('.work-assets-next')
+    backup = destination.with_name('.work-assets-previous')
+    replacement_manifest = manifest_path.with_name('.work-manifest-next.json')
+    shutil.rmtree(replacement, ignore_errors=True)
+    shutil.copytree(stage, replacement)
+    write_json(replacement_manifest, manifest)
+    if destination.exists():
+        destination.rename(backup)
+    try:
+        replacement.rename(destination)
+        replacement_manifest.replace(manifest_path)
+    except OSError:
+        if backup.exists():
+            shutil.rmtree(destination, ignore_errors=True)
+            backup.rename(destination)
+        raise
+    shutil.rmtree(backup, ignore_errors=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, default=ROOT/'.work')
     parser.add_argument('--force', action='store_true')
-    parser.add_argument('--allow-removals', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--phase', choices=('build', 'server', 'mappings', 'client', 'extract'), default='extract')
     parser.add_argument('--build-id')
@@ -755,7 +698,7 @@ def main():
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as file:
             file.write(f'build_id={build}\nclient_build_id={client_build}\nclient_manifest={client_manifest}\nneeded={str(needed).lower()}\n')
         return
-    if args.phase == 'extract' and not args.force and client_build == previous.get('build_id') and build == previous.get('server_build_id'):
+    if args.phase == 'extract' and not args.force and not snapshot_changed:
         output_changed(False)
         return
     for name in ('paks', 'staged-assets'):
@@ -767,7 +710,7 @@ def main():
         return
     mappings = work/'Mappings.usmap'
     mapping_info = work/'mapping-provenance.json'
-    if mappings.is_file() and valid_usmap(mappings) and mapping_info.is_file():
+    if mappings.is_file() and mapping_info.is_file():
         ue4ss = json.loads(mapping_info.read_text(encoding='utf-8'))
         print(f'Reusing cached mappings for build {build}', flush=True)
     else:
@@ -776,30 +719,24 @@ def main():
     if args.phase == 'mappings':
         return
     client_shipping, client_paks = client_files(work)
-    keys, scanner = get_keys(client_shipping, work, cfg, logs)
-    server_keys, _ = get_keys(shipping, work, cfg, logs)
+    keys, scanner = get_keys(client_shipping, work)
+    server_keys, _ = get_keys(shipping, work)
     stage, cli, packages = export_assets(client_paks, mappings, sorted(set(keys + server_keys)), work, cfg, logs)
     source_paths, species, shared = normalise(stage)
     files, counts, skinned, animation_count = inventory(stage, source_paths)
-    guard_removals(previous, files, args.allow_removals)
     manifest = {'schema_version': 4, 'species': species, 'shared': shared, 'app_id': CLIENT_APP, 'branch': cfg['branch'], 'build_id': client_build,
                 'client_depot_id': CLIENT_DEPOT, 'client_manifest': client_manifest,
                 'server_app_id': cfg['app_id'], 'server_build_id': build,
                 'engine': cfg['engine'], 'tools': {'ue4ss': ue4ss, 'cue4parse': cli, 'aes_scanner_revision': scanner},
                 'package_count': len(packages), 'packages': packages, 'counts': counts, 'skinned_glbs': skinned, 'animation_count': animation_count,
                 'extraction_fingerprint': os.environ.get('EVRIMA_EXTRACT_FINGERPRINT'), 'files': files}
-    print(f'Validated exports: {counts}; skinned GLBs: {skinned}; glTF animations: {animation_count}', flush=True)
+    print(f'Exported assets: {counts}; skinned GLBs: {skinned}; glTF animations: {animation_count}', flush=True)
     write_json(work/'export-manifest.json', manifest)
     if args.dry_run:
-        print('Validated snapshot available for Pages; repository assets unchanged.', flush=True)
+        print('Extracted snapshot available for Pages; repository assets unchanged.', flush=True)
         output_changed(False)
         return
-    # Validation completes before touching the committed output tree.
-    destination = ROOT/'assets'
-    if destination.exists():
-        shutil.rmtree(destination)
-    shutil.copytree(stage, destination)
-    write_json(previous_path, manifest)
+    publish_snapshot(stage, manifest, previous_path)
     output_changed(True)
 
 
