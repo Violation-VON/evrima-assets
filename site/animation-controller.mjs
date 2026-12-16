@@ -1,0 +1,267 @@
+import * as THREE from 'three';
+import {$, setOptions} from './ui.mjs';
+import {ageAt, motionGroups, resolveMotion, motionBlend} from './motion.mjs';
+import {buildPostureFamilies, selectFamily, identify, planPosture} from './posture.mjs';
+
+// Playback, transitions, and animation UI share one model-scoped controller.
+export function createAnimationController() {
+  let root = null;
+  let meshes = [];
+  let mixer = null;
+  let action = null;
+  let clips = [];
+  let movements = [];
+  let activeMotion = null;
+  let animationAge = null;
+  let activeVariant = '';
+  const motionActions = new Map();
+  let postureFamilies = [];
+  let postureFamily = null;
+  let postureState = null;
+  let postureTarget = null;
+  let postureQueue = [];
+  let postureFinished = false;
+  let fadingAction = null;
+  let playing = false;
+  let lastTimeline = 0;
+
+  function attach(model, animations, modelMeshes) {
+    root = model;
+    clips = animations;
+    meshes = modelMeshes;
+    mixer = new THREE.AnimationMixer(root);
+    postureFamilies = buildPostureFamilies(clips);
+    movements = motionGroups(clips);
+    mixer.addEventListener('finished', event => {
+      if (event.action === action && postureTarget) postureFinished = true;
+    });
+    setOptions($('motion'), movements.map(motion => [motion.id, motion.label]), 'Static pose');
+  }
+
+  function dispose() {
+    if (mixer && root) {
+      mixer.stopAllAction();
+      mixer.uncacheRoot(root);
+    }
+    root = null;
+    meshes = [];
+    mixer = null;
+    action = null;
+    clips = [];
+    movements = [];
+    motionActions.clear();
+    activeMotion = null;
+    animationAge = null;
+    activeVariant = '';
+    postureFamilies = [];
+    postureFamily = null;
+    postureState = null;
+    postureTarget = null;
+    postureQueue = [];
+    postureFinished = false;
+    fadingAction = null;
+    playing = false;
+    $('loop').disabled = false;
+    updatePostureButtons();
+  }
+
+  function capturePose(){
+    return {motion:activeMotion,variant:activeVariant,posture:postureTarget??postureState,
+      phase:action?action.time/Math.max(action.getClip().duration,.001):0,playing:!!action&&playing};
+  }
+  function restorePose(preference){
+    restPose();
+    const {motion,variant,posture,phase}=preference;
+    if(motion&&movements.some(m=>m.id===motion))selectMotion(motion,variant);
+    else if(posture){
+      const f=selectFamily(postureFamilies,ageAt(Number($('growth').value)/100),posture);
+      const index=f?.[{standing:'stand',resting:'rest',sleeping:'sleeping'}[posture]];
+      if(index!==undefined)startClip(index);
+    }
+    if(action){
+      for(const a of new Set([action,...motionActions.values()]))a.time=THREE.MathUtils.clamp(phase,0,.999)*a.getClip().duration;
+      playing=preference.playing;mixer.update(0);syncTimeline();
+    }
+
+  }
+  function syncTimeline() {
+    const duration = action?.getClip().duration ?? 0;
+    const t = action?.time ?? 0;
+    $('current').textContent = t.toFixed(2) + ' s';
+    $('duration').textContent = duration.toFixed(2) + ' s';
+    $('scrub').max = Math.max(duration,.001); $('scrub').value = t;
+    $('play').textContent = playing ? 'Pause' : 'Play';
+  }
+  function setLoop() {
+    if(!action||postureTarget)return;
+    for(const a of new Set([action,...motionActions.values()])){
+      a.setLoop($('loop').checked?THREE.LoopRepeat:THREE.LoopOnce,$('loop').checked?Infinity:1);
+      a.clampWhenFinished=!$('loop').checked;
+    }
+  }
+  function familyFor(target){
+    if(postureState==='resting'||postureState==='sleeping')return postureFamily;
+    const age=ageAt(Number($('growth').value)/100);
+    return selectFamily(postureFamilies,age,target);
+  }
+  function updatePostureButtons(){
+    for(const [id,target] of [['stand','standing'],['sit','resting'],['sleep','sleeping']]){
+      const f=familyFor(target),available=!!planPosture(f,postureState??'standing',target);
+      $(id).disabled=!mixer||!!postureTarget||!available||postureState===target;
+      $(id).setAttribute('aria-pressed',String(postureState===target));
+    }
+  }
+  function clearMotionActions(keep=null){
+    for(const a of motionActions.values())if(a!==keep)a.stop();
+    motionActions.clear();
+    if(keep)keep.stopFading().setEffectiveWeight(1).setEffectiveTimeScale(1);
+  }
+  function cancelPosture(){
+    postureQueue=[];postureTarget=null;postureFinished=false;
+    fadingAction?.action.stop();fadingAction=null;
+    $('loop').disabled=false;
+  }
+  function advancePosture(){
+    if(!postureTarget||!postureQueue.length)return;
+    postureFinished=false;
+    const step=postureQueue.shift(),previous=action;
+    if(fadingAction){fadingAction.action.stop();fadingAction=null;}
+    const next=mixer.clipAction(clips[step.index]).reset();
+    next.setEffectiveTimeScale(1).setEffectiveWeight(1);
+    next.setLoop(step.once?THREE.LoopOnce:THREE.LoopRepeat,step.once?1:Infinity);
+    next.clampWhenFinished=step.once;
+    next.play();
+    if(previous&&previous!==next){
+      const fade=Math.min(.18,clips[step.index].duration*.25);
+      if(fade>0){previous.fadeOut(fade);next.fadeIn(fade);fadingAction={action:previous,end:mixer.time+fade};}
+      else previous.stop();
+    }
+    action=next;playing=true;
+    $('motion').value='';setOptions($('variant'),[],'Variant');$('loop').checked=!step.once;$('loop').disabled=step.once;
+    $('scrub').disabled=step.once;$('play').disabled=false;
+    if(!step.once){postureState=postureTarget;postureTarget=null;postureQueue=[];
+      if(postureState==='standing'){const group=movements.find(m=>m.variants.some(v=>v.index===step.index));activeMotion=group?.id??null;$('motion').value=activeMotion??'';configureVariants(group,group?.variants.find(v=>v.index===step.index)?.suffix);}
+    }
+    else postureState=null;
+    mixer.update(0);syncTimeline();updatePostureButtons();
+  }
+  function requestPosture(target){
+    if(!mixer||postureTarget)return;
+    const f=familyFor(target),steps=planPosture(f,postureState??'standing',target);
+    if(!steps)return;
+    clearMotionActions(action);activeMotion=null;postureFamily=f;postureTarget=target;postureQueue=steps;advancePosture();
+  }
+  function startClip(index,{preserve=false,motion=null}={}) {
+    if(!mixer||!clips[index])return;
+    const previous=action,wasPlaying=playing;
+    const phase=preserve&&previous?previous.time/Math.max(previous.getClip().duration,.001):0;
+    if(preserve&&previous?.getClip()===clips[index])return;
+    cancelPosture();clearMotionActions(previous);
+    const found=identify(postureFamilies,index);
+    postureState=found?.state??null;postureFamily=found?.family??null;
+    activeMotion=motion;
+    const next=mixer.clipAction(clips[index]).reset();
+    next.time=Math.min(phase,1)*clips[index].duration;
+    next.setEffectiveWeight(1).setEffectiveTimeScale(1);
+    if(preserve&&previous&&previous!==next&&wasPlaying){
+      const fade=Math.min(.18,clips[index].duration*.25);
+      previous.fadeOut(fade);next.fadeIn(fade);fadingAction={action:previous,end:mixer.time+fade};
+    }else if(previous&&previous!==next){previous.stop();}
+    action=next;setLoop();action.play();playing=preserve?wasPlaying:true;
+    $('motion').value=motion??'';$('scrub').disabled=false;$('play').disabled=false;
+    mixer.update(0);syncTimeline();updatePostureButtons();
+  }
+  function blendMotionGrowth(growth){
+    if(!mixer||!activeMotion||postureTarget)return;
+    const blend=motionBlend(movements.find(m=>m.id===activeMotion),growth,activeVariant);
+    if(!blend.length)return;
+    const primary=blend.reduce((a,b)=>b.weight>a.weight?b:a);
+    const duration=blend.reduce((sum,v)=>sum+clips[v.index].duration*v.weight,0);
+    const phase=action?THREE.MathUtils.clamp(action.time/Math.max(action.getClip().duration,.001),0,1):0;
+    if(fadingAction){fadingAction.action.stop();fadingAction=null;}
+    const wanted=new Set(blend.map(v=>v.index));
+    for(const [index,a] of motionActions)if(!wanted.has(index)){a.stop();motionActions.delete(index);}
+    if(action&&!blend.some(v=>clips[v.index]===action.getClip()))action.stop();
+    for(const v of blend){
+      let a=motionActions.get(v.index);
+      if(!a){
+        a=mixer.clipAction(clips[v.index]);
+        if(a!==action)a.reset();
+        a.play();motionActions.set(v.index,a);
+      }
+      a.stopFading().stopWarping();
+      a.enabled=true;a.paused=false;
+      a.time=phase*clips[v.index].duration;
+      a.setEffectiveWeight(v.weight).setEffectiveTimeScale(clips[v.index].duration/Math.max(duration,.001));
+    }
+    action=motionActions.get(primary.index);
+    setLoop();
+
+    postureState='standing';postureFamily=null;
+    mixer.update(0);syncTimeline();
+  }
+  function configureVariants(group,preferred=''){
+    const labels={idle:'Idle',idlestill:'Idle still',idle2:'Idle 2',walkf:'Walk',walkfv3:'Walk v3',runf:'Run',runfaggressive:'Aggressive run',runhopf:'Hop run',trotf:'Trot',swimf:'Swim',surfaceswimf:'Surface swim',swimsurfacef:'Surface swim (alternate)',underwaterswimf:'Underwater swim',swimidle:'Swim idle',glidef:'Glide',glideforward:'Glide forward',quadidle:'Ground idle',quadwalkf:'Ground walk',quadrunf:'Ground run'};
+    const variants=[...new Set((group?.variants??[]).slice().sort((a,b)=>a.priority-b.priority).map(v=>v.suffix))];
+    setOptions($('variant'),variants.map(v=>[v,labels[v]??v]),variants.length?undefined:'Variant');
+    activeVariant=variants.includes(preferred)?preferred:variants[0]??'';
+    $('variant').value=activeVariant;$('variant').disabled=variants.length<2;
+  }
+  function selectMotion(id,preferred=''){
+    const age=ageAt(Number($('growth').value)/100),group=movements.find(m=>m.id===id);
+    configureVariants(group,preferred);
+    const variant=resolveMotion(group,age,activeVariant);
+    if(!variant)return;
+    animationAge=age;startClip(variant.index,{motion:id});blendMotionGrowth(Number($('growth').value)/100);
+  }
+  function syncMotionGrowth(growth){
+    if(postureTarget)return;
+    const age=ageAt(growth);
+    if(activeMotion){animationAge=age;blendMotionGrowth(growth);return;}
+    if(age===animationAge)return;
+    animationAge=age;
+    if(postureState==='resting'||postureState==='sleeping'){
+      const family=selectFamily(postureFamilies,age,postureState);
+      const index=family?.[postureState==='resting'?'rest':'sleeping'];
+      if(index!==undefined)startClip(index,{preserve:true});
+    }
+  }
+  function restPose() {
+    if(!mixer)return;
+    cancelPosture();clearMotionActions();mixer.stopAllAction();action=null;playing=false;
+    postureState=null;postureFamily=null;activeMotion=null;$('motion').value='';setOptions($('variant'),[],'Variant');
+    for(const mesh of meshes)if(mesh.isSkinnedMesh)mesh.pose();
+
+    $('scrub').disabled=true;$('play').disabled=true;
+    syncTimeline();updatePostureButtons();
+  }
+
+  function tick(now, dt) {
+    if (mixer && action && playing) {
+          mixer.update(dt*Number($('speed').value));
+
+          if(fadingAction&&mixer.time>=fadingAction.end){fadingAction.action.stop();fadingAction=null;}
+          if(postureFinished){advancePosture();if(!postureTarget)syncMotionGrowth(Number($('growth').value)/100);}
+          if (!postureTarget && !$('loop').checked && action?.paused){playing=false;syncTimeline();}
+          else if(now-lastTimeline>=100){lastTimeline=now;syncTimeline();}
+        }
+  }
+
+  function bindControls() {
+    $('rest').addEventListener('click',restPose);
+    for(const [id,target] of [['stand','standing'],['sit','resting'],['sleep','sleeping']])$(id).addEventListener('click',()=>requestPosture(target));
+    $('motion').addEventListener('change',()=>{if($('motion').value)selectMotion($('motion').value);else restPose();});
+    $('variant').addEventListener('change',()=>{if(activeMotion)selectMotion(activeMotion,$('variant').value);});
+    $('play').addEventListener('click',()=>{if(!action)return;if(action.paused && !playing && action.time>=action.getClip().duration){if(activeMotion)selectMotion(activeMotion,activeVariant);else startClip(clips.indexOf(action.getClip()));return;}playing=!playing;syncTimeline();});
+    $('loop').addEventListener('change',setLoop);
+    $('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);const phase=action.time/Math.max(action.getClip().duration,.001);for(const a of motionActions.values()){a.paused=false;a.enabled=true;a.time=phase*a.getClip().duration;}mixer.update(0);syncTimeline();});
+  }
+
+  return {
+    attach, dispose, bindControls, tick, capturePose, restorePose,
+    syncMotionGrowth, updatePostureButtons,
+    get clips() { return clips; },
+    get movements() { return movements; },
+    get postureFamilies() { return postureFamilies; },
+  };
+}
