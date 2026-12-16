@@ -400,6 +400,7 @@ const definitions=[
   ['swimidle','Swim idle',['swimidle']],
   ['fly','Fly',['flyf','flightf','flyforward','flightforward','fly','flight','flapf','flap','flapforward','flyidle','flightidle']],
   ['glide','Glide',['glidef','glideforward','glideidle','glide']],
+  ['nativesleep','Native sleep',['nativesleepidle']],
   ['quadidle','Ground idle',['quadidle']],
   ['quadwalk','Ground walk',['quadwalkf']],
   ['quadrun','Ground run',['quadrunf']]
@@ -649,12 +650,21 @@ function frameModel({reset=false,keepZoom=true}={}) {
   model.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(model,true);
   if(box.isEmpty())return;
-  const sphere=box.getBoundingSphere(new THREE.Sphere()),centre=sphere.center;
+  const centre=box.getCenter(new THREE.Vector3()),point=new THREE.Vector3();
+  let radiusSquared=0;
+  // Actual posed vertices give a tighter orbit sphere than AABB corners.
+  for(const mesh of meshes){
+    const count=mesh.geometry?.attributes.position?.count??0;
+    for(let i=0;i<count;i++){
+      mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld);
+      radiusSquared=Math.max(radiusSquared,point.distanceToSquared(centre));
+    }
+  }
   const size=Math.max(box.getSize(new THREE.Vector3()).length(),.01);
   const oldDistance=camera.position.distanceTo(controls.target);
   const zoom=framed&&frameRadius>0&&keepZoom?oldDistance/orbitFit(frameRadius):1;
   const direction=framed&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
-  frameRadius=Math.max(sphere.radius,.01);
+  frameRadius=Math.max(Math.sqrt(radiusSquared)||size/2,.01);
   const fit=orbitFit(frameRadius)*zoom;
   camera.position.copy(centre).addScaledVector(direction,fit);
   camera.near=Math.max(size/2000,.0001);camera.far=Math.max(size*100,fit*5);camera.updateProjectionMatrix();
@@ -667,6 +677,7 @@ function groundPteranodon(){
   const motion=activeMotion;
   const grounded=!!action&&(!!postureTarget||['standing','resting','sleeping'].includes(postureState))
     && !['fly','glide','swim','swimidle','underwater'].includes(motion);
+  if(!grounded&&!groundOffset)return;
   // Root-motion and the game capsule's height adjustment are not exported.
   // Align the actual deformed ground pose to y=0, without moving the grid.
   model.position.y-=groundOffset;groundOffset=0;
@@ -1071,6 +1082,7 @@ async function loadSpecies(index) {
           if(id===requestId){
             const borrowed=retargetAnimations(source,gltf);
             // Borrow a coherent posture family; retain the native clip separately.
+            for(const native of gltf.animations)if(/_SleepIdle$/i.test(native.name))native.name=native.name.replace(/_SleepIdle$/i,'_NativeSleepIdle');
             gltf.animations=[...borrowed,...gltf.animations];
             $('animationNote').textContent='Locomotion and posture: retargeted Allosaurus preview.';
           }
