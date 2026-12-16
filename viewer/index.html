@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gateway geometry validation</title>
+<style>body{margin:0;background:#17202a;color:#e5e7eb;font:14px system-ui}canvas{display:block}#panel{position:fixed;left:14px;top:14px;max-width:330px;background:#17202aec;border:1px solid #536474;border-radius:8px;padding:12px;z-index:2}#panel h1{font-size:16px;margin:0 0 8px}#panel label{display:block;margin:6px 0}#status{white-space:pre-wrap;color:#b9c9d6;font-variant-numeric:tabular-nums}button,select{background:#344757;color:white;padding:5px;border:1px solid #708090;border-radius:4px}small{color:#bac9d4}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script></head>
+<body><div id="panel"><h1>Gateway · geometry validation</h1><div id="status">Loading manifest…</div>
+<label>Detail <select id="quality"><option value="auto">Automatic</option><option value="far">Overview</option><option value="near">Local high detail</option></select></label>
+<label><input id="water" type="checkbox" checked> Extracted water geometry</label>
+<label><input id="datum" type="checkbox"> Ocean Z reference plane (not coastline)</label>
+<label><input id="clip" type="checkbox"> Cut away above Z</label><label>Cut height (m) <input id="height" type="range" min="-100" max="700" value="260"></label>
+<button id="reset">Entire island</button><button id="wire">Wireframe</button><p><small>Orbit: drag. Pan: right drag. Zoom: scroll. Shift-click: Unreal XYZ. Geometry coverage and collision unverified.</small></p><div id="coords"></div></div>
+<script type="module" src="./viewer.js"></script></body></html>

@@ -1,0 +1,298 @@
+name: Gateway complete geometry and streamed viewer
+
+on:
+  push:
+    branches: ['research/world-extraction']
+    paths:
+      - '.github/workflows/world-viewer.yaml'
+      - 'tools/world_full.py'
+      - 'tools/world_viewer_pack.py'
+      - 'viewer/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: gateway-streamed-world-viewer
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: github.ref_name == 'research/world-extraction'
+    runs-on: windows-2025
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check Python syntax
+        run: python -m py_compile tools/world_probe.py tools/world_geometry.py tools/world_full.py tools/world_viewer_pack.py tools/pipeline.py
+      - name: Resolve current build
+        id: build
+        shell: pwsh
+        run: |
+          python tools/pipeline.py --phase build --force --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check client download credentials
+        id: credentials
+        shell: pwsh
+        env:
+          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+          STEAM_ACCOUNT_CONFIG: ${{ secrets.STEAM_ACCOUNT_CONFIG }}
+        run: |
+          if (!$env:STEAM_USERNAME -or !$env:STEAM_ACCOUNT_CONFIG) {
+            throw 'Steam credentials required for a new extraction.'
+          } else {
+            try {
+              $sessionBytes = [Convert]::FromBase64String($env:STEAM_ACCOUNT_CONFIG)
+              if ($sessionBytes.Length -eq 0) { throw 'Empty session file' }
+            } catch {
+              throw 'STEAM_ACCOUNT_CONFIG must contain a non-empty Base64-encoded account.config file.'
+            }
+            'ready=true' >> $env:GITHUB_OUTPUT
+          }
+      - name: Restore clean server installation
+        id: server-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/evrima-assets/server
+          key: evrima-server-v1-${{ steps.build.outputs.build_id }}
+      - name: Install server
+        shell: pwsh
+        env:
+          BUILD_ID: ${{ steps.build.outputs.build_id }}
+        run: |
+          python tools/pipeline.py --phase server --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore mappings
+        id: mappings-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/evrima-assets/Mappings.usmap
+            ${{ runner.temp }}/evrima-assets/mapping-provenance.json
+          key: evrima-mappings-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/dump-mappings.lua', 'tools/config.json') }}
+      - name: Generate mappings
+        shell: pwsh
+        env:
+          BUILD_ID: ${{ steps.build.outputs.build_id }}
+        run: |
+          python tools/pipeline.py --phase mappings --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build exporter with ACL
+        shell: pwsh
+        run: |
+          $src = Join-Path $env:RUNNER_TEMP 'cue4parse-source'
+          $out = Join-Path $env:RUNNER_TEMP 'evrima-cli'
+          git clone --branch cli-0.2.0 --depth 1 --recurse-submodules https://github.com/joric/CUE4Parse.CLI.git $src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $rev = git -C $src rev-parse HEAD
+          if ($rev -ne 'ab447bbcd4e11f426c41c417cacd937fab71c789') { throw 'Exporter source revision mismatch' }
+          if (!(Test-Path (Join-Path $src 'CUE4Parse-Natives/ACL/external/acl/includes'))) { throw 'Missing ACL headers' }
+          # Log original Unreal cook flags for the isolated probe; never alter decoding.
+          $mesh = Join-Path $src 'CUE4Parse/UE4/Assets/Exports/SkeletalMesh/FStaticLODModel.cs'
+          $texture = Join-Path $src 'CUE4Parse/UE4/Assets/Exports/Texture/UTexture2D.cs'
+          $code = [IO.File]::ReadAllText($mesh)
+          $needle = 'var bInlined = Ar.ReadBoolean();'
+          if (!$code.Contains($needle)) { throw 'Mesh diagnostic anchor missing' }
+          $code = $code.Replace($needle, $needle + ' if (System.Environment.GetEnvironmentVariable("EVRIMA_PROBE") == "1") System.Console.Error.WriteLine($"EVRIMA_PROBE mesh LOD audiovisualStripped={stripDataFlags.IsAudioVisualDataStripped()} cookedOut={bIsLODCookedOut} inlined={bInlined} globalFlags={stripDataFlags.GlobalStripFlags}");')
+          [IO.File]::WriteAllText($mesh, $code)
+          $code = [IO.File]::ReadAllText($texture)
+          $needle = 'if (Ar.Position >= validPos) return;'
+          if (!$code.Contains($needle)) { throw 'Texture diagnostic anchor missing' }
+          $code = $code.Replace($needle, 'if (System.Environment.GetEnvironmentVariable("EVRIMA_PROBE") == "1") System.Console.Error.WriteLine($"EVRIMA_PROBE texture {Name} audiovisualStripped={stripDataFlags.IsAudioVisualDataStripped()} serializeMipData={bSerializeMipData} remainingBytes={validPos - Ar.Position} globalFlags={stripDataFlags.GlobalStripFlags}"); ' + $needle)
+          [IO.File]::WriteAllText($texture, $code)
+          # UEAnim is a private intermediate. Keep local TRS (glTF stores rest scales)
+          # and sampled keys rather than applying the Blender importer's scale correction.
+          $anim = Join-Path $src 'CUE4Parse-Conversion/Writers/UEFormat/UEAnim.cs'
+          $code = [IO.File]::ReadAllText($anim)
+          foreach ($needle in @('translation.Scale(parentScale);', 'scale = scale.RelativeTo(boneTransform.Scale3D);', 'if (prev == value) return;')) {
+            if (!$code.Contains($needle)) { throw 'Animation source anchor missing' }
+            $code = $code.Replace($needle, '/* Preserve raw local glTF samples. */')
+          }
+          [IO.File]::WriteAllText($anim, $code)
+          # Apply each morph to all coincident geometry vertices, not only the first.
+          $gltf = Join-Path $src 'CUE4Parse-Conversion/Writers/Gltf/Gltf.cs'
+          $code = [IO.File]::ReadAllText($gltf)
+          $from = $code.IndexOf('            var targetNames = ')
+          $to = $code.IndexOf('            meshBuilder.Extras = JsonNode.Parse(targetNames);', $from)
+          if ($from -lt 0 -or $to -lt 0) { throw 'Morph exporter source anchor missing' }
+          $to += '            meshBuilder.Extras = JsonNode.Parse(targetNames);'.Length
+          $replacement = @'
+                      var targetNames = new List<string>();
+                      foreach (var reference in morphTargets)
+                      {
+                          var morphTarget = reference.Load<UMorphTarget>();
+                          if (morphTarget?.MorphLODModels == null || morphTarget.MorphLODModels.Length <= lod.SourceLodIndex ||
+                              morphTarget.MorphLODModels[lod.SourceLodIndex].Vertices.Length == 0)
+                              continue;
+                          var morphBuilder = meshBuilder.UseMorphTarget(targetNames.Count);
+                          targetNames.Add(morphTarget.Name);
+                          var morphModel = morphTarget.MorphLODModels[lod.SourceLodIndex];
+                          var deltas = morphModel.Vertices.GroupBy(d => (Vector3)SwapYZ(lod.Vertices[d.SourceIdx].Position * UnitScale))
+                              .ToDictionary(g => g.Key, g => g.ToArray());
+                          foreach (var vertex in morphBuilder.Vertices.ToArray())
+                          {
+                              if (!deltas.TryGetValue(vertex.GetPosition(), out var candidates)) continue;
+                              // Prefer matching source normal/tangent at a split vertex, otherwise
+                              // propagate the coincident position's displacement to the seam.
+                              var delta = candidates[0];
+                              foreach (var candidate in candidates)
+                              {
+                                  var original = lod.Vertices[candidate.SourceIdx];
+                                  var geometry = new VertexPositionNormalTangent(SwapYZ(original.Position * UnitScale),
+                                      SwapYZAndNormalize((FVector)original.Normal), SwapYZAndNormalize((Vector4)original.Tangent));
+                                  if (geometry.Equals(vertex)) { delta = candidate; break; }
+                              }
+                              morphBuilder.SetVertexDelta(vertex, new VertexGeometryDelta(
+                                  SwapYZ(delta.PositionDelta * UnitScale), SwapYZ(delta.TangentZDelta), Vector3.Zero));
+                          }
+                      }
+                      meshBuilder.Extras = new JsonObject { ["targetNames"] = System.Text.Json.JsonSerializer.SerializeToNode(targetNames) };
+          '@
+          $code = $code.Substring(0, $from) + $replacement + $code.Substring($to)
+          [IO.File]::WriteAllText($gltf, $code)
+          python tools/world_full.py patch-cli $src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet publish (Join-Path $src 'CUE4Parse.CLI/CUE4Parse.CLI.csproj') -c Release -r win-x64 --self-contained false -p:PublishSingleFile=false -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=false -o $out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item (Join-Path $src 'CUE4Parse-Natives/bin/Release/CUE4Parse-Natives.dll') $out -Force
+      - name: Verify native ACL exports
+        shell: pwsh
+        run: |
+          $env:EVRIMA_CLI_DIR = Join-Path $env:RUNNER_TEMP 'evrima-cli'
+          python -c "import ctypes, os; from pathlib import Path; d=Path(os.environ['EVRIMA_CLI_DIR']); os.add_dll_directory(str(d)); lib=ctypes.WinDLL(str(d/'CUE4Parse-Natives.dll')); print(lib.nAllocate, lib.nDeallocate)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore AES scanner
+        id: scanner-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
+          key: evrima-scanner-v1-1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b-${{ runner.os }}-${{ runner.arch }}
+      - name: Build AES scanner
+        shell: pwsh
+        run: |
+          $src = Join-Path $env:RUNNER_TEMP 'scanner-source'
+          $out = Join-Path $env:RUNNER_TEMP 'evrima-scanner'
+          git init $src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C $src fetch --depth 1 https://github.com/chadlrnsn/aes-dumper-rs.git 1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C $src checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git -C $src rev-parse HEAD) -ne '1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b') { throw 'Scanner revision mismatch' }
+          Push-Location $src
+          try {
+            cargo build --locked --release -p aes-dumper-cli
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            Pop-Location
+          }
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Copy-Item (Join-Path $src 'target/release/aes-dumper.exe') $out -ErrorAction Stop
+      - name: Restore Steam depot downloader
+        id: downloader-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/evrima-depotdownloader
+          key: evrima-dd-v1-c553ef4d60c00a4f5fd16c9fe017f569001589ff-${{ runner.os }}-${{ runner.arch }}
+      - name: Build Steam depot downloader
+        shell: pwsh
+        run: |
+          $src = Join-Path $env:RUNNER_TEMP 'depotdownloader-source'
+          $out = Join-Path $env:RUNNER_TEMP 'evrima-depotdownloader'
+          git clone --depth 1 --branch DepotDownloader_3.4.0 https://github.com/SteamRE/DepotDownloader.git $src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git -C $src rev-parse HEAD) -ne 'c553ef4d60c00a4f5fd16c9fe017f569001589ff') { throw 'Downloader revision mismatch' }
+          $store = Join-Path $src 'DepotDownloader/AccountSettingsStore.cs'
+          $code = [IO.File]::ReadAllText($store)
+          $needle = 'if (IsolatedStorage.FileExists(filename))'
+          if (!$code.Contains($needle)) { throw 'Account store import anchor missing' }
+          $import = @'
+                  var saved = Environment.GetEnvironmentVariable("STEAM_ACCOUNT_CONFIG");
+                  if (!string.IsNullOrWhiteSpace(saved))
+                  {
+                      using var ms = new MemoryStream(Convert.FromBase64String(saved));
+                      using var ds = new DeflateStream(ms, CompressionMode.Decompress);
+                      Instance = Serializer.Deserialize<AccountSettingsStore>(ds);
+                      Instance.FileName = filename;
+                      var user = Environment.GetEnvironmentVariable("STEAM_USERNAME");
+                      if (string.IsNullOrWhiteSpace(user) || !Instance.LoginTokens.ContainsKey(user))
+                          throw new InvalidOperationException("Saved Steam session does not match configured username.");
+                      return;
+                  }
+          '@
+          $code = $code.Replace($needle, $import + "`n            " + $needle)
+          $needle = 'if (!Loaded)'
+          if (!$code.Contains($needle)) { throw 'Account store save anchor missing' }
+          $code = $code.Replace($needle, 'if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("STEAM_ACCOUNT_CONFIG"))) return;' + "`n            " + $needle)
+          [IO.File]::WriteAllText($store, $code)
+          dotnet publish (Join-Path $src 'DepotDownloader/DepotDownloader.csproj') -c Release -r win-x64 --self-contained true -o $out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path (Join-Path $out 'DepotDownloader.exe'))) { throw 'Downloader executable missing' }
+      - name: Download owned Windows client archives
+        shell: pwsh
+        env:
+          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+          STEAM_ACCOUNT_CONFIG: ${{ secrets.STEAM_ACCOUNT_CONFIG }}
+          CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
+        run: |
+          $env:EVRIMA_DOWNLOADER = Join-Path $env:RUNNER_TEMP 'evrima-depotdownloader/DepotDownloader.exe'
+          python tools/pipeline.py --phase client --client-manifest $env:CLIENT_MANIFEST --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Reuse completed geometry inventory for the matching client manifest
+        if: steps.build.outputs.client_manifest == '4447233542586093770' && steps.build.outputs.build_id == '26990202'
+        uses: actions/download-artifact@v4
+        with:
+          name: gateway-world-geometry-inventory
+          run-id: 49784056057
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/evrima-assets/world-geometry-index
+      - name: Index only if client or server build changed
+        if: steps.build.outputs.client_manifest != '4447233542586093770' || steps.build.outputs.build_id != '26990202'
+        shell: pwsh
+        timeout-minutes: 100
+        run: |
+          $env:EVRIMA_SCANNER = Join-Path $env:RUNNER_TEMP 'evrima-scanner/aes-dumper.exe'
+          $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          python tools/world_geometry.py inventory --work $work --output (Join-Path $work 'world-geometry-index')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install geometry packing dependencies
+        run: python -m pip install usd-core==25.11 numpy==2.2.6 fast-simplification
+      - name: Extract every selected world package and build spatial LOD chunks
+        shell: pwsh
+        timeout-minutes: 240
+        run: |
+          $env:EVRIMA_SCANNER = Join-Path $env:RUNNER_TEMP 'evrima-scanner/aes-dumper.exe'
+          $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          python tools/world_full.py extract --work $work --index (Join-Path $work 'world-geometry-index') --output (Join-Path $work 'gateway-viewer') --viewer-source viewer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload extraction status and selection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gateway-full-world-report
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/evrima-assets/gateway-viewer/extraction-report.json
+            ${{ runner.temp }}/evrima-assets/gateway-viewer/selection.json
+      - name: Upload streamed Gateway viewer
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gateway-streamed-viewer
+          retention-days: 7
+          compression-level: 1
+          path: ${{ runner.temp }}/evrima-assets/gateway-viewer/
