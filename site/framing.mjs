@@ -1,16 +1,19 @@
-// Fit the reference geometry once, with a centred perspective frustum.
-export function fitFrame(points,right,up,forward,fov,aspect,fill=.90){
-  const tanY=Math.tan(fov/2)*fill,tanX=tanY*Math.max(aspect,.01);
-  let left=Infinity,rightEdge=-Infinity,bottom=Infinity,top=-Infinity,near=-Infinity;
-  for(let i=0;i<points.length;i+=3){
-    const x=points[i],y=points[i+1],z=points[i+2];
-    const h=x*right[0]+y*right[1]+z*right[2];
-    const v=x*up[0]+y*up[1]+z*up[2];
-    const d=x*forward[0]+y*forward[1]+z*forward[2];
-    left=Math.min(left,h-tanX*d);rightEdge=Math.max(rightEdge,h+tanX*d);
-    bottom=Math.min(bottom,v-tanY*d);top=Math.max(top,v+tanY*d);
-    near=Math.max(near,d);
+// Stable world-space centre of the reference pose envelope, not a
+// camera-dependent offset. Fit the actual vertices rather than box corners.
+export function frameEnvelope(samples){
+  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+  for(const points of samples)for(let i=0;i<points.length;i++){
+    const axis=i%3,value=points[i];
+    min[axis]=Math.min(min[axis],value);max[axis]=Math.max(max[axis],value);
   }
-  const distance=Math.max(.01,near+.01,(rightEdge-left)/(2*tanX),(top-bottom)/(2*tanY));
-  return {distance,x:(left+rightEdge)/2,y:(bottom+top)/2};
+  const centre=min.map((v,i)=>(v+max[i])/2);
+  let radiusSquared=0;
+  for(const points of samples)for(let i=0;i<points.length;i+=3){
+    radiusSquared=Math.max(radiusSquared,(points[i]-centre[0])**2+(points[i+1]-centre[1])**2+(points[i+2]-centre[2])**2);
+  }
+  return {centre,radius:Math.sqrt(radiusSquared)};
+}
+export function orbitDistance(radius,fov,aspect,fill=.96){
+  const halfAngle=Math.atan(Math.tan(fov/2)*Math.min(1,aspect)*fill);
+  return Math.max(.01,radius)/Math.sin(halfAngle);
 }

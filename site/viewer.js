@@ -4,7 +4,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {retargetAnimations} from './retarget.mjs';
 import animationRules from './animation-rules.json' with {type:'json'};
-import {fitFrame} from './framing.mjs';
+import {frameEnvelope,orbitDistance} from './framing.mjs';
+import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
 
 import {nativePatternIndex,patterns,SkinPreview,installSkinTable} from './skin-renderer.mjs';
@@ -31,9 +32,9 @@ let postureQueue=[], postureFinished=false, fadingAction=null;
 const selections={}; // User input overrides survive all species, pattern and theme changes.
 let defaults={},palette=initialPalette(defaults);
 let sexTargets=[];
-let frameDistance=0,referenceMeshes=[];
+let frameDistance=0;
 let posePreference={motion:null,posture:null,variant:'',phase:0,playing:false};
-const defaultView=new THREE.Vector3(1,.34,1).normalize();
+const defaultView=new THREE.Vector3(1,.15,.28).normalize();
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now();
 const loader = new GLTFLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
@@ -62,7 +63,7 @@ function disposeModel() {
     materialSet.forEach(m => m.dispose());
     model = null;
   }
-  meshes = []; materialSet = new Set(); growthTargets=new Map(); sexTargets=[]; baseScale=null;referenceMeshes=[];
+  meshes = []; materialSet = new Set(); growthTargets=new Map(); sexTargets=[]; baseScale=null;
 }
 function makeMaterial(source) {
   const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(...palette.body), roughness: .94,
@@ -89,47 +90,59 @@ function adoptModel(gltf) {
   });
   for (const [old,mat] of replacements) { old.dispose(); materialSet.add(mat); }
   scene.add(model);
-  model.updateMatrixWorld(true);
-  const inverse=model.matrixWorld.clone().invert();
-  referenceMeshes=meshes.map(mesh=>[mesh,inverse.clone().multiply(mesh.matrixWorld)]);
   mixer = new THREE.AnimationMixer(model);
   postureFamilies=buildPostureFamilies(clips);movements=motionGroups(clips);
   mixer.addEventListener('finished',e=>{if(e.action===action&&postureTarget)postureFinished=true;});
 
 }
+function referenceEnvelope(){
+  // Measure on a separate skeleton so framing never changes the live pose.
+  const reference=cloneSkeleton(model),parts=[],samples=[],point=new THREE.Vector3();
+  reference.traverse(n=>{if(n.isMesh){parts.push(n);if(n.isSkinnedMesh)n.pose();}});
+  const capture=()=>{
+    reference.updateMatrixWorld(true);
+    const points=new Float32Array(parts.reduce((n,m)=>n+m.geometry.attributes.position.count*3,0));
+    let offset=0;
+    for(const mesh of parts)for(let i=0;i<mesh.geometry.attributes.position.count;i++){
+      mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld).toArray(points,offset);
+      offset+=3;
+    }
+    samples.push(points);
+  };
+  capture();
+  // Include grounded posture families, not travelling locomotion clips.
+  const indices=new Set([
+    ...postureFamilies.flatMap(f=>['stand','enter','rest','leave','sleep','sleeping','wake'].map(k=>f[k])),
+    ...movements.filter(m=>['idle','quadidle','nativesleep'].includes(m.id)).flatMap(m=>m.variants.map(v=>v.index))
+  ].filter(i=>i!==undefined));
+  const preview=new THREE.AnimationMixer(reference);
+  try{
+    for(const index of indices){
+      const clip=clips[index],action=preview.clipAction(clip).setLoop(THREE.LoopOnce,1).play();
+      action.clampWhenFinished=true;
+      for(const phase of [0,.25,.5,.75,1]){preview.setTime(phase*clip.duration);capture();}
+      action.stop();preview.uncacheClip(clip);
+    }
+    return frameEnvelope(samples);
+  }finally{
+    preview.uncacheRoot(reference);
+    for(const mesh of parts)if(mesh.isSkinnedMesh)mesh.skeleton.dispose();
+  }
+}
 function frameModel({reset=false,keepZoom=true}={}){
   if(!model)return;
-  // Bind geometry with current morphs, independent of skeletal animation.
-  const box=new THREE.Box3(),point=new THREE.Vector3(),matrix=new THREE.Matrix4();
-  const points=new Float32Array(referenceMeshes.reduce((n,[mesh])=>n+mesh.geometry.attributes.position.count*3,0));
-  let offset=0;
-  for(const [mesh,reference] of referenceMeshes){
-    matrix.compose(model.position,model.quaternion,model.scale).multiply(reference);
-    for(let i=0;i<mesh.geometry.attributes.position.count;i++){
-      THREE.Mesh.prototype.getVertexPosition.call(mesh,i,point).applyMatrix4(matrix);
-      box.expandByPoint(point);point.toArray(points,offset);offset+=3;
-    }
-  }
-  if(box.isEmpty())return;
-  const centre=box.getCenter(new THREE.Vector3());
+  const {centre:coords,radius}=referenceEnvelope();
+  const centre=new THREE.Vector3(...coords);
   const direction=frameDistance&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
   const zoom=frameDistance&&keepZoom?camera.position.distanceTo(controls.target)/frameDistance:1;
-  const right=new THREE.Vector3().crossVectors(camera.up,direction).normalize();
-  const up=new THREE.Vector3().crossVectors(direction,right);
-  for(let i=0;i<points.length;i+=3){
-    points[i]-=centre.x;points[i+1]-=centre.y;points[i+2]-=centre.z;
-  }
-  const fit=fitFrame(points,right.toArray(),up.toArray(),direction.toArray(),
-    THREE.MathUtils.degToRad(camera.fov),camera.aspect);
-  frameDistance=fit.distance;
-  centre.addScaledVector(right,fit.x).addScaledVector(up,fit.y);
-  const size=Math.max(box.getSize(new THREE.Vector3()).length(),.01);
-  const distance=frameDistance*zoom;
+  frameDistance=orbitDistance(radius,THREE.MathUtils.degToRad(camera.fov),camera.aspect);
+  const distance=frameDistance*zoom,size=Math.max(radius*2,.01);
   camera.position.copy(centre).addScaledVector(direction,distance);
   camera.near=Math.max(size/2000,.0001);camera.far=Math.max(size*100,distance*5);camera.updateProjectionMatrix();
   controls.target.copy(centre);controls.minDistance=size*.05;controls.maxDistance=Math.max(size*30,distance*2);controls.update();
-  grid.position.set(box.getCenter(point).x,0,point.z);grid.scale.setScalar(size*.22);
+  grid.position.set(centre.x,0,centre.z);grid.scale.setScalar(size*.22);
 }
+
 function capturePose(){
   return {motion:activeMotion,variant:activeVariant,posture:postureTarget??postureState,
     phase:action?action.time/Math.max(action.getClip().duration,.001):0,playing:!!action&&playing};
@@ -549,7 +562,7 @@ function init() {
   const pmrem=new THREE.PMREMGenerator(renderer),room=new RoomEnvironment();
   scene.environment=pmrem.fromScene(room,.04).texture;scene.environmentIntensity=.38;
   room.dispose();pmrem.dispose();
-  camera = new THREE.PerspectiveCamera(42,1,.01,1000); camera.position.set(6,3,8);
+  camera = new THREE.PerspectiveCamera(32,1,.01,1000); camera.position.set(6,3,8);
   controls = new OrbitControls(camera,renderer.domElement); controls.enableDamping = true;
   scene.add(new THREE.HemisphereLight(0xffffff,0x444444,.8));
   const key = new THREE.DirectionalLight(0xffffff,1.6); key.position.set(4,7,5); scene.add(key);
