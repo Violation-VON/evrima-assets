@@ -360,10 +360,7 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     patterns = [*cfg['package_patterns'], *cfg['metadata_patterns']]
     assets = discover_assets(base, patterns, tool, logs)
     known = {asset['package'].casefold() for asset in assets}
-    # Only living creature meshes belong in the model library. Shared materials
-    # and textures remain available for the retained species.
-    assets = [asset for asset in assets
-              if asset['kind'] != 'model' or is_creature_model(asset)]
+    # The native index only returns character skin meshes as models.
     skeletons = {asset['skeleton'].casefold() for asset in assets
                  if asset['kind'] == 'model' and asset.get('skeleton')}
     assets = [asset for asset in assets
@@ -431,15 +428,6 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
 def species_part(path):
     parts=Path(path).parts
     return next((parts[i+1] for i,p in enumerate(parts[:-1]) if p.casefold()=='dinosaurs'), None)
-
-
-def is_creature_model(asset):
-    package = PurePosixPath(asset['package'].replace('\\', '/'))
-    species = species_part(package)
-    if not species or species.startswith('_') or species.casefold() == 'goreprototypes':
-        return False
-    # Carcass layers are separate skeletal meshes on the same living skeleton.
-    return not re.search(r'_(?:bones|meat|ribmeat)(?:_|$)', asset['name'], re.I)
 
 
 def visual_growth_keys(data, name):
