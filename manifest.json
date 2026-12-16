@@ -1,5 +1,5 @@
 {
-  "animation_count": 414,
+  "animation_count": 415,
   "app_id": 376210,
   "branch": "evrima",
   "build_id": "26990233",
@@ -12,7 +12,7 @@
     ".png": 790
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v4-morph-seams-8fd0f31dfacb04c7b256527274ef7d2ab8b3d83ebfc0f7a5903106e6abf0f396",
+  "extraction_fingerprint": "v4-ccaf9df5b3fc5c0e3a7917dd585b2de19b6529d63b3e2d27e365c960db8b49e1-three-0.187.0",
   "files": [
     {
       "bytes": 6038,
@@ -4329,9 +4329,9 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/MI_Pterodactylus_Eye.json"
     },
     {
-      "bytes": 1296900,
+      "bytes": 1338412,
       "path": "pterodactylus/model.glb",
-      "sha256": "f3fb9fb5addb771839ed7b70fa053f8dabf7b25aa458f154df8a06aad55da6cb",
+      "sha256": "0aa43cb87814f89c76372c78b84cf6fdd96202d80008299fff12f3e0d4e83c20",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/SK_Pterodactylus.glb"
     },
     {
@@ -5793,7 +5793,7 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/T_Tyrannosaurus_VFX_M.png"
     }
   ],
-  "package_count": 1343,
+  "package_count": 1344,
   "packages": [
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_Idle_Still.uasset",
@@ -6487,10 +6487,10 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette3/T_Maiasaura_palette3_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette3/T_Maiasaura_palette3_MagentaLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette3/T_Maiasaura_palette3_RedLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette4simple/T_Maiasaura_palette4_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette4Simple/T_Maiasaura_palette4_CyanLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette4Simple/T_Maiasaura_palette4_GreenLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette4simple/T_Maiasaura_palette4_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette4simple/T_Maiasaura_palette4_GreenLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/Gradients/Palette4Simple/T_Maiasaura_palette4_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_M.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_N.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_Pattern_Adult_1.uasset",
@@ -6541,8 +6541,8 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette3/T_Omniraptor_palette3_RedLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4simple/T_Omniraptor_palettesimple_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_CyanLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4simple/T_Omniraptor_palettesimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_GreenLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4simple/T_Omniraptor_palettesimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_CyanLayer.uasset",
@@ -6715,6 +6715,7 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Textures/T_Pteranodon_Juvenile_Pattern.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Textures/T_Pteranodon_N.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Textures/T_Pteranodon_RAC.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Animations/A_Pterodactylus_Adult_FlapF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Animations/A_Pterodactylus_Adult_Glide_Forward.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Animations/A_Pterodactylus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Animations/A_Pterodactylus_Adult_Swim_Idle.uasset",
@@ -6873,8 +6874,8 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-Simple/T_Triceratops_paletteSimple_BlueLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-Simple/T_Triceratops_paletteSimple_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_GreenLayer.uasset",
@@ -7017,8 +7018,8 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_MagentaLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_RedLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_YellowLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-simple/T_Tyrannosaurus_paletteSimple_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_BlueLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-simple/T_Tyrannosaurus_paletteSimple_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-simple/T_Tyrannosaurus_paletteSimple_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-simple/T_Tyrannosaurus_paletteSimple_GreenLayer.uasset",
@@ -19988,6 +19989,10 @@
     },
     {
       "animations": [
+        {
+          "duration": 0.3333333432674408,
+          "name": "A_Pterodactylus_Adult_FlapF"
+        },
         {
           "duration": 0.03252032771706581,
           "name": "A_Pterodactylus_Adult_Glide_Forward"
