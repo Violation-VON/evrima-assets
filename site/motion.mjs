@@ -2,11 +2,8 @@ import animationRules from './animation-rules.json' with {type:'json'};
 
 // Semantic locomotion groups, using the original sequence suffixes.
 // Every selected motion retains its identity when changing growth.
-const stages=['hatchling','juvenile','subadult','adult','elder'];
+import {ageAt, growthStages as stages, growthAnchors as anchor, smoothBlend} from './growth.mjs';
 const definitions=animationRules.motions;
-function ageAt(growth) {
-  return stages[growth<.25?0:growth<.5?1:growth<.75?2:growth<.875?3:4];
-}
 function motionGroups(clips) {
   const groups=[];
   for(const [id,label,aliases] of definitions){
@@ -43,7 +40,6 @@ function resolveMotion(group,age,preferred='') {
     Number(b.suffix===preferred)-Number(a.suffix===preferred)||a.priority-b.priority||stages.indexOf(b.age)-stages.indexOf(a.age)||a.index-b.index)[0];
 }
 
-const anchor={hatchling:0,juvenile:.25,subadult:.5,adult:.75,elder:1};
 function motionBlend(group,growth,preferred=''){
   if(!group?.variants.length)return [];
   const variants=stages.map(age=>group.variants.filter(v=>v.age===age).sort((a,b)=>Number(b.suffix===preferred)-Number(a.suffix===preferred)||a.priority-b.priority||a.index-b.index)[0]).filter(Boolean);
@@ -51,7 +47,7 @@ function motionBlend(group,growth,preferred=''){
   for(let i=1;i<variants.length;i++){
     const a=variants[i-1],b=variants[i],lo=anchor[a.age],hi=anchor[b.age];
     if(growth<=hi){
-      const t=(growth-lo)/(hi-lo),w=t*t*(3-2*t);
+      const t=(growth-lo)/(hi-lo),w=smoothBlend(t);
       return [{...a,weight:1-w},{...b,weight:w}].filter(v=>v.weight>1e-6);
     }
   }

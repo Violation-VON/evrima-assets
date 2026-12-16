@@ -2,13 +2,12 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {frameEnvelope,fitDistance} from './framing.mjs';
-import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
+import {CameraFramer} from './camera.mjs';
 import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
 
-import {nativePatternIndex,patterns,SkinPreview,installSkinTable} from './skin-renderer.mjs';
+import {nativePatternIndex,patterns,SkinPreview} from './skin-renderer.mjs';
 
-import {morphStage,visualGrowth,morphWeights,scaleAt} from './growth.mjs';
+import {morphStage,visualGrowth,morphWeights,scaleAt,adultGrowth,growthAnchors} from './growth.mjs';
 
 import {ageAt,motionGroups,resolveMotion,motionBlend} from './motion.mjs';
 
@@ -30,9 +29,8 @@ let postureQueue=[], postureFinished=false, fadingAction=null;
 const selections={}; // User input overrides survive all species, pattern and theme changes.
 let defaults={},palette=initialPalette(defaults);
 let sexTargets=[];
-let frameDistance=0;
+let framer;
 let posePreference={motion:null,posture:null,variant:'',phase:0,playing:false};
-const defaultView=new THREE.Vector3(1,.30,.70).normalize();
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now();
 const loader = new GLTFLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
@@ -93,60 +91,8 @@ function adoptModel(gltf) {
   mixer.addEventListener('finished',e=>{if(e.action===action&&postureTarget)postureFinished=true;});
 
 }
-function referenceEnvelope(){
-  // Measure on a separate skeleton so framing never changes the live pose.
-  const reference=cloneSkeleton(model),parts=[],samples=[],point=new THREE.Vector3();
-  reference.traverse(n=>{if(n.isMesh){parts.push(n);if(n.isSkinnedMesh)n.pose();}});
-  const capture=()=>{
-    reference.updateMatrixWorld(true);
-    const points=new Float32Array(parts.reduce((n,m)=>n+m.geometry.attributes.position.count*3,0));
-    let offset=0;
-    for(const mesh of parts)for(let i=0;i<mesh.geometry.attributes.position.count;i++){
-      mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld).toArray(points,offset);
-      offset+=3;
-    }
-    samples.push(points);
-  };
-  capture();
-  // The pelvis locates the hind-leg attachment axis in the reference pose.
-  // Keep the vertical centre of the model, rather than targeting its back.
-  let pelvis;
-  reference.traverse(n=>{if(n.isBone&&/pelvis$|^hips?$/i.test(n.name))pelvis??=n;});
-  const axis=pelvis?.getWorldPosition(new THREE.Vector3()).toArray();
-  // Include grounded posture families, not travelling locomotion clips.
-  const indices=new Set([
-    ...postureFamilies.flatMap(f=>['stand','enter','rest','leave','sleep','sleeping','wake'].map(k=>f[k])),
-    ...movements.filter(m=>['idle','quadidle','sleep'].includes(m.id)).flatMap(m=>m.variants.map(v=>v.index))
-  ].filter(i=>i!==undefined));
-  const preview=new THREE.AnimationMixer(reference);
-  try{
-    for(const index of indices){
-      const clip=clips[index],action=preview.clipAction(clip).setLoop(THREE.LoopOnce,1).play();
-      action.clampWhenFinished=true;
-      for(const phase of [0,.25,.5,.75,1]){preview.setTime(phase*clip.duration);capture();}
-      action.stop();preview.uncacheClip(clip);
-    }
-    return frameEnvelope(samples,axis);
-  }finally{
-    preview.uncacheRoot(reference);
-    for(const mesh of parts)if(mesh.isSkinnedMesh)mesh.skeleton.dispose();
-  }
-}
-function frameModel({reset=false,keepZoom=true}={}){
-  if(!model)return;
-  const {centre:coords,radius,samples}=referenceEnvelope();
-  const centre=new THREE.Vector3(...coords);
-  const direction=frameDistance&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
-  const zoom=frameDistance&&keepZoom?camera.position.distanceTo(controls.target)/frameDistance:1;
-  const fov=THREE.MathUtils.degToRad(camera.fov);
-  const right=new THREE.Vector3().crossVectors(camera.up,direction).normalize();
-  const up=new THREE.Vector3().crossVectors(direction,right);
-  frameDistance=fitDistance(samples,coords,right.toArray(),up.toArray(),direction.toArray(),fov,camera.aspect);
-  const distance=frameDistance*zoom,size=Math.max(radius*2,.01);
-  camera.position.copy(centre).addScaledVector(direction,distance);
-  camera.near=Math.max(size/2000,.0001);camera.far=Math.max(size*100,distance*5);camera.updateProjectionMatrix();
-  controls.target.copy(centre);controls.minDistance=size*.05;controls.maxDistance=Math.max(size*30,distance*2);controls.update();
-  grid.position.set(centre.x,0,centre.z);grid.scale.setScalar(size*.22);
+function frameModel(options) {
+  framer.frame(model, clips, postureFamilies, movements, options);
 }
 
 function capturePose(){
@@ -349,7 +295,7 @@ function updateSex(){
   skinPreview?.setSex(female);
   // Preserve the saved male colour (including its native code) when previewing females.
   $('skin-maleDisplay').disabled=female;
-  const mature=THREE.MathUtils.smoothstep(Number($('growth').value)/100,.25,.75);
+  const mature=THREE.MathUtils.smoothstep(Number($('growth').value)/100,growthAnchors.juvenile,adultGrowth);
   for(const {sex,targets} of sexTargets)
     for(const [mesh,i] of targets)mesh.morphTargetInfluences[i]=sex===$('sex').value?mature:0;
 }
@@ -359,12 +305,12 @@ function updateGrowth() {
   const stage = ageAt(g);
   const prime=$('elderVariant').value==='prime';
   const visual=visualGrowth(g,selected?.visualGrowthCurve,prime);
-  $('elderVariant').disabled=!growthTargets.has('elder')||g<=.75;
+  $('elderVariant').disabled=!growthTargets.has('elder')||g<=adultGrowth;
   const weights=morphWeights(growthTargets,visual,prime);
   for(const [kind,weight] of Object.entries(weights))
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
   model.scale.copy(baseScale).multiplyScalar(scaleAt(g,selected?.scaleCurves,prime));
-  $('growthValue').textContent=value+'% · '+(g>.75&&growthTargets.has('elder')?(prime?'Prime preview':'Frail preview'):stage[0].toUpperCase()+stage.slice(1));
+  $('growthValue').textContent=value+'% · '+(g>adultGrowth&&growthTargets.has('elder')?(prime?'Prime preview':'Frail preview'):stage[0].toUpperCase()+stage.slice(1));
   skinPreview?.setGrowth(g);updateSex();
   syncMotionGrowth(g);
   updatePostureButtons();
@@ -558,6 +504,7 @@ function init() {
   const key = new THREE.DirectionalLight(0xffffff,1.6); key.position.set(4,7,5); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffffff,.7); rim.position.set(-5,4,-6); scene.add(rim);
   grid = new THREE.GridHelper(10,20,0x444444,0x262626); scene.add(grid);
+  framer = new CameraFramer(camera, controls, grid);
   const resize = () => {
     const w = viewport.clientWidth, h = viewport.clientHeight;
     if (!w || !h) return;
@@ -607,8 +554,6 @@ try {
     ...entry,
     textures: [...entry.textures, ...catalog.shared.textures.map(texture => ({...texture, shared: true}))],
   }));
-  const table = catalog.skin_table;
-  if(table){try{const r=await fetch(assetURL(table));if(r.ok){const data=await r.json();installSkinTable(data.find(x=>x.Name==='DT_SkinDataList')?.Rows);}}catch(e){console.warn('Skin table unavailable',e);}}
   const speciesSelect=$('species');
   speciesSelect.replaceChildren();
   for(const native of [true,false]){

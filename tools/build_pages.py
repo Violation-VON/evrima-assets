@@ -26,7 +26,21 @@ def texture_entry(stage, dest, texture):
     return {**texture, 'path': copy_asset(stage, dest, texture['path'])}
 
 
-def species_entry(stage, dest, species, file_sizes):
+def object_path(source):
+    path = source.rsplit('.', 1)[0].casefold()
+    if path.startswith('theisle/content/'):
+        return '/game/' + path[len('theisle/content/'):]
+    if path.startswith('engine/content/'):
+        return '/engine/' + path[len('engine/content/'):]
+    return path
+
+
+def texture_path(reference, objects):
+    source = reference.get('ObjectPath') if isinstance(reference, dict) else reference
+    return objects.get(object_path(source)) if source else None
+
+
+def species_entry(stage, dest, species, file_sizes, objects, skin_rows):
     skin = species['skin']
     parameters = skin.get('parameters', {})
     model = species['model']
@@ -50,7 +64,8 @@ def species_entry(stage, dest, species, file_sizes):
         if 'Color_Iris_Primary' in colors or 'Iris Texture' in textures:
             entry['eyeColors'] = colors
             entry['eyeScalars'] = data.get('Parameters', {}).get('Scalars', {})
-            entry['eyeTextures'] = textures
+            entry['eyeTextures'] = {name: texture_path(reference, objects)
+                                    for name, reference in textures.items()}
     for metadata in species['metadata']:
         if metadata.get('kind') == 'visualGrowthCurve':
             entry['visualGrowthCurve'] = metadata['keys']
@@ -59,6 +74,17 @@ def species_entry(stage, dest, species, file_sizes):
             ordinary = props.get('FloatCurves', {}).get('Keys', [])
             prime = props.get('FloatCurves[1]', {}).get('Keys', [])
             entry['scaleCurves'] = {'ordinary': ordinary, 'prime': prime or ordinary}
+    row = skin_rows.get(species['name'].casefold(), {})
+    entry['skinPatterns'] = []
+    for index, pattern in enumerate(row.get('SpeciePatterns', [])):
+        stages = pattern['Value'].get('Pattern', {})
+        entry['skinPatterns'].append({
+            'name': pattern['Key'],
+            'nativeIndex': index,
+            'row': pattern,
+            'textures': {stage: texture_path(stages.get(stage.title() + 'Texture'), objects)
+                         for stage in ('adult', 'juvenile', 'hatchling')},
+        })
     return entry
 
 
@@ -81,6 +107,13 @@ def build(stage, manifest_path, three, dest):
     }
     skin_table = next((item for item in manifest['shared']['metadata']
                        if item['name'] == 'DT_SkinDataList.json'), None)
+    skin_rows = {}
+    if skin_table:
+        table = read_json(stage / skin_table['path'])
+        rows = next(item['Rows'] for item in table if item['Name'] == 'DT_SkinDataList')
+        skin_rows = {name.casefold(): row for name, row in rows.items()}
+    objects = {object_path(item['source_path']): item['path'] for item in manifest['files']
+               if item['path'].lower().endswith('.png')}
     catalog = {
         'build_id': manifest['build_id'],
         'server_build_id': manifest['server_build_id'],
@@ -89,8 +122,7 @@ def build(stage, manifest_path, three, dest):
         'viewer_revision': os.environ.get('EVRIMA_VIEWER_FINGERPRINT', os.environ.get('GITHUB_SHA', 'local')),
         'extraction_fingerprint': manifest.get('extraction_fingerprint'),
         'shared': shared,
-        'skin_table': copy_asset(stage, dest, skin_table['path']) if skin_table else None,
-        'species': [species_entry(stage, dest, species, file_sizes)
+        'species': [species_entry(stage, dest, species, file_sizes, objects, skin_rows)
                     for species in manifest['species']],
     }
     (dest / 'catalog.json').write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + '\n',

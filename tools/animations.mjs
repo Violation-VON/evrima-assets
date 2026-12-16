@@ -30,10 +30,10 @@ async function readAnim(path) {
     const key = r.string();
     attrs.set(key, new Reader(r.take(r.count())));
   }
-  
+
   const meta = attrs.get('METADATA'), raw = attrs.get('TRACKS');
   const frames = meta.int(), fps = meta.float();
-  meta.string(); meta.byte(); meta.byte(); meta.int(); 
+  meta.string(); meta.byte(); meta.byte(); meta.int();
   // CUE4Parse resolves additive poses before serialising the tracks.
   const tracks = new Map();
   for (let i = raw.count(); i > 0; --i) {
@@ -47,7 +47,7 @@ async function readAnim(path) {
     }
     tracks.set(bone, channels);
   }
-  
+
   return { name, frames, fps, tracks };
 }
 
@@ -132,9 +132,6 @@ function addClip(state, anim, joints) {
       clip.samplers.push({ input:times.get(key),output,interpolation:'LINEAR' });
     }
   }
-  if (matched.length !== anim.tracks.size || matched.length !== joints.size)
-    console.log(anim.name + ': matched ' + matched.length + '/' + anim.tracks.size +
-      ' animation bones (' + joints.size + ' mesh joints)');
   return clip;
 }
 function encodeGlb(state) {
@@ -182,12 +179,10 @@ for (const [key,path] of [...models].sort()) {
     const name = doc.nodes[i].name.toLowerCase();
     joints.set(name,i);
   }
-  
+
   doc.animations = [];
-  const names = new Set();
   for (const clipPath of paths.sort()) {
     const anim = await readAnim(clipPath);
-    names.add(anim.name);
     const clip = addClip(state, anim, joints);
     if (clip.channels.length) doc.animations.push(clip);
   }
@@ -195,7 +190,7 @@ for (const [key,path] of [...models].sort()) {
   const temp = path+'.tmp';
   await writeFile(temp,buffer); await rename(temp,path);
   for (const clipPath of paths) await unlink(clipPath);
-  total += paths.length;
-  console.log('Converted '+path+': '+paths.length+' clips');
+  total += doc.animations.length;
+  console.log('Converted '+path+': '+doc.animations.length+' clips');
 }
 console.log('Converted '+models.size+' skinned models and '+total+' clips');

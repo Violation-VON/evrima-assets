@@ -1,36 +1,32 @@
 import * as THREE from 'three';
+import {adultGrowth} from './growth.mjs';
 
-const local = entry => entry.textures.filter(t=>!t.shared);
-const stem = t => t.name.replace(/\.png$/i,'');
-let nativeRows={};
-function installSkinTable(rows){nativeRows=rows??{};}
-function objectPath(source) {
-  return source?.replace(/\.[^/.]+$/, '')
-    .replace(/^TheIsle\/Content\//i, '/Game/')
-    .replace(/^Engine\/Content\//i, '/Engine/')
-    .toLowerCase();
+const textureAt = (entry, path) => path ? entry.textures.find(texture => texture.path === 'assets/' + path) : null;
+const stages = ['adult', 'juvenile', 'hatchling'];
+function patterns(entry) {
+  if (entry.skinPatterns?.length) {
+    return entry.skinPatterns.map(pattern => ({
+      ...pattern,
+      ...Object.fromEntries(stages.map(stage => [stage, textureAt(entry, pattern.textures[stage])])),
+    }));
+  }
+  const fallback = Object.fromEntries(stages.map(stage => [
+    stage,
+    textureAt(entry, entry.skinBindings?.[stage[0].toUpperCase() + stage.slice(1) + '_Base_ColorOverlay']?.path),
+  ]));
+  return fallback.adult ? [{name: 'Material default', nativeIndex: null, ...fallback}] : [];
 }
-function textureReference(entry, ref) {
-  const path = objectPath(typeof ref === 'string' ? ref : ref?.ObjectPath);
-  return path ? entry.textures.find(texture => objectPath(texture.source) === path) : null;
+function nativePatternIndex(pattern) {
+  return pattern?.nativeIndex ?? null;
 }
-function patterns(entry){
-  const rows=Object.entries(nativeRows).find(([name])=>name.toLowerCase()===entry.name?.toLowerCase())?.[1]?.SpeciePatterns??[];
-  if(rows.length)return rows.map((row,index)=>({name:row.Key.replace(/^Pattern(\d+)$/,'Pattern $1'),nativeIndex:index,row,adult:textureReference(entry,row.Value.Pattern?.AdultTexture)}));
-  return local(entry).filter(t=>/pattern/i.test(t.name)&&!/palette|mask|hatch|hatcl|juv/i.test(t.name)).map(t=>({name:stem(t),adult:t,nativeIndex:null}));
-}
-function nativePatternIndex(t){return t?.nativeIndex??null;}
-function choosePattern(entry,stage,index){
-  const choice=patterns(entry)[index];
-  if(stage==='adult')return choice?.adult;
-  const key=stage[0].toUpperCase()+stage.slice(1)+'Texture';
-  return textureReference(entry, choice?.row?.Value?.Pattern?.[key]);
+function choosePattern(entry, stage, index) {
+  return patterns(entry)[index]?.[stage];
 }
 // Keep the raw masks resident on the GPU. Recolour directly in linear RGB
 // in the fragment shader instead of creating and uploading CPU-baked canvases.
 const declarations = /* glsl */`
 uniform float evrimaEnabled;
-uniform float evrimaTwoColour;
+uniform float evrimaRedChannel;
 uniform sampler2D evrimaHatchlingPattern;
 uniform sampler2D evrimaJuvenilePattern;
 uniform sampler2D evrimaAdultPattern;
@@ -55,13 +51,9 @@ uniform vec3 evrimaClaws;
 `;
 const decodePattern = /* glsl */`
 vec3 evrimaDecode(vec3 mask) {
-  // Native two-colour patterns encode the underbelly in green and body
-  // in cyan/neutral pixels. Red noise is not a third skin region.
-  if (evrimaTwoColour > 0.5) {
-    float peak = max(mask.g, mask.b);
-    float belly = max(mask.g - mask.b, 0.0) / max(peak, 0.00001);
-    return mix(evrimaBody, evrimaBelly, belly * smoothstep(0.0, 16.0/255.0, peak));
-  }
+  // Ignore a channel when the native pattern has no corresponding layers.
+  // This also handles two-colour green/cyan masks without a special decoder.
+  mask.r *= evrimaRedChannel;
   // Normalise non-black region hues before blending adjacent layers.
   float peak = max(mask.r, max(mask.g, mask.b));
   vec3 hue = mask / max(peak, 0.00001);
@@ -84,7 +76,7 @@ const mapFragment = /* glsl */`
       skin = mix(hatchling, juvenile, smoothstep(0.0, evrimaJuvenilePoint, evrimaGrowth));
     } else {
       vec3 adult = evrimaDecode(texture2D(evrimaAdultPattern, vMapUv).rgb);
-      skin = mix(juvenile, adult, smoothstep(evrimaJuvenilePoint, 0.75, evrimaGrowth));
+      skin = mix(juvenile, adult, smoothstep(evrimaJuvenilePoint, ${adultGrowth}, evrimaGrowth));
     }
     vec3 tmc = texture2D(evrimaTmc, vMapUv).rgb;
     if (evrimaMaskedTmc > 0.5) {
@@ -148,7 +140,6 @@ function eyeColour(value,fallback){
 function eyeScalar(value,fallback){
   return Number.isFinite(value)&&value>0?THREE.MathUtils.clamp(value,0.01,0.99):fallback;
 }
-const stages=['adult','juvenile','hatchling'];
 const paletteKeys={
   evrimaBody:'body',evrimaFlank:'flank',evrimaBelly:'underbelly',
   evrimaMarkings:'markings',evrimaDisplay:'maleDisplay',evrimaDetail:'detail',
@@ -161,7 +152,7 @@ class SkinPreview {
     this.loader=new THREE.TextureLoader();this.cache=new Map();this.disposed=false;
     this.black=solidTexture(0);this.white=solidTexture(255);
     this.uniforms={
-      evrimaEnabled:{value:1},evrimaTwoColour:{value:0},
+      evrimaEnabled:{value:1},evrimaRedChannel:{value:0},
       evrimaHatchlingPattern:{value:this.black},evrimaJuvenilePattern:{value:this.black},evrimaAdultPattern:{value:this.black},
       evrimaGrowth:{value:.75},evrimaJuvenilePoint:{value:.33},evrimaIsFemale:{value:0},
       evrimaRac:{value:this.white},evrimaTmc:{value:this.black},
@@ -202,22 +193,22 @@ class SkinPreview {
   async prepare(index) {
     const entry=this.entry;
     if(this.disposed)return null;
-    const referenced=key=>entry.textures.find(t=>t.path==='assets/'+entry.skinBindings?.[key]?.path);
+    const referenced = key => textureAt(entry, entry.skinBindings?.[key]?.path);
     const normal = referenced('Base_NormalMap');
     const rac = referenced('Base_RoughAlbedoCavityMap');
     const tmc = referenced('Base_Mask');
     const detail=referenced('Detail_NormalMap');
     const detailScale=Number(entry.skinScalars?.Detail_Scale);
     const point=Number(entry.skinScalars?.HatchlingToJuvenilePoint);
-    const juvenilePoint=Number.isFinite(point)&&point>0&&point<.75?point:.33;
+    const juvenilePoint=Number.isFinite(point)&&point>0&&point<adultGrowth?point:.33;
     const pattern=patterns(entry)[index]?.row?.Value;
     const sections=new Set((pattern?.Theme??[]).flatMap(t=>(t.Value?.ColorsBySection??[]).map(c=>c.Key.toLowerCase())));
-    const twoColour=sections.size===2&&sections.has('body')&&sections.has('underbelly');
+    const redChannel = !sections.size || ['male display', 'markings', 'accents', 'accent', 'detail'].some(section => sections.has(section));
     const sources=stages.map(stage=>{
       const key=stage[0].toUpperCase()+stage.slice(1)+'_Base_ColorOverlay';
       return choosePattern(entry,stage,index)??referenced(key);
     });
-    const eyeReference = key => textureReference(entry, entry.eyeTextures?.[key]);
+    const eyeReference = key => textureAt(entry, entry.eyeTextures?.[key]);
     const [normalMap,racMap,tmcMap,detailMap,irisMap,pupilMap,...maps]=await Promise.all([
       this.texture(normal),this.texture(rac),this.texture(tmc),this.texture(detail),
       this.texture(eyeReference('Iris Texture')),this.texture(eyeReference('Pupil Texture')),
@@ -226,7 +217,7 @@ class SkinPreview {
     if(detailMap){detailMap.wrapS=detailMap.wrapT=THREE.RepeatWrapping;detailMap.needsUpdate=true;this.renderer.initTexture(detailMap);}
     if(this.disposed)return null;
     return {
-      normalMap,racMap,tmcMap,detailMap,irisMap,pupilMap,twoColour,detailScale:Number.isFinite(detailScale)&&detailScale>0?detailScale:1,juvenilePoint,
+      normalMap,racMap,tmcMap,detailMap,irisMap,pupilMap,redChannel,detailScale:Number.isFinite(detailScale)&&detailScale>0?detailScale:1,juvenilePoint,
       variants:Object.fromEntries(stages.map((stage,i)=>[stage,maps[i]]))
     };
   }
@@ -274,7 +265,7 @@ class SkinPreview {
     this.setPalette(palette);
     this.setGrowth(growth);
     this.uniforms.evrimaEnabled.value=1;
-    this.uniforms.evrimaTwoColour.value=prepared.twoColour?1:0;
+    this.uniforms.evrimaRedChannel.value=prepared.redChannel ? 1 : 0;
     this.uniforms.evrimaJuvenilePoint.value=prepared.juvenilePoint;
     this.uniforms.evrimaAdultPattern.value=adult??juvenile??hatchling??this.black;
     this.uniforms.evrimaJuvenilePattern.value=juvenile??adult??hatchling??this.black;
@@ -312,4 +303,4 @@ class SkinPreview {
   }
 }
 
-export {nativePatternIndex,patterns,SkinPreview,installSkinTable};
+export {nativePatternIndex, patterns, SkinPreview};

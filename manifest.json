@@ -6177,7 +6177,7 @@
     "TheIsle/Content/TheIsle/UI/Menu/SkinPalette/DT_ServerSkinColors.uasset",
     "TheIsle/Content/TheIsle/UI/Menu/SkinPalette/DT_SkinDataList.uasset"
   ],
-  "schema_version": 4,
+  "schema_version": 5,
   "server_app_id": 412680,
   "server_build_id": "26990202",
   "shared": {

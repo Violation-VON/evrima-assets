@@ -5,7 +5,7 @@ const aliases=animationRules.posture;
 function buildPostureFamilies(clips) {
   const groups=new Map();
   for(const [index,clip] of clips.entries()){
-    const name=clip.name.toLowerCase(), match=name.match(/^a_.+?_(adult|juvenile|hatchling|subadult)_(.+)$/);
+    const name=clip.name.toLowerCase(), match=name.match(/^a_.+?_(adult|juvenile|hatchling|subadult|elder)_(.+)$/);
     const age=match?.[1]??(/_sit_idle$/.test(name)?'adult':null);
     if(!age)continue;
     const suffix=(match?.[2]??'sit_idle').replaceAll('_','');

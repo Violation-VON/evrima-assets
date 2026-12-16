@@ -19,4 +19,4 @@ Committed JSON remains readable and retains native tokens, with LF line endings.
 
 The viewer approximates Unreal's shader and growth behaviour; absent native scale data leaves the model at its original scale.
 
-Pages copies PNG and GLB files unchanged, with no resizing or trial compression. Only the skin table is copied as raw game JSON; material and growth information is included in the generated catalogue. Other native metadata is retained for library consumers.
+Pages copies PNG and GLB files unchanged, with no resizing or trial compression. Native skin, material and growth information is resolved into the generated catalogue; raw game JSON is not copied to the demo. Other native metadata is retained for library consumers.

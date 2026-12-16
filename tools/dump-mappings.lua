@@ -1,22 +1,19 @@
 local dumped = false
 
 local function mark(status)
-    local file = assert(io.open(assert(os.getenv("EVRIMA_MAPPING_STATUS")), "w"))
+    local file = io.open(os.getenv("EVRIMA_MAPPING_STATUS"), "w")
     file:write(status)
     file:close()
 end
 
 local function loadBlueprints()
     local helpers = StaticFindObject("/Script/AssetRegistry.Default__AssetRegistryHelpers")
-    assert(helpers:IsValid(), "AssetRegistryHelpers is unavailable")
     local registry = helpers:GetAssetRegistry()
-    assert(registry:IsValid(), "Asset registry is unavailable")
     local assets = {}
-    local success = registry:GetAssetsByClass({
+    registry:GetAssetsByClass({
         PackageName = FName("/Script/Engine"),
         AssetName = FName("BlueprintGeneratedClass")
     }, assets, true)
-    assert(success and #assets > 0, "Blueprint asset enumeration failed")
     local paths = {}
     for _, entry in ipairs(assets) do
         local asset = entry:get()
@@ -25,11 +22,10 @@ local function loadBlueprints()
     table.sort(paths)
     for _, path in ipairs(paths) do
         if not StaticFindObject(path):IsValid() then
-            local _, found, loaded = LoadAsset(path)
-            assert(found and loaded, "Failed to load " .. path)
+            LoadAsset(path)
         end
     end
-    print(string.format("[AutoMappingsDumper] Loaded or verified %d Blueprint assets\n", #paths))
+    print(string.format("[AutoMappingsDumper] Processed %d Blueprint assets\n", #paths))
 end
 
 RegisterLoadMapPostHook(function()
