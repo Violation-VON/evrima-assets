@@ -45,3 +45,11 @@ The patch is guarded against revision and source-anchor drift and is intended to
 ## Limitations
 
 This patch has not been compiled or run with game data. JSON file counts and USD existence are smoke checks, not geometry correctness or dependency completeness. Actual cooked Gateway package names, world partition format, landscape storage, output size and rendering fidelity remain unverified. No new dependency is required by the Python probe itself.
+
+## Whole-world overhead and distant view
+
+Prioritise complete terrain coverage before ground-level fidelity. Produce a coarse elevation surface covering the full map, shoreline/water geometry, major structures and forest canopy coverage. The first client-facing deliverable should support both orthographic overhead and orbitable perspective cameras, with known world bounds and a consistent coordinate system. Coarse global terrain stays visible while optional finer tiles replace it locally. Keep distant vegetation as coverage or instanced low-poly proxies; do not generate every grass blade.
+
+The USD probe defaults to Lowest mesh quality for static meshes; the pinned [landscape conversion source](https://github.com/joric/CUE4Parse.CLI/blob/ab447bbcd4e11f426c41c417cacd937fab71c789/CUE4Parse-Conversion/Dto/MeshLodDto.LandscapeMesh.cs) currently hardcodes landscape export LOD 0. Terrain must therefore be resampled or decimated separately, preserving boundary vertices and seams. Lowest mesh quality alone is not a whole-world optimisation. Validate cell coverage, elevation ranges, coastline, missing references and bounding boxes before assembling a coarse scene.
+
+The branch-only workflow .github/workflows/world-research.yaml reuses the established Windows setup and build detection, discovers map packages, exports root metadata and attempts a low-LOD root USD smoke test. It has read-only repository permissions, no publication steps, and uploads inventory/summary JSON only, not game geometry, mappings, credentials or logs. It does not modify the existing deployment workflow. The root probe may fail or omit runtime cells; the inventory is retained even if the later steps fail. The branch push trigger is scoped to the research branch; manual dispatch availability depends on GitHub workflow registration.

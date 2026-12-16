@@ -21,6 +21,10 @@ PATCHES = (
     ('if (targetFormat == "png") { // allow heightmap export',
      'if (targetFormat == "world") { break; }\n'
      '                        if (targetFormat == "png") { // allow heightmap export'),
+    ('var results = await session.RunAsync(_exportDirectory, options);',
+     'var results = await session.RunAsync(_exportDirectory, options);\n'
+     '            if (format == "world" && results.Any(r => !r.Success))\n'
+     '                throw new InvalidOperationException($"World export had {results.Count(r => !r.Success)} failed objects");'),
     ('// types below are only auto and texture',
      '''if (targetFormat == "world")
             {
@@ -143,12 +147,12 @@ def probe(args) -> None:
                 raise RuntimeError('JSON file count does not match package selection')
         else:
             invoke(['-c', packages, '-o', dest, '-y', '-v', '-f', 'world',
-                    '--mesh-format', 'USD', '--mesh-quality', 'Highest',
+                    '--mesh-format', 'USD', '--mesh-quality', args.quality,
                     '--export-materials', 'false'], 'usd', 1800)
             stages = [p for p in dest.rglob('*.usda') if p.stat().st_size]
             if not stages:
                 raise RuntimeError('No USD stages; was the opt-in CLI patch built?')
-            summary = {'usda_files': len(stages), 'bytes': sum(p.stat().st_size for p in stages),
+            summary = {'mesh_quality': args.quality, 'usda_files': len(stages), 'bytes': sum(p.stat().st_size for p in stages),
                        'validation': 'presence only; inspect composition and missing dependencies'}
         write_json(out / 'summary.json', summary)
         print(json.dumps(summary, indent=2))
@@ -167,6 +171,8 @@ def main():
     inspect.add_argument('--mode', choices=('list', 'json', 'usd'), default='list')
     inspect.add_argument('--package', action='append', help='Exact map path or glob; repeatable')
     inspect.add_argument('--limit', type=int, default=1)
+    inspect.add_argument('--quality', choices=('Lowest', 'Highest', 'All'), default='Lowest',
+                         help='Mesh LOD selection for USD (not landscape decimation)')
     args = parser.parse_args()
     if args.command == 'patch-cli':
         patch_cli(args.source.resolve())
