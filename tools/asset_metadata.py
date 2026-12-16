@@ -25,7 +25,7 @@ def object_path(source):
 
 
 def texture_path(reference, objects):
-    source = reference.get('ObjectPath') if isinstance(reference, dict) else reference
+    source = (reference.get('ObjectPath') or reference.get('AssetPathName')) if isinstance(reference, dict) else reference
     return objects.get(object_path(source)) if source else None
 
 

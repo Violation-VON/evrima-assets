@@ -13,3 +13,7 @@ Raw Unreal JSON, material dumps, gameplay statistics, cooked packages, and conve
 - `.github/workflows/`: automated updates and Pages deployment.
 
 Native Unreal types determine asset discovery; original skeleton references associate animations with models. Species and animation filenames are not allowlisted. Pages copies the finished assets and adapts catalogue URLs; it does not process native data.
+
+## Web compression
+
+New snapshots use lossless `EXT_meshopt_compression` for compatible GLB geometry and animation buffers. The viewer includes the meshopt decoder. Animation sample buffers are grouped by element width. Eight-bit RGB/RGBA textures use lossless WebP with transparent RGB preserved; other PNG encodings remain PNG. Original dimensions, morph targets, animation precision, and texture channel values are retained. The format policy is fixed: no per-run size comparison, downsampling, or compression trial.

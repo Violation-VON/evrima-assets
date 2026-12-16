@@ -34,6 +34,7 @@ jobs:
     timeout-minutes: 120
     env:
       THREE_VERSION: '0.187.0'
+      MESHOPT_VERSION: '1.3.0'
     outputs:
       site_ready: ${{ steps.pages.outputs.ready }}
       build_id: ${{ steps.build.outputs.client_build_id }}
@@ -55,10 +56,10 @@ jobs:
       - name: Fingerprint checked-out sources
         shell: pwsh
         env:
-          EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/asset_metadata.py', 'tools/web_catalog.py', 'tools/animations.mjs', 'tools/dump-mappings.lua', 'tools/config.json', 'tools/build-*.ps1', 'tools/native-discovery.cs', '.github/workflows/update-assets.yaml') }}
+          EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/asset_metadata.py', 'tools/web_catalog.py', 'tools/web_codecs.py', 'tools/meshopt.mjs', 'tools/animations.mjs', 'tools/dump-mappings.lua', 'tools/config.json', 'tools/build-*.ps1', 'tools/native-discovery.cs', '.github/workflows/update-assets.yaml') }}
           VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', 'tools/asset_metadata.py', '.github/workflows/update-assets.yaml') }}
         run: |
-          "EVRIMA_EXTRACT_FINGERPRINT=v6-$env:EXTRACT_HASH-three-$env:THREE_VERSION" >> $env:GITHUB_ENV
+          "EVRIMA_EXTRACT_FINGERPRINT=v7-$env:EXTRACT_HASH-three-$env:THREE_VERSION" >> $env:GITHUB_ENV
           "EVRIMA_VIEWER_FINGERPRINT=$env:VIEWER_HASH" >> $env:GITHUB_ENV
       - name: Detect current client and server builds
         id: build
@@ -242,20 +243,23 @@ jobs:
         id: three-cache
         uses: actions/cache/restore@v6.1.0
         with:
-          path: ${{ runner.temp }}/evrima-three/node_modules/three
-          key: evrima-three-${{ env.THREE_VERSION }}
+          path: ${{ runner.temp }}/evrima-three/node_modules
+          key: evrima-three-${{ env.THREE_VERSION }}-meshopt-${{ env.MESHOPT_VERSION }}
       - name: Install Three.js
         if: steps.build.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
-          npm install --prefix (Join-Path $env:RUNNER_TEMP 'evrima-three') --no-audit --no-fund --ignore-scripts --save-exact "three@$env:THREE_VERSION"
+          npm install --prefix (Join-Path $env:RUNNER_TEMP 'evrima-three') --no-audit --no-fund --ignore-scripts --save-exact "three@$env:THREE_VERSION" "meshoptimizer@$env:MESHOPT_VERSION"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache Three.js
         if: steps.build.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
-          path: ${{ runner.temp }}/evrima-three/node_modules/three
-          key: evrima-three-${{ env.THREE_VERSION }}
+          path: ${{ runner.temp }}/evrima-three/node_modules
+          key: evrima-three-${{ env.THREE_VERSION }}-meshopt-${{ env.MESHOPT_VERSION }}
+      - name: Install lossless texture encoder
+        if: steps.extraction.outputs.needed == 'true'
+        run: python -m pip install Pillow==13.0.0
       - name: Extract assets
         id: extract
         if: steps.extraction.outputs.needed == 'true'

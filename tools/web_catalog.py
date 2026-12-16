@@ -2,6 +2,16 @@
 from asset_metadata import material_for_role, material_role, material_slots, object_path, read_glb, read_json, scale_curves, texture_path
 from pathlib import Path
 
+WEB_TEXTURES = {'.png', '.webp'}
+
+
+def web_texture(path):
+    return Path(path).suffix.lower() in WEB_TEXTURES
+
+
+def texture_entry(texture):
+    return {field: texture[field] for field in ('name', 'path')}
+
 def species_entry(stage, species, file_sizes, objects, skin_rows, shared_materials):
     skin = species['skin']
     parameters = skin.get('parameters', {})
@@ -12,13 +22,14 @@ def species_entry(stage, species, file_sizes, objects, skin_rows, shared_materia
         'displayName': species.get('displayName', species['name']),
         'model': model,
         'bytes': file_sizes[model],
-        'textures': [texture for texture in species['textures']
-                     if texture['path'].lower().endswith('.png')],
+        'textures': [texture_entry(texture) for texture in species['textures']
+                     if web_texture(texture['path'])],
         'morphTargets': species['morphTargets'],
-        'skinBindings': skin['bindings'],
+        'skinBindings': {name: {'path': binding['path'] if binding['path'] and web_texture(binding['path']) else None}
+                         for name, binding in skin['bindings'].items()},
         'skinScalars': parameters.get('Scalars', {}),
         'skinColors': parameters.get('Colors', {}),
-        'skinMasked': parameters.get('Switches', {}).get('IsOpacity', False),
+        'skinMasked': parameters.get('BlendMode') == 1 or parameters.get('Switches', {}).get('IsOpacity', False),
     }
     materials = [(item, read_json(stage / item['path'])) for item in [*species['materials'], *shared_materials]]
     slots = species.get('materialSlots') or material_slots(read_glb(stage / model))
@@ -44,7 +55,11 @@ def species_entry(stage, species, file_sizes, objects, skin_rows, shared_materia
         entry['skinPatterns'].append({
             'name': pattern['Key'],
             'nativeIndex': index,
-            'themes': pattern['Value'].get('Theme', []),
+            'themes': [
+                {'Key': theme['Key'], 'Value': {'ColorsBySection': [
+                    {'Key': section['Key'], 'texture': texture_path(section.get('Value'), objects)}
+                    for section in theme['Value'].get('ColorsBySection', [])]}}
+                for theme in pattern['Value'].get('Theme', [])],
             'textures': {stage: texture_path(stages.get(stage.title() + 'Texture'), objects)
                          for stage in ('adult', 'juvenile', 'hatchling')},
         })
@@ -66,8 +81,8 @@ def model_entries(species):
 def prepare_catalogue(stage, manifest):
     file_sizes = {item['path']: item['bytes'] for item in manifest['files']}
     shared = {
-        'textures': [texture for texture in manifest['shared']['textures']
-                     if texture['path'].lower().endswith('.png')]
+        'textures': [texture_entry(texture) for texture in manifest['shared']['textures']
+                     if web_texture(texture['path'])]
     }
     skin_table = next((item for item in manifest['shared']['metadata']
                        if item['name'] == 'DT_SkinDataList.json'), None)
@@ -77,7 +92,7 @@ def prepare_catalogue(stage, manifest):
         rows = next(item['Rows'] for item in table if item['Name'] == 'DT_SkinDataList')
         skin_rows = {name.casefold(): row for name, row in rows.items()}
     objects = {object_path(item['source_path']): item['path'] for item in manifest['files']
-               if item['path'].lower().endswith('.png')}
+               if web_texture(item['path'])}
     entries = [species_entry(stage, model, file_sizes, objects, skin_rows,
                              manifest['shared']['materials'])
                for species in manifest['species'] for model in model_entries(species)]
@@ -90,6 +105,8 @@ def prepare_catalogue(stage, manifest):
         referenced.update(entry['eyeTextures'].values())
         for pattern in entry['skinPatterns']:
             referenced.update(pattern['textures'].values())
+            referenced.update(section['texture'] for theme in pattern['themes']
+                              for section in theme['Value']['ColorsBySection'])
         local = {texture['path'] for texture in entry['textures']}
         shared_paths = {texture['path'] for texture in shared['textures']}
         entry['textures'].extend(textures[path] for path in sorted(
@@ -98,14 +115,14 @@ def prepare_catalogue(stage, manifest):
     manifest['shared'] = shared
     # Raw JSON, material descriptions and engine metadata are intermediates.
     manifest['files'] = [item for item in manifest['files']
-                         if Path(item['path']).suffix.lower() in {'.glb', '.png'}]
+                         if Path(item['path']).suffix.lower() in ({'.glb'} | WEB_TEXTURES)]
     manifest['counts'] = {ext: sum(Path(item['path']).suffix.lower() == ext
                                    for item in manifest['files'])
-                          for ext in ('.glb', '.png')}
+                          for ext in ('.glb', '.png', '.webp')}
     manifest.pop('packages', None)
     manifest.pop('package_count', None)
     manifest['schema_version'] = 6
     for path in stage.rglob('*'):
-        if path.is_file() and path.suffix.lower() not in {'.glb', '.png'}:
+        if path.is_file() and path.suffix.lower() not in ({'.glb'} | WEB_TEXTURES):
             path.unlink()
     return manifest

@@ -24,7 +24,7 @@ TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 CONFIG = json.loads((TOOLS / 'config.json').read_text(encoding='utf-8'))
 HEX = re.compile(r'(?i)(?<![0-9a-f])(?:0x)?[0-9a-f]{64}(?![0-9a-f])')
-ASSET_TYPES = {'.glb', '.png', '.hdr', '.json', '.mat', '.props'}
+ASSET_TYPES = {'.glb', '.png', '.webp', '.hdr', '.json', '.mat', '.props'}
 
 
 def redact(text: str) -> str:
@@ -389,6 +389,8 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     packages = sorted({asset['package'] for asset in assets}, key=str.casefold)
     run(['node', TOOLS/'animations.mjs', stage, index_path],
         timeout=1800, log=logs/'animation-conversion.log')
+    from web_codecs import optimise_textures
+    optimise_textures(stage)
     # No cooked packages, intermediate mesh formats, or raw animations are published.
     for file in stage.rglob('*'):
         if file.is_file() and file.suffix.lower() not in ASSET_TYPES:
@@ -464,7 +466,7 @@ def normalise(stage):
             entry = groups[slug]
             category = 'model'
             target = Path(slug) / 'model.glb' if src == primary[slug] else Path(slug) / 'models' / rel.name
-        elif ext in {'.png', '.hdr'}:
+        elif ext in {'.png', '.webp', '.hdr'}:
             category = 'textures'
             tail = parts[lower.index('textures') + 1:] if 'textures' in lower else [rel.name]
             target = Path(slug) / category / Path(*tail)

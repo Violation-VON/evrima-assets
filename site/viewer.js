@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {CameraFramer} from './camera.mjs';
@@ -24,7 +25,7 @@ let meshes = [];
 let posePreference = {motion: null, posture: null, variant: '', phase: 0, playing: false};
 let lastTick = performance.now();
 
-const loader = new GLTFLoader();
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
 const animation = createAnimationController();
 const skin = createSkinController({

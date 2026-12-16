@@ -3,10 +3,15 @@
 import { readFile, writeFile, readdir, rename, unlink } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+import { compressGlb } from './meshopt.mjs';
 globalThis.self ??= globalThis;
 const base = join(process.env.EVRIMA_THREE, 'node_modules', 'three');
 const { Matrix4, Vector3, Quaternion } =
   await import(pathToFileURL(join(base, 'build', 'three.module.js')).href);
+const require = createRequire(join(process.env.EVRIMA_THREE, 'package.json'));
+const { MeshoptEncoder } = await import(pathToFileURL(require.resolve('meshoptimizer')).href);
+await MeshoptEncoder.ready;
 
 class Reader {
   constructor(buffer) { this.b = buffer; this.p = 0; }
@@ -69,18 +74,34 @@ function pad(state) {
 }
 function accessor(state, values, width, time = false) {
   const {doc} = state;
-  pad(state);
   const b = Buffer.alloc(values.length * width * 4);
   let p = 0;
   for (const row of values) for (const x of row) { b.writeFloatLE(x,p); p += 4; }
   const views = doc.bufferViews ??= [], accessors = doc.accessors ??= [];
-  views.push({ buffer: 0, byteOffset: state.length, byteLength: b.length });
-  state.parts.push(b); state.length += b.length;
-  const item = { bufferView: views.length - 1, componentType: 5126,
-    count: values.length, type: {1:'SCALAR',3:'VEC3',4:'VEC4'}[width] };
+  // Pack animation samples into contiguous views by element width.
+  const blocks = state.animationBlocks ??= new Map();
+  if (!blocks.has(width)) {
+    const view = {buffer:0,byteLength:0};
+    views.push(view);
+    blocks.set(width,{view,index:views.length-1,parts:[],length:0});
+  }
+  const block = blocks.get(width);
+  const item = {bufferView:block.index,byteOffset:block.length,componentType:5126,
+    count:values.length,type:{1:'SCALAR',3:'VEC3',4:'VEC4'}[width]};
+  block.parts.push(b);
+  block.length += b.length;
   if (time) { item.min = [b.readFloatLE(0)]; item.max = [b.readFloatLE(b.length - 4)]; }
   accessors.push(item);
   return accessors.length - 1;
+}
+function finaliseAnimationBuffers(state) {
+  for (const block of state.animationBlocks?.values() ?? []) {
+    pad(state);
+    block.view.byteOffset=state.length;
+    block.view.byteLength=block.length;
+    for (const bytes of block.parts) state.parts.push(bytes);
+    state.length+=block.length;
+  }
 }
 const equal = (a,b) => a.length === b.length && a.every((v,i) => v === b[i]);
 function samples(keys, kind, frames) {
@@ -102,7 +123,7 @@ function samples(keys, kind, frames) {
   const rows = [...mapped].sort((a,b) => a[0]-b[0]);
   if (!rows.length) return rows;
   if (rows[0][0] !== 0) rows.unshift([0,rows[0][1]]);
-  rows.push([frames,rows.at(-1)[1]]);
+  if (rows.at(-1)[0] !== frames) rows.push([frames,rows.at(-1)[1]]);
   // Drop only interior identical samples; retain both ends of each held value.
   return rows.filter((row,i) => !i || i === rows.length-1 ||
     !equal(rows[i-1][1],row[1]) || !equal(row[1],rows[i+1][1]));
@@ -195,12 +216,11 @@ for (const {path, skeleton} of models) {
     const clip = addClip(state, anim, joints);
     if (clip.channels.length) doc.animations.push(clip);
   }
-  if (native.length) {
-    const buffer = encodeGlb(state);
-    const temp = path + '.tmp';
-    await writeFile(temp, buffer);
-    await rename(temp, path);
-  }
+  finaliseAnimationBuffers(state);
+  const buffer = encodeGlb(compressGlb(state, MeshoptEncoder));
+  const temp = path + '.tmp';
+  await writeFile(temp, buffer);
+  await rename(temp, path);
   total += doc.animations.length;
   console.log('Converted ' + path + ': ' + doc.animations.length + ' clips');
 }
