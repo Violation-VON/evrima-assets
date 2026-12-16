@@ -10,7 +10,7 @@ def inspect(root):
     for c in m["chunks"]:
         lo,hi=c["bounds"]
         low=[min(a,b) for a,b in zip(low,lo)];high=[max(a,b) for a,b in zip(high,hi)]
-        cats.update(c["overview"])
+        cats.update(c["overview"].keys())
         if "terrain" in c["overview"]:
             terrain_low=[min(a,b) for a,b in zip(terrain_low,lo)];terrain_high=[max(a,b) for a,b in zip(terrain_high,hi)]
         if any(abs(x)>700000 for x in lo[:2]+hi[:2]) or any(abs(x)>200000 for x in [lo[2],hi[2]]):
