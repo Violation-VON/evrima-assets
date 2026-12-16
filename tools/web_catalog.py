@@ -63,7 +63,7 @@ def species_entry(stage, species, file_sizes, objects, skin_rows, shared_materia
             'textures': {stage: texture_path(stages.get(stage.title() + 'Texture'), objects)
                          for stage in ('adult', 'juvenile', 'hatchling')},
         })
-    entry['animations'] = species.get('animations', [])
+    entry['animationBank'] = species.get('animationBank')
     return entry
 
 
@@ -81,6 +81,7 @@ def model_entries(species):
 def prepare_catalogue(stage, manifest):
     file_sizes = {item['path']: item['bytes'] for item in manifest['files']}
     shared = {
+        'animationBanks': manifest['shared']['animationBanks'],
         'textures': [texture_entry(texture) for texture in manifest['shared']['textures']
                      if web_texture(texture['path'])]
     }
@@ -121,7 +122,7 @@ def prepare_catalogue(stage, manifest):
                           for ext in ('.glb', '.png', '.webp')}
     manifest.pop('packages', None)
     manifest.pop('package_count', None)
-    manifest['schema_version'] = 6
+    manifest['schema_version'] = 7
     for path in stage.rglob('*'):
         if path.is_file() and path.suffix.lower() not in ({'.glb'} | WEB_TEXTURES):
             path.unlink()

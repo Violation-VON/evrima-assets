@@ -4,9 +4,9 @@ import {ageAt, growthStages as stages, growthAnchors as anchors, smoothBlend} fr
 const definitions = animationRules.motions;
 
 function clipInfo(clip, index) {
-  const match = clip.name.match(/^a_.+?_(hatchling|juvenile|subadult|adult|elder)_(.+)$/i);
+  const match = clip.name.match(/^(?:a|am)_.+?_(hatchling|juvenile|subadult|adult|elder)_(.+)$/i);
   const age = match?.[1].toLowerCase() ?? 'adult';
-  const name = match?.[2] ?? clip.name.replace(/^a_[^_]+_/i, '');
+  const name = match?.[2] ?? clip.name.replace(/^(?:a|am)_[^_]+_/i, '');
   return {
     index, age,
     suffix: name.toLowerCase().replaceAll('_', ''),

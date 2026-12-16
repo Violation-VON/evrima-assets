@@ -69,6 +69,31 @@ $anchor = '                Log.Information($"Could not load asset (maybe raw dat
 $code = $code.Replace($anchor, $anchor + "`n" + '                if (targetFormat.StartsWith("evrima-", StringComparison.Ordinal)) return;')
 $code = $code.Replace('var needsOutputDir = !list && format != "csv" && format != "json";', 'var needsOutputDir = !list && format != "csv" && format != "json" && format != "evrima-index";')
 $code = $code.Replace('Parallel.ForEach(packages,', 'Parallel.ForEach(packages.DistinctBy(package => package.Path, StringComparer.OrdinalIgnoreCase),')
+$registry = @'
+        if (format == "evrima-registry")
+        {
+            var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var file in provider.Files.Values.Where(f => f.Name.Equals("AssetRegistry.bin", StringComparison.OrdinalIgnoreCase)))
+            {
+                if (!file.TryCreateReader(out var reader)) continue;
+                try
+                {
+                    var registry = new FAssetRegistryState(reader);
+                    foreach (var asset in registry.PreallocatedAssetDataBuffers)
+                    {
+                        if (asset.AssetClass.Text is not ("AnimSequence" or "AnimMontage" or "AnimComposite" or "AnimStreamable")) continue;
+                        var path = provider.FixPath(asset.PackageName.Text + ".uasset");
+                        if (provider.Files.TryGetValue(path, out var package)) paths.Add(package.Path);
+                    }
+                }
+                finally { reader.Dispose(); }
+            }
+            foreach (var path in paths) Console.WriteLine("EVRIMA_PACKAGE " + path);
+            return;
+        }
+
+'@
+$code = $code.Replace('        var packagePaths = new List<string>();', $registry + '        var packagePaths = new List<string>();')
 [IO.File]::WriteAllText($program, $code)
 dotnet publish (Join-Path $src 'CUE4Parse.CLI/CUE4Parse.CLI.csproj') -c Release -r win-x64 --self-contained false -p:PublishSingleFile=false -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=false -o $out
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

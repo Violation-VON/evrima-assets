@@ -37,7 +37,11 @@ def build(stage, manifest_path, three, dest):
         'client_manifest': manifest['client_manifest'],
         'viewer_revision': os.environ.get('EVRIMA_VIEWER_FINGERPRINT', os.environ.get('GITHUB_SHA', 'local')),
         'extraction_fingerprint': manifest.get('extraction_fingerprint'),
-        'shared': {'textures': [texture_entry(texture) for texture in manifest['shared']['textures']]},
+        'shared': {
+            'textures': [texture_entry(texture) for texture in manifest['shared']['textures']],
+            'animationBanks': {bank: [{**clip, 'path': url(clip['path'])} for clip in clips]
+                               for bank, clips in manifest['shared']['animationBanks'].items()},
+        },
         'species': [{**entry, 'model': url(entry['model']),
                      'textures': [texture_entry(texture) for texture in entry['textures']]}
                     for entry in manifest['species']],

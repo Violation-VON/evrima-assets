@@ -67,7 +67,8 @@ function adoptModel(gltf) {
   materialSet = prepared.materials;
   baseScale = prepared.baseScale;
   scene.add(model);
-  animation.attach(model, gltf.animations, meshes);
+  animation.attach(model, selected.animationClips ?? gltf.animations, meshes,
+    async descriptor => (await loader.loadAsync(assetURL(descriptor.path))).animations[0]);
 
 }
 function frameModel(options) {
@@ -121,7 +122,7 @@ function updateGrowth() {
   if (!selected?.scaleCurves) $('growthValue').textContent += ' · Native scale unavailable';
   skin.setGrowth(g);
   updateSex();
-  animation.syncMotionGrowth(g);
+  animation.syncMotionGrowth(g).catch(console.error);
   animation.updatePostureButtons();
 }
 async function loadSpecies(index) {
@@ -153,7 +154,8 @@ async function loadSpecies(index) {
     enableModel(true);
     updateGrowth();
     frameModel({keepZoom: true});
-    animation.restorePose(preference);
+    await animation.restorePose(preference);
+    if (id !== requestId) return;
     setStatus('');
     skin.refreshCode();
     if (index !== Number($('pattern').value)) skin.applyPattern();
@@ -213,6 +215,7 @@ try {
   const catalog = await response.json();
   entries = catalog.species.map(entry => ({
     ...entry,
+    animationClips: catalog.shared.animationBanks?.[entry.animationBank] ?? undefined,
     textures: [...entry.textures, ...catalog.shared.textures.map(texture => ({...texture, shared: true}))],
   }));
   const speciesSelect=$('species');
@@ -220,7 +223,7 @@ try {
   for(const native of [true,false]){
     const group=document.createElement('optgroup');group.label=native?'Native skin codes':'No native skin code';
     for(const [i,entry] of entries.entries()){
-      const hasCode=patterns(entry).some(p=>p.adult&&p.nativeIndex!==null&&p.row?.Value?.Theme?.length);
+      const hasCode=patterns(entry).some(p=>p.adult&&p.nativeIndex!==null&&p.themes?.length);
       if(hasCode===native)group.append(new Option(entry.displayName ?? entry.name, String(i)));
     }
     if(group.children.length)speciesSelect.append(group);

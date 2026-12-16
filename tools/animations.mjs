@@ -1,9 +1,10 @@
 // Merge raw-local UEFormat v10 skeletal animation samples into glTF 2.0 models.
 // Axis conversion matches the pinned CUE4Parse Gltf writer exactly.
-import { readFile, open, readdir, rename, unlink } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, open, readdir, rename, unlink } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 import { compressGlb } from './meshopt.mjs';
 globalThis.self ??= globalThis;
 const base = join(process.env.EVRIMA_THREE, 'node_modules', 'three');
@@ -222,30 +223,58 @@ for await (const path of walk(root)) {
   }
 }
 
-async function convertModel({path,skeleton}) {
-  const state=await openGlb(path), {doc}=state;
-  const ids=new Set((doc.skins ?? []).flatMap(skin => skin.joints));
-  const joints=new Map([...ids].map(index => [doc.nodes[index].name.toLowerCase(),index]));
-  doc.animations ??= [];
-  const native=animations.get(skeleton) ?? [];
-  console.log('Converting '+path+': '+native.length+' native animation files');
-  for (const clipPath of native.sort()) {
-    // At most one decoded animation is live at a time. Store converted
-    // tracks in binary buffers, then discard the temporary JS object graph.
-    const anim=await readAnim(clipPath);
-    const clip=addClip(state,anim,joints);
-    if (clip.channels.length) doc.animations.push(clip);
-    finaliseAnimationBuffers(state);
-  }
-  const temp=path+'.tmp';
-  await writeGlb(temp,compressGlb(state,MeshoptEncoder));
-  await rename(temp,path);
-  console.log('Converted '+path+': '+doc.animations.length+' clips');
-  return doc.animations.length;
+const bankRoot=join(root,'animations');
+await mkdir(bankRoot,{recursive:true});
+const digest=value=>createHash('sha256').update(value).digest('hex');
+const banks={}, modelBanks={};
+const skeletonModels=new Map();
+for (const model of models) {
+  if (!model.skeleton) continue;
+  if (!skeletonModels.has(model.skeleton)) skeletonModels.set(model.skeleton,[]);
+  skeletonModels.get(model.skeleton).push(model);
 }
-let total=0;
-for (const model of models) total+=await convertModel(model);
-// Multiple native meshes may share a skeleton. Keep source clips until
-// every associated mesh has been converted.
+
+// Build geometry once per mesh; no animation samples are embedded.
+for (const model of models) {
+  const state=await openGlb(model.path);
+  const temp=model.path+'.tmp';
+  await writeGlb(temp,compressGlb(state,MeshoptEncoder));
+  await rename(temp,model.path);
+}
+
+// Each native animation is a standalone glTF animation, shared by all
+// models authored against the same original Unreal skeleton.
+for (const [skeleton, group] of skeletonModels) {
+  const bank=digest(skeleton), directory=join(bankRoot,bank);
+  await mkdir(directory,{recursive:true});
+  const names=new Map();
+  for (const model of group) {
+    const {doc}=await openGlb(model.path);
+    for (const skin of doc.skins ?? []) for (const id of skin.joints) {
+      const name=doc.nodes[id].name;
+      names.set(name.toLowerCase(),name);
+    }
+    modelBanks[relative(root,model.path).replaceAll('\\','/')]=bank;
+  }
+  const clips=[];
+  for (const source of (animations.get(skeleton) ?? []).sort()) {
+    const anim=await readAnim(source);
+    const nodes=[...names.values()].map(name=>({name}));
+    const joints=new Map(nodes.map((node,i)=>[node.name.toLowerCase(),i]));
+    const state={doc:{asset:{version:'2.0'},scene:0,scenes:[{nodes:nodes.map((_,i)=>i)}],
+      nodes,buffers:[{byteLength:0}],bufferViews:[],accessors:[],animations:[]},parts:[],length:0};
+    const clip=addClip(state,anim,joints);
+    if (!clip.channels.length) continue;
+    state.doc.animations.push(clip);
+    finaliseAnimationBuffers(state);
+    const name=digest(relative(root,source).replaceAll('\\','/').toLowerCase())+'.glb';
+    await writeGlb(join(directory,name),compressGlb(state,MeshoptEncoder));
+    const duration=Math.max(...clip.samplers.map(s=>state.doc.accessors[s.input].max[0]));
+    clips.push({name:clip.name,duration,path:'animations/'+bank+'/'+name});
+  }
+  banks[bank]=clips;
+  console.log('Animation bank '+skeleton+': '+clips.length+' clips for '+group.length+' meshes');
+}
+await writeFile(join(root,'animation-index.json'),JSON.stringify({banks,modelBanks},null,2)+'\n');
 for (const paths of animations.values()) for (const path of paths) await unlink(path);
-console.log('Converted '+models.length+' models and '+total+' clips');
+console.log('Converted '+models.length+' models and '+Object.values(banks).reduce((n,clips)=>n+clips.length,0)+' independent clips');

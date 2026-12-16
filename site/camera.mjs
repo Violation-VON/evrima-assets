@@ -45,6 +45,7 @@ function referenceEnvelope(model, clips, postureFamilies, movements) {
   try {
     for (const index of indices) {
       const clip = clips[index];
+      if (!clip?.tracks) continue; // Frame without downloading unused animations.
       const action = preview.clipAction(clip).setLoop(THREE.LoopOnce, 1).play();
       action.clampWhenFinished = true;
       for (const phase of [0, .25, .5, .75, 1]) {

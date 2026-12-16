@@ -24,10 +24,30 @@ export function createAnimationController() {
   let fadingAction = null;
   let playing = false;
   let lastTimeline = 0;
+  let loadClip = null;
+  let intent = 0;
+  const pending = new Map();
+  async function ensure(indices, token) {
+    const current=clips;
+    await Promise.all([...new Set(indices)].map(async index=>{
+      const descriptor=current[index];
+      if (!descriptor || !descriptor.path) return;
+      if (!pending.has(index)) pending.set(index,loadClip(descriptor));
+      const promise=pending.get(index);
+      try {
+        const clip=await promise;
+        if (clips===current) current[index]=clip;
+      } finally { if (pending.get(index)===promise) pending.delete(index); }
+    }));
+    return token===intent && clips===current && !!mixer;
+  }
+  function report(error){console.error('Animation could not be loaded',error);}
 
-  function attach(model, animations, modelMeshes) {
+
+  function attach(model, animations, modelMeshes, fetchClip) {
     root = model;
-    clips = animations;
+    clips = [...animations];
+    loadClip = fetchClip;
     meshes = modelMeshes;
     mixer = new THREE.AnimationMixer(root);
     postureFamilies = buildPostureFamilies(clips);
@@ -39,6 +59,7 @@ export function createAnimationController() {
   }
 
   function dispose() {
+    ++intent; pending.clear(); loadClip=null;
     if (mixer && root) {
       mixer.stopAllAction();
       mixer.uncacheRoot(root);
@@ -69,14 +90,14 @@ export function createAnimationController() {
     return {motion:activeMotion,variant:activeVariant,posture:postureTarget??postureState,
       phase:action?action.time/Math.max(action.getClip().duration,.001):0,playing:!!action&&playing};
   }
-  function restorePose(preference){
+  async function restorePose(preference){
     restPose();
     const {motion,variant,posture,phase}=preference;
-    if(motion&&movements.some(m=>m.id===motion))selectMotion(motion,variant);
+    if(motion&&movements.some(m=>m.id===motion))await selectMotion(motion,variant);
     else if(posture){
       const f=selectFamily(postureFamilies,ageAt(Number($('growth').value)/100),posture);
       const index=f?.[{standing:'stand',resting:'rest',sleeping:'sleeping'}[posture]];
-      if(index!==undefined)startClip(index);
+      if(index!==undefined){const token=++intent;if(await ensure([index],token))startClip(index);}
     }
     if(action){
       for(const a of new Set([action,...motionActions.values()]))a.time=THREE.MathUtils.clamp(phase,0,.999)*a.getClip().duration;
@@ -145,10 +166,12 @@ export function createAnimationController() {
     else postureState=null;
     mixer.update(0);syncTimeline();updatePostureButtons();
   }
-  function requestPosture(target){
+  async function requestPosture(target){
     if(!mixer||postureTarget)return;
     const f=familyFor(target),steps=planPosture(f,postureState??'standing',target);
     if(!steps)return;
+    const token=++intent;
+    if(!await ensure(steps.map(step=>step.index),token))return;
     clearMotionActions(action);activeMotion=null;postureFamily=f;postureTarget=target;postureQueue=steps;advancePosture();
   }
   function startClip(index,{preserve=false,motion=null}={}) {
@@ -212,26 +235,35 @@ export function createAnimationController() {
     $('variant').value = activeVariant;
     $('variant').disabled = variants.size < 2;
   }
-  function selectMotion(id,preferred=''){
+  async function selectMotion(id,preferred=''){
     const age=ageAt(Number($('growth').value)/100),group=movements.find(m=>m.id===id);
     configureVariants(group,preferred);
     const variant=resolveMotion(group,age,activeVariant);
     if(!variant)return;
-    animationAge=age;startClip(variant.index,{motion:id});blendMotionGrowth(Number($('growth').value)/100);
+    const growth=Number($('growth').value)/100;
+    const token=++intent;
+    if(!await ensure([variant.index,...motionBlend(group,growth,activeVariant).map(v=>v.index)],token))return;
+    animationAge=age;startClip(variant.index,{motion:id});blendMotionGrowth(growth);
   }
-  function syncMotionGrowth(growth){
+  async function syncMotionGrowth(growth){
     if(postureTarget)return;
     const age=ageAt(growth);
-    if(activeMotion){animationAge=age;blendMotionGrowth(growth);return;}
+    if(activeMotion){
+      const token=++intent;
+      const blend=motionBlend(movements.find(m=>m.id===activeMotion),growth,activeVariant);
+      if(await ensure(blend.map(v=>v.index),token)){animationAge=age;blendMotionGrowth(growth);}
+      return;
+    }
     if(age===animationAge)return;
     animationAge=age;
     if(postureState==='resting'||postureState==='sleeping'){
       const family=selectFamily(postureFamilies,age,postureState);
       const index=family?.[postureState==='resting'?'rest':'sleeping'];
-      if(index!==undefined)startClip(index,{preserve:true});
+      if(index!==undefined){const token=++intent;if(await ensure([index],token))startClip(index,{preserve:true});}
     }
   }
   function restPose() {
+    ++intent;
     if(!mixer)return;
     cancelPosture();clearMotionActions();mixer.stopAllAction();action=null;playing=false;
     postureState=null;postureFamily=null;activeMotion=null;$('motion').value='';setOptions($('variant'),[],'Variant');
@@ -250,7 +282,7 @@ export function createAnimationController() {
     }
     if (postureFinished) {
       advancePosture();
-      if (!postureTarget) syncMotionGrowth(Number($('growth').value) / 100);
+      if (!postureTarget) syncMotionGrowth(Number($('growth').value) / 100).catch(report);
     }
     if (!postureTarget && !$('loop').checked && action?.paused) {
       playing = false;
@@ -264,19 +296,19 @@ export function createAnimationController() {
   function bindControls() {
     $('rest').addEventListener('click', restPose);
     for (const [id, target] of [['stand', 'standing'], ['sit', 'resting'], ['sleep', 'sleeping']]) {
-      $(id).addEventListener('click', () => requestPosture(target));
+      $(id).addEventListener('click', () => requestPosture(target).catch(report));
     }
     $('motion').addEventListener('change', () => {
-      if ($('motion').value) selectMotion($('motion').value);
+      if ($('motion').value) selectMotion($('motion').value).catch(report);
       else restPose();
     });
     $('variant').addEventListener('change', () => {
-      if (activeMotion) selectMotion(activeMotion, $('variant').value);
+      if (activeMotion) selectMotion(activeMotion, $('variant').value).catch(report);
     });
     $('play').addEventListener('click', () => {
       if (!action) return;
       if (action.paused && !playing && action.time >= action.getClip().duration) {
-        if (activeMotion) selectMotion(activeMotion, activeVariant);
+        if (activeMotion) selectMotion(activeMotion, activeVariant).catch(report);
         else startClip(clips.indexOf(action.getClip()));
         return;
       }

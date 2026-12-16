@@ -359,6 +359,29 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     # Discover native classes in the dinosaur namespaces and shared metadata scope.
     patterns = [*cfg['package_patterns'], *cfg['metadata_patterns']]
     assets = discover_assets(base, patterns, tool, logs)
+    # The asset registry identifies native animation packages outside the
+    # dinosaur directories. Resolve their original skeletons before exporting.
+    registry = run([*base, '-f', 'evrima-registry', '-v'],
+                   cwd=tool, timeout=1800, log=logs/'animation-registry.log', quiet=True)
+    candidates = sorted({line.removeprefix('EVRIMA_PACKAGE ') for line in registry.splitlines()
+                         if line.startswith('EVRIMA_PACKAGE ')})
+    known = {asset['package'].casefold() for asset in assets}
+    candidates = [path for path in candidates if path.casefold() not in known]
+    if candidates:
+        candidate_file = work/'registry-animations.txt'
+        candidate_file.write_text('\n'.join(candidates) + '\n', encoding='utf-8')
+        output = run([*base, '-f', 'evrima-index', '-v', '-c', candidate_file],
+                     cwd=tool, timeout=1800, log=logs/'animation-index-extra.log', quiet=True)
+        skeletons = {asset['skeleton'].casefold() for asset in assets
+                     if asset['kind'] == 'model' and asset.get('skeleton')}
+        for line in output.splitlines():
+            if line.startswith('EVRIMA_ASSET '):
+                asset = json.loads(line.removeprefix('EVRIMA_ASSET '))
+                if (asset['kind'] == 'animation' and asset.get('skeleton')
+                        and asset['skeleton'].casefold() in skeletons):
+                    assets.append(asset)
+    assets = list({(asset['exportPath'].casefold(), asset['kind']): asset
+                   for asset in assets}.values())
     index_path = work/'native-index.json'
     write_json(index_path, assets)
     stage = work/'staged-assets'
@@ -418,7 +441,9 @@ def normalise(stage):
     dest = stage.with_name(stage.name + '-library')
     shutil.rmtree(dest, ignore_errors=True)
     dest.mkdir()
-    original = sorted((p for p in stage.rglob('*') if p.is_file()),
+    animation_index = read_json(stage / 'animation-index.json')
+    (stage / 'animation-index.json').unlink()
+    original = sorted((p for p in stage.rglob('*') if p.is_file() and p.relative_to(stage).parts[0] != 'animations'),
                       key=lambda p: p.as_posix().casefold())
     models = {}
     for path in original:
@@ -499,17 +524,12 @@ def normalise(stage):
                     name for mesh in doc.get('meshes', [])
                     for name in mesh.get('extras', {}).get('targetNames', [])
                 }),
-                'animations': [
-                    {'name': anim['name'], 'duration': max(
-                        (doc['accessors'][sampler['input']].get('max', [0])[0]
-                         for sampler in anim.get('samplers', [])), default=0)}
-                    for anim in doc.get('animations', [])
-                ],
+                'animationBank': animation_index['modelBanks'].get(rel.as_posix()),
             }
             entry['models'].append(variant)
             if src == primary[slug]:
                 entry.update({field: variant[field] for field in
-                              ('model', 'materialSlots', 'morphTargets', 'animations')})
+                              ('model', 'materialSlots', 'morphTargets', 'animationBank')})
         else:
             item = {'name': rel.name, 'path': key, 'source': rel.as_posix()}
             entry[category].append(item)
@@ -539,6 +559,14 @@ def normalise(stage):
         entry['scaleCurves'] = scale_curves(dest, entry)
         entry['availability'] = 'present-in-client'
 
+    for bank, clips in animation_index['banks'].items():
+        for clip in clips:
+            path = clip['path']
+            target = dest / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(stage / path, target)
+            source_paths[path] = path
+    shared['animationBanks'] = animation_index['banks']
     shutil.rmtree(stage)
     dest.rename(stage)
     return source_paths, list(groups.values()), shared
@@ -554,7 +582,8 @@ def inventory(stage, source_paths):
         counts[path.suffix.lower()] += 1
         if path.suffix.lower() == '.glb':
             doc = read_glb(path)
-            skinned += 1
+            if path.relative_to(stage).parts[0] != 'animations':
+                skinned += 1
             animation_count += len(doc.get('animations', []))
         relative = path.relative_to(stage).as_posix()
         files.append({'path': relative, 'bytes': path.stat().st_size,
