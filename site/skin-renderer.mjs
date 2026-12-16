@@ -25,6 +25,7 @@ function choose(entry,regex) {return local(entry).find(t=>regex.test(stem(t)));}
 // in the fragment shader instead of creating and uploading CPU-baked canvases.
 const declarations = /* glsl */`
 uniform float evrimaEnabled;
+uniform float evrimaTwoColour;
 uniform sampler2D evrimaHatchlingPattern;
 uniform sampler2D evrimaJuvenilePattern;
 uniform sampler2D evrimaAdultPattern;
@@ -49,6 +50,13 @@ uniform vec3 evrimaClaws;
 `;
 const decodePattern = /* glsl */`
 vec3 evrimaDecode(vec3 mask) {
+  // Native two-colour patterns encode the underbelly in green and body
+  // in cyan/neutral pixels. Red noise is not a third skin region.
+  if (evrimaTwoColour > 0.5) {
+    float peak = max(mask.g, mask.b);
+    float belly = max(mask.g - mask.b, 0.0) / max(peak, 0.00001);
+    return mix(evrimaBody, evrimaBelly, belly * smoothstep(0.0, 16.0/255.0, peak));
+  }
   // Normalise non-black region hues before blending adjacent layers.
   float peak = max(mask.r, max(mask.g, mask.b));
   vec3 hue = mask / max(peak, 0.00001);
@@ -148,7 +156,7 @@ class SkinPreview {
     this.loader=new THREE.TextureLoader();this.cache=new Map();this.disposed=false;
     this.black=solidTexture(0);this.white=solidTexture(255);
     this.uniforms={
-      evrimaEnabled:{value:1},
+      evrimaEnabled:{value:1},evrimaTwoColour:{value:0},
       evrimaHatchlingPattern:{value:this.black},evrimaJuvenilePattern:{value:this.black},evrimaAdultPattern:{value:this.black},
       evrimaGrowth:{value:.75},evrimaJuvenilePoint:{value:.33},evrimaIsFemale:{value:0},
       evrimaRac:{value:this.white},evrimaTmc:{value:this.black},
@@ -197,6 +205,9 @@ class SkinPreview {
     const detailScale=Number(entry.skinScalars?.Detail_Scale);
     const point=Number(entry.skinScalars?.HatchlingToJuvenilePoint);
     const juvenilePoint=Number.isFinite(point)&&point>0&&point<.75?point:.33;
+    const pattern=patterns(entry)[index]?.row?.Value;
+    const sections=new Set((pattern?.Theme??[]).flatMap(t=>(t.Value?.ColorsBySection??[]).map(c=>c.Key.toLowerCase())));
+    const twoColour=sections.size===2&&sections.has('body')&&sections.has('underbelly');
     const sources=stages.map(stage=>{
       const key=stage[0].toUpperCase()+stage.slice(1)+'_Base_ColorOverlay';
       return choosePattern(entry,stage,index)??referenced(key);
@@ -213,7 +224,7 @@ class SkinPreview {
     if(detailMap){detailMap.wrapS=detailMap.wrapT=THREE.RepeatWrapping;detailMap.needsUpdate=true;this.renderer.initTexture(detailMap);}
     if(this.disposed)return null;
     return {
-      normalMap,racMap,tmcMap,detailMap,irisMap,pupilMap,detailScale:Number.isFinite(detailScale)&&detailScale>0?detailScale:1,juvenilePoint,
+      normalMap,racMap,tmcMap,detailMap,irisMap,pupilMap,twoColour,detailScale:Number.isFinite(detailScale)&&detailScale>0?detailScale:1,juvenilePoint,
       variants:Object.fromEntries(stages.map((stage,i)=>[stage,maps[i]]))
     };
   }
@@ -245,7 +256,7 @@ class SkinPreview {
             mapN = normalize(vec3(mapN.xy + detailN.xy * 0.35,mapN.z * max(0.1,detailN.z)));
           }`));
     };
-    material.customProgramCacheKey=()=> 'evrima-mask-v6-hue';
+    material.customProgramCacheKey=()=> 'evrima-mask-v7-two-colour';
     material.userData.evrimaShader=true;
     material.needsUpdate=true;
   }
@@ -261,6 +272,7 @@ class SkinPreview {
     this.setPalette(palette);
     this.setGrowth(growth);
     this.uniforms.evrimaEnabled.value=1;
+    this.uniforms.evrimaTwoColour.value=prepared.twoColour?1:0;
     this.uniforms.evrimaJuvenilePoint.value=prepared.juvenilePoint;
     this.uniforms.evrimaAdultPattern.value=adult??juvenile??hatchling??this.black;
     this.uniforms.evrimaJuvenilePattern.value=juvenile??adult??hatchling??this.black;

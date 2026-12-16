@@ -26,3 +26,19 @@ test('intermediate hues blend without unrelated black layer',()=>{
   assert.deepEqual(weights([1,0,.5]),[0,.5,0,0,0,.5]);
   assert.deepEqual(weights([.5,0,1]),[0,0,0,0,.5,.5]);
 });
+
+test('native two-colour patterns use only body and underbelly',()=>{
+  assert.match(glsl,/evrimaTwoColour > 0\.5/);
+  assert.match(glsl,/max\(mask\.g - mask\.b, 0\.0\)/);
+  assert.match(src,/sections\.size===2&&sections\.has\('body'\)&&sections\.has\('underbelly'\)/);
+  const belly=([,g,b])=>{
+    const peak=Math.max(g,b),t=Math.min(1,peak/16);
+    return Math.max(g-b,0)/Math.max(peak,.00001)*t*t*(3-2*t);
+  };
+  assert.equal(belly([0,255,0]),1);
+  assert.equal(belly([0,255,255]),0);
+  assert.equal(belly([0,0,0]),0);
+  assert.ok(belly([74,71,68])<.05);
+  assert.equal(belly([76,44,63]),0);
+  assert.equal(belly([90,255,90]),belly([0,255,90]));
+});
