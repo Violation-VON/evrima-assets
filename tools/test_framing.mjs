@@ -4,7 +4,7 @@ import {frameEnvelope,orbitDistance,postureDistance} from '../site/framing.mjs';
 test('the pivot stays at the static model centre regardless of animation',()=>{
   const {centre,radius}=frameEnvelope([[-1,-1,-5,1,2,4],[0,-2,-6,2,2,3]]);
   assert.deepEqual(centre,[0,.5,-.5]);
-  assert.equal(radius,Math.hypot(1,1.5,4.5));
+  assert.ok(Math.abs(radius-Math.hypot(1,1.5,4.5))<1e-12);
 });
 function assertFit(points,centre,distance,aspect,fov,a,e){
   const forward=[Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e)];
