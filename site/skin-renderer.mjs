@@ -201,8 +201,8 @@ class SkinPreview {
     const detailScale=Number(entry.skinScalars?.Detail_Scale);
     const point=Number(entry.skinScalars?.HatchlingToJuvenilePoint);
     const juvenilePoint=Number.isFinite(point)&&point>0&&point < adultGrowth ? point : growthAnchors.juvenile;
-    const pattern=patterns(entry)[index]?.row?.Value;
-    const sections=new Set((pattern?.Theme??[]).flatMap(t=>(t.Value?.ColorsBySection??[]).map(c=>c.Key.toLowerCase())));
+    const pattern=patterns(entry)[index];
+    const sections=new Set((pattern?.themes??[]).flatMap(t=>(t.Value?.ColorsBySection??[]).map(c=>c.Key.toLowerCase())));
     const redChannel = !sections.size || ['male display', 'markings', 'accents', 'accent', 'detail'].some(section => sections.has(section));
     const sources=stages.map(stage=>{
       const key=stage[0].toUpperCase()+stage.slice(1)+'_Base_ColorOverlay';

@@ -58,7 +58,7 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
   }
   const codeSections={'male display':'maleDisplay',markings:'markings',flank:'flank',body:'body',underbelly:'underbelly',teeth:'teeth',mouth:'mouth',claws:'claws',accents:'detail',accent:'detail',detail:'detail',eyes:'eyes'};
   function patternChoice(){return selected?patterns(selected)[Number($('pattern').value)]:null;}
-  function themeChoice(){return patternChoice()?.row?.Value?.Theme?.[Number($('skinTheme').value)];}
+  function themeChoice(){return patternChoice()?.themes?.[Number($('skinTheme').value)];}
   function themeRegions(theme=themeChoice()){
     return theme
       ? new Set((theme.Value?.ColorsBySection ?? []).map(section => codeSections[section.Key.toLowerCase()]).filter(Boolean))
@@ -73,7 +73,7 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
     return ['detail','claws','mouth','teeth','eyes'].filter(k=>sections.has(k));
   }
   function updateThemes(preferred=0){
-    const themes=patternChoice()?.row?.Value?.Theme??[];
+    const themes=patternChoice()?.themes??[];
     setOptions($('skinTheme'),themes.map((t,i)=>[String(i),t.Key]),themes.length?undefined:'Unavailable');
     if(themes.length)$('skinTheme').value=String(themes[preferred]?preferred:0);
     const regions=themeRegions();
@@ -160,14 +160,14 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
       if(!selected)throw Error('Select a species first');
       const sameSpecies=code.species.toLowerCase()===selected.name.toLowerCase();
       const source=getEntries().find(e=>e.name.toLowerCase()===code.species.toLowerCase());
-      const sourceTheme=source?patterns(source).find(t=>t.nativeIndex===code.pattern)?.row?.Value?.Theme?.[code.theme]:null;
+      const sourceTheme=source?patterns(source).find(t=>t.nativeIndex===code.pattern)?.themes?.[code.theme]:null;
       const options=patterns(selected);
       let pattern=options.findIndex(t=>t.nativeIndex===code.pattern&&t.adult);
       if(pattern<0){
         if(sameSpecies)throw Error('Pattern unavailable for '+selected.name);
         pattern=Number($('pattern').value);
       }
-      const themes=options[pattern]?.row?.Value?.Theme??[];
+      const themes=options[pattern]?.themes??[];
       let theme=code.theme;
       if(!themes[theme]){
         if(sameSpecies)throw Error('Theme unavailable for this pattern');

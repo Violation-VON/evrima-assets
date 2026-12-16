@@ -15,6 +15,7 @@ import time
 import urllib.request
 import zipfile
 
+from web_catalog import prepare_catalogue
 from asset_metadata import material_for_role, material_role, material_slots, object_path, read_glb, read_json, scale_curves, texture_path
 
 CLIENT_APP = 376210
@@ -668,7 +669,8 @@ def main():
                 'engine': cfg['engine'], 'tools': {'ue4ss': ue4ss, 'cue4parse': cli, 'aes_scanner_revision': scanner},
                 'package_count': len(packages), 'packages': packages, 'counts': counts, 'skinned_glbs': skinned, 'animation_count': animation_count,
                 'extraction_fingerprint': os.environ.get('EVRIMA_EXTRACT_FINGERPRINT'), 'files': files}
-    print(f'Exported assets: {counts}; skinned GLBs: {skinned}; glTF animations: {animation_count}', flush=True)
+    manifest = prepare_catalogue(stage, manifest)
+    print(f"Web assets: {manifest['counts']}; skinned GLBs: {skinned}; glTF animations: {animation_count}", flush=True)
     write_json(work/'export-manifest.json', manifest)
     if args.dry_run:
         print('Extracted snapshot available for Pages; repository assets unchanged.', flush=True)
