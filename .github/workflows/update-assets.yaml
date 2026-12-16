@@ -60,7 +60,7 @@ jobs:
         shell: pwsh
         env:
           EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/animations.mjs', 'tools/config.json', 'tools/dump-mappings.lua', 'site/animation-rules.json') }}
-          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py') }}
+          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', 'tools/compact_metadata.py') }}
         run: |
           if (!$env:EXTRACT_HASH -or !$env:VIEWER_HASH) { throw 'Source fingerprint missing' }
           "EVRIMA_EXTRACT_FINGERPRINT=v4-$env:EXTRACT_HASH-three-$env:THREE_VERSION" >> $env:GITHUB_ENV
@@ -73,6 +73,8 @@ jobs:
           node --check tools/animations.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m py_compile tools/build_pages.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tools -p test_compact_metadata.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check site/retarget.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -423,6 +425,13 @@ jobs:
           if ($env:ALLOW_REMOVALS -eq 'true') { $params += '--allow-removals' }
           if ($env:DRY_RUN -eq 'true') { $params += '--dry-run' }
           python tools/pipeline.py @params
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Compact validated JSON metadata
+        if: steps.build.outputs.needed == 'true'
+        shell: pwsh
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          python tools/compact_metadata.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache validated extracted assets
         if: (steps.extract.conclusion == 'success' || steps.committed.outputs.reused == 'true') && steps.snapshot-cache.outputs.cache-hit != 'true'

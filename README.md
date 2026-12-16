@@ -19,3 +19,5 @@ The extraction entry point is `python tools/pipeline.py --help` (full extraction
 - `site/animation-rules.json` is the shared source of animation roles for extraction and preview. The explicit donor mapping is a requested preview feature, not a native animation claim.
 - Pin supported dependency releases; upgrade the source-patched native exporter and downloader only after validating their patch anchors and real exports.
 - Preserve raw asset bytes, validate every export, and run regression tests before publishing. Unknown native parameters and skin-code blocks remain unknown rather than being guessed.
+
+Published JSON metadata is minified when the saving is at least 10%, preserving all JSON tokens (including exact numeric literals and string escapes). The publication step refreshes the byte counts and SHA-256 hashes before committing assets. Original PNG and GLB formats remain unchanged.
