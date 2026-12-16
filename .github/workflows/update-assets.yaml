@@ -55,8 +55,8 @@ jobs:
       - name: Fingerprint checked-out sources
         shell: pwsh
         env:
-          EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/animations.mjs', 'tools/dump-mappings.lua', 'tools/config.json', 'tools/build-*.ps1', '.github/workflows/update-assets.yaml') }}
-          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', '.github/workflows/update-assets.yaml') }}
+          EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/asset_metadata.py', 'tools/animations.mjs', 'tools/dump-mappings.lua', 'tools/config.json', 'tools/build-*.ps1', '.github/workflows/update-assets.yaml') }}
+          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', 'tools/asset_metadata.py', '.github/workflows/update-assets.yaml') }}
         run: |
           "EVRIMA_EXTRACT_FINGERPRINT=v5-$env:EXTRACT_HASH-three-$env:THREE_VERSION" >> $env:GITHUB_ENV
           "EVRIMA_VIEWER_FINGERPRINT=$env:VIEWER_HASH" >> $env:GITHUB_ENV

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {adultGrowth} from './growth.mjs';
+import {adultGrowth, growthAnchors} from './growth.mjs';
 
 const textureAt = (entry, path) => path ? entry.textures.find(texture => texture.path === 'assets/' + path) : null;
 const stages = ['adult', 'juvenile', 'hatchling'];
@@ -200,7 +200,7 @@ class SkinPreview {
     const detail=referenced('Detail_NormalMap');
     const detailScale=Number(entry.skinScalars?.Detail_Scale);
     const point=Number(entry.skinScalars?.HatchlingToJuvenilePoint);
-    const juvenilePoint=Number.isFinite(point)&&point>0&&point<adultGrowth?point:.33;
+    const juvenilePoint=Number.isFinite(point)&&point>0&&point < adultGrowth ? point : growthAnchors.juvenile;
     const pattern=patterns(entry)[index]?.row?.Value;
     const sections=new Set((pattern?.Theme??[]).flatMap(t=>(t.Value?.ColorsBySection??[]).map(c=>c.Key.toLowerCase())));
     const redChannel = !sections.size || ['male display', 'markings', 'accents', 'accent', 'detail'].some(section => sections.has(section));

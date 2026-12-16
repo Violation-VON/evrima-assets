@@ -20,3 +20,5 @@ Committed JSON remains readable and retains native tokens, with LF line endings.
 The viewer approximates Unreal's shader and growth behaviour; absent native scale data leaves the model at its original scale.
 
 Pages copies PNG and GLB files unchanged, with no resizing or trial compression. Native skin, material and growth information is resolved into the generated catalogue; raw game JSON is not copied to the demo. Other native metadata is retained for library consumers.
+
+Asset identity uses the full native object path. Material roles derive from native parameters and mesh slots; growth curves are associated with their species before packaging. The animation menu exposes native clips, including names outside the recognised movement roles.

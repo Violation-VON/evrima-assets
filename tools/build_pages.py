@@ -7,11 +7,9 @@ import os
 from pathlib import Path
 import shutil
 
+from asset_metadata import material_for_role, material_role, material_slots, object_path, read_glb, read_json, scale_curves, texture_path
+
 ROOT = Path(__file__).resolve().parent.parent
-
-
-def read_json(path):
-    return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
 def copy_asset(stage, dest, path):
@@ -24,20 +22,6 @@ def copy_asset(stage, dest, path):
 
 def texture_entry(stage, dest, texture):
     return {**texture, 'path': copy_asset(stage, dest, texture['path'])}
-
-
-def object_path(source):
-    path = source.rsplit('.', 1)[0].casefold()
-    if path.startswith('theisle/content/'):
-        return '/game/' + path[len('theisle/content/'):]
-    if path.startswith('engine/content/'):
-        return '/engine/' + path[len('engine/content/'):]
-    return path
-
-
-def texture_path(reference, objects):
-    source = reference.get('ObjectPath') if isinstance(reference, dict) else reference
-    return objects.get(object_path(source)) if source else None
 
 
 def species_entry(stage, dest, species, file_sizes, objects, skin_rows):
@@ -57,23 +41,23 @@ def species_entry(stage, dest, species, file_sizes, objects, skin_rows):
         'skinColors': parameters.get('Colors', {}),
         'skinMasked': parameters.get('Switches', {}).get('IsOpacity', False),
     }
-    for material in species['materials']:
-        data = read_json(stage / material['path'])
-        colors = data.get('Parameters', {}).get('Colors', {})
-        textures = data.get('Textures', {})
-        if 'Color_Iris_Primary' in colors or 'Iris Texture' in textures:
-            entry['eyeColors'] = colors
-            entry['eyeScalars'] = data.get('Parameters', {}).get('Scalars', {})
-            entry['eyeTextures'] = {name: texture_path(reference, objects)
-                                    for name, reference in textures.items()}
-    for metadata in species['metadata']:
-        if metadata.get('kind') == 'visualGrowthCurve':
-            entry['visualGrowthCurve'] = metadata['keys']
-        if metadata['name'].casefold() == f"att_{species['id']}_scale.json":
-            props = read_json(stage / metadata['path'])[0]['Properties']
-            ordinary = props.get('FloatCurves', {}).get('Keys', [])
-            prime = props.get('FloatCurves[1]', {}).get('Keys', [])
-            entry['scaleCurves'] = {'ordinary': ordinary, 'prime': prime or ordinary}
+    materials = [(item, read_json(stage / item['path'])) for item in species['materials']]
+    slots = species.get('materialSlots') or material_slots(read_glb(stage / model))
+    entry['materialRoles'] = {
+        Path(item['name']).stem.casefold(): role
+        for item, data in materials
+        if (role := material_role(data))
+    }
+    eye = material_for_role(materials, slots, 'eyes')
+    entry['eyeColors'] = eye.get('Parameters', {}).get('Colors', {})
+    entry['eyeScalars'] = eye.get('Parameters', {}).get('Scalars', {})
+    entry['eyeTextures'] = {name: texture_path(reference, objects)
+                            for name, reference in eye.get('Textures', {}).items()}
+    growth = next((item['keys'] for item in species['metadata']
+                   if item.get('kind') == 'visualGrowthCurve'), None)
+    if growth:
+        entry['visualGrowthCurve'] = growth
+    entry['scaleCurves'] = species.get('scaleCurves') or scale_curves(stage, species)
     row = skin_rows.get(species['name'].casefold(), {})
     entry['skinPatterns'] = []
     for index, pattern in enumerate(row.get('SpeciePatterns', [])):

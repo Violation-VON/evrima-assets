@@ -10,12 +10,13 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
-import struct
 import subprocess
 import sys
 import time
 import urllib.request
 import zipfile
+
+from asset_metadata import material_for_role, material_role, material_slots, object_path, read_glb, read_json, scale_curves, texture_path
 
 CLIENT_APP = 376210
 CLIENT_DEPOT = 376212
@@ -452,139 +453,115 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     return stage, provenance, packages
 
 
-def read_glb(path):
-    with path.open('rb') as file:
-        file.seek(12)
-        size, _ = struct.unpack('<I4s', file.read(8))
-        return json.loads(file.read(size))
-
-
 def species_part(path):
     parts=Path(path).parts
     return next((parts[i+1] for i,p in enumerate(parts[:-1]) if p.casefold()=='dinosaurs'), None)
 
 
-def source_object(path):
-    s=Path(path).with_suffix('').as_posix()
-    if s.casefold().startswith('theisle/content/'):
-        return ('/Game/'+s[len('TheIsle/Content/'):]).casefold()
-    if s.casefold().startswith('engine/content/'):
-        return ('/Engine/'+s[len('Engine/Content/'):]).casefold()
-    return None
-
-
-def curve_keys(path):
-    data=json.loads(path.read_text(encoding='utf-8-sig'))
-    if isinstance(data,list):
-        for obj in data:
-            if isinstance(obj,dict) and obj.get('Type')=='CurveFloat':
-                keys=obj.get('Properties',{}).get('FloatCurve',{}).get('Keys',[])
-                if keys and all('Time' in k and 'Value' in k for k in keys):
-                    return sorted(keys,key=lambda k:k['Time'])
+def visual_growth_keys(data, name):
+    if not isinstance(data, list) or not re.search(r'visual_?growth', name, re.I):
+        return None
+    for obj in data:
+        if obj.get('Type') == 'CurveFloat':
+            keys = obj.get('Properties', {}).get('FloatCurve', {}).get('Keys', [])
+            return sorted(keys, key=lambda key: key['Time'])
     return None
 
 
 def normalise(stage):
-    stage=Path(stage)
-    dest=stage.with_name(stage.name+'-library')
-    if dest.exists():
-        shutil.rmtree(dest)
+    stage = Path(stage)
+    dest = stage.with_name(stage.name + '-library')
+    shutil.rmtree(dest, ignore_errors=True)
     dest.mkdir()
-    original=sorted((p for p in stage.rglob('*') if p.is_file()),key=lambda p:p.as_posix().casefold())
-    models={}
-    for p in original:
-        if p.suffix.lower()=='.glb':
-            name=species_part(p.relative_to(stage))
-            if not name or name.casefold() in models:
-                raise ValueError(f'Unexpected primary model {p.name}')
-            models[name.casefold()]=name
-    groups={slug:{'id':slug,'name':name,'model':None,'textures':[],'materials':[],'metadata':[],
-                  'animations':[],'morphTargets':[],'skin':{'bindings':{},'patternTextures':[],'palettes':[]}}
-            for slug,name in sorted(models.items())}
-    shared={'textures':[],'materials':[],'metadata':[]}
-    source_paths={}
-    object_paths={}
-    used=set()
+    original = sorted((p for p in stage.rglob('*') if p.is_file()),
+                      key=lambda p: p.as_posix().casefold())
+    models = {species_part(path.relative_to(stage)).casefold(): species_part(path.relative_to(stage))
+              for path in original if path.suffix.lower() == '.glb'}
+    groups = {
+        slug: {
+            'id': slug, 'name': name, 'model': None, 'textures': [], 'materials': [],
+            'metadata': [], 'animations': [], 'morphTargets': [], 'materialSlots': [],
+            'skin': {'bindings': {}},
+        }
+        for slug, name in sorted(models.items())
+    }
+    shared = {'textures': [], 'materials': [], 'metadata': []}
+    source_paths, object_paths, material_data = {}, {}, {}
+    used = set()
+
     for src in original:
-        rel=src.relative_to(stage)
-        name=species_part(rel)
-        slug=name.casefold() if name and name.casefold() in groups else 'shared'
-        entry=groups.get(slug,shared)
-        ext=rel.suffix.lower()
-        parts=list(rel.parts)
-        lower=[p.casefold() for p in parts]
-        if ext=='.glb':
-            target=Path(slug)/'model.glb'
-            category='model'
-        elif ext in {'.png','.hdr'}:
-            category='textures'
-            tail=parts[lower.index('textures')+1:] if 'textures' in lower else [rel.name]
-            target=Path(slug)/category/Path(*tail)
-        elif ext in {'.json','.mat','.props'}:
-            data = json.loads(src.read_text(encoding='utf-8-sig')) if ext == '.json' else None
-            category = 'materials' if isinstance(data, dict) and 'Parameters' in data and 'Textures' in data else 'metadata'
-            target=Path(slug)/category/rel.name
+        rel = src.relative_to(stage)
+        name = species_part(rel)
+        slug = name.casefold() if name and name.casefold() in groups else 'shared'
+        entry = groups.get(slug, shared)
+        ext = rel.suffix.lower()
+        data = read_json(src) if ext == '.json' else None
+        parts = list(rel.parts)
+        lower = [part.casefold() for part in parts]
+
+        if ext == '.glb':
+            category, target = 'model', Path(slug) / 'model.glb'
+        elif ext in {'.png', '.hdr'}:
+            category = 'textures'
+            tail = parts[lower.index('textures') + 1:] if 'textures' in lower else [rel.name]
+            target = Path(slug) / category / Path(*tail)
         else:
-            raise ValueError('Unexpected retained asset '+rel.as_posix())
+            category = ('materials' if isinstance(data, dict) and 'Parameters' in data
+                        and 'Textures' in data else 'metadata')
+            target = Path(slug) / category / rel.name
+
         if target.as_posix().casefold() in used:
-            suffix=hashlib.sha256(rel.as_posix().encode()).hexdigest()[:10]
-            target=target.with_name(target.stem+'-'+suffix+target.suffix)
-        key=target.as_posix()
-        if key.casefold() in used:
-            raise ValueError('Library path collision '+key)
+            suffix = hashlib.sha256(rel.as_posix().encode()).hexdigest()[:10]
+            target = target.with_name(target.stem + '-' + suffix + target.suffix)
+        key = target.as_posix()
         used.add(key.casefold())
-        output=dest/target
-        output.parent.mkdir(parents=True,exist_ok=True)
+        output = dest / target
+        output.parent.mkdir(parents=True, exist_ok=True)
         if ext == '.json':
             output.write_bytes(src.read_bytes().replace(b'\r\n', b'\n'))
         else:
             shutil.copyfile(src, output)
-        source_paths[key]=rel.as_posix()
-        obj=source_object(rel)
-        if obj and category == 'textures':
-            object_paths[obj] = key
-        if category=='model':
-            entry['model']=key
-            doc=read_glb(src)
-            entry['morphTargets']=sorted({n for m in doc.get('meshes',[]) for n in m.get('extras',{}).get('targetNames',[])})
-            entry['animations']=[{'name':a['name'],'duration':max((doc['accessors'][s['input']].get('max',[0])[0] for s in a.get('samplers',[])),default=0)}
-                                 for a in doc.get('animations',[])]
+        source_paths[key] = rel.as_posix()
+
+        if category == 'textures':
+            object_paths[object_path(rel)] = key
+        if category == 'model':
+            entry['model'] = key
+            doc = read_glb(src)
+            entry['materialSlots'] = material_slots(doc)
+            entry['morphTargets'] = sorted({
+                name for mesh in doc.get('meshes', [])
+                for name in mesh.get('extras', {}).get('targetNames', [])
+            })
+            entry['animations'] = [
+                {'name': anim['name'], 'duration': max(
+                    (doc['accessors'][sampler['input']].get('max', [0])[0]
+                     for sampler in anim.get('samplers', [])), default=0)}
+                for anim in doc.get('animations', [])
+            ]
         else:
-            item={'name':rel.name,'path':key,'source':rel.as_posix()}
+            item = {'name': rel.name, 'path': key, 'source': rel.as_posix()}
             entry[category].append(item)
-            if category=='metadata' and ext=='.json' and re.search(r'visual_?growth',rel.stem,re.I):
-                keys=curve_keys(src)
+            if category == 'materials':
+                material_data[key] = data
+                item['role'] = material_role(data)
+            elif category == 'metadata':
+                keys = visual_growth_keys(data, rel.stem)
                 if keys:
-                    item['keys']=keys
-                    item['kind']='visualGrowthCurve'
-    for slug,entry in groups.items():
-        if not entry['model']:
-            raise ValueError('Missing model for '+slug)
-        body=None
-        for mat in entry['materials']:
-            if not mat['path'].endswith('.json'):continue
-            data=json.loads((dest/mat['path']).read_text(encoding='utf-8-sig'))
-            if not isinstance(data,dict):continue
-            if 'Adult_Base_ColorOverlay' in data.get('Textures', {}):
-                body=data
-                break
-        if body:
-            for parameter,reference in body.get('Textures',{}).items():
-                if not isinstance(reference,str):
-                    continue
-                package=reference.split('.',1)[0].casefold()
-                entry['skin']['bindings'][parameter]={'source':reference,'path':object_paths.get(package)}
-            entry['skin']['parameters']=body.get('Parameters',{})
-        for t in entry['textures']:
-            stem=Path(t['name']).stem
-            if re.search(r'pattern',stem,re.I) and not re.search(r'palette|mask',stem,re.I):
-                n=re.search(r'pattern_?(?:adult_?)?(\d+)',stem,re.I)
-                stage_name='hatchling' if re.search(r'hatch|hatcl',stem,re.I) else 'juvenile' if re.search(r'juv',stem,re.I) else 'adult'
-                entry['skin']['patternTextures'].append({**t,'stage':stage_name,
-                    'filenamePatternNumber':int(n.group(1)) if n else None})
-            if re.search(r'gradient|palette',t['source'],re.I):
-                entry['skin']['palettes'].append(t)
-        entry['availability']='present-in-client'
+                    item.update(keys=keys, kind='visualGrowthCurve')
+
+    for entry in groups.values():
+        materials = [(item, material_data[item['path']]) for item in entry['materials']]
+        body = material_for_role(materials, entry['materialSlots'], 'body')
+        entry['skin']['bindings'] = {
+            parameter: {'source': reference, 'path': texture_path(reference, object_paths)}
+            for parameter, reference in body.get('Textures', {}).items()
+            if isinstance(reference, str)
+        }
+        entry['skin']['parameters'] = body.get('Parameters', {})
+        entry['scaleCurves'] = scale_curves(dest, entry)
+        entry['availability'] = 'present-in-client'
+
     shutil.rmtree(stage)
     dest.rename(stage)
     return source_paths, list(groups.values()), shared
@@ -619,6 +596,11 @@ def publish_snapshot(stage, manifest, manifest_path):
     replacement = destination.with_name('.work-assets-next')
     backup = destination.with_name('.work-assets-previous')
     replacement_manifest = manifest_path.with_name('.work-manifest-next.json')
+    if backup.exists():
+        if destination.exists():
+            shutil.rmtree(backup)
+        else:
+            backup.rename(destination)
     shutil.rmtree(replacement, ignore_errors=True)
     shutil.copytree(stage, replacement)
     write_json(replacement_manifest, manifest)

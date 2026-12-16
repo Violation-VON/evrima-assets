@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {CameraFramer} from './camera.mjs';
+import {disposeScene, prepareScene} from './model.mjs';
 import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
 
 import {nativePatternIndex,patterns,SkinPreview} from './skin-renderer.mjs';
@@ -47,16 +48,33 @@ function setOptions(select, items, placeholder) {
   select.disabled = items.length === 0;
 }
 function disposeModel() {
-  skinRequest++;skinPreview?.dispose();skinPreview=null;preparedSkin=null;
-  if (mixer && model) { mixer.stopAllAction(); mixer.uncacheRoot(model); }
-  mixer=null;action=null;clips=[];movements=[];motionActions.clear();activeMotion=null;animationAge=null;postureFamilies=[];postureFamily=null;postureState=null;postureTarget=null;
-  postureQueue=[];postureFinished=false;fadingAction=null;$('loop').disabled=false;updatePostureButtons();
+  skinRequest++;
+  skinPreview?.dispose();
+  skinPreview = null;
+  preparedSkin = null;
+  if (mixer && model) {
+    mixer.stopAllAction();
+    mixer.uncacheRoot(model);
+  }
+  mixer = null;
+  action = null;
+  clips = [];
+  movements = [];
+  motionActions.clear();
+  activeMotion = null;
+  animationAge = null;
+  postureFamilies = [];
+  postureFamily = null;
+  postureState = null;
+  postureTarget = null;
+  postureQueue = [];
+  postureFinished = false;
+  fadingAction = null;
+  $('loop').disabled = false;
+  updatePostureButtons();
   if (model) {
     scene.remove(model);
-    const geometries = new Set();
-    model.traverse(n => { if (n.geometry) geometries.add(n.geometry); if (n.isSkinnedMesh) n.skeleton.dispose(); });
-    geometries.forEach(g => g.dispose());
-    materialSet.forEach(m => m.dispose());
+    disposeScene(model, {textures: false});
     model = null;
   }
   meshes = []; materialSet = new Set(); growthTargets=new Map(); sexTargets=[]; baseScale=null;
@@ -65,26 +83,18 @@ function makeMaterial(source) {
   const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(...palette.body), roughness: .94,
     metalness: 0, side: source.side, transparent: source.transparent, opacity: source.opacity,
     alphaTest: source.alphaTest });
-  mat.name=source.name; mat.userData.role=/eye/i.test(source.name)?'eyes':'body';
+  mat.name = source.name;
+  mat.userData.role = selected.materialRoles?.[source.name.toLowerCase()] ?? (/eye/i.test(source.name) ? 'eyes' : 'body');
   if(mat.userData.role==='eyes'){mat.color.setRGB(...palette.eyes);mat.roughness=.38;}
   return mat;
 }
 function adoptModel(gltf) {
-  model = gltf.scene; clips = gltf.animations; baseScale=model.scale.clone();
-  const replacements = new Map();
-  model.traverse(n => {
-    if (!n.isMesh) return;
-    meshes.push(n);
-    // Animated/morphed meshes have stale cached bounding spheres in Three.js.
-    // Cull individual triangles on the GPU, not entire moving body/eye meshes.
-    if(n.isSkinnedMesh||n.morphTargetInfluences?.length)n.frustumCulled=false;
-    const replacement = old => {
-      if (!replacements.has(old)) replacements.set(old,makeMaterial(old));
-      return replacements.get(old);
-    };
-    n.material = Array.isArray(n.material) ? n.material.map(replacement) : replacement(n.material);
-  });
-  for (const [old,mat] of replacements) { old.dispose(); materialSet.add(mat); }
+  model = gltf.scene;
+  clips = gltf.animations;
+  const prepared = prepareScene(model, makeMaterial);
+  meshes = prepared.meshes;
+  materialSet = prepared.materials;
+  baseScale = prepared.baseScale;
   scene.add(model);
   mixer = new THREE.AnimationMixer(model);
   postureFamilies=buildPostureFamilies(clips);movements=motionGroups(clips);
@@ -311,6 +321,7 @@ function updateGrowth() {
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
   model.scale.copy(baseScale).multiplyScalar(scaleAt(g,selected?.scaleCurves,prime));
   $('growthValue').textContent=value+'% · '+(g>adultGrowth&&growthTargets.has('elder')?(prime?'Prime preview':'Frail preview'):stage[0].toUpperCase()+stage.slice(1));
+  if (!selected?.scaleCurves) $('growthValue').textContent += ' · Native scale unavailable';
   skinPreview?.setGrowth(g);updateSex();
   syncMotionGrowth(g);
   updatePostureButtons();
@@ -332,7 +343,9 @@ const codeSections={'male display':'maleDisplay',markings:'markings',flank:'flan
 function patternChoice(){return selected?patterns(selected)[Number($('pattern').value)]:null;}
 function themeChoice(){return patternChoice()?.row?.Value?.Theme?.[Number($('skinTheme').value)];}
 function themeRegions(theme=themeChoice()){
-  return new Set((theme?.Value?.ColorsBySection??[]).map(c=>codeSections[c.Key.toLowerCase()]).filter(Boolean));
+  return theme
+    ? new Set((theme.Value?.ColorsBySection ?? []).map(section => codeSections[section.Key.toLowerCase()]).filter(Boolean))
+    : new Set(Object.keys(defaults));
 }
 function syncColourInputs(){
   const inputs=inputPalette(defaults,selections);
@@ -471,10 +484,9 @@ async function loadSpecies(index) {
       }),preview.prepare(index)
     ]);
     if (id !== requestId) {
-      gltf.scene.traverse(n => { n.geometry?.dispose(); if (n.isSkinnedMesh) n.skeleton.dispose(); for (const m of [n.material].flat()) m?.dispose(); });
+      disposeScene(gltf.scene);
       return;
     }
-    if(id!==requestId){gltf.scene.traverse(n=>{n.geometry?.dispose();if(n.isSkinnedMesh)n.skeleton.dispose();for(const m of [n.material].flat())m?.dispose();});return;}
     preparedSkin=prepared;
     adoptModel(gltf); morphControls(); updateSex(); showSkinStage();
     setOptions($('motion'),movements.map(m=>[m.id,m.label]),'Static pose');
@@ -483,7 +495,11 @@ async function loadSpecies(index) {
     if(index!==Number($('pattern').value))applyDefaultSkin();
     history.replaceState(null,'','#'+encodeURIComponent(entry.name));
   } catch (err) {
-    if (id === requestId) setStatus('Model could not be loaded: '+err.message);
+    if (id === requestId) {
+      disposeModel();
+      enableModel(false);
+      setStatus('Model could not be loaded: ' + err.message);
+    }
     console.error(err);
   }
 }
