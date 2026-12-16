@@ -5,6 +5,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {retargetAnimations} from './retarget.mjs';
 import animationRules from './animation-rules.json' with {type:'json'};
 import {shouldGroundPose,groundCorrection} from './grounding.mjs';
+import {fitDistance} from './framing.mjs';
 import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
 
 import {nativePatternIndex,patterns,SkinPreview,installSkinTable} from './skin-renderer.mjs';
@@ -31,8 +32,10 @@ let postureQueue=[], postureFinished=false, fadingAction=null;
 const selections={}; // User input overrides survive all species, pattern and theme changes.
 let defaults={},palette=initialPalette(defaults);
 let sexTargets=[];
-let framed=false,frameRadius=0,groundOffset=0,posePreference={motion:null,posture:null,variant:'',phase:0,playing:false};
-const defaultView=new THREE.Vector3(1,.20,.45).normalize();
+let framePoints=null,frameZoom=1,lastDistance=0,lastAspect=0,groundOffset=0;
+let posePreference={motion:null,posture:null,variant:'',phase:0,playing:false};
+const defaultView=new THREE.Vector3(1,.34,1).normalize();
+const lastDirection=new THREE.Vector3();
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now();
 const loader = new GLTFLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
@@ -93,39 +96,50 @@ function adoptModel(gltf) {
   mixer.addEventListener('finished',e=>{if(e.action===action&&postureTarget)postureFinished=true;});
 
 }
-function orbitFit(radius){
-  const halfY=THREE.MathUtils.degToRad(camera.fov/2);
-  const halfX=Math.atan(Math.tan(halfY)*Math.max(camera.aspect,.01));
-  // A sphere fitted against the smaller frustum angle stays visible at
-  // every orbit azimuth/elevation around its centre.
-  return Math.max(.01, radius)*1.06/Math.sin(Math.min(halfY,halfX));
+function orbitFit(direction){
+  const right=new THREE.Vector3().crossVectors(camera.up,direction).normalize();
+  const up=new THREE.Vector3().crossVectors(direction,right);
+  return fitDistance(framePoints,right.toArray(),up.toArray(),direction.toArray(),
+    THREE.MathUtils.degToRad(camera.fov),camera.aspect);
 }
-function frameModel({reset=false,keepZoom=true}={}) {
+function fitOrbit(){
+  if(!model||!framePoints)return;
+  const direction=camera.position.clone().sub(controls.target);
+  const distance=direction.length();
+  direction.normalize();
+  // OrbitControls changes radius only for manual zoom; angle-dependent
+  // fitting changes it separately. Preserve the user's zoom multiplier.
+  if(lastDistance>0)frameZoom*=distance/lastDistance;
+  if(direction.distanceToSquared(lastDirection)>1e-10||camera.aspect!==lastAspect){
+    const next=orbitFit(direction)*frameZoom;
+    camera.position.copy(controls.target).addScaledVector(direction,next);
+    lastDistance=next;lastDirection.copy(direction);lastAspect=camera.aspect;
+  }else lastDistance=distance;
+}
+function frameModel({reset=false,keepZoom=true}={}){
   if(!model)return;
   model.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(model,true);
   if(box.isEmpty())return;
   const centre=box.getCenter(new THREE.Vector3()),point=new THREE.Vector3();
-  let radiusSquared=0;
-  // Actual posed vertices give a tighter orbit sphere than AABB corners.
+  const direction=framePoints&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
+  if(!keepZoom)frameZoom=1;
+  const points=new Float32Array(meshes.reduce((n,m)=>n+(m.geometry?.attributes.position?.count??0)*3,0));
+  let offset=0;
   for(const mesh of meshes){
-    const count=mesh.geometry?.attributes.position?.count??0;
-    for(let i=0;i<count;i++){
-      mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld);
-      radiusSquared=Math.max(radiusSquared,point.distanceToSquared(centre));
+    for(let i=0;i<(mesh.geometry?.attributes.position?.count??0);i++){
+      mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld).sub(centre).toArray(points,offset);
+      offset+=3;
     }
   }
+  framePoints=points;
   const size=Math.max(box.getSize(new THREE.Vector3()).length(),.01);
-  const oldDistance=camera.position.distanceTo(controls.target);
-  const zoom=framed&&frameRadius>0&&keepZoom?oldDistance/orbitFit(frameRadius):1;
-  const direction=framed&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
-  frameRadius=Math.max(Math.sqrt(radiusSquared)||size/2,.01);
-  const fit=orbitFit(frameRadius)*zoom;
+  const fit=orbitFit(direction)*frameZoom;
   camera.position.copy(centre).addScaledVector(direction,fit);
   camera.near=Math.max(size/2000,.0001);camera.far=Math.max(size*100,fit*5);camera.updateProjectionMatrix();
   controls.target.copy(centre);controls.minDistance=size*.05;controls.maxDistance=Math.max(size*30,fit*2);controls.update();
+  lastDistance=camera.position.distanceTo(controls.target);lastDirection.copy(direction);lastAspect=camera.aspect;
   grid.position.set(centre.x,0,centre.z);grid.scale.setScalar(size*.22);
-  framed=true;
 }
 function groundPose(){
   if(!model)return;
@@ -572,10 +586,8 @@ function init() {
   const resize = () => {
     const w = viewport.clientWidth, h = viewport.clientHeight;
     if (!w || !h) return;
-    const previousFit=framed?orbitFit(frameRadius):0;
     renderer.setSize(w,h,false);camera.aspect=w/h;
-    if(previousFit>0)camera.position.sub(controls.target).multiplyScalar(orbitFit(frameRadius)/previousFit).add(controls.target);
-    camera.updateProjectionMatrix();
+    camera.updateProjectionMatrix();fitOrbit();
   };
   new ResizeObserver(resize).observe(viewport); resize();
   renderer.domElement.addEventListener('webglcontextlost',e => {e.preventDefault(); setStatus('WebGL context lost; reload the page.');});
@@ -590,7 +602,7 @@ function init() {
       if (!postureTarget && !$('loop').checked && action?.paused){playing=false;syncTimeline();}
       else if(now-lastTimeline>=100){lastTimeline=now;syncTimeline();}
     }
-    controls.update(); renderer.render(scene,camera);
+    controls.update();fitOrbit();renderer.render(scene,camera);
   });
 }
 $('species').addEventListener('change',()=>loadSpecies(Number($('species').value)));
