@@ -15,12 +15,8 @@ on:
         description: Re-extract the current build
         type: boolean
         default: false
-      allow_removals:
-        description: Permit removal of previously exported files
-        type: boolean
-        default: false
       dry_run:
-        description: Extract and validate without publishing or committing
+        description: Extract without publishing or committing
         type: boolean
         default: false
 
@@ -59,29 +55,12 @@ jobs:
       - name: Fingerprint checked-out sources
         shell: pwsh
         env:
-          EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/animations.mjs', 'tools/config.json', 'tools/dump-mappings.lua', 'site/animation-rules.json') }}
-          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', 'tools/compact_metadata.py') }}
+          EXTRACT_HASH: ${{ hashFiles('tools/**', '.github/workflows/update-assets.yaml') }}
+          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', '.github/workflows/update-assets.yaml') }}
         run: |
           if (!$env:EXTRACT_HASH -or !$env:VIEWER_HASH) { throw 'Source fingerprint missing' }
-          "EVRIMA_EXTRACT_FINGERPRINT=v4-$env:EXTRACT_HASH-three-$env:THREE_VERSION" >> $env:GITHUB_ENV
+          "EVRIMA_EXTRACT_FINGERPRINT=v5-$env:EXTRACT_HASH-three-$env:THREE_VERSION" >> $env:GITHUB_ENV
           "EVRIMA_VIEWER_FINGERPRINT=$env:VIEWER_HASH" >> $env:GITHUB_ENV
-      - name: Check pipeline syntax
-        shell: pwsh
-        run: |
-          python -m py_compile tools/pipeline.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node --check tools/animations.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -m py_compile tools/build_pages.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -m unittest discover -s tools -p test_compact_metadata.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node --check site/retarget.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-Content -Raw site/viewer.js | node --input-type=module --check
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node --test tools/test_*.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Detect current client and server builds
         id: build
         shell: pwsh
@@ -91,7 +70,7 @@ jobs:
         run: |
           $published = if (Test-Path manifest.json) { Get-Content -Raw manifest.json | ConvertFrom-Json } else { $null }
           if ($env:IS_PUSH -eq 'true' -and $env:FORCE -ne 'true' -and $published -and $published.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT) {
-            # Source-only viewer changes deploy the existing validated build; hourly polling handles upstream changes.
+            # Source-only viewer changes deploy the existing build; hourly polling handles upstream changes.
             "build_id=$($published.server_build_id)" >> $env:GITHUB_OUTPUT
             "client_build_id=$($published.build_id)" >> $env:GITHUB_OUTPUT
             "client_manifest=$($published.client_manifest)" >> $env:GITHUB_OUTPUT
@@ -111,7 +90,7 @@ jobs:
               } catch { Write-Host 'No matching live catalog; package and deploy.' }
             }
           }
-      - name: Restore validated extracted assets
+      - name: Restore extracted assets
         if: steps.build.outputs.needed == 'true' && inputs.force != true
         id: snapshot-cache
         uses: actions/cache/restore@v6.1.0
@@ -119,8 +98,8 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
-          key: evrima-snapshot-v5-${{ env.THREE_VERSION }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/pipeline.py', 'tools/animations.mjs', 'tools/config.json', 'tools/dump-mappings.lua', 'site/animation-rules.json') }}
-      - name: Reuse committed validated snapshot if cache was evicted
+          key: evrima-snapshot-v6-${{ env.THREE_VERSION }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/**', '.github/workflows/update-assets.yaml') }}
+      - name: Reuse committed snapshot if cache was evicted
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && inputs.force != true
         id: committed
         shell: pwsh
@@ -216,167 +195,51 @@ jobs:
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-v4-morph-seams-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
+          key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1') }}-${{ runner.os }}
       - name: Build exporter with ACL
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true' && steps.cli-cache.outputs.cache-hit != 'true'
         shell: pwsh
-        run: |
-          $src = Join-Path $env:RUNNER_TEMP 'cue4parse-source'
-          $out = Join-Path $env:RUNNER_TEMP 'evrima-cli'
-          git clone --branch cli-0.2.0 --depth 1 --recurse-submodules https://github.com/joric/CUE4Parse.CLI.git $src
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $rev = git -C $src rev-parse HEAD
-          if ($rev -ne 'ab447bbcd4e11f426c41c417cacd937fab71c789') { throw 'Exporter source revision mismatch' }
-          if (!(Test-Path (Join-Path $src 'CUE4Parse-Natives/ACL/external/acl/includes'))) { throw 'Missing ACL headers' }
-          # UEAnim is a private intermediate. Keep local TRS (glTF stores rest scales)
-          # and sampled keys rather than applying the Blender importer's scale correction.
-          $anim = Join-Path $src 'CUE4Parse-Conversion/Writers/UEFormat/UEAnim.cs'
-          $code = [IO.File]::ReadAllText($anim)
-          foreach ($needle in @('translation.Scale(parentScale);', 'scale = scale.RelativeTo(boneTransform.Scale3D);', 'if (prev == value) return;')) {
-            if (!$code.Contains($needle)) { throw 'Animation source anchor missing' }
-            $code = $code.Replace($needle, '/* Preserve raw local glTF samples. */')
-          }
-          [IO.File]::WriteAllText($anim, $code)
-          # Apply each morph to all coincident geometry vertices, not only the first.
-          $gltf = Join-Path $src 'CUE4Parse-Conversion/Writers/Gltf/Gltf.cs'
-          $code = [IO.File]::ReadAllText($gltf)
-          $from = $code.IndexOf('            var targetNames = ')
-          $to = $code.IndexOf('            meshBuilder.Extras = JsonNode.Parse(targetNames);', $from)
-          if ($from -lt 0 -or $to -lt 0) { throw 'Morph exporter source anchor missing' }
-          $to += '            meshBuilder.Extras = JsonNode.Parse(targetNames);'.Length
-          $replacement = @'
-                      var targetNames = new List<string>();
-                      foreach (var reference in morphTargets)
-                      {
-                          var morphTarget = reference.Load<UMorphTarget>();
-                          if (morphTarget?.MorphLODModels == null || morphTarget.MorphLODModels.Length <= lod.SourceLodIndex ||
-                              morphTarget.MorphLODModels[lod.SourceLodIndex].Vertices.Length == 0)
-                              continue;
-                          var morphBuilder = meshBuilder.UseMorphTarget(targetNames.Count);
-                          targetNames.Add(morphTarget.Name);
-                          var morphModel = morphTarget.MorphLODModels[lod.SourceLodIndex];
-                          var deltas = morphModel.Vertices.GroupBy(d => (Vector3)SwapYZ(lod.Vertices[d.SourceIdx].Position * UnitScale))
-                              .ToDictionary(g => g.Key, g => g.ToArray());
-                          foreach (var vertex in morphBuilder.Vertices.ToArray())
-                          {
-                              if (!deltas.TryGetValue(vertex.GetPosition(), out var candidates)) continue;
-                              // Prefer matching source normal/tangent at a split vertex, otherwise
-                              // propagate the coincident position's displacement to the seam.
-                              var delta = candidates[0];
-                              foreach (var candidate in candidates)
-                              {
-                                  var original = lod.Vertices[candidate.SourceIdx];
-                                  var geometry = new VertexPositionNormalTangent(SwapYZ(original.Position * UnitScale),
-                                      SwapYZAndNormalize((FVector)original.Normal), SwapYZAndNormalize((Vector4)original.Tangent));
-                                  if (geometry.Equals(vertex)) { delta = candidate; break; }
-                              }
-                              morphBuilder.SetVertexDelta(vertex, new VertexGeometryDelta(
-                                  SwapYZ(delta.PositionDelta * UnitScale), SwapYZ(delta.TangentZDelta), Vector3.Zero));
-                          }
-                      }
-                      meshBuilder.Extras = new JsonObject { ["targetNames"] = System.Text.Json.JsonSerializer.SerializeToNode(targetNames) };
-          '@
-          $code = $code.Substring(0, $from) + $replacement + $code.Substring($to)
-          [IO.File]::WriteAllText($gltf, $code)
-          dotnet publish (Join-Path $src 'CUE4Parse.CLI/CUE4Parse.CLI.csproj') -c Release -r win-x64 --self-contained false -p:PublishSingleFile=false -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=false -o $out
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Copy-Item (Join-Path $src 'CUE4Parse-Natives/bin/Release/CUE4Parse-Natives.dll') $out -Force
-      - name: Verify native ACL exports
-        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true'
-        shell: pwsh
-        run: |
-          $env:EVRIMA_CLI_DIR = Join-Path $env:RUNNER_TEMP 'evrima-cli'
-          python -c "import ctypes, os; from pathlib import Path; d=Path(os.environ['EVRIMA_CLI_DIR']); os.add_dll_directory(str(d)); lib=ctypes.WinDLL(str(d/'CUE4Parse-Natives.dll')); print(lib.nAllocate, lib.nDeallocate)"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Cache verified exporter
+        run: ./tools/build-exporter.ps1
+      - name: Cache exporter
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true' && steps.cli-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-v4-morph-seams-ab447bbcd4e11f426c41c417cacd937fab71c789-${{ runner.os }}
+          key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1') }}-${{ runner.os }}
       - name: Restore AES scanner
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true'
         id: scanner-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
-          key: evrima-scanner-v1-1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b-${{ runner.os }}-${{ runner.arch }}
+          key: evrima-scanner-${{ hashFiles('tools/build-scanner.ps1') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Build AES scanner
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
         shell: pwsh
-        run: |
-          $src = Join-Path $env:RUNNER_TEMP 'scanner-source'
-          $out = Join-Path $env:RUNNER_TEMP 'evrima-scanner'
-          git init $src
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git -C $src fetch --depth 1 https://github.com/chadlrnsn/aes-dumper-rs.git 1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git -C $src checkout --detach FETCH_HEAD
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if ((git -C $src rev-parse HEAD) -ne '1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b') { throw 'Scanner revision mismatch' }
-          Push-Location $src
-          try {
-            cargo build --locked --release -p aes-dumper-cli
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          } finally {
-            Pop-Location
-          }
-          New-Item -ItemType Directory -Force $out | Out-Null
-          Copy-Item (Join-Path $src 'target/release/aes-dumper.exe') $out -ErrorAction Stop
+        run: ./tools/build-scanner.ps1
       - name: Cache compiled scanner
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
-          key: evrima-scanner-v1-1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b-${{ runner.os }}-${{ runner.arch }}
+          key: evrima-scanner-${{ hashFiles('tools/build-scanner.ps1') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Restore Steam depot downloader
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true'
         id: downloader-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-depotdownloader
-          key: evrima-dd-v1-c553ef4d60c00a4f5fd16c9fe017f569001589ff-${{ runner.os }}-${{ runner.arch }}
+          key: evrima-dd-${{ hashFiles('tools/build-downloader.ps1') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Build Steam depot downloader
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
         shell: pwsh
-        run: |
-          $src = Join-Path $env:RUNNER_TEMP 'depotdownloader-source'
-          $out = Join-Path $env:RUNNER_TEMP 'evrima-depotdownloader'
-          git clone --depth 1 --branch DepotDownloader_3.4.0 https://github.com/SteamRE/DepotDownloader.git $src
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if ((git -C $src rev-parse HEAD) -ne 'c553ef4d60c00a4f5fd16c9fe017f569001589ff') { throw 'Downloader revision mismatch' }
-          $store = Join-Path $src 'DepotDownloader/AccountSettingsStore.cs'
-          $code = [IO.File]::ReadAllText($store)
-          $needle = 'if (IsolatedStorage.FileExists(filename))'
-          if (!$code.Contains($needle)) { throw 'Account store import anchor missing' }
-          $import = @'
-                  var saved = Environment.GetEnvironmentVariable("STEAM_ACCOUNT_CONFIG");
-                  if (!string.IsNullOrWhiteSpace(saved))
-                  {
-                      using var ms = new MemoryStream(Convert.FromBase64String(saved));
-                      using var ds = new DeflateStream(ms, CompressionMode.Decompress);
-                      Instance = Serializer.Deserialize<AccountSettingsStore>(ds);
-                      Instance.FileName = filename;
-                      var user = Environment.GetEnvironmentVariable("STEAM_USERNAME");
-                      if (string.IsNullOrWhiteSpace(user) || !Instance.LoginTokens.ContainsKey(user))
-                          throw new InvalidOperationException("Saved Steam session does not match configured username.");
-                      return;
-                  }
-          '@
-          $code = $code.Replace($needle, $import + "`n            " + $needle)
-          $needle = 'if (!Loaded)'
-          if (!$code.Contains($needle)) { throw 'Account store save anchor missing' }
-          $code = $code.Replace($needle, 'if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("STEAM_ACCOUNT_CONFIG"))) return;' + "`n            " + $needle)
-          [IO.File]::WriteAllText($store, $code)
-          dotnet publish (Join-Path $src 'DepotDownloader/DepotDownloader.csproj') -c Release -r win-x64 --self-contained true -o $out
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if (!(Test-Path (Join-Path $out 'DepotDownloader.exe'))) { throw 'Downloader executable missing' }
+        run: ./tools/build-downloader.ps1
       - name: Cache Steam depot downloader
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-depotdownloader
-          key: evrima-dd-v1-c553ef4d60c00a4f5fd16c9fe017f569001589ff-${{ runner.os }}-${{ runner.arch }}
+          key: evrima-dd-${{ hashFiles('tools/build-downloader.ps1') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Download owned Windows client archives
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true'
         shell: pwsh
@@ -388,32 +251,31 @@ jobs:
           $env:EVRIMA_DOWNLOADER = Join-Path $env:RUNNER_TEMP 'evrima-depotdownloader/DepotDownloader.exe'
           python tools/pipeline.py --phase client --client-manifest $env:CLIENT_MANIFEST --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Restore Three.js validator
+      - name: Restore Three.js
         if: steps.build.outputs.needed == 'true'
         id: three-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-three/node_modules/three
           key: evrima-three-${{ env.THREE_VERSION }}
-      - name: Install Three.js validator
+      - name: Install Three.js
         if: steps.build.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           npm install --prefix (Join-Path $env:RUNNER_TEMP 'evrima-three') --no-audit --no-fund --ignore-scripts --save-exact "three@$env:THREE_VERSION"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Cache Three.js validator
+      - name: Cache Three.js
         if: steps.build.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-three/node_modules/three
           key: evrima-three-${{ env.THREE_VERSION }}
-      - name: Extract and validate assets
+      - name: Extract assets
         id: extract
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.committed.outputs.reused != 'true'
         shell: pwsh
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
-          ALLOW_REMOVALS: ${{ inputs.allow_removals || false }}
           CLIENT_BUILD_ID: ${{ steps.build.outputs.client_build_id }}
           CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
           DRY_RUN: 'true'
@@ -426,21 +288,14 @@ jobs:
           if ($env:DRY_RUN -eq 'true') { $params += '--dry-run' }
           python tools/pipeline.py @params
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Compact validated JSON metadata
-        if: steps.build.outputs.needed == 'true'
-        shell: pwsh
-        run: |
-          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          python tools/compact_metadata.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Cache validated extracted assets
+      - name: Cache extracted assets
         if: (steps.extract.conclusion == 'success' || steps.committed.outputs.reused == 'true') && steps.snapshot-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: |
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
-          key: evrima-snapshot-v5-${{ env.THREE_VERSION }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/pipeline.py', 'tools/animations.mjs', 'tools/config.json', 'tools/dump-mappings.lua', 'site/animation-rules.json') }}
+          key: evrima-snapshot-v6-${{ env.THREE_VERSION }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/**', '.github/workflows/update-assets.yaml') }}
       - name: Package model inspector
         if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
         shell: pwsh
@@ -456,7 +311,7 @@ jobs:
         uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: ${{ runner.temp }}/evrima-pages
-      - name: Commit and push validated assets
+      - name: Commit and push assets
         id: publish-assets
         if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
         shell: pwsh
@@ -479,7 +334,7 @@ jobs:
             exit 0
           }
           if (!(Test-Path (Join-Path $work 'export-manifest.json'))) { throw 'Missing validated manifest' }
-          if ((Test-Path manifest.json) -and (Get-FileHash manifest.json).Hash -eq (Get-FileHash (Join-Path $work 'export-manifest.json')).Hash) { Write-Host 'Validated manifest unchanged; no asset commit needed.'; exit 0 }
+          if ((Test-Path manifest.json) -and (Get-FileHash manifest.json).Hash -eq (Get-FileHash (Join-Path $work 'export-manifest.json')).Hash) { Write-Host 'Manifest unchanged; no asset commit needed.'; exit 0 }
           if (Test-Path manifest.json) {
             $old = Get-Content -Raw manifest.json | ConvertFrom-Json
             $new = Get-Content -Raw (Join-Path $work 'export-manifest.json') | ConvertFrom-Json

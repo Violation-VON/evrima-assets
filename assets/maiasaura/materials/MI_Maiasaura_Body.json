@@ -1,1 +1,183 @@
-{"Textures":{"PM_Diffuse":"/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_RAC.T_Maiasaura_RAC","Base_RoughAlbedoCavityMap":"/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_RAC.T_Maiasaura_RAC","PM_Normals":"/Game/TheIsle_Old/Characters/Dinosaurs/Base/T_DinoDetail4_N.T_DinoDetail4_N","Detail_NormalMap":"/Game/TheIsle_Old/Characters/Dinosaurs/Base/T_DinoDetail4_N.T_DinoDetail4_N","Base_Mask":"/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_M.T_Maiasaura_M","Base_NormalMap":"/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_N.T_Maiasaura_N","Adult_Base_ColorOverlay":"/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_Pattern_Adult_1.T_Maiasaura_Pattern_Adult_1","Hatchling_Base_ColorOverlay":"/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_Pattern_Hatchling.T_Maiasaura_Pattern_Hatchling","Base_VFX_Mask":"/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_VFX.T_Maiasaura_VFX","Juvenile_Base_ColorOverlay":"/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_Pattern_Juvie.T_Maiasaura_Pattern_Juvie","BonePositionTexture":"/Engine/EngineResources/DefaultTexture.DefaultTexture","BoneWeightsTexture":"/Engine/EngineResources/DefaultTexture.DefaultTexture","BoneRotationTexture":"/Engine/EngineResources/DefaultTexture.DefaultTexture","T_RexAdult_Base_M":"/Game/TheIsle_Old/Characters/Dinosaurs/Rex/Textures/T_RexAdult_Base_M.T_RexAdult_Base_M","T_Maiasaura_M":"/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_M.T_Maiasaura_M","T_Maiasaura_VFX":"/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_VFX.T_Maiasaura_VFX"},"Parameters":{"BlendMode":0,"ShadingModel":2,"Colors":{"MouthColor":{"R":0.4,"G":0.2230473,"B":0.17946799,"A":1.0,"Hex":"AA8275"},"ClawColor":{"R":0.1,"G":0.089582,"B":0.065104,"A":1.0,"Hex":"595448"},"TeethColor":{"R":0.35,"G":0.25226068,"B":0.175,"A":1.0,"Hex":"A08A74"},"Color1_RedLayer":{"R":0.291771,"G":0.212231,"B":0.132868,"A":1.0,"Hex":"937F66"},"Color2_GreenLayer":{"R":0.715694,"G":0.462077,"B":0.250158,"A":1.0,"Hex":"DCB589"},"Color3_BlueLayer":{"R":0.095486,"G":0.050465,"B":0.033652,"A":1.0,"Hex":"573F33"},"Color4_CyanLayer":{"R":0.238398,"G":0.102242,"B":0.039546,"A":1.0,"Hex":"865A38"},"Color5_MagentaLayer":{"R":0.039546,"G":0.029557,"B":0.031896,"A":1.0,"Hex":"383032"},"Color6_YellowLayer":{"R":0.0,"G":0.0,"B":0.0,"A":1.0,"Hex":"000000"},"SizeBBox":{"R":0.0,"G":0.0,"B":0.0,"A":0.0,"Hex":"000000"},"MinBBox":{"R":0.0,"G":0.0,"B":0.0,"A":0.0,"Hex":"000000"}},"Scalars":{"CarcassGoreTiling":0.5,"Detail_Scale":10.0,"LowFood":0.0,"LowHealth":0.0,"SkinNoiseTiling":8.0,"IsFemale":0.0,"GrowthAmount":1.0,"RottenCarcassGore":0.0,"MouthGore":0.0,"SS_Mask_Intensity":0.2,"MudAmount":0.0,"HatchlingToJuvenilePoint":0.33,"MorphCarcassGore":0.0,"DryMudAmount":0.0,"DustAmount":0.0,"DirtAmount":0.0,"DuckweedAmount":0.0,"DryDuckweedAmount":0.0,"BloodAmount":0.0,"DryBloodAmount":0.0,"FullWetAmount":0.0,"IsEnvenomated":0.0,"SandAmount":0.0,"IsSignaling":0.0,"IsHallucinating":0.0,"BoneWeightsRowsPerFrame":0.0,"TimeOffset":0.0,"NumFrames":1.0,"SampleRate":30.0,"Playrate":1.0,"EndFrame":0.0,"StartFrame":0.0,"Frame":0.0,"PrevFrame":0.0,"NumBones":0.0,"DirectionWet":0.0,"VomitAmount":0.0,"RefractionDepthBias":0.0},"Switches":{"UseSkinSystem":true},"Properties":{"PhysMaterial":{"ObjectName":"PhysicalMaterial'PM_Flesh'","ObjectPath":"/Game/TheIsle/MaterialLibrary/PhysicalMaterials/PM_Flesh.0"},"ShadingModels":{"ShadingModelField":4},"OpacityMaskClipValue":0.33,"bUsedWithSkeletalMesh":true,"bUsedWithNiagaraMeshParticles":true,"bUsedWithMorphTargets":true,"bAutomaticallySetUsageInEditor":false,"bUseMaterialAttributes":true,"PixelDepthOffsetMode":"EPixelDepthOffsetMode::PDOM_Legacy","StateId":"1BDC2295-444A6C11-999DBB9E-E4778A3E","bIncludedInBaseGame":true,"NaniteOverrideMaterial":{"OverrideMaterialRef":{"AssetPathName":"None","SubPathString":null},"bEnableOverride":false,"OverrideMaterial":null},"BasePropertyOverrides":{"ShadingModel":"EMaterialShadingModel::MSM_Subsurface","OpacityMaskClipValue":0.33},"bHasStaticPermutationResource":true},"HasTopDiffuse":false,"HasTopNormals":false,"HasTopSpecularMasks":false,"HasTopEmissive":false,"IsTranslucent":false,"IsNull":false}}
+{
+  "Textures": {
+    "PM_Diffuse": "/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_RAC.T_Maiasaura_RAC",
+    "Base_RoughAlbedoCavityMap": "/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_RAC.T_Maiasaura_RAC",
+    "PM_Normals": "/Game/TheIsle_Old/Characters/Dinosaurs/Base/T_DinoDetail4_N.T_DinoDetail4_N",
+    "Detail_NormalMap": "/Game/TheIsle_Old/Characters/Dinosaurs/Base/T_DinoDetail4_N.T_DinoDetail4_N",
+    "Base_Mask": "/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_M.T_Maiasaura_M",
+    "Base_NormalMap": "/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_N.T_Maiasaura_N",
+    "Adult_Base_ColorOverlay": "/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_Pattern_Adult_1.T_Maiasaura_Pattern_Adult_1",
+    "Hatchling_Base_ColorOverlay": "/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_Pattern_Hatchling.T_Maiasaura_Pattern_Hatchling",
+    "Base_VFX_Mask": "/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_VFX.T_Maiasaura_VFX",
+    "Juvenile_Base_ColorOverlay": "/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_Pattern_Juvie.T_Maiasaura_Pattern_Juvie",
+    "BonePositionTexture": "/Engine/EngineResources/DefaultTexture.DefaultTexture",
+    "BoneWeightsTexture": "/Engine/EngineResources/DefaultTexture.DefaultTexture",
+    "BoneRotationTexture": "/Engine/EngineResources/DefaultTexture.DefaultTexture",
+    "T_RexAdult_Base_M": "/Game/TheIsle_Old/Characters/Dinosaurs/Rex/Textures/T_RexAdult_Base_M.T_RexAdult_Base_M",
+    "T_Maiasaura_M": "/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_M.T_Maiasaura_M",
+    "T_Maiasaura_VFX": "/Game/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaura_VFX.T_Maiasaura_VFX"
+  },
+  "Parameters": {
+    "BlendMode": 0,
+    "ShadingModel": 2,
+    "Colors": {
+      "MouthColor": {
+        "R": 0.4,
+        "G": 0.2230473,
+        "B": 0.17946799,
+        "A": 1.0,
+        "Hex": "AA8275"
+      },
+      "ClawColor": {
+        "R": 0.1,
+        "G": 0.089582,
+        "B": 0.065104,
+        "A": 1.0,
+        "Hex": "595448"
+      },
+      "TeethColor": {
+        "R": 0.35,
+        "G": 0.25226068,
+        "B": 0.175,
+        "A": 1.0,
+        "Hex": "A08A74"
+      },
+      "Color1_RedLayer": {
+        "R": 0.291771,
+        "G": 0.212231,
+        "B": 0.132868,
+        "A": 1.0,
+        "Hex": "937F66"
+      },
+      "Color2_GreenLayer": {
+        "R": 0.715694,
+        "G": 0.462077,
+        "B": 0.250158,
+        "A": 1.0,
+        "Hex": "DCB589"
+      },
+      "Color3_BlueLayer": {
+        "R": 0.095486,
+        "G": 0.050465,
+        "B": 0.033652,
+        "A": 1.0,
+        "Hex": "573F33"
+      },
+      "Color4_CyanLayer": {
+        "R": 0.238398,
+        "G": 0.102242,
+        "B": 0.039546,
+        "A": 1.0,
+        "Hex": "865A38"
+      },
+      "Color5_MagentaLayer": {
+        "R": 0.039546,
+        "G": 0.029557,
+        "B": 0.031896,
+        "A": 1.0,
+        "Hex": "383032"
+      },
+      "Color6_YellowLayer": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0,
+        "A": 1.0,
+        "Hex": "000000"
+      },
+      "SizeBBox": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0,
+        "A": 0.0,
+        "Hex": "000000"
+      },
+      "MinBBox": {
+        "R": 0.0,
+        "G": 0.0,
+        "B": 0.0,
+        "A": 0.0,
+        "Hex": "000000"
+      }
+    },
+    "Scalars": {
+      "CarcassGoreTiling": 0.5,
+      "Detail_Scale": 10.0,
+      "LowFood": 0.0,
+      "LowHealth": 0.0,
+      "SkinNoiseTiling": 8.0,
+      "IsFemale": 0.0,
+      "GrowthAmount": 1.0,
+      "RottenCarcassGore": 0.0,
+      "MouthGore": 0.0,
+      "SS_Mask_Intensity": 0.2,
+      "MudAmount": 0.0,
+      "HatchlingToJuvenilePoint": 0.33,
+      "MorphCarcassGore": 0.0,
+      "DryMudAmount": 0.0,
+      "DustAmount": 0.0,
+      "DirtAmount": 0.0,
+      "DuckweedAmount": 0.0,
+      "DryDuckweedAmount": 0.0,
+      "BloodAmount": 0.0,
+      "DryBloodAmount": 0.0,
+      "FullWetAmount": 0.0,
+      "IsEnvenomated": 0.0,
+      "SandAmount": 0.0,
+      "IsSignaling": 0.0,
+      "IsHallucinating": 0.0,
+      "BoneWeightsRowsPerFrame": 0.0,
+      "TimeOffset": 0.0,
+      "NumFrames": 1.0,
+      "SampleRate": 30.0,
+      "Playrate": 1.0,
+      "EndFrame": 0.0,
+      "StartFrame": 0.0,
+      "Frame": 0.0,
+      "PrevFrame": 0.0,
+      "NumBones": 0.0,
+      "DirectionWet": 0.0,
+      "VomitAmount": 0.0,
+      "RefractionDepthBias": 0.0
+    },
+    "Switches": {
+      "UseSkinSystem": true
+    },
+    "Properties": {
+      "PhysMaterial": {
+        "ObjectName": "PhysicalMaterial'PM_Flesh'",
+        "ObjectPath": "/Game/TheIsle/MaterialLibrary/PhysicalMaterials/PM_Flesh.0"
+      },
+      "ShadingModels": {
+        "ShadingModelField": 4
+      },
+      "OpacityMaskClipValue": 0.33,
+      "bUsedWithSkeletalMesh": true,
+      "bUsedWithNiagaraMeshParticles": true,
+      "bUsedWithMorphTargets": true,
+      "bAutomaticallySetUsageInEditor": false,
+      "bUseMaterialAttributes": true,
+      "PixelDepthOffsetMode": "EPixelDepthOffsetMode::PDOM_Legacy",
+      "StateId": "1BDC2295-444A6C11-999DBB9E-E4778A3E",
+      "bIncludedInBaseGame": true,
+      "NaniteOverrideMaterial": {
+        "OverrideMaterialRef": {
+          "AssetPathName": "None",
+          "SubPathString": null
+        },
+        "bEnableOverride": false,
+        "OverrideMaterial": null
+      },
+      "BasePropertyOverrides": {
+        "ShadingModel": "EMaterialShadingModel::MSM_Subsurface",
+        "OpacityMaskClipValue": 0.33
+      },
+      "bHasStaticPermutationResource": true
+    },
+    "HasTopDiffuse": false,
+    "HasTopNormals": false,
+    "HasTopSpecularMasks": false,
+    "HasTopEmissive": false,
+    "IsTranslucent": false,
+    "IsNull": false
+  }
+}

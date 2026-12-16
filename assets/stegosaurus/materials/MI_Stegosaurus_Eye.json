@@ -1,1 +1,72 @@
-{"Textures":{"Iris Texture":"/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Iris_2.T_AnimalEyes_Iris_2","Pupil Texture":"/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Pupil_3.T_AnimalEyes_Pupil_3","T_AnimalEyes_Iris_2":"/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Iris_2.T_AnimalEyes_Iris_2","T_AnimalEyes_Pupil_3":"/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Pupil_3.T_AnimalEyes_Pupil_3"},"Parameters":{"BlendMode":0,"ShadingModel":0,"Colors":{"Color_Iris_Primary":{"R":0.15,"G":0.042959,"B":0.006522,"A":1.0,"Hex":"6C3A13"},"EyeCarcassColor":{"R":0.591667,"G":0.71,"B":0.650833,"A":0.0,"Hex":"CADCD3"},"Color_Sclera":{"R":0.015,"G":0.005511,"B":0.00375,"A":0.0,"Hex":"20100C"},"Color_Iris_Secondary":{"R":0.713542,"G":0.178385,"B":0.0,"A":1.0,"Hex":"DC7500"}},"Scalars":{"Iris_Scale":0.65,"Blink":1.0,"IsCarcass":0.0,"Pupil Scale":0.4,"Iris_Outline_Scale":0.6,"Iris_Blur":3.0,"RefractionDepthBias":0.0},"Switches":{},"Properties":{"MaterialDecalResponse":"EMaterialDecalResponse::MDR_None","bUsedWithSkeletalMesh":true,"bUsedWithMorphTargets":true,"bAutomaticallySetUsageInEditor":false,"bCanMaskedBeAssumedOpaque":true,"PixelDepthOffsetMode":"EPixelDepthOffsetMode::PDOM_Legacy","StateId":"1FA1B044-44823AC7-5A98D5B0-DB92C39A","bIncludedInBaseGame":true,"bHasStaticPermutationResource":true,"BasePropertyOverrides":{"OpacityMaskClipValue":0.3333}},"HasTopDiffuse":false,"HasTopNormals":false,"HasTopSpecularMasks":false,"HasTopEmissive":false,"IsTranslucent":false,"IsNull":false}}
+{
+  "Textures": {
+    "Iris Texture": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Iris_2.T_AnimalEyes_Iris_2",
+    "Pupil Texture": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Pupil_3.T_AnimalEyes_Pupil_3",
+    "T_AnimalEyes_Iris_2": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Iris_2.T_AnimalEyes_Iris_2",
+    "T_AnimalEyes_Pupil_3": "/Game/TheIsle/MaterialLibrary/Utility/Textures/Character/Eye/T_AnimalEyes_Pupil_3.T_AnimalEyes_Pupil_3"
+  },
+  "Parameters": {
+    "BlendMode": 0,
+    "ShadingModel": 0,
+    "Colors": {
+      "Color_Iris_Primary": {
+        "R": 0.15,
+        "G": 0.042959,
+        "B": 0.006522,
+        "A": 1.0,
+        "Hex": "6C3A13"
+      },
+      "EyeCarcassColor": {
+        "R": 0.591667,
+        "G": 0.71,
+        "B": 0.650833,
+        "A": 0.0,
+        "Hex": "CADCD3"
+      },
+      "Color_Sclera": {
+        "R": 0.015,
+        "G": 0.005511,
+        "B": 0.00375,
+        "A": 0.0,
+        "Hex": "20100C"
+      },
+      "Color_Iris_Secondary": {
+        "R": 0.713542,
+        "G": 0.178385,
+        "B": 0.0,
+        "A": 1.0,
+        "Hex": "DC7500"
+      }
+    },
+    "Scalars": {
+      "Iris_Scale": 0.65,
+      "Blink": 1.0,
+      "IsCarcass": 0.0,
+      "Pupil Scale": 0.4,
+      "Iris_Outline_Scale": 0.6,
+      "Iris_Blur": 3.0,
+      "RefractionDepthBias": 0.0
+    },
+    "Switches": {},
+    "Properties": {
+      "MaterialDecalResponse": "EMaterialDecalResponse::MDR_None",
+      "bUsedWithSkeletalMesh": true,
+      "bUsedWithMorphTargets": true,
+      "bAutomaticallySetUsageInEditor": false,
+      "bCanMaskedBeAssumedOpaque": true,
+      "PixelDepthOffsetMode": "EPixelDepthOffsetMode::PDOM_Legacy",
+      "StateId": "1FA1B044-44823AC7-5A98D5B0-DB92C39A",
+      "bIncludedInBaseGame": true,
+      "bHasStaticPermutationResource": true,
+      "BasePropertyOverrides": {
+        "OpacityMaskClipValue": 0.3333
+      }
+    },
+    "HasTopDiffuse": false,
+    "HasTopNormals": false,
+    "HasTopSpecularMasks": false,
+    "HasTopEmissive": false,
+    "IsTranslucent": false,
+    "IsNull": false
+  }
+}

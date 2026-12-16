@@ -19,7 +19,21 @@ function motionGroups(clips) {
     }
     if(variants.length)groups.push({id,label,variants});
   }
-  return groups;
+  // Expose native clips that do not match a known semantic role.
+  const claimed = new Set(groups.flatMap(group => group.variants.map(variant => variant.index)));
+  const transitions = new Set(Object.values(animationRules.posture).flat());
+  const additional = new Map();
+  for (const [index, clip] of clips.entries()) {
+    if (claimed.has(index)) continue;
+    const match = clip.name.match(/^a_.+?_(hatchling|juvenile|subadult|adult|elder)_(.+)$/i);
+    const age = match?.[1].toLowerCase() ?? 'adult';
+    const name = match?.[2] ?? clip.name.replace(/^a_[^_]+_/i, '');
+    const suffix = name.toLowerCase().replaceAll('_', '');
+    if (transitions.has(suffix)) continue;
+    if (!additional.has(suffix)) additional.set(suffix, {id: 'clip:' + suffix, label: name.replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' '), variants: []});
+    additional.get(suffix).variants.push({index, age, priority: 0, suffix});
+  }
+  return [...groups, ...additional.values()];
 }
 function resolveMotion(group,age,preferred='') {
   if(!group?.variants.length)return null;

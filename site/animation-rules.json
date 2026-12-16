@@ -84,10 +84,10 @@
       ]
     ],
     [
-      "nativesleep",
-      "Native sleep",
+      "sleep",
+      "Sleep",
       [
-        "nativesleepidle"
+        "sleepidle"
       ]
     ],
     [
@@ -139,8 +139,5 @@
     "wake": [
       "sleeptosit"
     ]
-  },
-  "animationSources": {
-    "baryonyx": "allosaurus"
   }
 }

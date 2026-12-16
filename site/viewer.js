@@ -2,8 +2,6 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {retargetAnimations} from './retarget.mjs';
-import animationRules from './animation-rules.json' with {type:'json'};
 import {frameEnvelope,fitDistance} from './framing.mjs';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
@@ -118,7 +116,7 @@ function referenceEnvelope(){
   // Include grounded posture families, not travelling locomotion clips.
   const indices=new Set([
     ...postureFamilies.flatMap(f=>['stand','enter','rest','leave','sleep','sleeping','wake'].map(k=>f[k])),
-    ...movements.filter(m=>['idle','quadidle','nativesleep'].includes(m.id)).flatMap(m=>m.variants.map(v=>v.index))
+    ...movements.filter(m=>['idle','quadidle','sleep'].includes(m.id)).flatMap(m=>m.variants.map(v=>v.index))
   ].filter(i=>i!==undefined));
   const preview=new THREE.AnimationMixer(reference);
   try{
@@ -358,7 +356,7 @@ function updateSex(){
 function updateGrowth() {
   if(!model)return;
   const value=Number($('growth').value),g=value/100;
-  const stage=value<25?'hatchling':value<50?'juvenile':value<75?'subadult':value<87.5?'adult':'elder';
+  const stage = ageAt(g);
   const prime=$('elderVariant').value==='prime';
   const visual=visualGrowth(g,selected?.visualGrowthCurve,prime);
   $('elderVariant').disabled=!growthTargets.has('elder')||g<=.75;
@@ -517,7 +515,6 @@ async function loadSpecies(index) {
   if(model)posePreference=capturePose();
   const preference={...posePreference};
   enableModel(false); disposeModel(); selected = entry; editingCode=false; configureSkin(entry);
-  $('animationNote').textContent='';
   setStatus('Loading '+entry.name+' · '+mb(entry.bytes));
   try {
     const preview=new SkinPreview(entry,renderer,assetURL,palette);skinPreview=preview;
@@ -530,21 +527,6 @@ async function loadSpecies(index) {
     if (id !== requestId) {
       gltf.scene.traverse(n => { n.geometry?.dispose(); if (n.isSkinnedMesh) n.skeleton.dispose(); for (const m of [n.material].flat()) m?.dispose(); });
       return;
-    }
-    const donor=entries.find(e=>e.id===animationRules.animationSources[entry.id]);
-    if(donor){
-        let source;
-        try{
-          source=await loader.loadAsync(assetURL(donor.model));
-          if(id===requestId){
-            const borrowed=retargetAnimations(source,gltf,entry.name);
-            // Borrow a coherent posture family; retain the native clip separately.
-            for(const native of gltf.animations)if(/_SleepIdle$/i.test(native.name))native.name=native.name.replace(/_SleepIdle$/i,'_NativeSleepIdle');
-            gltf.animations=[...borrowed,...gltf.animations];
-            $('animationNote').textContent='Locomotion and posture: retargeted '+donor.name+' preview.';
-          }
-        }catch(e){console.warn('Animation retarget unavailable',e);if(id===requestId)$('animationNote').textContent=donor.name+' retarget unavailable; native clips only.';}
-        finally{if(source)source.scene.traverse(n=>{n.geometry?.dispose();if(n.isSkinnedMesh)n.skeleton.dispose();for(const m of [n.material].flat())m?.dispose();});}
     }
     if(id!==requestId){gltf.scene.traverse(n=>{n.geometry?.dispose();if(n.isSkinnedMesh)n.skeleton.dispose();for(const m of [n.material].flat())m?.dispose();});return;}
     preparedSkin=prepared;
@@ -636,7 +618,6 @@ try {
   speciesSelect.disabled=!entries.length;
   const hash=decodeURIComponent(location.hash.slice(1));
   let index=entries.findIndex(e=>e.name.toLowerCase()===hash.toLowerCase());
-  if(index<0)index=entries.findIndex(e=>e.name==='Carnotaurus');
   if(index<0)index=0;
   $('species').value=String(index);
   await loadSpecies(index);

@@ -6,7 +6,7 @@ function evaluateCurve(keys,x){
     const a=keys[i-1],b=keys[i],dt=b.Time-a.Time;
     if(x>b.Time||dt<=0)continue;
     const t=(x-a.Time)/dt;
-    if(a.InterpMode==='RCIM_Constant')return a.Value;
+    if (a.InterpMode === 'RCIM_Constant') return x === b.Time ? b.Value : a.Value;
     if(a.InterpMode==='RCIM_Cubic'&&(!a.TangentWeightMode||a.TangentWeightMode==='RCTWM_WeightedNone')&&(!b.TangentWeightMode||b.TangentWeightMode==='RCTWM_WeightedNone')){
       const t2=t*t,t3=t2*t;
       return (2*t3-3*t2+1)*a.Value+(t3-2*t2+t)*dt*(a.LeaveTangent??0)+(-2*t3+3*t2)*b.Value+(t3-t2)*dt*(b.ArriveTangent??0);
@@ -39,7 +39,7 @@ function visualGrowth(g,keys,prime=true){
 }
 function scaleAt(g,curves,prime=true){
   const keys=(prime?curves?.prime:curves?.ordinary);
-  return keys?.length?Math.max(.001,evaluateCurve(keys,g)):.18+.82*Math.min(1,g/.75);
+  return keys?.length?Math.max(.001,evaluateCurve(keys,g)):1;
 }
 function morphWeights(available,g,prime=true){
   const has=k=>available.has(k);
