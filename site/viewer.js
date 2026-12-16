@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {retargetAnimations} from './retarget.mjs';
+import {shouldGroundPose,groundCorrection} from './grounding.mjs';
 import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
 
 const {nativePatternIndex,patterns,choosePattern,SkinPreview,installSkinTable} = (()=>{
@@ -672,19 +673,19 @@ function frameModel({reset=false,keepZoom=true}={}) {
   grid.position.set(centre.x,0,centre.z);grid.scale.setScalar(size*.22);
   framed=true;
 }
-function groundPteranodon(){
-  if(!model||selected?.id!=='pteranodon')return;
-  const motion=activeMotion;
-  const grounded=!!action&&(!!postureTarget||['standing','resting','sleeping'].includes(postureState))
-    && !['fly','glide','swim','swimidle','underwater'].includes(motion);
+function groundPose(){
+  if(!model)return;
+  const grounded=shouldGroundPose({hasAction:!!action,motion:activeMotion,
+    posture:postureState,transition:postureTarget});
   if(!grounded&&!groundOffset)return;
-  // Root-motion and the game capsule's height adjustment are not exported.
-  // Align the actual deformed ground pose to y=0, without moving the grid.
+  // Remove only the previous preview correction before sampling the current
+  // animated, morphed and scaled geometry. Never use the inspection pose's
+  // bounds as a floor reference. The grid remains at world y=0.
   model.position.y-=groundOffset;groundOffset=0;
   if(grounded){
     model.updateMatrixWorld(true);
     const box=new THREE.Box3().setFromObject(model,true);
-    if(!box.isEmpty()&&Number.isFinite(box.min.y))groundOffset=-box.min.y;
+    if(!box.isEmpty())groundOffset=groundCorrection(box.min.y);
     model.position.y+=groundOffset;
   }
   model.updateMatrixWorld(true);
@@ -706,7 +707,7 @@ function restorePose(preference){
     for(const a of new Set([action,...motionActions.values()]))a.time=THREE.MathUtils.clamp(phase,0,.999)*a.getClip().duration;
     playing=preference.playing;mixer.update(0);syncTimeline();
   }
-  groundPteranodon();
+  groundPose();
 }
 function syncTimeline() {
   const duration = action?.getClip().duration ?? 0;
@@ -767,7 +768,7 @@ function advancePosture(){
     if(postureState==='standing'){const group=movements.find(m=>m.variants.some(v=>v.index===step.index));activeMotion=group?.id??null;$('motion').value=activeMotion??'';configureVariants(group,group?.variants.find(v=>v.index===step.index)?.suffix);}
   }
   else postureState=null;
-  syncTimeline();updatePostureButtons();
+  mixer.update(0);groundPose();syncTimeline();updatePostureButtons();
 }
 function requestPosture(target){
   if(!mixer||postureTarget)return;
@@ -793,7 +794,7 @@ function startClip(index,{preserve=false,motion=null}={}) {
   }else if(previous&&previous!==next){previous.stop();}
   action=next;setLoop();action.play();playing=preserve?wasPlaying:true;
   $('motion').value=motion??'';$('scrub').disabled=false;$('play').disabled=false;
-  mixer.update(0);syncTimeline();updatePostureButtons();
+  mixer.update(0);groundPose();syncTimeline();updatePostureButtons();
 }
 function blendMotionGrowth(growth){
   if(!mixer||!activeMotion||postureTarget)return;
@@ -822,7 +823,7 @@ function blendMotionGrowth(growth){
   setLoop();
 
   postureState='standing';postureFamily=null;
-  mixer.update(0);syncTimeline();
+  mixer.update(0);groundPose();syncTimeline();
 }
 function configureVariants(group,preferred=''){
   const labels={idle:'Idle',idlestill:'Idle still',idle2:'Idle 2',walkf:'Walk',walkfv3:'Walk v3',runf:'Run',runfaggressive:'Aggressive run',runhopf:'Hop run',trotf:'Trot',swimf:'Swim',surfaceswimf:'Surface swim',swimsurfacef:'Surface swim (alternate)',underwaterswimf:'Underwater swim',swimidle:'Swim idle',glidef:'Glide',glideforward:'Glide forward',quadidle:'Ground idle',quadwalkf:'Ground walk',quadrunf:'Ground run'};
@@ -855,6 +856,7 @@ function restPose() {
   cancelPosture();clearMotionActions();mixer.stopAllAction();action=null;playing=false;
   postureState=null;postureFamily=null;activeMotion=null;$('motion').value='';setOptions($('variant'),[],'Variant');
   for(const mesh of meshes)if(mesh.isSkinnedMesh)mesh.pose();
+  groundPose(); // Clear the animated correction; inspection remains ungrounded.
   $('scrub').disabled=true;$('play').disabled=true;
   syncTimeline();updatePostureButtons();
 }
@@ -1135,12 +1137,12 @@ function init() {
     const dt = Math.min((now-lastTick)/1000,.1); lastTick = now;
     if (mixer && action && playing) {
       mixer.update(dt*Number($('speed').value));
+      groundPose();
       if(fadingAction&&mixer.time>=fadingAction.end){fadingAction.action.stop();fadingAction=null;}
       if(postureFinished){advancePosture();if(!postureTarget)syncMotionGrowth(Number($('growth').value)/100);}
       if (!postureTarget && !$('loop').checked && action?.paused){playing=false;syncTimeline();}
       else if(now-lastTimeline>=100){lastTimeline=now;syncTimeline();}
     }
-    groundPteranodon();
     controls.update(); renderer.render(scene,camera);
   });
 }
@@ -1149,9 +1151,9 @@ $('frame').addEventListener('click',()=>frameModel({reset:true,keepZoom:false}))
 $('rest').addEventListener('click',restPose);
 for(const [id,target] of [['stand','standing'],['sit','resting'],['sleep','sleeping']])$(id).addEventListener('click',()=>requestPosture(target));
 
-$('growth').addEventListener('input',()=>{updateGrowth();groundPteranodon();});
-$('elderVariant').addEventListener('change',()=>{updateGrowth();groundPteranodon();});
-$('sex').addEventListener('change',updateSex);
+$('growth').addEventListener('input',()=>{updateGrowth();groundPose();});
+$('elderVariant').addEventListener('change',()=>{updateGrowth();groundPose();});
+$('sex').addEventListener('change',()=>{updateSex();groundPose();});
 $('pattern').addEventListener('change',()=>{updateThemes();syncCodeFromControls();showSkinStage();applyDefaultSkin();});
 $('skinVariation').addEventListener('input',syncCodeFromControls);$('skinTheme').addEventListener('change',()=>{updateThemes(Number($('skinTheme').value));syncCodeFromControls();showSkinStage();});
 $('skinCode').addEventListener('input',editSkinCode);
@@ -1161,7 +1163,7 @@ $('motion').addEventListener('change',()=>{if($('motion').value)selectMotion($('
 $('variant').addEventListener('change',()=>{if(activeMotion)selectMotion(activeMotion,$('variant').value);});
 $('play').addEventListener('click',()=>{if(!action)return;if(action.paused && !playing && action.time>=action.getClip().duration){if(activeMotion)selectMotion(activeMotion,activeVariant);else startClip(clips.indexOf(action.getClip()));return;}playing=!playing;syncTimeline();});
 $('loop').addEventListener('change',setLoop);
-$('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);const phase=action.time/Math.max(action.getClip().duration,.001);for(const a of motionActions.values()){a.paused=false;a.enabled=true;a.time=phase*a.getClip().duration;}mixer.update(0);syncTimeline();});
+$('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);const phase=action.time/Math.max(action.getClip().duration,.001);for(const a of motionActions.values()){a.paused=false;a.enabled=true;a.time=phase*a.getClip().duration;}mixer.update(0);groundPose();syncTimeline();});
 try {
   init();
   const response = await fetch('./catalog.json',{cache:'no-cache'});
