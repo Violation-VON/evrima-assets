@@ -342,6 +342,9 @@ def select_preview_assets(paths):
              'runf', 'runf_aggressive', 'trotf', 'quad_idle', 'quad_walkf',
              'quad_runf', 'glidef', 'swimf', 'surface_swimf', 'underwater_swimf',
              'swim_surface_f', 'swim_idle', 'swimidle', 'idle_2', 'glide_forward', 'run_hopf'}
+    flight_clips = {'flyf', 'flightf', 'flyforward', 'flightforward', 'fly', 'flight',
+                    'flapf', 'flap', 'flapforward', 'flyidle', 'flightidle',
+                    'glideidle', 'glide'}
     rest_clips = {'standtosit', 'sittostand', 'sitidle', 'sit_idle', 'sittosleep',
                   'sleepidle', 'sleeptosit', 'quad_standtosit', 'quad_sittostand'}
     for species, paths in sorted(groups.items()):
@@ -352,7 +355,8 @@ def select_preview_assets(paths):
         for p in paths:
             name = PurePosixPath(p).stem
             match = re.fullmatch(rf'a_{re.escape(species)}_(?:adult|juvenile|hatchling|subadult|elder)_(.+)', name, re.I)
-            if match and match[1].casefold() in clips:
+            if match and (match[1].casefold() in clips or
+                          species.casefold() == 'pteranodon' and match[1].casefold().replace('_','') in flight_clips):
                 animations.append(p)
         # Also include primary meshes with no usable locomotion clips. Asset
         # presence does not imply a species is enabled as a playable.
@@ -530,6 +534,7 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     # The CLI also tries a zero key; unencrypted archives need no discovered key.
     discovery = dict(cfg, package_patterns=[*cfg['package_patterns'],
         'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*Growth*.uasset',
+        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*Scale*.uasset',
         'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*AttributeCurves.uasset',
         'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*BalanceAttributes.uasset',
         'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/DA_DinosaurAssets*.uasset',
@@ -548,6 +553,7 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
         name = PurePosixPath(p).stem
         core = '/core/characters/dinosaurs/' in p.casefold()
         if core and (re.fullmatch(r'curve_.*growth.*', name, re.I)
+                     or re.fullmatch(r'att_.*_scale', name, re.I)
                      or re.fullmatch(r'dt_.*(?:attributecurves|balanceattributes)', name, re.I)
                      or re.fullmatch(r'da_dinosaurassets(?:simplified)?', name, re.I)):
             metadata_packages.append(p)

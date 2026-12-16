@@ -70,6 +70,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m py_compile tools/build_pages.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check site/retarget.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-Content -Raw site/viewer.js | node --input-type=module --check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --test tools/test_skin_palette.mjs tools/test_skin_masks.mjs

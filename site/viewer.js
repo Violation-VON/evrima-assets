@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {retargetAnimations} from './retarget.mjs';
 import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
 
 const {nativePatternIndex,patterns,choosePattern,SkinPreview,installSkinTable} = (()=>{
@@ -363,13 +364,13 @@ function visualGrowth(g,keys){
   if(end-start<1e-6)return g;
   return .75*Math.max(0,Math.min(1,(evaluateCurve(keys,g)-start)/(end-start)));
 }
-function morphWeights(available,g){
+function morphWeights(available,g,prime=true){
   const has=k=>available.has(k);
   const adult=has('adult')?'adult':null;
   const points=[[0,has('hatchling')?'hatchling':has('juvenile')?'juvenile':null],
                 [.25,has('juvenile')?'juvenile':null]];
   if(has('subadult'))points.push([.5,'subadult']);
-  points.push([.75,adult],[1,has('elder')?'elder':adult]);
+  points.push([.75,adult],[1,prime&&has('elder')?'elder':adult]);
   const result={hatchling:0,juvenile:0,subadult:0,adult:0,elder:0};
   g=Math.max(0,Math.min(1,g));
   for(let i=1;i<points.length;i++){
@@ -397,7 +398,8 @@ const definitions=[
   ['swim','Swim',['swimf','surfaceswimf','swimsurfacef']],
   ['underwater','Underwater swim',['underwaterswimf']],
   ['swimidle','Swim idle',['swimidle']],
-  ['glide','Glide',['glidef','glideforward']],
+  ['fly','Fly',['flyf','flightf','flyforward','flightforward','fly','flight','flapf','flap','flapforward','flyidle','flightidle']],
+  ['glide','Glide',['glidef','glideforward','glideidle','glide']],
   ['quadidle','Ground idle',['quadidle']],
   ['quadwalk','Ground walk',['quadwalkf']],
   ['quadrun','Ground run',['quadrunf']]
@@ -567,6 +569,8 @@ let postureQueue=[], postureFinished=false, fadingAction=null;
 const selections={}; // User input overrides survive all species, pattern and theme changes.
 let defaults={},palette=initialPalette(defaults);
 let sexTargets=[];
+let framed=false,frameRadius=0,groundOffset=0,posePreference={motion:null,posture:null,variant:'',phase:0,playing:false};
+const defaultView=new THREE.Vector3(1,.20,.45).normalize();
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now(), loading = false;
 const loader = new GLTFLoader(), textureLoader = new THREE.TextureLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
@@ -601,7 +605,7 @@ function disposeModel() {
     materialSet.forEach(m => m.dispose());
     model = null;
   }
-  meshes = []; materialSet = new Set(); growthTargets=new Map(); sexTargets=[]; baseScale=null;
+  meshes = []; materialSet = new Set(); growthTargets=new Map(); sexTargets=[]; baseScale=null;groundOffset=0;
 }
 function makeMaterial(source) {
   const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(...palette.body), roughness: .94,
@@ -633,22 +637,65 @@ function adoptModel(gltf) {
   mixer.addEventListener('finished',e=>{if(e.action===action&&postureTarget)postureFinished=true;});
 
 }
-function frameModel() {
-  if (!model) return;
+function orbitFit(radius){
+  const halfY=THREE.MathUtils.degToRad(camera.fov/2);
+  const halfX=Math.atan(Math.tan(halfY)*Math.max(camera.aspect,.01));
+  // A sphere fitted against the smaller frustum angle stays visible at
+  // every orbit azimuth/elevation around its centre.
+  return Math.max(.01, radius)*1.06/Math.sin(Math.min(halfY,halfX));
+}
+function frameModel({reset=false,keepZoom=true}={}) {
+  if(!model)return;
   model.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(model,true);
-  if (box.isEmpty()) return;
-  const centre = box.getCenter(new THREE.Vector3()), ext = box.getSize(new THREE.Vector3());
-  const size = Math.max(ext.x, ext.y, ext.z, .01);
-  // Models face +Z. View from +X for a level, left-facing side profile.
-  // Fit both horizontal and vertical frusta, including near-side depth.
-  const tanY=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
-  const tanX=tanY*Math.max(camera.aspect,0.01);
-  const fit=ext.x/2+1.10*Math.max(ext.z/(2*tanX),ext.y/(2*tanY),.01);
-  camera.position.copy(centre).add(new THREE.Vector3(fit,0,0));
-  camera.near = Math.max(size/1000,.001); camera.far = Math.max(size*100,fit*5); camera.updateProjectionMatrix();
-  controls.target.copy(centre); controls.minDistance = size*.08; controls.maxDistance = size*30; controls.update();
-  grid.position.set(centre.x,box.min.y,centre.z); grid.scale.setScalar(size*.22);
+  const box=new THREE.Box3().setFromObject(model,true);
+  if(box.isEmpty())return;
+  const sphere=box.getBoundingSphere(new THREE.Sphere()),centre=sphere.center;
+  const size=Math.max(box.getSize(new THREE.Vector3()).length(),.01);
+  const oldDistance=camera.position.distanceTo(controls.target);
+  const zoom=framed&&frameRadius>0&&keepZoom?oldDistance/orbitFit(frameRadius):1;
+  const direction=framed&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
+  frameRadius=Math.max(sphere.radius,.01);
+  const fit=orbitFit(frameRadius)*zoom;
+  camera.position.copy(centre).addScaledVector(direction,fit);
+  camera.near=Math.max(size/2000,.0001);camera.far=Math.max(size*100,fit*5);camera.updateProjectionMatrix();
+  controls.target.copy(centre);controls.minDistance=size*.05;controls.maxDistance=Math.max(size*30,fit*2);controls.update();
+  grid.position.set(centre.x,0,centre.z);grid.scale.setScalar(size*.22);
+  framed=true;
+}
+function groundPteranodon(){
+  if(!model||selected?.id!=='pteranodon')return;
+  const motion=activeMotion;
+  const grounded=!!action&&(!!postureTarget||['standing','resting','sleeping'].includes(postureState))
+    && !['fly','glide','swim','swimidle','underwater'].includes(motion);
+  // Root-motion and the game capsule's height adjustment are not exported.
+  // Align the actual deformed ground pose to y=0, without moving the grid.
+  model.position.y-=groundOffset;groundOffset=0;
+  if(grounded){
+    model.updateMatrixWorld(true);
+    const box=new THREE.Box3().setFromObject(model,true);
+    if(!box.isEmpty()&&Number.isFinite(box.min.y))groundOffset=-box.min.y;
+    model.position.y+=groundOffset;
+  }
+  model.updateMatrixWorld(true);
+}
+function capturePose(){
+  return {motion:activeMotion,variant:activeVariant,posture:postureTarget??postureState,
+    phase:action?action.time/Math.max(action.getClip().duration,.001):0,playing:!!action&&playing};
+}
+function restorePose(preference){
+  restPose();
+  const {motion,variant,posture,phase}=preference;
+  if(motion&&movements.some(m=>m.id===motion))selectMotion(motion,variant);
+  else if(posture){
+    const f=selectFamily(postureFamilies,ageAt(Number($('growth').value)/100),posture);
+    const index=f?.[{standing:'stand',resting:'rest',sleeping:'sleeping'}[posture]];
+    if(index!==undefined)startClip(index);
+  }
+  if(action){
+    for(const a of new Set([action,...motionActions.values()]))a.time=THREE.MathUtils.clamp(phase,0,.999)*a.getClip().duration;
+    playing=preference.playing;mixer.update(0);syncTimeline();
+  }
+  groundPteranodon();
 }
 function syncTimeline() {
   const duration = action?.getClip().duration ?? 0;
@@ -840,11 +887,13 @@ function updateGrowth() {
   const value=Number($('growth').value),g=value/100;
   const stage=value<25?'hatchling':value<50?'juvenile':value<75?'subadult':value<87.5?'adult':'elder';
   const visual=visualGrowth(g,selected?.visualGrowthCurve);
-  const weights=morphWeights(growthTargets,visual);
+  const prime=$('elderVariant').value==='prime';
+  $('elderVariant').disabled=!growthTargets.has('elder')||g<=.75;
+  const weights=morphWeights(growthTargets,visual,prime);
   for(const [kind,weight] of Object.entries(weights))
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
   model.scale.copy(baseScale).multiplyScalar(.18+.82*Math.min(1,visual/.75));
-  $('growthValue').textContent=value+'% · '+stage[0].toUpperCase()+stage.slice(1);
+  $('growthValue').textContent=value+'% · '+(g>.75&&growthTargets.has('elder')?(prime?'Prime preview':'Frail preview'):stage[0].toUpperCase()+stage.slice(1));
   skinPreview?.setGrowth(g);updateSex();
   syncMotionGrowth(g);
   updatePostureButtons();
@@ -897,7 +946,7 @@ function configureSkin(entry){
   defaults=materialPalette(entry);
   palette=initialPalette(defaults);
   $('skinDefaultNote').textContent=defaults.body?'':'Native material colours unavailable; showing a neutral preview.';
-  $('growth').value='75';importedCode=null;$('skinVariation').value='1';
+  importedCode=null;$('skinVariation').value='1';
   updateThemes();refreshSkinCode();
 }
 function colourControls(){
@@ -996,7 +1045,10 @@ function editSkinCode(){
 async function loadSpecies(index) {
   const id = ++requestId; const entry = entries[index];
   if (!entry) return;
+  if(model)posePreference=capturePose();
+  const preference={...posePreference};
   loading = true; enableModel(false); disposeModel(); selected = entry; editingCode=false; configureSkin(entry);
+  $('animationNote').textContent='';
   setStatus('Loading '+entry.name+' · '+mb(entry.bytes));
   try {
     const preview=new SkinPreview(entry,renderer,assetURL,palette);skinPreview=preview;
@@ -1010,10 +1062,27 @@ async function loadSpecies(index) {
       gltf.scene.traverse(n => { n.geometry?.dispose(); if (n.isSkinnedMesh) n.skeleton.dispose(); for (const m of [n.material].flat()) m?.dispose(); });
       return;
     }
+    if(entry.id==='baryonyx'){
+      const donor=entries.find(e=>e.id==='allosaurus');
+      if(donor){
+        let source;
+        try{
+          source=await loader.loadAsync(assetURL(donor.model));
+          if(id===requestId){
+            const borrowed=retargetAnimations(source,gltf);
+            // Borrow a coherent posture family; retain the native clip separately.
+            gltf.animations=[...borrowed,...gltf.animations];
+            $('animationNote').textContent='Locomotion and posture: retargeted Allosaurus preview.';
+          }
+        }catch(e){console.warn('Baryonyx retarget unavailable',e);if(id===requestId)$('animationNote').textContent='Allosaurus retarget unavailable; native clips only.';}
+        finally{if(source)source.scene.traverse(n=>{n.geometry?.dispose();if(n.isSkinnedMesh)n.skeleton.dispose();for(const m of [n.material].flat())m?.dispose();});}
+      }
+    }
+    if(id!==requestId){gltf.scene.traverse(n=>{n.geometry?.dispose();if(n.isSkinnedMesh)n.skeleton.dispose();for(const m of [n.material].flat())m?.dispose();});return;}
     preparedSkin=prepared;
     adoptModel(gltf); morphControls(); updateSex(); showSkinStage();
     setOptions($('motion'),movements.map(m=>[m.id,m.label]),'Static pose');
-    enableModel(true); updateGrowth(); restPose(); frameModel();
+    enableModel(true); updateGrowth(); restorePose(preference); frameModel({keepZoom:true});
     setStatus('');refreshSkinCode();
     if(index!==Number($('pattern').value))applyDefaultSkin();
     history.replaceState(null,'','#'+encodeURIComponent(entry.name));
@@ -1042,7 +1111,10 @@ function init() {
   const resize = () => {
     const w = viewport.clientWidth, h = viewport.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix();
+    const previousFit=framed?orbitFit(frameRadius):0;
+    renderer.setSize(w,h,false);camera.aspect=w/h;
+    if(previousFit>0)camera.position.sub(controls.target).multiplyScalar(orbitFit(frameRadius)/previousFit).add(controls.target);
+    camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(viewport); resize();
   renderer.domElement.addEventListener('webglcontextlost',e => {e.preventDefault(); setStatus('WebGL context lost; reload the page.');});
@@ -1056,15 +1128,17 @@ function init() {
       if (!postureTarget && !$('loop').checked && action?.paused){playing=false;syncTimeline();}
       else if(now-lastTimeline>=100){lastTimeline=now;syncTimeline();}
     }
+    groundPteranodon();
     controls.update(); renderer.render(scene,camera);
   });
 }
 $('species').addEventListener('change',()=>loadSpecies(Number($('species').value)));
-$('frame').addEventListener('click',frameModel);
+$('frame').addEventListener('click',()=>frameModel({reset:true,keepZoom:false}));
 $('rest').addEventListener('click',restPose);
 for(const [id,target] of [['stand','standing'],['sit','resting'],['sleep','sleeping']])$(id).addEventListener('click',()=>requestPosture(target));
 
-$('growth').addEventListener('input',updateGrowth);
+$('growth').addEventListener('input',()=>{updateGrowth();groundPteranodon();});
+$('elderVariant').addEventListener('change',()=>{updateGrowth();groundPteranodon();});
 $('sex').addEventListener('change',updateSex);
 $('pattern').addEventListener('change',()=>{updateThemes();syncCodeFromControls();showSkinStage();applyDefaultSkin();});
 $('skinVariation').addEventListener('input',syncCodeFromControls);$('skinTheme').addEventListener('change',()=>{updateThemes(Number($('skinTheme').value));syncCodeFromControls();showSkinStage();});
@@ -1083,7 +1157,17 @@ try {
   const catalog=await response.json();entries=catalog.species;
   const table=entries.flatMap(e=>e.metadata??[]).find(m=>m.name.replace(/^Shared \/ /,'')==='DT_SkinDataList.json');
   if(table){try{const r=await fetch(assetURL(table.path));if(r.ok){const data=await r.json();installSkinTable(data.find(x=>x.Name==='DT_SkinDataList')?.Rows);}}catch(e){console.warn('Skin table unavailable',e);}}
-  setOptions($('species'),entries.map((entry,i)=>[String(i),entry.name]));
+  const speciesSelect=$('species');
+  speciesSelect.replaceChildren();
+  for(const native of [true,false]){
+    const group=document.createElement('optgroup');group.label=native?'Native skin codes':'No native skin code';
+    for(const [i,entry] of entries.entries()){
+      const hasCode=patterns(entry).some(p=>p.adult&&p.nativeIndex!==null&&p.row?.Value?.Theme?.length);
+      if(hasCode===native)group.append(new Option(entry.name,String(i)));
+    }
+    if(group.children.length)speciesSelect.append(group);
+  }
+  speciesSelect.disabled=!entries.length;
   const hash=decodeURIComponent(location.hash.slice(1));
   let index=entries.findIndex(e=>e.name.toLowerCase()===hash.toLowerCase());
   if(index<0)index=entries.findIndex(e=>e.name==='Carnotaurus');
