@@ -112,32 +112,63 @@
       ]
     ]
   ],
-  "posture": {
-    "stand": [
-      "idle",
-      "idlestill",
-      "idle2",
-      "quadidle"
-    ],
-    "enter": [
-      "standtosit",
-      "quadstandtosit"
-    ],
-    "rest": [
-      "sitidle"
-    ],
-    "leave": [
-      "sittostand",
-      "quadsittostand"
-    ],
-    "sleep": [
-      "sittosleep"
-    ],
-    "sleeping": [
-      "sleepidle"
-    ],
-    "wake": [
-      "sleeptosit"
-    ]
-  }
+  "postureFamilies": [
+    {
+      "id": "quadrupedal",
+      "roles": {
+        "stand": [
+          "quadidle",
+          "idle",
+          "idlestill",
+          "idle2"
+        ],
+        "enter": [
+          "quadstandtosit"
+        ],
+        "rest": [
+          "sitidle"
+        ],
+        "leave": [
+          "quadsittostand"
+        ],
+        "sleep": [
+          "sittosleep"
+        ],
+        "sleeping": [
+          "sleepidle"
+        ],
+        "wake": [
+          "sleeptosit"
+        ]
+      }
+    },
+    {
+      "id": "upright",
+      "roles": {
+        "stand": [
+          "idle",
+          "idlestill",
+          "idle2"
+        ],
+        "enter": [
+          "standtosit"
+        ],
+        "rest": [
+          "sitidle"
+        ],
+        "leave": [
+          "sittostand"
+        ],
+        "sleep": [
+          "sittosleep"
+        ],
+        "sleeping": [
+          "sleepidle"
+        ],
+        "wake": [
+          "sleeptosit"
+        ]
+      }
+    }
+  ]
 }

@@ -1,53 +1,68 @@
-import animationRules from './animation-rules.json' with {type:'json'};
+import animationRules from './animation-rules.json' with {type: 'json'};
 
-// Plan posture changes using complete, real animation sets from the loaded GLB.
-const aliases=animationRules.posture;
+const stateRoles = {standing: 'stand', resting: 'rest', sleeping: 'sleeping'};
+
 function buildPostureFamilies(clips) {
-  const groups=new Map();
-  for(const [index,clip] of clips.entries()){
-    const name=clip.name.toLowerCase(), match=name.match(/^a_.+?_(adult|juvenile|hatchling|subadult|elder)_(.+)$/);
-    const age=match?.[1]??(/_sit_idle$/.test(name)?'adult':null);
-    if(!age)continue;
-    const suffix=(match?.[2]??'sit_idle').replaceAll('_','');
-    if(!groups.has(age))groups.set(age,new Map());
-    const group=groups.get(age);
-    if(!group.has(suffix))group.set(suffix,index);
+  const groups = new Map();
+  for (const [index, clip] of clips.entries()) {
+    const match = clip.name.toLowerCase().match(/^a_.+?_(adult|juvenile|hatchling|subadult|elder)_(.+)$/);
+    const age = match?.[1] ?? 'adult';
+    const suffix = (match?.[2] ?? clip.name.replace(/^a_[^_]+_/i, '')).toLowerCase().replaceAll('_', '');
+    if (!groups.has(age)) groups.set(age, new Map());
+    const group = groups.get(age);
+    if (!group.has(suffix)) group.set(suffix, index);
   }
-  const families=[];
-  for(const [age,group] of groups){
-    const pick=keys=>keys.map(k=>group.get(k)).find(i=>i!==undefined);
-    const family={age};
-    for(const [role,keys] of Object.entries(aliases))family[role]=pick(keys);
-    if(group.has('quadstandtosit')&&group.has('quadsittostand')){
-      family.stand=pick(['quadidle','idle','idlestill']);
-      family.enter=group.get('quadstandtosit');family.leave=group.get('quadsittostand');
+
+  const families = [];
+  for (const [age, group] of groups) {
+    for (const definition of animationRules.postureFamilies) {
+      const family = {age, id: definition.id};
+      for (const [role, aliases] of Object.entries(definition.roles)) {
+        family[role] = aliases.map(alias => group.get(alias)).find(index => index !== undefined);
+      }
+      const available = role => family[role] !== undefined;
+      family.canRest = ['stand', 'enter', 'rest', 'leave'].every(available);
+      family.canSleep = family.canRest && ['sleep', 'sleeping', 'wake'].every(available);
+      if (family.canRest) families.push(family);
     }
-    const exists=k=>family[k]!==undefined;
-    family.canRest=['stand','enter','rest','leave'].every(exists);
-    family.canSleep=family.canRest&&['sleep','sleeping','wake'].every(exists);
-    if(family.canRest)families.push(family);
   }
   return families;
 }
-function selectFamily(families,age,target){
-  const capable=f=>target==='sleeping'?f.canSleep:f.canRest;
-  return families.find(f=>f.age===age&&capable(f))??families.find(f=>f.age==='adult'&&capable(f))??families.find(capable);
+
+function selectFamily(families, age, target) {
+  const capable = family => target === 'sleeping' ? family.canSleep : family.canRest;
+  return families.find(family => family.age === age && capable(family))
+    ?? families.find(family => family.age === 'adult' && capable(family))
+    ?? families.find(capable);
 }
-function identify(families,index){
-  for(const f of families)for(const [state,role] of [['standing','stand'],['resting','rest'],['sleeping','sleeping']])
-    if(f[role]===index)return {state,family:f};
+
+function identify(families, index) {
+  for (const family of families) {
+    for (const [state, role] of Object.entries(stateRoles)) {
+      if (family[role] === index) return {state, family};
+    }
+  }
   return null;
 }
-function planPosture(f,from,to){
-  if(!f?.canRest||!['standing','resting','sleeping'].includes(from)||!['standing','resting','sleeping'].includes(to)||
-    ((from==='sleeping'||to==='sleeping')&&!f.canSleep))return null;
-  const steps=[], once=role=>steps.push({index:f[role],once:true});
-  if(from==='sleeping'&&to!=='sleeping'){once('wake');from='resting';}
-  if(from==='standing'&&to!=='standing'){once('enter');from='resting';}
-  if(from==='resting'&&to==='standing')once('leave');
-  if(from==='resting'&&to==='sleeping')once('sleep');
-  steps.push({index:f[{standing:'stand',resting:'rest',sleeping:'sleeping'}[to]],once:false});
+
+function planPosture(family, from, to) {
+  if (!family?.canRest || !stateRoles[from] || !stateRoles[to]
+      || ((from === 'sleeping' || to === 'sleeping') && !family.canSleep)) return null;
+
+  const steps = [];
+  const once = role => steps.push({index: family[role], once: true});
+  if (from === 'sleeping' && to !== 'sleeping') {
+    once('wake');
+    from = 'resting';
+  }
+  if (from === 'standing' && to !== 'standing') {
+    once('enter');
+    from = 'resting';
+  }
+  if (from === 'resting' && to === 'standing') once('leave');
+  if (from === 'resting' && to === 'sleeping') once('sleep');
+  steps.push({index: family[stateRoles[to]], once: false});
   return steps;
 }
 
-export {buildPostureFamilies,selectFamily,identify,planPosture};
+export {buildPostureFamilies, selectFamily, identify, planPosture};

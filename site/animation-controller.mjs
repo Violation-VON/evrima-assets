@@ -197,15 +197,20 @@ export function createAnimationController() {
     action=motionActions.get(primary.index);
     setLoop();
 
-    postureState='standing';postureFamily=null;
+    const posture = identify(postureFamilies, primary.index);
+    postureState = posture?.state ?? (activeMotion === 'sleep' ? 'sleeping' : 'standing');
+    postureFamily = posture?.family ?? null;
     mixer.update(0);syncTimeline();
   }
-  function configureVariants(group,preferred=''){
-    const labels={idle:'Idle',idlestill:'Idle still',idle2:'Idle 2',walkf:'Walk',walkfv3:'Walk v3',runf:'Run',runfaggressive:'Aggressive run',runhopf:'Hop run',trotf:'Trot',swimf:'Swim',surfaceswimf:'Surface swim',swimsurfacef:'Surface swim (alternate)',underwaterswimf:'Underwater swim',swimidle:'Swim idle',glidef:'Glide',glideforward:'Glide forward',quadidle:'Ground idle',quadwalkf:'Ground walk',quadrunf:'Ground run'};
-    const variants=[...new Set((group?.variants??[]).slice().sort((a,b)=>a.priority-b.priority).map(v=>v.suffix))];
-    setOptions($('variant'),variants.map(v=>[v,labels[v]??v]),variants.length?undefined:'Variant');
-    activeVariant=variants.includes(preferred)?preferred:variants[0]??'';
-    $('variant').value=activeVariant;$('variant').disabled=variants.length<2;
+  function configureVariants(group, preferred = '') {
+    const variants = new Map();
+    for (const variant of [...(group?.variants ?? [])].sort((a, b) => a.priority - b.priority)) {
+      if (!variants.has(variant.suffix)) variants.set(variant.suffix, variant.label);
+    }
+    setOptions($('variant'), [...variants], variants.size ? undefined : 'Variant');
+    activeVariant = variants.has(preferred) ? preferred : variants.keys().next().value ?? '';
+    $('variant').value = activeVariant;
+    $('variant').disabled = variants.size < 2;
   }
   function selectMotion(id,preferred=''){
     const age=ageAt(Number($('growth').value)/100),group=movements.find(m=>m.id===id);
@@ -237,24 +242,63 @@ export function createAnimationController() {
   }
 
   function tick(now, dt) {
-    if (mixer && action && playing) {
-          mixer.update(dt*Number($('speed').value));
-
-          if(fadingAction&&mixer.time>=fadingAction.end){fadingAction.action.stop();fadingAction=null;}
-          if(postureFinished){advancePosture();if(!postureTarget)syncMotionGrowth(Number($('growth').value)/100);}
-          if (!postureTarget && !$('loop').checked && action?.paused){playing=false;syncTimeline();}
-          else if(now-lastTimeline>=100){lastTimeline=now;syncTimeline();}
-        }
+    if (!mixer || !action || !playing) return;
+    mixer.update(dt * Number($('speed').value));
+    if (fadingAction && mixer.time >= fadingAction.end) {
+      fadingAction.action.stop();
+      fadingAction = null;
+    }
+    if (postureFinished) {
+      advancePosture();
+      if (!postureTarget) syncMotionGrowth(Number($('growth').value) / 100);
+    }
+    if (!postureTarget && !$('loop').checked && action?.paused) {
+      playing = false;
+      syncTimeline();
+    } else if (now - lastTimeline >= 100) {
+      lastTimeline = now;
+      syncTimeline();
+    }
   }
 
   function bindControls() {
-    $('rest').addEventListener('click',restPose);
-    for(const [id,target] of [['stand','standing'],['sit','resting'],['sleep','sleeping']])$(id).addEventListener('click',()=>requestPosture(target));
-    $('motion').addEventListener('change',()=>{if($('motion').value)selectMotion($('motion').value);else restPose();});
-    $('variant').addEventListener('change',()=>{if(activeMotion)selectMotion(activeMotion,$('variant').value);});
-    $('play').addEventListener('click',()=>{if(!action)return;if(action.paused && !playing && action.time>=action.getClip().duration){if(activeMotion)selectMotion(activeMotion,activeVariant);else startClip(clips.indexOf(action.getClip()));return;}playing=!playing;syncTimeline();});
-    $('loop').addEventListener('change',setLoop);
-    $('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);const phase=action.time/Math.max(action.getClip().duration,.001);for(const a of motionActions.values()){a.paused=false;a.enabled=true;a.time=phase*a.getClip().duration;}mixer.update(0);syncTimeline();});
+    $('rest').addEventListener('click', restPose);
+    for (const [id, target] of [['stand', 'standing'], ['sit', 'resting'], ['sleep', 'sleeping']]) {
+      $(id).addEventListener('click', () => requestPosture(target));
+    }
+    $('motion').addEventListener('change', () => {
+      if ($('motion').value) selectMotion($('motion').value);
+      else restPose();
+    });
+    $('variant').addEventListener('change', () => {
+      if (activeMotion) selectMotion(activeMotion, $('variant').value);
+    });
+    $('play').addEventListener('click', () => {
+      if (!action) return;
+      if (action.paused && !playing && action.time >= action.getClip().duration) {
+        if (activeMotion) selectMotion(activeMotion, activeVariant);
+        else startClip(clips.indexOf(action.getClip()));
+        return;
+      }
+      playing = !playing;
+      syncTimeline();
+    });
+    $('loop').addEventListener('change', setLoop);
+    $('scrub').addEventListener('input', () => {
+      if (!action) return;
+      playing = false;
+      action.paused = false;
+      action.enabled = true;
+      action.time = Number($('scrub').value);
+      const phase = action.time / Math.max(action.getClip().duration, .001);
+      for (const motionAction of motionActions.values()) {
+        motionAction.paused = false;
+        motionAction.enabled = true;
+        motionAction.time = phase * motionAction.getClip().duration;
+      }
+      mixer.update(0);
+      syncTimeline();
+    });
   }
 
   return {

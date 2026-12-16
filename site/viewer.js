@@ -8,7 +8,7 @@ import {disposeScene, prepareScene} from './model.mjs';
 import {patterns} from './skin-renderer.mjs';
 import {ageAt,morphStage,visualGrowth,morphWeights,scaleAt,adultGrowth,growthAnchors} from './growth.mjs';
 
-import {$, setOptions} from './ui.mjs';
+import {$} from './ui.mjs';
 import {createAnimationController} from './animation-controller.mjs';
 import {createSkinController} from './skin-controller.mjs';
 const viewport = $('viewport'), status = $('status');
