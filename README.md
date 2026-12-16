@@ -17,3 +17,5 @@ Native Unreal types determine asset discovery; original skeleton references asso
 ## Web compression
 
 New snapshots use lossless `EXT_meshopt_compression` for compatible GLB geometry and animation buffers. The viewer includes the meshopt decoder. Animation sample buffers are grouped by element width. Eight-bit RGB/RGBA textures use lossless WebP with transparent RGB preserved; other PNG encodings remain PNG. Original dimensions, morph targets, animation precision, and texture channel values are retained. The format policy is fixed: no per-run size comparison, downsampling, or compression trial.
+
+Animation conversion indexes native clip filenames and decodes each clip only for its matching model. Shared-skeleton meshes reuse the source files, without retaining decoded tracks for the entire library in memory.

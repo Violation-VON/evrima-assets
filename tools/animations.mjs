@@ -1,6 +1,6 @@
 // Merge raw-local UEFormat v10 skeletal animation samples into glTF 2.0 models.
 // Axis conversion matches the pinned CUE4Parse Gltf writer exactly.
-import { readFile, writeFile, readdir, rename, unlink } from 'node:fs/promises';
+import { readFile, open, readdir, rename, unlink } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
@@ -99,9 +99,10 @@ function finaliseAnimationBuffers(state) {
     pad(state);
     block.view.byteOffset=state.length;
     block.view.byteLength=block.length;
-    for (const bytes of block.parts) state.parts.push(bytes);
+    state.parts.push(Buffer.concat(block.parts,block.length));
     state.length+=block.length;
   }
+  state.animationBlocks?.clear();
 }
 const equal = (a,b) => a.length === b.length && a.every((v,i) => v === b[i]);
 function samples(keys, kind, frames) {
@@ -155,7 +156,7 @@ function addClip(state, anim, joints) {
   }
   return clip;
 }
-function encodeGlb(state) {
+async function writeGlb(path,state) {
   const {doc} = state;
   doc.buffers[0].byteLength = state.length;
   pad(state);
@@ -166,7 +167,16 @@ function encodeGlb(state) {
   header.writeUInt32LE(20+raw.length+8+state.length,8);
   header.writeUInt32LE(raw.length,12); header.write('JSON',16);
   binHeader.writeUInt32LE(state.length,0); binHeader.writeUInt32LE(0x004e4942,4);
-  return Buffer.concat([header,raw,binHeader,...state.parts]);
+  const file = await open(path,'w');
+  try {
+    for (const bytes of [header,raw,binHeader,...state.parts]) {
+      let offset=0;
+      while (offset<bytes.length) {
+        const {bytesWritten}=await file.write(bytes,offset,bytes.length-offset);
+        offset+=bytesWritten;
+      }
+    }
+  } finally { await file.close(); }
 }
 
 async function* walk(dir) {
@@ -188,40 +198,54 @@ const relativeStem = path => normalisePath(relative(root, path).replace(/\.[^.]+
 
 const models = [];
 const animations = new Map();
+// Index only filenames and skeleton identities. Decode no keyframes until
+// the corresponding model is being converted.
 for await (const path of walk(root)) {
   if (path.endsWith('.glb')) {
     const asset = byExportPath.get(relativeStem(path));
     models.push({path, skeleton: asset?.skeleton?.toLowerCase()});
   } else if (path.endsWith('.ueanim')) {
-    const anim = await readAnim(path);
-    const asset = byObjectPath.get(normalisePath(anim.objectPath))
-      ?? byExportPath.get(relativeStem(path).replace(/_seq\d+$/, ''));
-    const skeleton = asset?.skeleton?.toLowerCase();
-    if (skeleton) {
-      if (!animations.has(skeleton)) animations.set(skeleton, []);
-      animations.get(skeleton).push(anim);
+    const stem=relativeStem(path);
+    let asset=byExportPath.get(stem) ?? byExportPath.get(stem.replace(/_seq\d+$/, ''));
+    if (!asset) {
+      // Read the original object identity from the header of an unusually
+      // named export, without decoding its animation tracks.
+      const r=new Reader(await readFile(path));
+      r.take(8); r.string(); r.byte(); r.string();
+      asset=byObjectPath.get(normalisePath(r.string()));
     }
-    await unlink(path);
+    const skeleton=asset?.skeleton?.toLowerCase();
+    if (skeleton) {
+      if (!animations.has(skeleton)) animations.set(skeleton,[]);
+      animations.get(skeleton).push(path);
+    }
   }
 }
 
-let total = 0;
-for (const {path, skeleton} of models) {
-  const state = await openGlb(path), {doc} = state;
-  const ids = new Set((doc.skins ?? []).flatMap(skin => skin.joints));
-  const joints = new Map([...ids].map(index => [doc.nodes[index].name.toLowerCase(), index]));
+async function convertModel({path,skeleton}) {
+  const state=await openGlb(path), {doc}=state;
+  const ids=new Set((doc.skins ?? []).flatMap(skin => skin.joints));
+  const joints=new Map([...ids].map(index => [doc.nodes[index].name.toLowerCase(),index]));
   doc.animations ??= [];
-  const native = animations.get(skeleton) ?? [];
-  for (const anim of native.sort((a, b) => a.name.localeCompare(b.name))) {
-    const clip = addClip(state, anim, joints);
+  const native=animations.get(skeleton) ?? [];
+  console.log('Converting '+path+': '+native.length+' native animation files');
+  for (const clipPath of native.sort()) {
+    // At most one decoded animation is live at a time. Store converted
+    // tracks in binary buffers, then discard the temporary JS object graph.
+    const anim=await readAnim(clipPath);
+    const clip=addClip(state,anim,joints);
     if (clip.channels.length) doc.animations.push(clip);
+    finaliseAnimationBuffers(state);
   }
-  finaliseAnimationBuffers(state);
-  const buffer = encodeGlb(compressGlb(state, MeshoptEncoder));
-  const temp = path + '.tmp';
-  await writeFile(temp, buffer);
-  await rename(temp, path);
-  total += doc.animations.length;
-  console.log('Converted ' + path + ': ' + doc.animations.length + ' clips');
+  const temp=path+'.tmp';
+  await writeGlb(temp,compressGlb(state,MeshoptEncoder));
+  await rename(temp,path);
+  console.log('Converted '+path+': '+doc.animations.length+' clips');
+  return doc.animations.length;
 }
-console.log('Converted ' + models.length + ' models and ' + total + ' clips');
+let total=0;
+for (const model of models) total+=await convertModel(model);
+// Multiple native meshes may share a skeleton. Keep source clips until
+// every associated mesh has been converted.
+for (const paths of animations.values()) for (const path of paths) await unlink(path);
+console.log('Converted '+models.length+' models and '+total+' clips');

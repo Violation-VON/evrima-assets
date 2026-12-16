@@ -388,7 +388,7 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
 
     packages = sorted({asset['package'] for asset in assets}, key=str.casefold)
     run(['node', TOOLS/'animations.mjs', stage, index_path],
-        timeout=1800, log=logs/'animation-conversion.log')
+        timeout=None, log=logs/'animation-conversion.log')
     from web_codecs import optimise_textures
     optimise_textures(stage)
     # No cooked packages, intermediate mesh formats, or raw animations are published.

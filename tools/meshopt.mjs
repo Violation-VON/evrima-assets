@@ -25,7 +25,24 @@ function layout(view, accessors, indices) {
 
 export function compressGlb(state, encoder) {
   const {doc} = state;
-  const source = Buffer.concat(state.parts,state.length);
+  // Each source view lives inside a single geometry or packed clip buffer.
+  // Locate the source segment instead of duplicating the whole model.
+  let offset=0;
+  const segments=state.parts.map(bytes => {
+    const segment={start:offset,end:offset+bytes.length,bytes};
+    offset=segment.end;
+    return segment;
+  });
+  function readView(start,length) {
+    let lo=0,hi=segments.length;
+    while (lo<hi) {
+      const mid=(lo+hi)>>>1;
+      if (segments[mid].end<=start) lo=mid+1;
+      else hi=mid;
+    }
+    const segment=segments[lo];
+    return segment.bytes.subarray(start-segment.start,start-segment.start+length);
+  }
   const byView = new Map(), indices = new Set();
   for (const mesh of doc.meshes ?? []) {
     for (const primitive of mesh.primitives) {
@@ -50,7 +67,7 @@ export function compressGlb(state, encoder) {
   }
   for (const [i,view] of (doc.bufferViews ?? []).entries()) {
     const start = view.byteOffset ?? 0;
-    const bytes = source.subarray(start,start+view.byteLength);
+    const bytes = readView(start,view.byteLength);
     const format = layout(view,byView.get(i) ?? [],indices);
     if (!format) {
       view.byteOffset = append(bytes);
