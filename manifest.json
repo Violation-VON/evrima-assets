@@ -11,7 +11,7 @@
     ".webp": 884
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v7-7f28e642859edfe822cc6845bcda0be1867deb42610efe2c5d6f0c41675aec37-three-0.187.0",
+  "extraction_fingerprint": "v7-55d1658161c59f055bbd28d641a2ff898bea907ed5abc4c67c7fd844297f51c3-three-0.187.0",
   "files": [
     {
       "bytes": 1157980,
@@ -90104,6 +90104,8 @@
         "NeckGore"
       ],
       "name": "Allosaurus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -91002,6 +91004,83 @@
         "NeckGore"
       ],
       "name": "Austroraptor",
+      "nativeGrowth": {
+        "curve": [
+          {
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "InterpMode": "RCIM_Linear",
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0,
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.0,
+            "Value": 0.0
+          },
+          {
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "InterpMode": "RCIM_Linear",
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0,
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.25,
+            "Value": 0.25
+          },
+          {
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "InterpMode": "RCIM_Linear",
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0,
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.37,
+            "Value": 0.5
+          },
+          {
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "InterpMode": "RCIM_Linear",
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0,
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.5,
+            "Value": 0.65
+          },
+          {
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "InterpMode": "RCIM_Linear",
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0,
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.75,
+            "Value": 0.75000006
+          },
+          {
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "InterpMode": "RCIM_Linear",
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0,
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.875,
+            "Value": 1.0
+          }
+        ],
+        "flags": {},
+        "morphs": {
+          "elder": "Austroraptor_Elder_Master",
+          "hatchling": "Austroraptor_Hatchling_Master",
+          "juvenile": "Austroraptor_Juvenile_Master"
+        }
+      },
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -92098,6 +92177,8 @@
         "NeckGore"
       ],
       "name": "Baryonyx",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": null,
       "skinBindings": {
         "Adult_Base_ColorOverlay": {
@@ -92416,6 +92497,8 @@
         "NeckGore"
       ],
       "name": "Beipiaosaurus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -93346,6 +93429,8 @@
         "NeckGore"
       ],
       "name": "Carnotaurus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -94456,6 +94541,8 @@
         "NeckGore"
       ],
       "name": "Ceratosaurus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -95275,63 +95362,6 @@
           "name": "T_Ceratosaurus_Juvenile_Pattern.webp",
           "path": "ceratosaurus/textures/T_Ceratosaurus_Juvenile_Pattern.webp"
         }
-      ],
-      "visualGrowthCurve": [
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.0,
-          "Value": 0.0
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.25,
-          "Value": 0.25
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.37,
-          "Value": 0.5
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.5,
-          "Value": 0.65
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.75,
-          "Value": 1.0
-        }
       ]
     },
     {
@@ -95405,6 +95435,8 @@
         "NeckGore"
       ],
       "name": "Deinosuchus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -96114,63 +96146,6 @@
           "name": "T_Deinosuchus_RAC.webp",
           "path": "deinosuchus/textures/T_Deinosuchus_RAC.webp"
         }
-      ],
-      "visualGrowthCurve": [
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.0,
-          "Value": 0.0
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.25,
-          "Value": 0.25
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.5,
-          "Value": 0.65
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.75,
-          "Value": 0.75000006
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 1.0,
-          "Value": 1.0
-        }
       ]
     },
     {
@@ -96244,6 +96219,8 @@
         "NeckGore"
       ],
       "name": "Diabloceratops",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -97035,52 +97012,6 @@
           "name": "T_Diabloceratops_Juvie_Pattern.webp",
           "path": "diabloceratops/textures/T_Diabloceratops_Juvie_Pattern.webp"
         }
-      ],
-      "visualGrowthCurve": [
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.0,
-          "Value": 0.0
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.25,
-          "Value": 0.1
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.5,
-          "Value": 0.65
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.75,
-          "Value": 1.0
-        }
       ]
     },
     {
@@ -97155,6 +97086,8 @@
         "NeckGore"
       ],
       "name": "Dilophosaurus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -97963,6 +97896,8 @@
         "NeckGore"
       ],
       "name": "Dryosaurus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -98901,6 +98836,8 @@
         "NeckGore"
       ],
       "name": "Gallimimus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -99745,6 +99682,8 @@
         "NeckGore"
       ],
       "name": "Herrerasaurus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -100971,6 +100910,8 @@
         "NeckGore"
       ],
       "name": "Hypsilophodon",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -101872,6 +101813,71 @@
         "NeckGore"
       ],
       "name": "Kentrosaurus",
+      "nativeGrowth": {
+        "curve": [
+          {
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "InterpMode": "RCIM_Linear",
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0,
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.0,
+            "Value": 0.0
+          },
+          {
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "InterpMode": "RCIM_Cubic",
+            "LeaveTangent": 0.0078402255,
+            "LeaveTangentWeight": 0.0,
+            "TangentMode": "RCTM_Break",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.25,
+            "Value": 0.2
+          },
+          {
+            "ArriveTangent": 3.8397982,
+            "ArriveTangentWeight": 0.0,
+            "InterpMode": "RCIM_Cubic",
+            "LeaveTangent": 0.94599575,
+            "LeaveTangentWeight": 0.0,
+            "TangentMode": "RCTM_Break",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.5,
+            "Value": 0.6
+          },
+          {
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "InterpMode": "RCIM_Linear",
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0,
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.75,
+            "Value": 0.75000006
+          },
+          {
+            "ArriveTangent": 0.0,
+            "ArriveTangentWeight": 0.0,
+            "InterpMode": "RCIM_Linear",
+            "LeaveTangent": 0.0,
+            "LeaveTangentWeight": 0.0,
+            "TangentMode": "RCTM_Auto",
+            "TangentWeightMode": "RCTWM_WeightedNone",
+            "Time": 0.875,
+            "Value": 1.0
+          }
+        ],
+        "flags": {},
+        "morphs": {
+          "elder": "KentrosaurusElderMaster",
+          "juvenile": "KentrosaurusJuvenileMorph"
+        }
+      },
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -102537,63 +102543,6 @@
           "name": "T_Kentrosaurus_VFX_M.webp",
           "path": "kentrosaurus/textures/T_Kentrosaurus_VFX_M.webp"
         }
-      ],
-      "visualGrowthCurve": [
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.0,
-          "Value": 0.0
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Cubic",
-          "LeaveTangent": 0.0078402255,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Break",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.25,
-          "Value": 0.2
-        },
-        {
-          "ArriveTangent": 3.8397982,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Cubic",
-          "LeaveTangent": 0.94599575,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Break",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.5,
-          "Value": 0.6
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.75,
-          "Value": 0.75000006
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.875,
-          "Value": 1.0
-        }
       ]
     },
     {
@@ -102668,6 +102617,8 @@
         "NeckGore"
       ],
       "name": "Maiasaura",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -103396,52 +103347,6 @@
           "name": "T_Maiasaurua_Pattern_Simple.webp",
           "path": "maiasaura/textures/T_Maiasaurua_Pattern_Simple.webp"
         }
-      ],
-      "visualGrowthCurve": [
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.0,
-          "Value": 0.0
-        },
-        {
-          "ArriveTangent": 1.427023,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Cubic",
-          "LeaveTangent": 1.427023,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_User",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.25,
-          "Value": 0.587
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.5,
-          "Value": 0.69
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.75,
-          "Value": 1.0
-        }
       ]
     },
     {
@@ -103517,6 +103422,8 @@
         "Utahraptor_Juv_Morph"
       ],
       "name": "Omniraptor",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -104830,6 +104737,8 @@
         "Oviraptor_Juvenile_Morph"
       ],
       "name": "Oviraptor",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -105576,6 +105485,8 @@
         "Pachycephalosaurus_Subadult_Morph"
       ],
       "name": "Pachycephalosaurus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -107052,6 +106963,8 @@
         "Pteranodon_Juvenile_Morph"
       ],
       "name": "Pteranodon",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -108208,6 +108121,8 @@
         "Stegosaurus_Juvenile_Morph"
       ],
       "name": "Stegosaurus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -109103,85 +109018,6 @@
           "name": "T_Stegosaurus_RAC.webp",
           "path": "stegosaurus/textures/T_Stegosaurus_RAC.webp"
         }
-      ],
-      "visualGrowthCurve": [
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.0,
-          "Value": 0.0
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.25,
-          "Value": 0.2
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.35,
-          "Value": 0.3
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.4,
-          "Value": 0.62
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.5,
-          "Value": 0.75
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.7,
-          "Value": 1.0
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.875,
-          "Value": 1.0
-        }
       ]
     },
     {
@@ -109256,6 +109092,8 @@
         "Tenontosaurus_Juvenile_Morph"
       ],
       "name": "Tenontosaurus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -110218,6 +110056,8 @@
         "Triceratops_Sub"
       ],
       "name": "Triceratops",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -111157,107 +110997,6 @@
           "name": "T_Triceratops_VFX_M.webp",
           "path": "triceratops/textures/T_Triceratops_VFX_M.webp"
         }
-      ],
-      "visualGrowthCurve": [
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.0,
-          "Value": 0.0
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.25,
-          "Value": 0.25
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.35,
-          "Value": 0.28
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.4,
-          "Value": 0.45
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.45,
-          "Value": 0.5
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.5,
-          "Value": 0.52
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.55,
-          "Value": 0.7
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.75,
-          "Value": 1.0
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 1.0,
-          "Value": 1.0
-        }
       ]
     },
     {
@@ -111332,6 +111071,8 @@
         "Troodon_Juvenile_Morph"
       ],
       "name": "Troodon",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -112239,6 +111980,8 @@
         "Tyrannosaurus_SubAdult_Morph"
       ],
       "name": "Tyrannosaurus",
+      "nativeGrowth": null,
+      "opacityMaskClipValue": 0.33,
       "scaleCurves": {
         "ordinary": [
           {
@@ -113154,85 +112897,6 @@
         {
           "name": "Tyrannosaurus_Grizzly_Juvenile_Test2.webp",
           "path": "tyrannosaurus/textures/Tyrannosaurus_Grizzly_Juvenile_Test2.webp"
-        }
-      ],
-      "visualGrowthCurve": [
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.0,
-          "Value": 0.0
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.25,
-          "Value": 2.3841858e-08
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.3,
-          "Value": 0.0
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.45,
-          "Value": 0.25
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.5,
-          "Value": 0.5
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 0.75,
-          "Value": 0.75000006
-        },
-        {
-          "ArriveTangent": 0.0,
-          "ArriveTangentWeight": 0.0,
-          "InterpMode": "RCIM_Linear",
-          "LeaveTangent": 0.0,
-          "LeaveTangentWeight": 0.0,
-          "TangentMode": "RCTM_Auto",
-          "TangentWeightMode": "RCTWM_WeightedNone",
-          "Time": 1.0,
-          "Value": 1.0
         }
       ]
     }
