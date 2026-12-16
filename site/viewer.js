@@ -4,8 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {retargetAnimations} from './retarget.mjs';
 import animationRules from './animation-rules.json' with {type:'json'};
-import {shouldGroundPose,groundCorrection} from './grounding.mjs';
-import {fitDistance} from './framing.mjs';
+import {fitFrame} from './framing.mjs';
 import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
 
 import {nativePatternIndex,patterns,SkinPreview,installSkinTable} from './skin-renderer.mjs';
@@ -32,7 +31,7 @@ let postureQueue=[], postureFinished=false, fadingAction=null;
 const selections={}; // User input overrides survive all species, pattern and theme changes.
 let defaults={},palette=initialPalette(defaults);
 let sexTargets=[];
-let frameDistance=0,groundOffset=0;
+let frameDistance=0,referenceMeshes=[];
 let posePreference={motion:null,posture:null,variant:'',phase:0,playing:false};
 const defaultView=new THREE.Vector3(1,.34,1).normalize();
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now();
@@ -63,7 +62,7 @@ function disposeModel() {
     materialSet.forEach(m => m.dispose());
     model = null;
   }
-  meshes = []; materialSet = new Set(); growthTargets=new Map(); sexTargets=[]; baseScale=null;groundOffset=0;
+  meshes = []; materialSet = new Set(); growthTargets=new Map(); sexTargets=[]; baseScale=null;referenceMeshes=[];
 }
 function makeMaterial(source) {
   const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(...palette.body), roughness: .94,
@@ -90,6 +89,9 @@ function adoptModel(gltf) {
   });
   for (const [old,mat] of replacements) { old.dispose(); materialSet.add(mat); }
   scene.add(model);
+  model.updateMatrixWorld(true);
+  const inverse=model.matrixWorld.clone().invert();
+  referenceMeshes=meshes.map(mesh=>[mesh,inverse.clone().multiply(mesh.matrixWorld)]);
   mixer = new THREE.AnimationMixer(model);
   postureFamilies=buildPostureFamilies(clips);movements=motionGroups(clips);
   mixer.addEventListener('finished',e=>{if(e.action===action&&postureTarget)postureFinished=true;});
@@ -97,47 +99,36 @@ function adoptModel(gltf) {
 }
 function frameModel({reset=false,keepZoom=true}={}){
   if(!model)return;
-  model.updateMatrixWorld(true);
-  const box=new THREE.Box3().setFromObject(model,true);
-  if(box.isEmpty())return;
-  const centre=box.getCenter(new THREE.Vector3()),point=new THREE.Vector3();
-  const direction=frameDistance&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
-  const zoom=frameDistance&&keepZoom?camera.position.distanceTo(controls.target)/frameDistance:1;
-  const points=new Float32Array(meshes.reduce((n,m)=>n+(m.geometry?.attributes.position?.count??0)*3,0));
+  // Bind geometry with current morphs, independent of skeletal animation.
+  const box=new THREE.Box3(),point=new THREE.Vector3(),matrix=new THREE.Matrix4();
+  const points=new Float32Array(referenceMeshes.reduce((n,[mesh])=>n+mesh.geometry.attributes.position.count*3,0));
   let offset=0;
-  for(const mesh of meshes){
-    for(let i=0;i<(mesh.geometry?.attributes.position?.count??0);i++){
-      mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld).sub(centre).toArray(points,offset);
-      offset+=3;
+  for(const [mesh,reference] of referenceMeshes){
+    matrix.compose(model.position,model.quaternion,model.scale).multiply(reference);
+    for(let i=0;i<mesh.geometry.attributes.position.count;i++){
+      THREE.Mesh.prototype.getVertexPosition.call(mesh,i,point).applyMatrix4(matrix);
+      box.expandByPoint(point);point.toArray(points,offset);offset+=3;
     }
   }
+  if(box.isEmpty())return;
+  const centre=box.getCenter(new THREE.Vector3());
+  const direction=frameDistance&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
+  const zoom=frameDistance&&keepZoom?camera.position.distanceTo(controls.target)/frameDistance:1;
   const right=new THREE.Vector3().crossVectors(camera.up,direction).normalize();
   const up=new THREE.Vector3().crossVectors(direction,right);
-  frameDistance=fitDistance(points,right.toArray(),up.toArray(),direction.toArray(),
-    THREE.MathUtils.degToRad(camera.fov),camera.aspect);
-  const size=Math.max(box.getSize(new THREE.Vector3()).length(),.01);
-  const fit=frameDistance*zoom;
-  camera.position.copy(centre).addScaledVector(direction,fit);
-  camera.near=Math.max(size/2000,.0001);camera.far=Math.max(size*100,fit*5);camera.updateProjectionMatrix();
-  controls.target.copy(centre);controls.minDistance=size*.05;controls.maxDistance=Math.max(size*30,fit*2);controls.update();
-  grid.position.set(centre.x,0,centre.z);grid.scale.setScalar(size*.22);
-}
-function groundPose(){
-  if(!model)return;
-  const grounded=shouldGroundPose({hasAction:!!action,motion:activeMotion,
-    posture:postureState,transition:postureTarget});
-  if(!grounded&&!groundOffset)return;
-  // Remove only the previous preview correction before sampling the current
-  // animated, morphed and scaled geometry. Never use the inspection pose's
-  // bounds as a floor reference. The grid remains at world y=0.
-  model.position.y-=groundOffset;groundOffset=0;
-  if(grounded){
-    model.updateMatrixWorld(true);
-    const box=new THREE.Box3().setFromObject(model,true);
-    if(!box.isEmpty())groundOffset=groundCorrection(box.min.y);
-    model.position.y+=groundOffset;
+  for(let i=0;i<points.length;i+=3){
+    points[i]-=centre.x;points[i+1]-=centre.y;points[i+2]-=centre.z;
   }
-  model.updateMatrixWorld(true);
+  const fit=fitFrame(points,right.toArray(),up.toArray(),direction.toArray(),
+    THREE.MathUtils.degToRad(camera.fov),camera.aspect);
+  frameDistance=fit.distance;
+  centre.addScaledVector(right,fit.x).addScaledVector(up,fit.y);
+  const size=Math.max(box.getSize(new THREE.Vector3()).length(),.01);
+  const distance=frameDistance*zoom;
+  camera.position.copy(centre).addScaledVector(direction,distance);
+  camera.near=Math.max(size/2000,.0001);camera.far=Math.max(size*100,distance*5);camera.updateProjectionMatrix();
+  controls.target.copy(centre);controls.minDistance=size*.05;controls.maxDistance=Math.max(size*30,distance*2);controls.update();
+  grid.position.set(box.getCenter(point).x,0,point.z);grid.scale.setScalar(size*.22);
 }
 function capturePose(){
   return {motion:activeMotion,variant:activeVariant,posture:postureTarget??postureState,
@@ -156,7 +147,7 @@ function restorePose(preference){
     for(const a of new Set([action,...motionActions.values()]))a.time=THREE.MathUtils.clamp(phase,0,.999)*a.getClip().duration;
     playing=preference.playing;mixer.update(0);syncTimeline();
   }
-  groundPose();
+
 }
 function syncTimeline() {
   const duration = action?.getClip().duration ?? 0;
@@ -217,7 +208,7 @@ function advancePosture(){
     if(postureState==='standing'){const group=movements.find(m=>m.variants.some(v=>v.index===step.index));activeMotion=group?.id??null;$('motion').value=activeMotion??'';configureVariants(group,group?.variants.find(v=>v.index===step.index)?.suffix);}
   }
   else postureState=null;
-  mixer.update(0);groundPose();syncTimeline();updatePostureButtons();
+  mixer.update(0);syncTimeline();updatePostureButtons();
 }
 function requestPosture(target){
   if(!mixer||postureTarget)return;
@@ -243,7 +234,7 @@ function startClip(index,{preserve=false,motion=null}={}) {
   }else if(previous&&previous!==next){previous.stop();}
   action=next;setLoop();action.play();playing=preserve?wasPlaying:true;
   $('motion').value=motion??'';$('scrub').disabled=false;$('play').disabled=false;
-  mixer.update(0);groundPose();syncTimeline();updatePostureButtons();
+  mixer.update(0);syncTimeline();updatePostureButtons();
 }
 function blendMotionGrowth(growth){
   if(!mixer||!activeMotion||postureTarget)return;
@@ -272,7 +263,7 @@ function blendMotionGrowth(growth){
   setLoop();
 
   postureState='standing';postureFamily=null;
-  mixer.update(0);groundPose();syncTimeline();
+  mixer.update(0);syncTimeline();
 }
 function configureVariants(group,preferred=''){
   const labels={idle:'Idle',idlestill:'Idle still',idle2:'Idle 2',walkf:'Walk',walkfv3:'Walk v3',runf:'Run',runfaggressive:'Aggressive run',runhopf:'Hop run',trotf:'Trot',swimf:'Swim',surfaceswimf:'Surface swim',swimsurfacef:'Surface swim (alternate)',underwaterswimf:'Underwater swim',swimidle:'Swim idle',glidef:'Glide',glideforward:'Glide forward',quadidle:'Ground idle',quadwalkf:'Ground walk',quadrunf:'Ground run'};
@@ -305,7 +296,7 @@ function restPose() {
   cancelPosture();clearMotionActions();mixer.stopAllAction();action=null;playing=false;
   postureState=null;postureFamily=null;activeMotion=null;$('motion').value='';setOptions($('variant'),[],'Variant');
   for(const mesh of meshes)if(mesh.isSkinnedMesh)mesh.pose();
-  groundPose(); // Clear the animated correction; inspection remains ungrounded.
+
   $('scrub').disabled=true;$('play').disabled=true;
   syncTimeline();updatePostureButtons();
 }
@@ -538,7 +529,7 @@ async function loadSpecies(index) {
     preparedSkin=prepared;
     adoptModel(gltf); morphControls(); updateSex(); showSkinStage();
     setOptions($('motion'),movements.map(m=>[m.id,m.label]),'Static pose');
-    enableModel(true); updateGrowth(); restorePose(preference); frameModel({keepZoom:true});
+    enableModel(true); updateGrowth(); frameModel({keepZoom:true}); restorePose(preference);
     setStatus('');refreshSkinCode();
     if(index!==Number($('pattern').value))applyDefaultSkin();
     history.replaceState(null,'','#'+encodeURIComponent(entry.name));
@@ -577,7 +568,7 @@ function init() {
     const dt = Math.min((now-lastTick)/1000,.1); lastTick = now;
     if (mixer && action && playing) {
       mixer.update(dt*Number($('speed').value));
-      groundPose();
+
       if(fadingAction&&mixer.time>=fadingAction.end){fadingAction.action.stop();fadingAction=null;}
       if(postureFinished){advancePosture();if(!postureTarget)syncMotionGrowth(Number($('growth').value)/100);}
       if (!postureTarget && !$('loop').checked && action?.paused){playing=false;syncTimeline();}
@@ -591,9 +582,9 @@ $('frame').addEventListener('click',()=>frameModel({reset:true,keepZoom:false}))
 $('rest').addEventListener('click',restPose);
 for(const [id,target] of [['stand','standing'],['sit','resting'],['sleep','sleeping']])$(id).addEventListener('click',()=>requestPosture(target));
 
-$('growth').addEventListener('input',()=>{updateGrowth();groundPose();});
-$('elderVariant').addEventListener('change',()=>{updateGrowth();groundPose();});
-$('sex').addEventListener('change',()=>{updateSex();groundPose();});
+$('growth').addEventListener('input',updateGrowth);
+$('elderVariant').addEventListener('change',updateGrowth);
+$('sex').addEventListener('change',updateSex);
 $('pattern').addEventListener('change',()=>{updateThemes();syncCodeFromControls();showSkinStage();applyDefaultSkin();});
 $('skinVariation').addEventListener('input',syncCodeFromControls);$('skinTheme').addEventListener('change',()=>{updateThemes(Number($('skinTheme').value));syncCodeFromControls();showSkinStage();});
 $('skinCode').addEventListener('input',editSkinCode);
@@ -603,7 +594,7 @@ $('motion').addEventListener('change',()=>{if($('motion').value)selectMotion($('
 $('variant').addEventListener('change',()=>{if(activeMotion)selectMotion(activeMotion,$('variant').value);});
 $('play').addEventListener('click',()=>{if(!action)return;if(action.paused && !playing && action.time>=action.getClip().duration){if(activeMotion)selectMotion(activeMotion,activeVariant);else startClip(clips.indexOf(action.getClip()));return;}playing=!playing;syncTimeline();});
 $('loop').addEventListener('change',setLoop);
-$('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);const phase=action.time/Math.max(action.getClip().duration,.001);for(const a of motionActions.values()){a.paused=false;a.enabled=true;a.time=phase*a.getClip().duration;}mixer.update(0);groundPose();syncTimeline();});
+$('scrub').addEventListener('input',()=>{if(!action)return;playing=false;action.paused=false;action.enabled=true;action.time=Number($('scrub').value);const phase=action.time/Math.max(action.getClip().duration,.001);for(const a of motionActions.values()){a.paused=false;a.enabled=true;a.time=phase*a.getClip().duration;}mixer.update(0);syncTimeline();});
 try {
   init();
   const response = await fetch('./catalog.json',{cache:'no-cache'});
