@@ -359,21 +359,28 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     # Discover native classes in the dinosaur namespaces and shared metadata scope.
     patterns = [*cfg['package_patterns'], *cfg['metadata_patterns']]
     assets = discover_assets(base, patterns, tool, logs)
+    known = {asset['package'].casefold() for asset in assets}
+    # Only living creature meshes belong in the model library. Shared materials
+    # and textures remain available for the retained species.
+    assets = [asset for asset in assets
+              if asset['kind'] != 'model' or is_creature_model(asset)]
+    skeletons = {asset['skeleton'].casefold() for asset in assets
+                 if asset['kind'] == 'model' and asset.get('skeleton')}
+    assets = [asset for asset in assets
+              if asset['kind'] != 'animation' or
+              (asset.get('skeleton') and asset['skeleton'].casefold() in skeletons)]
     # The asset registry identifies native animation packages outside the
     # dinosaur directories. Resolve their original skeletons before exporting.
     registry = run([*base, '-f', 'evrima-registry', '-v'],
                    cwd=tool, timeout=1800, log=logs/'animation-registry.log', quiet=True)
     candidates = sorted({line.removeprefix('EVRIMA_PACKAGE ') for line in registry.splitlines()
                          if line.startswith('EVRIMA_PACKAGE ')})
-    known = {asset['package'].casefold() for asset in assets}
     candidates = [path for path in candidates if path.casefold() not in known]
     if candidates:
         candidate_file = work/'registry-animations.txt'
         candidate_file.write_text('\n'.join(candidates) + '\n', encoding='utf-8')
         output = run([*base, '-f', 'evrima-index', '-v', '-c', candidate_file],
                      cwd=tool, timeout=1800, log=logs/'animation-index-extra.log', quiet=True)
-        skeletons = {asset['skeleton'].casefold() for asset in assets
-                     if asset['kind'] == 'model' and asset.get('skeleton')}
         for line in output.splitlines():
             if line.startswith('EVRIMA_ASSET '):
                 asset = json.loads(line.removeprefix('EVRIMA_ASSET '))
@@ -424,6 +431,15 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
 def species_part(path):
     parts=Path(path).parts
     return next((parts[i+1] for i,p in enumerate(parts[:-1]) if p.casefold()=='dinosaurs'), None)
+
+
+def is_creature_model(asset):
+    package = PurePosixPath(asset['package'].replace('\\', '/'))
+    species = species_part(package)
+    if not species or species.startswith('_') or species.casefold() == 'goreprototypes':
+        return False
+    # Carcass layers are separate skeletal meshes on the same living skeleton.
+    return not re.search(r'_(?:bones|meat|ribmeat)(?:_|$)', asset['name'], re.I)
 
 
 def visual_growth_keys(data, name):
