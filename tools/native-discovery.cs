@@ -23,6 +23,28 @@
                     };
                     if (kind.Length == 0) continue;
 
+                    // Resolve the mesh's actual material references and use the
+                    // game's native skin shader contract, not mesh filenames.
+                    if (kind == "model")
+                    {
+                        if (pointer.Object.Value is not USkeletalMesh characterMesh) continue;
+                        var hasSkin = false;
+                        foreach (var reference in characterMesh.Materials)
+                        {
+                            var material = reference?.Load<UMaterialInterface>();
+                            if (material == null) continue;
+                            var parameters = new CMaterialParams2();
+                            material.GetParams(parameters, EMaterialDepth.AllLayersNoRef);
+                            if (parameters.Textures.ContainsKey("Adult_Base_ColorOverlay") &&
+                                parameters.Textures.ContainsKey("Base_Mask"))
+                            {
+                                hasSkin = true;
+                                break;
+                            }
+                        }
+                        if (!hasSkin) continue;
+                    }
+
                     if (targetFormat == "evrima-index")
                     {
                         var name = pointer.Name.Text;
