@@ -65,8 +65,8 @@ def read_mesh(path):
 
 def simplify(p,f,target):
     if len(f)<=target: return p,f
-    q,t=fast_simplification.simplify(np.ascontiguousarray(p,dtype=np.float64),
-        np.ascontiguousarray(f,dtype=np.int32),target_reduction=1-target/len(f))
+    q,t=fast_simplification.simplify(np.array(p,dtype=np.float64,order="C",copy=True),
+        np.array(f,dtype=np.int32,order="C",copy=True),target_reduction=1-target/len(f))
     if not len(t): return p,f
     return np.asarray(q,dtype=np.float32),np.asarray(t,dtype=np.int32)
 
@@ -233,3 +233,12 @@ class Packer:
             "sea_z_cm":SEA_Z_CM,"chunk_cm":CHUNK_CM,"chunks":manifest,"assets":self.assets,
             "stats":dict(self.stats),"world_stages":sorted(self.stages)},separators=(",",":")),encoding="utf-8")
         print(f"Packed {len(manifest)} chunks, {len(self.assets)} unique mesh assets, {self.stats['placements']} placements",flush=True)
+
+
+if __name__ == "__main__":
+    p=np.array([[0,0,0],[1,0,0],[1,1,0],[0,1,0]],dtype=np.float64)
+    f=np.array([[0,1,2],[0,2,3]],dtype=np.int32)
+    p.setflags(write=False);f.setflags(write=False)
+    q,t=simplify(p,f,1)
+    assert len(t)>0 and np.isfinite(q).all()
+    print("Native simplification smoke test passed")
