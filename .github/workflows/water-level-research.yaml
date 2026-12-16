@@ -1,0 +1,71 @@
+name: Gateway water-level evidence
+
+on:
+  push:
+    branches: ['research/world-extraction']
+    paths:
+      - '.github/workflows/water-level-research.yaml'
+      - 'tools/water_level_probe.lua'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gateway-water-level-research
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: github.ref_name == 'research/world-extraction'
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check Python syntax
+        run: python -m py_compile tools/pipeline.py
+      - name: Resolve current build
+        id: build
+        shell: pwsh
+        run: |
+          python tools/pipeline.py --phase build --force --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore clean server installation
+        id: server-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/evrima-assets/server
+          key: evrima-server-v1-${{ steps.build.outputs.build_id }}
+      - name: Install server
+        shell: pwsh
+        env:
+          BUILD_ID: ${{ steps.build.outputs.build_id }}
+        run: |
+          python tools/pipeline.py --phase server --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Inspect water actors and world-space transforms
+        shell: pwsh
+        timeout-minutes: 30
+        env:
+          BUILD_ID: ${{ steps.build.outputs.build_id }}
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          Copy-Item tools/water_level_probe.lua tools/dump-mappings.lua -Force
+          python tools/pipeline.py --phase mappings --build-id $env:BUILD_ID --work $work --force
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path (Join-Path $work 'water-levels.tsv'))) { throw 'Water report missing' }
+          Get-Content (Join-Path $work 'water-levels.tsv') | Select-String -Pattern 'ocean|sea|aquaticsurface' | Select-Object -First 100
+      - name: Upload water-level evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gateway-water-level-evidence
+          retention-days: 7
+          if-no-files-found: warn
+          path: ${{ runner.temp }}/evrima-assets/water-levels.tsv
