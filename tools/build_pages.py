@@ -50,6 +50,14 @@ def build(stage, manifest_path, three, dest):
         entry['skinMasked']=index['skin'].get('parameters',{}).get('Switches',{}).get('IsOpacity') is True
         native=[m for m in index['metadata'] if m.get('kind')=='visualGrowthCurve']
         if len(native)==1: entry['visualGrowthCurve']=native[0]['keys']
+        scale=next((m for m in index['metadata'] if m['name'].casefold()==f"att_{index['id']}_scale.json"),None)
+        if scale:
+            properties=json.loads((stage/scale['path']).read_text(encoding='utf-8-sig'))[0]['Properties']
+            # The two populated channels share pre-elder values; the second
+            # has the larger elder scale. Interpret as ordinary/Prime preview.
+            ordinary=properties.get('FloatCurves',{}).get('Keys',[])
+            prime=properties.get('FloatCurves[1]',{}).get('Keys',[])
+            entry['scaleCurves']={'ordinary':ordinary,'prime':prime or ordinary}
     shared = {'textures':[], 'materials':[], 'metadata':[]}
     curves = []
     pngs = []

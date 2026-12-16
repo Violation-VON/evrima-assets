@@ -4,13 +4,13 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {retargetAnimations} from './retarget.mjs';
 import animationRules from './animation-rules.json' with {type:'json'};
-import {frameEnvelope,orbitDistance} from './framing.mjs';
+import {frameEnvelope,fitDistance} from './framing.mjs';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {colourNames,materialPalette,initialPalette,inputPalette,effectivePalette,mergeSelections} from './skin-palette.mjs';
 
 import {nativePatternIndex,patterns,SkinPreview,installSkinTable} from './skin-renderer.mjs';
 
-import {morphStage,visualGrowth,morphWeights} from './growth.mjs';
+import {morphStage,visualGrowth,morphWeights,scaleAt} from './growth.mjs';
 
 import {ageAt,motionGroups,resolveMotion,motionBlend} from './motion.mjs';
 
@@ -34,7 +34,7 @@ let defaults={},palette=initialPalette(defaults);
 let sexTargets=[];
 let frameDistance=0;
 let posePreference={motion:null,posture:null,variant:'',phase:0,playing:false};
-const defaultView=new THREE.Vector3(1,.26,.53).normalize();
+const defaultView=new THREE.Vector3(1,.30,.70).normalize();
 let materialSet = new Set(), meshes = [], playing = true, lastTick = performance.now();
 const loader = new GLTFLoader();
 const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
@@ -110,6 +110,11 @@ function referenceEnvelope(){
     samples.push(points);
   };
   capture();
+  // The pelvis locates the hind-leg attachment axis in the reference pose.
+  // Keep the vertical centre of the model, rather than targeting its back.
+  let pelvis;
+  reference.traverse(n=>{if(n.isBone&&/pelvis$|^hips?$/i.test(n.name))pelvis??=n;});
+  const axis=pelvis?.getWorldPosition(new THREE.Vector3()).toArray();
   // Include grounded posture families, not travelling locomotion clips.
   const indices=new Set([
     ...postureFamilies.flatMap(f=>['stand','enter','rest','leave','sleep','sleeping','wake'].map(k=>f[k])),
@@ -123,7 +128,7 @@ function referenceEnvelope(){
       for(const phase of [0,.25,.5,.75,1]){preview.setTime(phase*clip.duration);capture();}
       action.stop();preview.uncacheClip(clip);
     }
-    return frameEnvelope(samples);
+    return frameEnvelope(samples,axis);
   }finally{
     preview.uncacheRoot(reference);
     for(const mesh of parts)if(mesh.isSkinnedMesh)mesh.skeleton.dispose();
@@ -136,7 +141,9 @@ function frameModel({reset=false,keepZoom=true}={}){
   const direction=frameDistance&&!reset?camera.position.clone().sub(controls.target).normalize():defaultView.clone();
   const zoom=frameDistance&&keepZoom?camera.position.distanceTo(controls.target)/frameDistance:1;
   const fov=THREE.MathUtils.degToRad(camera.fov);
-  frameDistance=orbitDistance(samples,coords,Math.asin(direction.y),fov,camera.aspect);
+  const right=new THREE.Vector3().crossVectors(camera.up,direction).normalize();
+  const up=new THREE.Vector3().crossVectors(direction,right);
+  frameDistance=fitDistance(samples,coords,right.toArray(),up.toArray(),direction.toArray(),fov,camera.aspect);
   const distance=frameDistance*zoom,size=Math.max(radius*2,.01);
   camera.position.copy(centre).addScaledVector(direction,distance);
   camera.near=Math.max(size/2000,.0001);camera.far=Math.max(size*100,distance*5);camera.updateProjectionMatrix();
@@ -352,13 +359,13 @@ function updateGrowth() {
   if(!model)return;
   const value=Number($('growth').value),g=value/100;
   const stage=value<25?'hatchling':value<50?'juvenile':value<75?'subadult':value<87.5?'adult':'elder';
-  const visual=visualGrowth(g,selected?.visualGrowthCurve);
   const prime=$('elderVariant').value==='prime';
+  const visual=visualGrowth(g,selected?.visualGrowthCurve,prime);
   $('elderVariant').disabled=!growthTargets.has('elder')||g<=.75;
   const weights=morphWeights(growthTargets,visual,prime);
   for(const [kind,weight] of Object.entries(weights))
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
-  model.scale.copy(baseScale).multiplyScalar(.18+.82*Math.min(1,visual/.75));
+  model.scale.copy(baseScale).multiplyScalar(scaleAt(g,selected?.scaleCurves,prime));
   $('growthValue').textContent=value+'% · '+(g>.75&&growthTargets.has('elder')?(prime?'Prime preview':'Frail preview'):stage[0].toUpperCase()+stage.slice(1));
   skinPreview?.setGrowth(g);updateSex();
   syncMotionGrowth(g);

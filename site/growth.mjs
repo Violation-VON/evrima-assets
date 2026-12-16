@@ -26,11 +26,20 @@ function morphStage(name){
   if(/(?:^|_)adult(?:_|$)/.test(n))return 'adult';
   return null;
 }
-function visualGrowth(g,keys){
-  if(!keys?.length||g>=.75)return g;
-  const start=evaluateCurve(keys,0),end=evaluateCurve(keys,.75);
+function visualGrowth(g,keys,prime=true){
+  const visual=Math.max(0,Math.min(1,evaluateCurve(keys,g)));
+  // Native curves describe morph progression, not rescaled chronological age.
+  // Never enter the elder blend before the adult threshold, or on Frail.
+  if(g<=.75||!prime)return Math.min(.75,visual);
+  const start=evaluateCurve(keys,.75),end=evaluateCurve(keys,1);
+  // Some visual curves already finish at adulthood. They provide no
+  // separate elder ramp; use chronological growth for that preview.
   if(end-start<1e-6)return g;
-  return .75*Math.max(0,Math.min(1,(evaluateCurve(keys,g)-start)/(end-start)));
+  return .75+.25*Math.max(0,Math.min(1,(visual-start)/(end-start)));
+}
+function scaleAt(g,curves,prime=true){
+  const keys=(prime?curves?.prime:curves?.ordinary);
+  return keys?.length?Math.max(.001,evaluateCurve(keys,g)):.18+.82*Math.min(1,g/.75);
 }
 function morphWeights(available,g,prime=true){
   const has=k=>available.has(k);
@@ -51,4 +60,4 @@ function morphWeights(available,g,prime=true){
   return result;
 }
 
-export {evaluateCurve,morphStage,visualGrowth,morphWeights};
+export {evaluateCurve,morphStage,visualGrowth,morphWeights,scaleAt};

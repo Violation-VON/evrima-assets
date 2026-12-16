@@ -1,29 +1,24 @@
-// A fixed pivot at the static model centre, independent of the animation.
-export function frameEnvelope(samples){
+// The leg attachment axis provides an anatomical horizontal pivot. The
+// height is the centre of the static geometry, not the height of the pelvis.
+export function frameEnvelope(samples,axis){
   const reference=samples[0],min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
   for(let i=0;i<reference.length;i++){
-    const axis=i%3,value=reference[i];
-    min[axis]=Math.min(min[axis],value);max[axis]=Math.max(max[axis],value);
+    const a=i%3;min[a]=Math.min(min[a],reference[i]);max[a]=Math.max(max[a],reference[i]);
   }
   const centre=min.map((v,i)=>(v+max[i])/2);
-  let radiusSquared=0;
-  for(let i=0;i<reference.length;i+=3){
-    radiusSquared=Math.max(radiusSquared,(reference[i]-centre[0])**2+(reference[i+1]-centre[1])**2+(reference[i+2]-centre[2])**2);
-  }
-  return {centre,radius:Math.sqrt(radiusSquared),samples};
+  if(axis?.every(Number.isFinite)){centre[0]=axis[0];centre[2]=axis[2];}
+  return {centre,radius:Math.hypot(...max.map((v,i)=>v-min[i]))/2,samples};
 }
-// Fit all horizontal orbit angles at the initial elevation. Unlike a full
-// sphere fit, this uses the available width of a landscape viewport.
-export function orbitDistance(samples,centre,elevation,fov,aspect,fill=.90){
-  const t=Math.tan(fov/2)*fill,tx=t*Math.max(.01,aspect);
-  const c=Math.cos(elevation),s=Math.sin(elevation);
-  const horizontal=Math.hypot(c,1/tx);
+// Fit once at the requested view. Do not penalise the default composition
+// for hypothetical extreme orbit angles or chase the animated silhouette.
+export function fitDistance(samples,centre,right,up,forward,fov,aspect){
+  const tanY=Math.tan(fov/2)*.94,tanX=tanY*Math.max(.01,aspect);
   let distance=.01;
   for(const points of samples)for(let i=0;i<points.length;i+=3){
-    const r=Math.hypot(points[i]-centre[0],points[i+2]-centre[2]),y=points[i+1]-centre[1];
-    distance=Math.max(distance,r*horizontal+y*s,
-      r*Math.abs(c-s/t)+y*(s+c/t),
-      r*Math.abs(c+s/t)+y*(s-c/t));
+    const x=points[i]-centre[0],y=points[i+1]-centre[1],z=points[i+2]-centre[2];
+    const h=x*right[0]+y*right[1]+z*right[2],v=x*up[0]+y*up[1]+z*up[2];
+    const d=x*forward[0]+y*forward[1]+z*forward[2];
+    distance=Math.max(distance,d+Math.max(Math.abs(h)/tanX,Math.abs(v)/tanY));
   }
   return distance;
 }
