@@ -22,3 +22,5 @@ The viewer approximates Unreal's shader and growth behaviour; absent native scal
 Pages copies PNG and GLB files unchanged, with no resizing or trial compression. Native skin, material and growth information is resolved into the generated catalogue; raw game JSON is not copied to the demo. Other native metadata is retained for library consumers.
 
 Asset identity uses the full native object path. Material roles derive from native parameters and mesh slots; growth curves are associated with their species before packaging. The animation menu exposes native clips, including names outside the recognised movement roles.
+
+Discovery uses native Unreal object classes inside the dinosaur asset namespaces. Species are not enumerated in configuration. Models with multiple native meshes retain all variants, and animation association uses the original skeleton reference rather than names or estimated bone compatibility.

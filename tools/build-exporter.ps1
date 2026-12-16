@@ -58,6 +58,17 @@ $replacement = @'
 '@
 $code = $code.Substring(0, $from) + $replacement + $code.Substring($to)
 [IO.File]::WriteAllText($gltf, $code)
+# Native class discovery and export dispatch, against the pinned CLI source.
+$program = Join-Path $src 'CUE4Parse.CLI/Program.cs'
+$code = [IO.File]::ReadAllText($program)
+$discovery = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'native-discovery.cs'))
+$anchor = '            // types below are only auto and texture'
+$code = $code.Replace($anchor, $discovery + $anchor)
+# An unreadable package does not prevent discovery of the remaining packages.
+$anchor = '                Log.Information($"Could not load asset (maybe raw data) {package.Name}");'
+$code = $code.Replace($anchor, $anchor + "`n" + '                if (targetFormat.StartsWith("evrima-", StringComparison.Ordinal)) return;')
+$code = $code.Replace('Parallel.ForEach(packages,', 'Parallel.ForEach(packages.DistinctBy(package => package.Path, StringComparer.OrdinalIgnoreCase),')
+[IO.File]::WriteAllText($program, $code)
 dotnet publish (Join-Path $src 'CUE4Parse.CLI/CUE4Parse.CLI.csproj') -c Release -r win-x64 --self-contained false -p:PublishSingleFile=false -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=false -o $out
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Copy-Item (Join-Path $src 'CUE4Parse-Natives/bin/Release/CUE4Parse-Natives.dll') $out -Force

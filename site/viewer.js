@@ -156,7 +156,7 @@ async function loadSpecies(index) {
     setStatus('');
     skin.refreshCode();
     if (index !== Number($('pattern').value)) skin.applyPattern();
-    history.replaceState(null,'','#'+encodeURIComponent(entry.name));
+    history.replaceState(null,'','#'+encodeURIComponent(entry.id));
   } catch (err) {
     if (id === requestId) {
       disposeModel();
@@ -220,13 +220,13 @@ try {
     const group=document.createElement('optgroup');group.label=native?'Native skin codes':'No native skin code';
     for(const [i,entry] of entries.entries()){
       const hasCode=patterns(entry).some(p=>p.adult&&p.nativeIndex!==null&&p.row?.Value?.Theme?.length);
-      if(hasCode===native)group.append(new Option(entry.name,String(i)));
+      if(hasCode===native)group.append(new Option(entry.displayName ?? entry.name, String(i)));
     }
     if(group.children.length)speciesSelect.append(group);
   }
   speciesSelect.disabled=!entries.length;
   const hash=decodeURIComponent(location.hash.slice(1));
-  let index=entries.findIndex(e=>e.name.toLowerCase()===hash.toLowerCase());
+  let index=entries.findIndex(e => e.id.toLowerCase() === hash.toLowerCase() || e.name.toLowerCase() === hash.toLowerCase());
   if(index<0)index=0;
   $('species').value=String(index);
   await loadSpecies(index);

@@ -16,7 +16,8 @@ def copy_asset(stage, dest, path):
     url = (Path('assets') / path).as_posix()
     target = dest / url
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(stage / path, target)
+    if not target.exists():
+        shutil.copyfile(stage / path, target)
     return url
 
 
@@ -24,13 +25,14 @@ def texture_entry(stage, dest, texture):
     return {**texture, 'path': copy_asset(stage, dest, texture['path'])}
 
 
-def species_entry(stage, dest, species, file_sizes, objects, skin_rows):
+def species_entry(stage, dest, species, file_sizes, objects, skin_rows, shared_materials):
     skin = species['skin']
     parameters = skin.get('parameters', {})
     model = species['model']
     entry = {
         'id': species['id'],
         'name': species['name'],
+        'displayName': species.get('displayName', species['name']),
         'model': copy_asset(stage, dest, model),
         'bytes': file_sizes[model],
         'textures': [texture_entry(stage, dest, texture) for texture in species['textures']
@@ -41,7 +43,7 @@ def species_entry(stage, dest, species, file_sizes, objects, skin_rows):
         'skinColors': parameters.get('Colors', {}),
         'skinMasked': parameters.get('Switches', {}).get('IsOpacity', False),
     }
-    materials = [(item, read_json(stage / item['path'])) for item in species['materials']]
+    materials = [(item, read_json(stage / item['path'])) for item in [*species['materials'], *shared_materials]]
     slots = species.get('materialSlots') or material_slots(read_glb(stage / model))
     entry['materialRoles'] = {
         Path(item['name']).stem.casefold(): role
@@ -70,6 +72,17 @@ def species_entry(stage, dest, species, file_sizes, objects, skin_rows):
                          for stage in ('adult', 'juvenile', 'hatchling')},
         })
     return entry
+
+
+def model_entries(species):
+    models = species.get('models') or [species]
+    for model in models:
+        primary = model['model'] == species['model']
+        variant = {**species, **model, 'name': species['name']}
+        if not primary:
+            variant['id'] = species['id'] + ':' + model['model']
+            variant['displayName'] = species['name'] + ' — ' + model['name']
+        yield variant
 
 
 def build(stage, manifest_path, three, dest):
@@ -106,8 +119,9 @@ def build(stage, manifest_path, three, dest):
         'viewer_revision': os.environ.get('EVRIMA_VIEWER_FINGERPRINT', os.environ.get('GITHUB_SHA', 'local')),
         'extraction_fingerprint': manifest.get('extraction_fingerprint'),
         'shared': shared,
-        'species': [species_entry(stage, dest, species, file_sizes, objects, skin_rows)
-                    for species in manifest['species']],
+        'species': [species_entry(stage, dest, model, file_sizes, objects, skin_rows,
+                                  manifest['shared']['materials'])
+                    for species in manifest['species'] for model in model_entries(species)],
     }
     (dest / 'catalog.json').write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + '\n',
                                        encoding='utf-8', newline='\n')

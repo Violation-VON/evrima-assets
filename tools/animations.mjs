@@ -1,7 +1,7 @@
 // Merge raw-local UEFormat v10 skeletal animation samples into glTF 2.0 models.
 // Axis conversion matches the pinned CUE4Parse Gltf writer exactly.
 import { readFile, writeFile, readdir, rename, unlink } from 'node:fs/promises';
-import { join, sep } from 'node:path';
+import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 globalThis.self ??= globalThis;
 const base = join(process.env.EVRIMA_THREE, 'node_modules', 'three');
@@ -23,7 +23,7 @@ class Reader {
 async function readAnim(path) {
   const r = new Reader(await readFile(path));
   r.take(8); r.string(); r.byte(); // UEFormat signature, type and version
-  const name = r.string(); r.string(); // original object path
+  const name = r.string(), objectPath = r.string();
   r.byte(); // Compression flag
   const attrs = new Map();
   for (let i = r.count(); i > 0; --i) {
@@ -48,7 +48,7 @@ async function readAnim(path) {
     tracks.set(bone, channels);
   }
 
-  return { name, frames, fps, tracks };
+  return { name, objectPath, frames, fps, tracks };
 }
 
 async function openGlb(path) {
@@ -155,42 +155,53 @@ async function* walk(dir) {
     else yield p;
   }
 }
-function species(path) {
-  const parts = path.split(sep), i = parts.findIndex(p => p.toLowerCase() === 'dinosaurs');
-  return parts[i+1].toLowerCase();
-}
-const models = new Map(), clips = new Map();
-for await (const path of walk(process.argv[2])) {
-  if (path.endsWith('.glb')) {
-    const key = species(path);
-    models.set(key,path);
-  } else if (path.endsWith('.ueanim')) {
-    const key = species(path);
-    if (!clips.has(key)) clips.set(key,[]);
-    clips.get(key).push(path);
-  }
-}
-let total = 0;
-for (const [key,path] of [...models].sort()) {
-  const paths = clips.get(key) ?? [];
-  const state = await openGlb(path), {doc} = state;
-  const ids = new Set(doc.skins.flatMap(s => s.joints)), joints = new Map();
-  for (const i of ids) {
-    const name = doc.nodes[i].name.toLowerCase();
-    joints.set(name,i);
-  }
+// Use the original Unreal skeleton identity, never species or bone-name similarity.
+const root = process.argv[2];
+const index = JSON.parse(await readFile(process.argv[3], 'utf8'));
+const normalisePath = path => path.replaceAll('\\', '/').replace(/^\//, '').toLowerCase();
+const byExportPath = new Map(index.map(asset => [normalisePath(asset.exportPath), asset]));
+const byObjectPath = new Map(index.map(asset => [
+  normalisePath(asset.package.replace(/\.uasset$/i, '') + '.' + asset.name), asset,
+]));
+const relativeStem = path => normalisePath(relative(root, path).replace(/\.[^.]+$/, ''));
 
-  doc.animations = [];
-  for (const clipPath of paths.sort()) {
-    const anim = await readAnim(clipPath);
+const models = [];
+const animations = new Map();
+for await (const path of walk(root)) {
+  if (path.endsWith('.glb')) {
+    const asset = byExportPath.get(relativeStem(path));
+    models.push({path, skeleton: asset?.skeleton?.toLowerCase()});
+  } else if (path.endsWith('.ueanim')) {
+    const anim = await readAnim(path);
+    const asset = byObjectPath.get(normalisePath(anim.objectPath))
+      ?? byExportPath.get(relativeStem(path).replace(/_seq\d+$/, ''));
+    const skeleton = asset?.skeleton?.toLowerCase();
+    if (skeleton) {
+      if (!animations.has(skeleton)) animations.set(skeleton, []);
+      animations.get(skeleton).push(anim);
+    }
+    await unlink(path);
+  }
+}
+
+let total = 0;
+for (const {path, skeleton} of models) {
+  const state = await openGlb(path), {doc} = state;
+  const ids = new Set((doc.skins ?? []).flatMap(skin => skin.joints));
+  const joints = new Map([...ids].map(index => [doc.nodes[index].name.toLowerCase(), index]));
+  doc.animations ??= [];
+  const native = animations.get(skeleton) ?? [];
+  for (const anim of native.sort((a, b) => a.name.localeCompare(b.name))) {
     const clip = addClip(state, anim, joints);
     if (clip.channels.length) doc.animations.push(clip);
   }
-  const buffer = encodeGlb(state);
-  const temp = path+'.tmp';
-  await writeFile(temp,buffer); await rename(temp,path);
-  for (const clipPath of paths) await unlink(clipPath);
+  if (native.length) {
+    const buffer = encodeGlb(state);
+    const temp = path + '.tmp';
+    await writeFile(temp, buffer);
+    await rename(temp, path);
+  }
   total += doc.animations.length;
-  console.log('Converted '+path+': '+doc.animations.length+' clips');
+  console.log('Converted ' + path + ': ' + doc.animations.length + ' clips');
 }
-console.log('Converted '+models.size+' skinned models and '+total+' clips');
+console.log('Converted ' + models.length + ' models and ' + total + ' clips');

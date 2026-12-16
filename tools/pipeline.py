@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import fnmatch
 import hashlib
 import json
 import os
@@ -281,59 +280,24 @@ def get_mappings(server, shipping, work, cfg, logs):
                 print(f'{name} tail:\n' + '\n'.join(safe.splitlines()[-80:]), flush=True)
 
 
-def package_list(output, cfg):
-    result = set()
+def discover_assets(base, patterns, tool, logs):
+    output = run(
+        [*base, '-f', 'evrima-index', '-v',
+         *[arg for pattern in patterns for arg in ('-p', pattern)]],
+        cwd=tool, timeout=1800, log=logs/'native-index.log', quiet=True,
+    )
+    assets = {}
     for line in output.splitlines():
-        path = line.strip().replace('\\', '/')
-        if not re.fullmatch(r'[\w./ -]+\.uasset', path, re.I):
-            continue
-        lower = path.lower()
-        if any(fnmatch.fnmatchcase(lower, x.lower()) for x in cfg['package_patterns']) and not any(
-                fnmatch.fnmatchcase(lower, x.lower()) for x in cfg['exclude_patterns']):
-            result.add(path)
-    return sorted(result, key=str.casefold)
-
-
-def select_preview_assets(paths):
-    groups = collections.defaultdict(list)
-    root = 'theisle/content/theisle/characters/dinosaurs/'
-    for path in paths:
-        if path.casefold().startswith(root):
-            parts = path[len(root):].split('/')
-            if len(parts) >= 2:
-                groups[parts[0]].append(path)
-    selected = set()
-    for species, paths in sorted(groups.items()):
-        body = [p for p in paths if PurePosixPath(p).stem.casefold() == f'sk_{species.casefold()}']
-        if not body:
-            continue
-        animations = []
-        for p in paths:
-            name = PurePosixPath(p).stem
-            if name.casefold().startswith('a_'):
-                animations.append(p)
-        materials = [p for p in paths if PurePosixPath(p).stem.casefold().startswith(('mi_', 'm_'))]
-        textures = [p for p in paths if '/textures/' in p.casefold() and not re.search(r'test|gore|(?:^|_)v?fx(?:_|$)', PurePosixPath(p).stem, re.I)]
-        selected.update(body + animations + materials + textures)
-        print(f'{species}: {len(body)} meshes, {len(animations)} preview clips, {len(textures)} textures, {len(materials)} materials', flush=True)
-    return sorted(selected, key=str.casefold)
+        if line.startswith('EVRIMA_ASSET '):
+            asset = json.loads(line.removeprefix('EVRIMA_ASSET '))
+            key = asset['exportPath'].casefold(), asset['kind']
+            assets[key] = asset
+    return sorted(assets.values(), key=lambda asset: asset['exportPath'].casefold())
 
 
 def batches(items, size):
-    # The upstream type-discovery log uses only the package filename.
-    # Keep duplicate basenames in distinct batches so it remains unambiguous.
-    groups = []
-    for item in items:
-        name = PurePosixPath(item).name.casefold()
-        for group, names in groups:
-            if len(group) < size and name not in names:
-                group.append(item)
-                names.add(name)
-                break
-        else:
-            groups.append(([item], {name}))
-    for group, _ in groups:
-        yield group
+    for offset in range(0, len(items), size):
+        yield items[offset:offset + size]
 
 
 def client_files(work):
@@ -391,61 +355,39 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     base = [cli, '-i', mount, '-g', cfg['engine'], '-m', mappings]
     for key in keys:
         base.extend(['-k', key])
-    # The CLI also tries a zero key; unencrypted archives need no discovered key.
-    discovery = dict(cfg, package_patterns=[*cfg['package_patterns'],
-        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*Growth*.uasset',
-        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*Scale*.uasset',
-        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*AttributeCurves.uasset',
-        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*BalanceAttributes.uasset',
-        'TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/DA_DinosaurAssets*.uasset',
-        'TheIsle/Content/TheIsle/*Customiz*.uasset',
-        'TheIsle/Content/TheIsle/*Customis*.uasset',
-        'TheIsle/Content/TheIsle/*Skin*.uasset',
-        'TheIsle/Content/TheIsle/*Pattern*.uasset',
-        'TheIsle/Content/TheIsle/*Palette*.uasset'])
-    output = run([*base, '-l', '-f', 'auto', *[a for p in discovery['package_patterns'] for a in ('-p', p)]],
-                 cwd=tool, timeout=300, log=logs/'packages.log', quiet=True)
-    available = package_list(output, discovery)
-    packages = select_preview_assets(available)
-    metadata_packages = []
-    for p in available:
-        name = PurePosixPath(p).stem
-        core = '/core/characters/dinosaurs/' in p.casefold()
-        if core and (re.fullmatch(r'curve_.*growth.*', name, re.I)
-                     or re.fullmatch(r'att_.*_scale', name, re.I)
-                     or re.fullmatch(r'dt_.*(?:attributecurves|balanceattributes)', name, re.I)
-                     or re.fullmatch(r'da_dinosaurassets(?:simplified)?', name, re.I)):
-            metadata_packages.append(p)
-        elif re.fullmatch(r'(?:dt|da)_.*(?:customiz|customis|skin|pattern|palette).*', name, re.I):
-            metadata_packages.append(p)
-    metadata_packages = sorted(set(metadata_packages),key=str.casefold)
-    print(f'Located {len(metadata_packages)} native metadata packages', flush=True)
-    print(f'Discovered {len(packages)} matching asset packages.', flush=True)
+    # Discover native classes in the dinosaur namespaces and shared metadata scope.
+    patterns = [*cfg['package_patterns'], *cfg['metadata_patterns']]
+    assets = discover_assets(base, patterns, tool, logs)
+    index_path = work/'native-index.json'
+    write_json(index_path, assets)
     stage = work/'staged-assets'
     stage.mkdir()
-    animations = [p for p in packages if PurePosixPath(p).stem.casefold().startswith('a_')]
-    animation_set = set(animations)
-    rest = [p for p in packages if p not in animation_set]
-    # UEAnim is a private intermediate; export the primary meshes directly as GLB.
-    for fmt, group in [('UEFormat', animations), ('Gltf2', rest)]:
-        for i, batch in enumerate(batches(group, cfg['batch_size'])):
-            path = work/f'{fmt}-packages-{i}.txt'
-            path.write_text('\n'.join(batch)+'\n', encoding='utf-8')
-            print(f'Exporting {fmt} batch {i+1} ({len(batch)} packages)', flush=True)
-            run([*base, '-c', path, '-o', stage, '-y', '--mesh-format', fmt,
-                       '--compression', 'None', '--texture-format', 'Png',
-                       '--material-depth', 'AllLayersNoRef', '--mesh-quality', 'Highest', '-v'],
-                      cwd=tool, timeout=1800, log=logs/f'{fmt}-export-{i}.log', quiet=True)
 
-    for i, batch in enumerate(batches(metadata_packages,cfg['batch_size'])):
-        metadata_list = work/f'metadata-packages-{i}.txt'
-        metadata_list.write_text('\n'.join(batch)+'\n', encoding='utf-8')
-        run([*base, '-c', metadata_list, '-o', stage, '-y', '-f', 'json'],
-                  cwd=tool, timeout=300, log=logs/f'metadata-{i}.log', quiet=True)
+    # Each native class is routed to its own exporter. Mesh and material
+    # export sessions also follow their actual material/texture dependencies.
+    formats = {
+        'model': ('evrima-model', 'Gltf2'),
+        'animation': ('evrima-animation', 'UEFormat'),
+        'material': ('evrima-material', 'Gltf2'),
+        'texture': ('evrima-texture', 'Gltf2'),
+        'metadata': ('json', 'Gltf2'),
+    }
+    for kind, (target_format, mesh_format) in formats.items():
+        packages = sorted({asset['package'] for asset in assets if asset['kind'] == kind},
+                          key=str.casefold)
+        print(f'{kind}: {len(packages)} native packages', flush=True)
+        for i, batch in enumerate(batches(packages, cfg['batch_size'])):
+            path = work/f'{kind}-packages-{i}.txt'
+            path.write_text('\n'.join(batch) + '\n', encoding='utf-8')
+            run([*base, '-c', path, '-o', stage, '-y', '-f', target_format,
+                 '--mesh-format', mesh_format, '--compression', 'None',
+                 '--texture-format', 'Png', '--material-depth', 'AllLayersNoRef',
+                 '--mesh-quality', 'Highest', '-v'],
+                cwd=tool, timeout=1800, log=logs/f'{kind}-{i}.log', quiet=True)
 
-    packages = sorted(set(packages + metadata_packages), key=str.casefold)
-    run(['node', TOOLS/'animations.mjs', stage],
-        timeout=1200, log=logs/'animation-conversion.log')
+    packages = sorted({asset['package'] for asset in assets}, key=str.casefold)
+    run(['node', TOOLS/'animations.mjs', stage, index_path],
+        timeout=1800, log=logs/'animation-conversion.log')
     # No cooked packages, intermediate mesh formats, or raw animations are published.
     for file in stage.rglob('*'):
         if file.is_file() and file.suffix.lower() not in ASSET_TYPES:
@@ -475,15 +417,32 @@ def normalise(stage):
     dest.mkdir()
     original = sorted((p for p in stage.rglob('*') if p.is_file()),
                       key=lambda p: p.as_posix().casefold())
-    models = {species_part(path.relative_to(stage)).casefold(): species_part(path.relative_to(stage))
-              for path in original if path.suffix.lower() == '.glb'}
+    models = {}
+    for path in original:
+        if path.suffix.lower() != '.glb':
+            continue
+        name = species_part(path.relative_to(stage)) or path.stem
+        models.setdefault(name.casefold(), {'name': name, 'paths': []})['paths'].append(path)
+    primary = {}
+    for slug, group in models.items():
+        # Prefer the mesh with the most native morph targets, then geometry.
+        # All other meshes are retained and exposed as variants.
+        def model_rank(path):
+            doc = read_glb(path)
+            morphs = sum(len(mesh.get('extras', {}).get('targetNames', []))
+                         for mesh in doc.get('meshes', []))
+            vertices = sum(doc['accessors'][primitive['attributes']['POSITION']]['count']
+                           for mesh in doc.get('meshes', []) for primitive in mesh.get('primitives', [])
+                           if 'POSITION' in primitive.get('attributes', {}))
+            return morphs, vertices
+        primary[slug] = max(group['paths'], key=model_rank)
     groups = {
         slug: {
-            'id': slug, 'name': name, 'model': None, 'textures': [], 'materials': [],
+            'id': slug, 'name': group['name'], 'model': None, 'models': [], 'textures': [], 'materials': [],
             'metadata': [], 'animations': [], 'morphTargets': [], 'materialSlots': [],
             'skin': {'bindings': {}},
         }
-        for slug, name in sorted(models.items())
+        for slug, group in sorted(models.items())
     }
     shared = {'textures': [], 'materials': [], 'metadata': []}
     source_paths, object_paths, material_data = {}, {}, {}
@@ -500,7 +459,10 @@ def normalise(stage):
         lower = [part.casefold() for part in parts]
 
         if ext == '.glb':
-            category, target = 'model', Path(slug) / 'model.glb'
+            slug = (name or src.stem).casefold()
+            entry = groups[slug]
+            category = 'model'
+            target = Path(slug) / 'model.glb' if src == primary[slug] else Path(slug) / 'models' / rel.name
         elif ext in {'.png', '.hdr'}:
             category = 'textures'
             tail = parts[lower.index('textures') + 1:] if 'textures' in lower else [rel.name]
@@ -526,19 +488,25 @@ def normalise(stage):
         if category == 'textures':
             object_paths[object_path(rel)] = key
         if category == 'model':
-            entry['model'] = key
             doc = read_glb(src)
-            entry['materialSlots'] = material_slots(doc)
-            entry['morphTargets'] = sorted({
-                name for mesh in doc.get('meshes', [])
-                for name in mesh.get('extras', {}).get('targetNames', [])
-            })
-            entry['animations'] = [
-                {'name': anim['name'], 'duration': max(
-                    (doc['accessors'][sampler['input']].get('max', [0])[0]
-                     for sampler in anim.get('samplers', [])), default=0)}
-                for anim in doc.get('animations', [])
-            ]
+            variant = {
+                'name': rel.stem, 'model': key, 'source': rel.as_posix(),
+                'materialSlots': material_slots(doc),
+                'morphTargets': sorted({
+                    name for mesh in doc.get('meshes', [])
+                    for name in mesh.get('extras', {}).get('targetNames', [])
+                }),
+                'animations': [
+                    {'name': anim['name'], 'duration': max(
+                        (doc['accessors'][sampler['input']].get('max', [0])[0]
+                         for sampler in anim.get('samplers', [])), default=0)}
+                    for anim in doc.get('animations', [])
+                ],
+            }
+            entry['models'].append(variant)
+            if src == primary[slug]:
+                entry.update({field: variant[field] for field in
+                              ('model', 'materialSlots', 'morphTargets', 'animations')})
         else:
             item = {'name': rel.name, 'path': key, 'source': rel.as_posix()}
             entry[category].append(item)
@@ -551,14 +519,20 @@ def normalise(stage):
                     item.update(keys=keys, kind='visualGrowthCurve')
 
     for entry in groups.values():
-        materials = [(item, material_data[item['path']]) for item in entry['materials']]
-        body = material_for_role(materials, entry['materialSlots'], 'body')
-        entry['skin']['bindings'] = {
-            parameter: {'source': reference, 'path': texture_path(reference, object_paths)}
-            for parameter, reference in body.get('Textures', {}).items()
-            if isinstance(reference, str)
-        }
-        entry['skin']['parameters'] = body.get('Parameters', {})
+        materials = [(item, material_data[item['path']]) for item in
+                     [*entry['materials'], *shared['materials']]]
+        for variant in entry['models']:
+            body = material_for_role(materials, variant['materialSlots'], 'body')
+            variant['skin'] = {
+                'bindings': {
+                    parameter: {'source': reference, 'path': texture_path(reference, object_paths)}
+                    for parameter, reference in body.get('Textures', {}).items()
+                    if isinstance(reference, str)
+                },
+                'parameters': body.get('Parameters', {}),
+            }
+            if variant['model'] == entry['model']:
+                entry['skin'] = variant['skin']
         entry['scaleCurves'] = scale_curves(dest, entry)
         entry['availability'] = 'present-in-client'
 

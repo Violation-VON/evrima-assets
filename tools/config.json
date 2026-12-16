@@ -3,18 +3,8 @@
   "branch": "evrima",
   "engine": "GAME_UE5_6",
   "package_patterns": [
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*.uasset"
-  ],
-  "exclude_patterns": [
-    "*/Sound/*",
-    "*/Sounds/*",
-    "*/Audio/*",
-    "*/WAVs/*",
-    "*/WAV/*",
-    "*/OldWAVs/*",
-    "*/WA_*.uasset",
-    "*/MS_*.uasset",
-    "*/CU_*.uasset"
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/*.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/*.uasset"
   ],
   "batch_size": 120,
   "mapping_timeout_seconds": 900,
@@ -30,5 +20,12 @@
   "ue4ss_asset": "UE4SS_v4.0.0.zip",
   "exporter_revision": "ab447bbcd4e11f426c41c417cacd937fab71c789",
   "scanner_revision": "1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b",
-  "downloader_revision": "c553ef4d60c00a4f5fd16c9fe017f569001589ff"
+  "downloader_revision": "c553ef4d60c00a4f5fd16c9fe017f569001589ff",
+  "metadata_patterns": [
+    "TheIsle/Content/TheIsle/*Customiz*.uasset",
+    "TheIsle/Content/TheIsle/*Customis*.uasset",
+    "TheIsle/Content/TheIsle/*Skin*.uasset",
+    "TheIsle/Content/TheIsle/*Pattern*.uasset",
+    "TheIsle/Content/TheIsle/*Palette*.uasset"
+  ]
 }
