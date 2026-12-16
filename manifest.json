@@ -15,33 +15,33 @@
   "extraction_fingerprint": "v4-ccaf9df5b3fc5c0e3a7917dd585b2de19b6529d63b3e2d27e365c960db8b49e1-three-0.187.0",
   "files": [
     {
-      "bytes": 6038,
+      "bytes": 4373,
       "path": "allosaurus/materials/MI_Allosaurus_Body.json",
-      "sha256": "17062e2f86b7f020969f9af748194befbc76c5c171ad73a8946ea0fed7a7d03e",
+      "sha256": "f8ddfe896d768d4026229eaf215459c87878cce3479e69ca54c7edc5c1a5771e",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Materials/MI_Allosaurus_Body.json"
     },
     {
-      "bytes": 2076,
+      "bytes": 1473,
       "path": "allosaurus/materials/MI_Allosaurus_Eye.json",
-      "sha256": "a7235296e25d05a2cab285fa682b7ffc5e4be20264226a30aaf826565c698b8e",
+      "sha256": "e54fd73132cb78334c105711cd3c533c2abc8c490366684bc142ed3c887cfd86",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Materials/MI_Allosaurus_Eye.json"
     },
     {
-      "bytes": 11078,
+      "bytes": 6456,
       "path": "allosaurus/metadata/ATT_Allosaurus_Scale.json",
-      "sha256": "db69f0ff83ee84bb40a95f56e42d62e07474c2dd605e0d607f0b9c7c3fb66325",
+      "sha256": "8c1fa8976412866065a4caf21cbecc29ccae9ca81a16901584e0df4ad36df102",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Allosaurus/Attributes/ATT_Allosaurus_Scale.json"
     },
     {
-      "bytes": 20337,
+      "bytes": 12872,
       "path": "allosaurus/metadata/DT_AllosaurusAttributeCurves.json",
-      "sha256": "c6086d7fe2dbadb0a642e7432dd1e8ed07f366b2de3253824e33f516180d4680",
+      "sha256": "03e020a9749502d3851ed457e22b822b38ba623747f703774c985fb51474ad2f",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Allosaurus/Attributes/DT_AllosaurusAttributeCurves.json"
     },
     {
-      "bytes": 3539,
+      "bytes": 2446,
       "path": "allosaurus/metadata/DT_AllosaurusBalanceAttributes.json",
-      "sha256": "8ff66539de1bcfe8952004f3cd806e380391f7127fa2d411e7815d19480d497e",
+      "sha256": "71cf233df9006ee7a6451e3565e8c7847e255a00ef5d3b5d5fa43081427d553f",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Allosaurus/DT_AllosaurusBalanceAttributes.json"
     },
     {
@@ -219,33 +219,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Textures/T_Allosaurus_RAC.png"
     },
     {
-      "bytes": 6059,
+      "bytes": 4384,
       "path": "austroraptor/materials/MI_Austroraptor_Body.json",
-      "sha256": "d916ba2d4ba02604bc3645aadaa463e6455fcdf7c24c94abf484dd406360e713",
+      "sha256": "ae912692d16e9d67f11f21e89dc5d1ce426b29af4624a1bc0a78a9cd7afc2ad1",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Materials/MI_Austroraptor_Body.json"
     },
     {
-      "bytes": 2217,
+      "bytes": 1607,
       "path": "austroraptor/materials/MI_Austroraptor_Eye.json",
-      "sha256": "e3542a60cb8de5d0dcec444efa20b20540765fa9f2cf94adb8be89e177e55964",
+      "sha256": "1f0b1f0b6e0a9da1523af054a88e9b60cd24bfe8a43c5aee3bcc9bd37cf7ec74",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Materials/MI_Austroraptor_Eye.json"
     },
     {
-      "bytes": 11812,
+      "bytes": 6850,
       "path": "austroraptor/metadata/ATT_Austroraptor_Scale.json",
-      "sha256": "267245c65759639726c2cfb2570180338047b652d882bee4a34362d16d02f766",
+      "sha256": "e4801dd63b6136407710d6273520bd8be71ed55aff284af760557a4bcffe003b",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Austroraptor/Attributes/ATT_Austroraptor_Scale.json"
     },
     {
-      "bytes": 20517,
+      "bytes": 13052,
       "path": "austroraptor/metadata/DT_AustroraptorAttributeCurves.json",
-      "sha256": "9b1e7737bd4b13f0f140d55cf9df19dd2489e1898aa988769e7130cb6c972208",
+      "sha256": "023aedb8f6b01f9a84b5530ac65844015a038890954c8d0a9c3b65eae6f04560",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Austroraptor/Attributes/DT_AustroraptorAttributeCurves.json"
     },
     {
-      "bytes": 3270,
+      "bytes": 2261,
       "path": "austroraptor/metadata/DT_AustroraptorBalanceAttributes.json",
-      "sha256": "cb3c715caef745a0dc894ddbe759c2e5508a949923694bd5c1b8dff7ebb248c0",
+      "sha256": "47e674a90de98e7054ead777ca7b96e4fb79a6cad7f4f4314380a217a1bca082",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Austroraptor/DT_AustroraptorBalanceAttributes.json"
     },
     {
@@ -519,15 +519,15 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Textures/T_Austroraptor_VFX_M.png"
     },
     {
-      "bytes": 5846,
+      "bytes": 4202,
       "path": "baryonyx/materials/MI_Baryonyx_Body.json",
-      "sha256": "cf54ea756867dfdfae7a85444eac79b79b282f3be57ec158c832734efc89f972",
+      "sha256": "b5268977c497fb4e15b45295249f79c2053cb506773b505d813ae235d83391e3",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Baryonyx/Materials/MI_Baryonyx_Body.json"
     },
     {
-      "bytes": 2221,
+      "bytes": 1611,
       "path": "baryonyx/materials/MI_Baryonyx_Eye.json",
-      "sha256": "7843fa9316b5d38ffa39c144a2deefe4d9758d296c35676b71882e8d572e4dff",
+      "sha256": "ccc749151b70a3b10de5b941797b5d96077870a5162e7558a76b1be4656b53db",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Baryonyx/Materials/MI_Baryonyx_Eye.json"
     },
     {
@@ -579,33 +579,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Baryonyx/Textures/T_Baryonyx_N.png"
     },
     {
-      "bytes": 6116,
+      "bytes": 4441,
       "path": "beipiaosaurus/materials/MI_Beipiaosaurus_Body.json",
-      "sha256": "019da5f4bc4b85db5cc775466d53d990d94a0546fdbb0f6179ea3861a290ea28",
+      "sha256": "719cab1c3dc1e666d7165fc4214fc2dcd55922f1a00b3fc94c82027f01eaae3f",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Materials/MI_Beipiaosaurus_Body.json"
     },
     {
-      "bytes": 2161,
+      "bytes": 1560,
       "path": "beipiaosaurus/materials/MI_Beipiaosaurus_Eye.json",
-      "sha256": "449ab16a25340e799fa56e01d73c150143d5e43d1b636c2705f7fdadde2cd569",
+      "sha256": "124568c80cd7f052a0c12d51d78c264a4cc7827b1cac29be124ccd87c4a33723",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Materials/MI_Beipiaosaurus_Eye.json"
     },
     {
-      "bytes": 12471,
+      "bytes": 7195,
       "path": "beipiaosaurus/metadata/ATT_Beipiaosaurus_Scale.json",
-      "sha256": "42ee13aed5318b6f7bc5b92c36f9a9c5e66c74aaf4d29993179f735a18d92312",
+      "sha256": "9d09fd24702c72b293716aff6e5f695a0a889561352f9ca682b975c264421aac",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Beipiaosaurus/Attributes/ATT_Beipiaosaurus_Scale.json"
     },
     {
-      "bytes": 21584,
+      "bytes": 13787,
       "path": "beipiaosaurus/metadata/DT_BeipiaosaurusAttributeCurves.json",
-      "sha256": "20e684f0f15b104904e079371512b2df190377347909ac357d425d451d225638",
+      "sha256": "e8af2c1dd08e2bcc09c66698e09e97b1d808b5f34d2392d24ddfae527d9dd8da",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Beipiaosaurus/Attributes/DT_BeipiaosaurusAttributeCurves.json"
     },
     {
-      "bytes": 3114,
+      "bytes": 2161,
       "path": "beipiaosaurus/metadata/DT_BeipiaosaurusBalanceAttributes.json",
-      "sha256": "10751caa423192aa9b8929723d62cd275e2fde3bbb01ca600c6c44aae5c0291b",
+      "sha256": "32f90e8a41a8954d643ba22861af2e83428a8c9779f91185e60c93ad4fa661f3",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Beipiaosaurus/DT_BeipiaosaurusBalanceAttributes.json"
     },
     {
@@ -801,33 +801,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Textures/T_Beipiaosaurus_VFX_M.png"
     },
     {
-      "bytes": 5761,
+      "bytes": 4189,
       "path": "carnotaurus/materials/MI_Carnotaurus_Body.json",
-      "sha256": "abae7f16b90928e92c297fce9bee574b066d91b58ea396381be9461544da167f",
+      "sha256": "f3a98203d6c7e12936d07eaf79140f076fa97d47882f9867fb1ee3e87272a8e0",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Materials/MI_Carnotaurus_Body.json"
     },
     {
-      "bytes": 2210,
+      "bytes": 1600,
       "path": "carnotaurus/materials/MI_Carnotaurus_Eye.json",
-      "sha256": "5abe83aefbdf8f37af66aa53662383d8480304f6394c296fd920ae69b5de2d1a",
+      "sha256": "4f9320b3b33e2c796c81c1ee63c44b4a441bfaa30ad4330d21d7c3db98a3e158",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Materials/MI_Carnotaurus_Eye.json"
     },
     {
-      "bytes": 13205,
+      "bytes": 7611,
       "path": "carnotaurus/metadata/ATT_Carnotaurus_Scale.json",
-      "sha256": "b800b0fc1b175d8c7d1c74d2ca04783ac14d9c4a6f27521ce650c3e048b4c6ec",
+      "sha256": "c688e21aa13fcc91d2e55812f40324ffa3b7dcf16b87e4f1d7671f79120c0ee2",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Carnotaurus/Attributes/ATT_Carnotaurus_Scale.json"
     },
     {
-      "bytes": 19925,
+      "bytes": 12626,
       "path": "carnotaurus/metadata/DT_CarnotaurusAttributeCurves.json",
-      "sha256": "87379b6bab606f359c18683a0d41cbdd0a9dc3acf630880c9c201418af6358d6",
+      "sha256": "ae24e0d4bcc22a71e81554a37b15ad1ebda5ab120d492e744196e7ff25b13501",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Carnotaurus/Attributes/DT_CarnotaurusAttributeCurves.json"
     },
     {
-      "bytes": 3103,
+      "bytes": 2150,
       "path": "carnotaurus/metadata/DT_CarnotaurusBalanceAttributes.json",
-      "sha256": "a7eeff305f8cf711287c43fc85eff5a3bf66dd4365beb44155c42f349935cdd8",
+      "sha256": "91b82f28aa163dc88fb0db34e487c1ae59c2a728c8d9d20acbdd7d627282f175",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Carnotaurus/DT_CarnotaurusBalanceAttributes.json"
     },
     {
@@ -1053,39 +1053,39 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Textures/T_Carnotaurus_FX_M.png"
     },
     {
-      "bytes": 5770,
+      "bytes": 4198,
       "path": "ceratosaurus/materials/MI_Cerato_Adult_Male.json",
-      "sha256": "5564be75340ebc7d0fbfa3f3cab0e99fc2cfbbf54ce5d54fc1306f1dc4d8cef2",
+      "sha256": "4da5c17f32b89d8346ee9e1887f462ccf593933c5b84af6acef0c53afcadc2bd",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Materials/MI_Cerato_Adult_Male.json"
     },
     {
-      "bytes": 2208,
+      "bytes": 1598,
       "path": "ceratosaurus/materials/MI_Cerato_Default_Eye.json",
-      "sha256": "27469365f5fefeb5a077c5f50addc7727e81bb77af67d68987742a04fe4c5a8e",
+      "sha256": "184a18ad935db46a44efecb5dba9edeb93c297934a501a30688b04bed58b460a",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Materials/MI_Cerato_Default_Eye.json"
     },
     {
-      "bytes": 13214,
+      "bytes": 7620,
       "path": "ceratosaurus/metadata/ATT_Ceratosaurus_Scale.json",
-      "sha256": "262177a6f2e84c9394c8774b1a0e67ef72a8ff032dab16d14ec9280a02b3dfca",
+      "sha256": "fcb73b9f79086c7ea395dfd90eb2aea623f048134f2acc59842c6fe682dcf582",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Ceratosaurus/Attributes/ATT_Ceratosaurus_Scale.json"
     },
     {
-      "bytes": 2280,
+      "bytes": 1386,
       "path": "ceratosaurus/metadata/Curve_CeratosaurusMorph_Visual_Growth.json",
-      "sha256": "467370388cab455ec3ec65d5455b80a65db91cac34d02cae101527ad9e44b011",
+      "sha256": "946f433e3f2b7135edb4b9ea8f91334d9ef280a457772e2b0a894199d0a15ee2",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Ceratosaurus/Curve_CeratosaurusMorph_Visual_Growth.json"
     },
     {
-      "bytes": 20012,
+      "bytes": 12713,
       "path": "ceratosaurus/metadata/DT_CeratosaurusAttributeCurves.json",
-      "sha256": "0b527dabb4b02f194c92eda4dc54f27b994325629b65c6176eef98faf41be480",
+      "sha256": "795d2fb990273226bf8c139af155e9307c69156426cb8ca56448fef577f76684",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Ceratosaurus/Attributes/DT_CeratosaurusAttributeCurves.json"
     },
     {
-      "bytes": 3211,
+      "bytes": 2230,
       "path": "ceratosaurus/metadata/DT_CeratosaurusBalanceAttributes.json",
-      "sha256": "e229a73bf4d385cdcee470ec41676149c65dc23b620bf4d46c6b342692f7a79c",
+      "sha256": "bdac02ff170d2b29618ec1650bdf299a45924f101d0609dac196a4870c74d90e",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Ceratosaurus/DT_CeratosaurusBalanceAttributes.json"
     },
     {
@@ -1275,45 +1275,45 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Textures/T_Ceratosaurus_Juvenile_Pattern.png"
     },
     {
-      "bytes": 5913,
+      "bytes": 4269,
       "path": "compsognathus/materials/MI_Compsognathus_Body.json",
-      "sha256": "d0d8aaba113e7f78d787c48d5d0c5a04210a9415382d79c3c46dc652f24d63d6",
+      "sha256": "7950b745a5e03a544447d5510ec6a124583d4b019ff3adb9772687dad2e5de80",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Materials/MI_Compsognathus_Body.json"
     },
     {
-      "bytes": 2213,
+      "bytes": 1603,
       "path": "compsognathus/materials/MI_Compsognathus_Eye.json",
-      "sha256": "ffb5469857b65fabf986ed85d356677794a759f8642e20a5e89883a025438a5d",
+      "sha256": "3992490ae2f47b4788081c7f994680658df2a2ea2b42d11926565694aeea70ca",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Materials/MI_Compsognathus_Eye.json"
     },
     {
-      "bytes": 5735,
+      "bytes": 3399,
       "path": "compsognathus/metadata/ATT_Compsognathus_Scale.json",
-      "sha256": "7d85faf5df9a132da8f27a34b769864aa3f5fe481eb1135e942097b7b3bc0a41",
+      "sha256": "7462d1ed0b0234ed5a15006eb4193f9b1bb4f69c1aca7d4f4e1cd7e0877328c1",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/ATT_Compsognathus_Scale.json"
     },
     {
-      "bytes": 5757,
+      "bytes": 3421,
       "path": "compsognathus/metadata/ATT_CompsognathusSmall_Scale.json",
-      "sha256": "a6e4bccd6ca0ea9a62c060708bcd729449dbb2cb6968eb29ad8b2c41b6690b7e",
+      "sha256": "cdc53858d9fe08b241770f04ffc857c3ceffff12bc52a180df201917cfa09a06",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/ATT_CompsognathusSmall_Scale.json"
     },
     {
-      "bytes": 15978,
+      "bytes": 9541,
       "path": "compsognathus/metadata/DT_CompsognathusAttributeCurves.json",
-      "sha256": "819f00ce2071a6f9b98b31f4e41c967f9856c74303cf992b5290621025e58561",
+      "sha256": "be0c7a5e3b3f6a4c1b7a37ef89f189a83e03bc346fd9e008426b0a0cca2e72a5",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/DT_CompsognathusAttributeCurves.json"
     },
     {
-      "bytes": 15804,
+      "bytes": 9403,
       "path": "compsognathus/metadata/DT_CompsognathusSmallAttributeCurves.json",
-      "sha256": "25b89c3dbf704bea7398525341eac7f47b3a01bd98637605ad71048040dd3845",
+      "sha256": "5a5eb0956aa4ba5cef342427c0102c161e5c455475e5fcaffa3f49f544ca9828",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/DT_CompsognathusSmallAttributeCurves.json"
     },
     {
-      "bytes": 2659,
+      "bytes": 1846,
       "path": "compsognathus/metadata/DT_CompyBalanceAttributes.json",
-      "sha256": "fff588e622db510e394653f7804ad8a20b4cff8d22e00f881c345a6e04019ad7",
+      "sha256": "658e4f6a4df2d7edac6b303a4fd33323338ae81c47b866cf082953a0c530dd7f",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/DT_CompyBalanceAttributes.json"
     },
     {
@@ -1353,39 +1353,39 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Textures/T_Compsognathus_RAC.png"
     },
     {
-      "bytes": 5892,
+      "bytes": 4248,
       "path": "deinosuchus/materials/MI_Deinosuchus_Body.json",
-      "sha256": "02e1bbe4b540611f7d4f18137b7f0dd272239a67c6bfb1f38fced2ee1f4a3480",
+      "sha256": "eaf2ed6b0ff96b645df0067b0695216daa7b073dbbe4d39ac368e58ca9acc270",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Materials/MI_Deinosuchus_Body.json"
     },
     {
-      "bytes": 2066,
+      "bytes": 1463,
       "path": "deinosuchus/materials/MI_Deinosuchus_Eye.json",
-      "sha256": "57d2c062a8c4416a98449e85d73f17e9bac12dbe397990621e1ce0dcfce4a63f",
+      "sha256": "663bb78c68171ed4019843003dce2b8972f61e935169037dafb001fa15fb6f07",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Materials/MI_Deinosuchus_Eye.json"
     },
     {
-      "bytes": 13205,
+      "bytes": 7611,
       "path": "deinosuchus/metadata/ATT_Deinosuchus_Scale.json",
-      "sha256": "66a7384647031d8f6c406fa39437bf3d10c0057ee7316f009dd71dc4ed1a02a6",
+      "sha256": "97c9cc58969f3caa815c880bd4759f11993f0ecdd78dadb25a46133670278a4b",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Deinosuchus/Attributes/ATT_Deinosuchus_Scale.json"
     },
     {
-      "bytes": 2269,
+      "bytes": 1375,
       "path": "deinosuchus/metadata/Curve_DeinosuchusVisualGrowth.json",
-      "sha256": "06950a103a50d67e3eee4fe4e8a93e0c8c94836d9b65d721ab9ae25f9c0b5380",
+      "sha256": "0276bf9bec3dae6af4914b25d4fe0bd6f5143df619ac5492facc1c92ac7c55da",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Deinosuchus/Curve_DeinosuchusVisualGrowth.json"
     },
     {
-      "bytes": 21392,
+      "bytes": 13595,
       "path": "deinosuchus/metadata/DT_DeinosuchusAttributeCurves.json",
-      "sha256": "662d8a4007d2054c7bc10a1a9fc62326c4a244581953ebae0a78f32815a5b481",
+      "sha256": "899e80ba6dda40d7d85adcb3b8a10ef5dbd55ab92cfb5cb12e576c5e8252826f",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Deinosuchus/Attributes/DT_DeinosuchusAttributeCurves.json"
     },
     {
-      "bytes": 3206,
+      "bytes": 2225,
       "path": "deinosuchus/metadata/DT_DeinosuchusBalanceAttributes.json",
-      "sha256": "7935190ac0c27976d1542d664b594432b9c3eed98b4bc826b1e024fe5b3a7fbe",
+      "sha256": "3eb27befd2f2e954c482bf21df282b8b5ace523ebefd37c70deb7a8bfcd48b58",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Deinosuchus/DT_DeinosuchusBalanceAttributes.json"
     },
     {
@@ -1539,39 +1539,39 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Textures/T_Deinosuchus_RAC.png"
     },
     {
-      "bytes": 2077,
+      "bytes": 1474,
       "path": "diabloceratops/materials/MI_Diablo_Eye_Default.json",
-      "sha256": "fc33e911c3c2e1d2cfc3ca42d01dc784aedba652f2566b2811a87ae8fa02c4dd",
+      "sha256": "448961eff20809409c7079cbece4433d32e6cd358ee8054763389c4cddbff6ec",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Materials/MI_Diablo_Eye_Default.json"
     },
     {
-      "bytes": 5873,
+      "bytes": 4229,
       "path": "diabloceratops/materials/MI_Diabloceratops_Body.json",
-      "sha256": "e98ba67e1aece6539b1142f86e55ece7befdfac901e982673d79da65955d69e5",
+      "sha256": "1e443e82cce9ee5f433bcf147b22711639b9936df9cffc758c9c61e4e1a94bfa",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Materials/MI_Diabloceratops_Body.json"
     },
     {
-      "bytes": 11722,
+      "bytes": 6784,
       "path": "diabloceratops/metadata/ATT_Diabloceratops_Scale.json",
-      "sha256": "f14a1ec09cec1f8f4e0c37800eb8b8cd642e0cf30105957a08a7b50ff04caa32",
+      "sha256": "bc922e67332b0dcf926be89cf7c3658f048b8bb79c8eb847128cf587153fbada",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Diabloceratops/Attributes/ATT_Diabloceratops_Scale.json"
     },
     {
-      "bytes": 1902,
+      "bytes": 1167,
       "path": "diabloceratops/metadata/Curve_DiabloceratopsVisualGrowth.json",
-      "sha256": "8b209f3f04c6d9974f23b8a08a30753a1a3151aa67876a4e1093decb168513b9",
+      "sha256": "34922f869bd8d2ce774a83355a8d3cc7d17642972bd3ced4a4ee22b9544b9262",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Diabloceratops/Curve_DiabloceratopsVisualGrowth.json"
     },
     {
-      "bytes": 20186,
+      "bytes": 12887,
       "path": "diabloceratops/metadata/DT_DiabloceratopsAttributeCurves.json",
-      "sha256": "7486349c1d8bf6a2ee5d62a35b936c9d70816ec52aafc7b9a0b64730d6cfde17",
+      "sha256": "f1a16ed411d4c3f333a79bebb5514dfa4b687fff23804bdbef07fdce47833624",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Diabloceratops/Attributes/DT_DiabloceratopsAttributeCurves.json"
     },
     {
-      "bytes": 3804,
+      "bytes": 2627,
       "path": "diabloceratops/metadata/DT_DiabloceratopsBalanceAttributes.json",
-      "sha256": "e34c7319ab4ff4fd55f35ba4c043dd372ccd4204e0b314fdce386328bc44cf2d",
+      "sha256": "8315af627d7abd59d1f126b6c92b7579675fa28162d300f7950c9a0d220a6532",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Diabloceratops/DT_DiabloceratopsBalanceAttributes.json"
     },
     {
@@ -1773,33 +1773,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Textures/T_Diabloceratops_Juvie_Pattern.png"
     },
     {
-      "bytes": 5891,
+      "bytes": 4288,
       "path": "dilophosaurus/materials/MI_Dilophosaurus_Body.json",
-      "sha256": "0ffddce073355233c52fede021c06216ecfe11b980f7155414a69cecbcbad42b",
+      "sha256": "341add853a3464fb07a46bf66bb1170fd43d70af388ff575584f7819883de261",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Materials/MI_Dilophosaurus_Body.json"
     },
     {
-      "bytes": 2218,
+      "bytes": 1608,
       "path": "dilophosaurus/materials/MI_Dilophosaurus_Eye.json",
-      "sha256": "318e07fafc659f4a66ed69727073850114f59d9d320e06f854a048f274338509",
+      "sha256": "3d91ecc5055a21555eb98e9cfdd2977feb17d839d24840c5fba50b9c4e63666d",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Materials/MI_Dilophosaurus_Eye.json"
     },
     {
-      "bytes": 12463,
+      "bytes": 7207,
       "path": "dilophosaurus/metadata/ATT_Dilophosaurus_Scale.json",
-      "sha256": "9ed7b411e8f415c3ecea6432f9b417dd169a5eef317eee3a58c818d3302d97bf",
+      "sha256": "96fdd3a2b3000cebfbc73cdacb16a0386e62a1e2321d370206dc8aef37488d7a",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dilophosaurus/Attributes/ATT_Dilophosaurus_Scale.json"
     },
     {
-      "bytes": 19762,
+      "bytes": 12619,
       "path": "dilophosaurus/metadata/DT_DilophosaurusAttributeCurves.json",
-      "sha256": "a291e9158cdc02c5e18c57a45a9240877e66dc76cd089c612a61ebed4c620a8e",
+      "sha256": "5022ce170ca8e63cb49688dedee826a2e85ab89b35dc93a2150ba6cac7fb00fd",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dilophosaurus/Attributes/DT_DilophosaurusAttributeCurves.json"
     },
     {
-      "bytes": 2764,
+      "bytes": 1923,
       "path": "dilophosaurus/metadata/DT_DilophosaurusBalanceAttributes.json",
-      "sha256": "05169da363ae3d98e4c0db3949786e9ac763112cc9d42481f9cb18cfdbce5118",
+      "sha256": "1b86bc0581e6d184c3aff324238487da9dad5eace14fce19263b61c843623685",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dilophosaurus/DT_DilophosaurusBalanceAttributes.json"
     },
     {
@@ -1965,33 +1965,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Textures/T_Dilophosaurus_M.png"
     },
     {
-      "bytes": 5879,
+      "bytes": 4235,
       "path": "dryosaurus/materials/MI_Dryosaurus_Body.json",
-      "sha256": "2ea2cb03948dc57dfb2479f3ddd02bd9d1fd5292c4f7a6f1b2b32f9b14a23ea7",
+      "sha256": "4539dbb5925d0f70d78183d6097ef8327dbe208c348b234b270f66ecb4871dfd",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Materials/MI_Dryosaurus_Body.json"
     },
     {
-      "bytes": 2211,
+      "bytes": 1601,
       "path": "dryosaurus/materials/MI_Dryosaurus_Eye.json",
-      "sha256": "9e2716fb0e3608147285c630b1bbe8107c608ca9be8a03236c28fadd5d04ab3d",
+      "sha256": "05c2e44e074b69f8b341dafca1ce8774a785f82161e21174a00203d5f63b5840",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Materials/MI_Dryosaurus_Eye.json"
     },
     {
-      "bytes": 12444,
+      "bytes": 7208,
       "path": "dryosaurus/metadata/ATT_Dryosaurus_Scale.json",
-      "sha256": "3f7b314975ccebf83f34a50a2bb8afa0f762ce8c0e38283df540dece5f531e8a",
+      "sha256": "3c416c4c9c76026c9672b2561ccceedeef1b7f8728b89a7ea33a59e60c877181",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dryosaurus/Attributes/ATT_Dryosaurus_Scale.json"
     },
     {
-      "bytes": 19838,
+      "bytes": 12539,
       "path": "dryosaurus/metadata/DT_DryosaurusAttributeCurves.json",
-      "sha256": "e6559198af0f7decb7c8ee8586019d210e9f642e6bd008b8431e40d50a7f9542",
+      "sha256": "595a18f7eed4a0231af94adcd9096bca42d43e61823a7854b6638e7857abfb24",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dryosaurus/Attributes/DT_DryosaurusAttributeCurves.json"
     },
     {
-      "bytes": 2916,
+      "bytes": 2019,
       "path": "dryosaurus/metadata/DT_DryosaurusBalanceAttributes.json",
-      "sha256": "cc03114962743736b75b4db55d7da3f57659c11738d1336376ffecf1c27a82d4",
+      "sha256": "fe7ab141a61233f059255c0700e0a1462e73f2dc7bc4eff103e22c132bfb555e",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dryosaurus/DT_DryosaurusBalanceAttributes.json"
     },
     {
@@ -2187,33 +2187,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Textures/T_Dyosaurus_Juvenile_Pattern.png"
     },
     {
-      "bytes": 2083,
+      "bytes": 1480,
       "path": "gallimimus/materials/MI_GalliAdult_Eye.json",
-      "sha256": "acdaee20ad8588646c6fafc85e9f48a33fd656c0bdf00df546f299b19ca32a31",
+      "sha256": "9d047ef874a67d832449fb4450657ac030c06f489a852f00f0a7353c3ac91c7d",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Materials/MI_GalliAdult_Eye.json"
     },
     {
-      "bytes": 5845,
+      "bytes": 4201,
       "path": "gallimimus/materials/MI_Gallimimus_Body.json",
-      "sha256": "fb7dbeb4768b9359c224f704dfc32f536cf3563d4e4f478acd5bfe0d21b921a6",
+      "sha256": "709c2c888684e71f207af14c42b040ace7354483fdd0fff8166bdddc9da51a71",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Materials/MI_Gallimimus_Body.json"
     },
     {
-      "bytes": 11686,
+      "bytes": 6768,
       "path": "gallimimus/metadata/ATT_Gallimimus_Scale.json",
-      "sha256": "eb6f0bdac1cf3dc606da941b8bf8e9a4b18e84160b1db74d390345dbc9ae6037",
+      "sha256": "83a2dbfac3e50e35725847033bf0391d59c51254acc7007e0d2a3640379f2033",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Gallimimus/Attributes/ATT_Gallimimus_Scale.json"
     },
     {
-      "bytes": 19838,
+      "bytes": 12539,
       "path": "gallimimus/metadata/DT_GallimimusAttributeCurves.json",
-      "sha256": "a823cd2f32896c7de7b563f2e043334ff6944159acfa6d0a48adfc2cb674b85b",
+      "sha256": "68b1aeb43ffa0427cf4a9dd601f2df772490f4a96f9e605d17b515fd8081d108",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Gallimimus/Attributes/DT_GallimimusAttributeCurves.json"
     },
     {
-      "bytes": 3186,
+      "bytes": 2205,
       "path": "gallimimus/metadata/DT_GallimimusBalanceAttributes.json",
-      "sha256": "6159a289df8ae37d972427b887e2ae8f7c01007fc9525497edb35d9c7cc8fa29",
+      "sha256": "b37f7fbd8642afcade39779148f451adbfe158c510a8cd91357515b70e389d4c",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Gallimimus/DT_GallimimusBalanceAttributes.json"
     },
     {
@@ -2391,33 +2391,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Textures/T_Gallimimus_Juvenile_Pattern.png"
     },
     {
-      "bytes": 5904,
+      "bytes": 4251,
       "path": "herrerasaurus/materials/MI_Herrerasaurus_Body.json",
-      "sha256": "4341e6df4e1c8e19343499e87bd333bfc137b22e8b570dd09e123dfa167bc6d9",
+      "sha256": "b570743475b4fb7a5f98e65dafe980bb215e9438049f603719ff1545de42e93e",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Materials/MI_Herrerasaurus_Body.json"
     },
     {
-      "bytes": 2204,
+      "bytes": 1594,
       "path": "herrerasaurus/materials/MI_Herrerasaurus_Eye.json",
-      "sha256": "408a8a811765a117214e5e5ca5b4cd3378d8daec086bd188a824c33033fd8835",
+      "sha256": "9eb68f996b3e8c66ab3ec5dfae44fb8a70acea237893ba389c24fe7f3f363985",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Materials/MI_Herrerasaurus_Eye.json"
     },
     {
-      "bytes": 10221,
+      "bytes": 5919,
       "path": "herrerasaurus/metadata/ATT_Herrerasaurus_Scale.json",
-      "sha256": "3d345ed53927b8c635f61c26b394659b887d04f76faa8691ecd33c6388623264",
+      "sha256": "8df56ea448ffc8232ba8cf5fe5ed40063eae48b36a8d6130edaa99cc783145bf",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Herrerasaurus/Attributes/ATT_Herrerasaurus_Scale.json"
     },
     {
-      "bytes": 20099,
+      "bytes": 12800,
       "path": "herrerasaurus/metadata/DT_HerrerasaurusAttributeCurves.json",
-      "sha256": "6093e693fa150d9c41fdfe15f1a3ce7808b8cfc45d9dd60af7fd254f5610abb5",
+      "sha256": "5159f77666c856f7cd0e13494730e41ee9a8ad7b3a0721645083803c39cb947e",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Herrerasaurus/Attributes/DT_HerrerasaurusAttributeCurves.json"
     },
     {
-      "bytes": 2936,
+      "bytes": 2039,
       "path": "herrerasaurus/metadata/DT_HerrerasaurusBalanceAttributes.json",
-      "sha256": "2285b1d5fab4ed6ff5318cd18ddb483c9c9c65192b3f481cbbe59f7815d0df0f",
+      "sha256": "7f3283b98e48e221374e78177d33b7a07b215ea0b53610648d52aa3b35404bb4",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Herrerasaurus/DT_HerrerasaurusBalanceAttributes.json"
     },
     {
@@ -2733,33 +2733,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Textures/T_Herrerasaurus_RAC.png"
     },
     {
-      "bytes": 6115,
+      "bytes": 4431,
       "path": "hypsilophodon/materials/MI_Hypsilophodon_Body.json",
-      "sha256": "cf240e563363f514c02b3786ed4edd50d19e0cfc32c2642262166135346c4bb8",
+      "sha256": "dfe19f2985af1ff90df81d2d3884eb006fb3e1494fef799bcc8401913655f3de",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Materials/MI_Hypsilophodon_Body.json"
     },
     {
-      "bytes": 2205,
+      "bytes": 1595,
       "path": "hypsilophodon/materials/MI_Hypsilophodon_Eye.json",
-      "sha256": "4cffd07ebf85eb4d8f7e6145a4de188b6bb48c4186b593360777695019608bb0",
+      "sha256": "5167a24bc55f28c06eca9b1695583fdeed0c7654cd69fbdaf86f56275e7d71c4",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Materials/MI_Hypsilophodon_Eye.json"
     },
     {
-      "bytes": 11695,
+      "bytes": 6777,
       "path": "hypsilophodon/metadata/ATT_Hypsilophodon_Scale.json",
-      "sha256": "2932283396acbd3431cde9dd2ce33ef8c24b075c716d90494c7d817e105c6782",
+      "sha256": "1fa8a89d1f0f5b33a003d50bee2dd10072688e61844f2e24509b0372c6502dcf",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Hypsilophodon/Attributes/ATT_Hypsilophodon_Scale.json"
     },
     {
-      "bytes": 20099,
+      "bytes": 12800,
       "path": "hypsilophodon/metadata/DT_HypsilophodonAttributeCurves.json",
-      "sha256": "6161fae05b8eab85aa31118f44318f02076f09c25339e8958436774aa541bbf5",
+      "sha256": "c48a7e294424aa999e39dc42346e6d368604443fd2ee7e192a9e9c6c46514da7",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Hypsilophodon/Attributes/DT_HypsilophodonAttributeCurves.json"
     },
     {
-      "bytes": 2937,
+      "bytes": 2040,
       "path": "hypsilophodon/metadata/DT_HypsilophodonBalanceAttributes.json",
-      "sha256": "8fad5b8a84f0e402a9bf3dabf39739961a3f2fc5577a92403087521cae835970",
+      "sha256": "86e9ff81436c73a33dfa05b38640c20b75157230ec6c3f956253c7b037113ad0",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Hypsilophodon/DT_HypsilophodonBalanceAttributes.json"
     },
     {
@@ -2949,39 +2949,39 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Textures/T_Hypsilophodon_RAC.png"
     },
     {
-      "bytes": 2213,
+      "bytes": 1603,
       "path": "kentrosaurus/materials/MI_Kentrosaurus_Eye.json",
-      "sha256": "0ababac228e1dc1e5a8a855d6fa99376fd55db97fe1df046533b3d14caae5007",
+      "sha256": "ff797421069c21a0d1cb291fb000a05e710296423475bc5f6d7b2e9936b69c17",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Materials/MI_Kentrosaurus_Eye.json"
     },
     {
-      "bytes": 6010,
+      "bytes": 4366,
       "path": "kentrosaurus/materials/MI_KentrosaurusBody.json",
-      "sha256": "f513593a34f528cb0f4f47383089fae3db7cf96f76238ea4638bc460fb1b3a7d",
+      "sha256": "e072e8a031148a422a5e63528809d5cc51f90710c041e130ad55e22b9b3e7cb8",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Materials/MI_KentrosaurusBody.json"
     },
     {
-      "bytes": 8768,
+      "bytes": 5122,
       "path": "kentrosaurus/metadata/ATT_Kentrosaurus_Scale.json",
-      "sha256": "4901252a6fc25dec68ce5ffe12ea6f8a6ce2b5e97928dd60a9b52a47444ae389",
+      "sha256": "edba2ebad3e663a3584e447545a8090b4f27d81f2687c2d8d5ecaa160967381d",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Kentrosaurus/Attributes/ATT_Kentrosaurus_Scale.json"
     },
     {
-      "bytes": 2294,
+      "bytes": 1400,
       "path": "kentrosaurus/metadata/Curve_KentrosaurusVisualGrowth.json",
-      "sha256": "f6d2c98e244f1e30393efe1df49d64fd863fc88da8793d8cf685219d80de5d47",
+      "sha256": "612239d8e98752fe0e77430ed7aa61abb70ed9d54d3b6d79c3153210595057cb",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Kentrosaurus/Curve_KentrosaurusVisualGrowth.json"
     },
     {
-      "bytes": 19427,
+      "bytes": 12290,
       "path": "kentrosaurus/metadata/DT_KentrosaurusAttributeCurves.json",
-      "sha256": "5890dcec34fda5b1c19f3eb99e5766f41b4e3d25ba0f922b64ccd979c805b28d",
+      "sha256": "59b6439af01ac574a4faf5ac3b4fb381fc3e3c1b26be9d038bd2990bf738af8f",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Kentrosaurus/Attributes/DT_KentrosaurusAttributeCurves.json"
     },
     {
-      "bytes": 3487,
+      "bytes": 2422,
       "path": "kentrosaurus/metadata/DT_KentrosaurusBalanceAttributes.json",
-      "sha256": "4e14d2550e0ab40cc4c522372d23bd22657993fdde1e194d540980bbf7ec5346",
+      "sha256": "2c42e2701b7b213da6cc66b8ad471179760714e8b07b56b8375da2b0477f692d",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Kentrosaurus/DT_KentrosaurusBalanceAttributes.json"
     },
     {
@@ -3135,39 +3135,39 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Textures/T_Kentrosaurus_VFX_M.png"
     },
     {
-      "bytes": 5952,
+      "bytes": 4287,
       "path": "maiasaura/materials/MI_Maiasaura_Body.json",
-      "sha256": "54fcc808455577e99de0a529c7c8396e62afd6c2e91e0f8ed15f82dfe2f08613",
+      "sha256": "6bbbbd1eab37ac0bcf8fda97d5ff2b7954df7e88d83a5742bb111dc252da9866",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Materials/MI_Maiasaura_Body.json"
     },
     {
-      "bytes": 2216,
+      "bytes": 1606,
       "path": "maiasaura/materials/MI_Maiasaura_Eye.json",
-      "sha256": "ac3516ffc7bc9a80cdfa92b161f8d42afa552aba12e82ad58c46b76b25a15464",
+      "sha256": "76f35ee4fa5d713c04dd58bfcf04d86c2b91432b5a013a0ab5fa01cc33233eb9",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Materials/MI_Maiasaura_Eye.json"
     },
     {
-      "bytes": 11705,
+      "bytes": 6767,
       "path": "maiasaura/metadata/ATT_Maiasaura_Scale.json",
-      "sha256": "d28231c9404c89a3bbe9e40db8a5d778fa4c3fad53b03a2b9067435576de0406",
+      "sha256": "fb6e0d8e23d4d72b23afcbaf99894e4650176d5f6e0d235007eb9f4ab121e84a",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Maiasaura/Attributes/ATT_Maiasaura_Scale.json"
     },
     {
-      "bytes": 1898,
+      "bytes": 1163,
       "path": "maiasaura/metadata/Curve_MaiasauraVisualGrowth.json",
-      "sha256": "03d6e53cd0557a8749cb9478be9fe953144569111dfcfd413c8a23f7f4240438",
+      "sha256": "b4eef55540e2dc11464e60abbf6db01b53aa60ae76df4bd19625f30f997e7ece",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Maiasaura/Curve_MaiasauraVisualGrowth.json"
     },
     {
-      "bytes": 19161,
+      "bytes": 12070,
       "path": "maiasaura/metadata/DT_MaiasauraAttributeCurves.json",
-      "sha256": "9bb6a32eb12ab2ef0697ddd5cdcd79f3fb8e71e71864ab6acfbe919f75366783",
+      "sha256": "f25d0286393dbaf173f79a010182480db731ccf9d942569754c5c22adfa3425b",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Maiasaura/Attributes/DT_MaiasauraAttributeCurves.json"
     },
     {
-      "bytes": 4116,
+      "bytes": 2827,
       "path": "maiasaura/metadata/DT_MaiasauraBalanceAttributes.json",
-      "sha256": "ceec78db5c04221a6887a7c9fb392ec6c3281fba3974ddf4d7b90377691143b3",
+      "sha256": "61c29e7703248a7219412976b1fed9c6e1482129e99a089ee3d28a8d0aa19acf",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Maiasaura/DT_MaiasauraBalanceAttributes.json"
     },
     {
@@ -3333,33 +3333,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Textures/T_Maiasaurua_Pattern_Simple.png"
     },
     {
-      "bytes": 5708,
+      "bytes": 4136,
       "path": "omniraptor/materials/MI_Omniraptor_Body.json",
-      "sha256": "047d13acafdcf95fef85b3cc264b026277c8baa5e565ea2950b7f2e5a8214f9a",
+      "sha256": "2379031c18130599e99a467471529b87b12c2a7f731686a499416661396d3aa5",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Materials/MI_Omniraptor_Body.json"
     },
     {
-      "bytes": 2209,
+      "bytes": 1599,
       "path": "omniraptor/materials/MI_Omniraptor_Eye.json",
-      "sha256": "03eaef7eaaca42f1c9832ca3634bd73e7eb20a56d2ff184655e6b40487bbc639",
+      "sha256": "9708669f6faf55f41538cb8930cc988f078cad17639ae638448c1355cfb01464",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Materials/MI_Omniraptor_Eye.json"
     },
     {
-      "bytes": 12464,
+      "bytes": 7228,
       "path": "omniraptor/metadata/ATT_Omniraptor_Scale.json",
-      "sha256": "ce807cc8d926c0a542f4ea506fbdeccf16f0947a2ecb2b8ef6d2462e7c4e0399",
+      "sha256": "3480e67370fc4216861a05494f7884631d7e73ed21dc6ee78fb00095b91ea19b",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Omniraptor/Attributes/ATT_Omniraptor_Scale.json"
     },
     {
-      "bytes": 19977,
+      "bytes": 12638,
       "path": "omniraptor/metadata/DT_OmniraptorAttributeCurves.json",
-      "sha256": "c82b4ec6303ea9746337c25805f4e5ac1b26391f4199d310f4e81b9a0b19db7c",
+      "sha256": "0adf324b392f5e7933290664479e37e85a8c6a357be3e87bd11baaa6807b5d30",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Omniraptor/Attributes/DT_OmniraptorAttributeCurves.json"
     },
     {
-      "bytes": 3470,
+      "bytes": 2405,
       "path": "omniraptor/metadata/DT_OmniraptorBalanceAttributes.json",
-      "sha256": "6178681063a9a8b1296cee841c4af73c0243c87765c80f9d1d4e79559c37c04a",
+      "sha256": "60b0a00130d330efc6401ad30430d2acccf512c4a5e5eb800c23ea467ba1356d",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Omniraptor/DT_OmniraptorBalanceAttributes.json"
     },
     {
@@ -3663,33 +3663,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/T_Omniraptor_RAC.png"
     },
     {
-      "bytes": 2221,
+      "bytes": 1611,
       "path": "oviraptor/materials/MI_MI_Oviraptor_Eye.json",
-      "sha256": "70ee5953bb5da1962bcdac9fa1c4463fced50800df9c1758d0e00a34f35e9592",
+      "sha256": "b554c8d1344029daf16139f6dcb1851831037e1fb2bcf4b4a9d00a6654b8ac8d",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Materials/MI_MI_Oviraptor_Eye.json"
     },
     {
-      "bytes": 6048,
+      "bytes": 4373,
       "path": "oviraptor/materials/MI_Oviraptor_Body.json",
-      "sha256": "896233fc3438ae64ff13ef78995c0fa97cc42a5d5f15a8fc49afbe0bab6c4686",
+      "sha256": "fc6bc25adf5026845934dc91f04ac600238346e74c81bba5c546dc2c4968d77c",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Materials/MI_Oviraptor_Body.json"
     },
     {
-      "bytes": 7979,
+      "bytes": 4651,
       "path": "oviraptor/metadata/ATT_Oviraptor_Scale.json",
-      "sha256": "aec5847654f1985577e847e3f1277d6984d70de849ab815f03829a9be5399893",
+      "sha256": "cb9677688df96d17660072fabde2c0bef9430468f66ece2f595162da42a51c2b",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Oviraptor/Attributes/ATT_Oviraptor_Scale.json"
     },
     {
-      "bytes": 19887,
+      "bytes": 12548,
       "path": "oviraptor/metadata/DT_OviraptorAttributeCurves.json",
-      "sha256": "c63e29c996e23386041bc908208f1d0cbda872d694e9653fee9af6cb8e8ead16",
+      "sha256": "4227d90c6b00bb9e886b8418ac19bdd71b1038070e15a7d05ad58871599d48e1",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Oviraptor/Attributes/DT_OviraptorAttributeCurves.json"
     },
     {
-      "bytes": 3111,
+      "bytes": 2158,
       "path": "oviraptor/metadata/DT_OviraptorBalanceAttributes.json",
-      "sha256": "10f814e75db951aae61f6ab4e27a47b9ea1dc9d9326d8c2b13832c314e8ef0c4",
+      "sha256": "2058741b69093a006515b6d4a9efc379815a739d9ae4a123bd8fda4add20f2dd",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Oviraptor/DT_OviraptorBalanceAttributes.json"
     },
     {
@@ -3849,33 +3849,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Textures/T_Oviraptor_Mask_VFX.png"
     },
     {
-      "bytes": 5931,
+      "bytes": 4359,
       "path": "pachycephalosaurus/materials/MI_Pachy_Adult_Male_New.json",
-      "sha256": "623ec9736b0958fd47451ea34245240e2b9785eccf7682a4e9f4517e900ad215",
+      "sha256": "1d2aeb5fba3f2a51b473b2c76671bdaf958308cc166ab8a7e20afeb16bb4ddeb",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Materials/MI_Pachy_Adult_Male_New.json"
     },
     {
-      "bytes": 2208,
+      "bytes": 1598,
       "path": "pachycephalosaurus/materials/MI_Pachy_Eye_Base.json",
-      "sha256": "aa89215da603d9a5ab9a6833e36e9210d4ceb07ac2727cb8e26c9966c5ee507d",
+      "sha256": "04ccf173326eeafeb0d1691b34c4b63a392d1210d01022ea43a837362fa1d825",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Materials/MI_Pachy_Eye_Base.json"
     },
     {
-      "bytes": 12474,
+      "bytes": 7218,
       "path": "pachycephalosaurus/metadata/ATT_Pachycephalosaurus_Scale.json",
-      "sha256": "0397bfba8997d831a6050671f57478d9fdedf366ba236aee5787b0df78d3fed2",
+      "sha256": "8d87885b815d505998c5ba294d735b80bec1eb09f9cf6fdc83db04e19c1c4903",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pachycephalosaurus/Attributes/ATT_Pachycephalosaurus_Scale.json"
     },
     {
-      "bytes": 20534,
+      "bytes": 13235,
       "path": "pachycephalosaurus/metadata/DT_PachycephalosaurusAttributeCurves.json",
-      "sha256": "ddbd3ab17a2dc7cdd53234efed6f26097b7b6b36f59bf4eeec4b6c08e8d448dc",
+      "sha256": "8bad6e37792ff0d84e0c315357fb5ffda1bb8cbf2b9569368c4ebbf04688d9d7",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pachycephalosaurus/Attributes/DT_PachycephalosaurusAttributeCurves.json"
     },
     {
-      "bytes": 3325,
+      "bytes": 2316,
       "path": "pachycephalosaurus/metadata/DT_PachycephalosaurusBalanceAttributes.json",
-      "sha256": "3579711a3986ef4a506f369a2376d4adb145f200a3b1de1e355e52faf4131bb5",
+      "sha256": "dc8253538efaf083702849f2aef34f02dd8ac1b9cb2fd2b06d0da0b6e7868345",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pachycephalosaurus/DT_PachycephalosaurusBalanceAttributes.json"
     },
     {
@@ -4119,33 +4119,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Textures/T_Pachycephalosaurus_Mask_VFX.png"
     },
     {
-      "bytes": 5884,
+      "bytes": 4231,
       "path": "pteranodon/materials/MI_Pteranodon_Body.json",
-      "sha256": "5f0610d41f387e35182a1fa324c61f17d95076d6fec69c7f146951f1bf9d7a49",
+      "sha256": "3dd41fe813cc83e58cf299003e341cd24332a13eb6d22ac9293c7d78cc37aac2",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Materials/MI_Pteranodon_Body.json"
     },
     {
-      "bytes": 2084,
+      "bytes": 1481,
       "path": "pteranodon/materials/MI_Pteranodon_Eye.json",
-      "sha256": "41d38b643edf656f32a0bfe4f2150ae6c28dc2d9714de855d323abe17c973cb9",
+      "sha256": "6a54ed9b5495ec63f4d2f5b27c5d1397ea5d404ecf59ba5c4bc9a0f63d13988c",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Materials/MI_Pteranodon_Eye.json"
     },
     {
-      "bytes": 9500,
+      "bytes": 5536,
       "path": "pteranodon/metadata/ATT_Pteranodon_Scale.json",
-      "sha256": "d22ecaf1913b168a45a6581753b85d912ae315444fd0825bb705c65fd96e172b",
+      "sha256": "cb88d6f50d228e5250ebc3300ef60e43c20b65a8f5938071bca9ba9e54256e0a",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pteranodon/Attributes/ATT_Pteranodon_Scale.json"
     },
     {
-      "bytes": 20316,
+      "bytes": 12851,
       "path": "pteranodon/metadata/DT_PteranodonAttributeCurves.json",
-      "sha256": "bed15f98ae8109d9aa6c34a510556514ebcc8ed6917f8447546617102956c5e7",
+      "sha256": "47126f8982d92513591222147b5d3f9b9eb732c1bd0a6e8d0eb14bcc3722a281",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pteranodon/Attributes/DT_PteranodonAttributeCurves.json"
     },
     {
-      "bytes": 3325,
+      "bytes": 2316,
       "path": "pteranodon/metadata/DT_PteranodonBalanceAttributes.json",
-      "sha256": "7d30ab99a1217d0b521b82d79daafe0dd3ec7e94b2c2747e8b0148e39f450e76",
+      "sha256": "8e4ce7e982036507809d5e9d225a016cdade66319f679b62806f3a1c22ef56b9",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pteranodon/DT_PteranodonBalanceAttributes.json"
     },
     {
@@ -4299,33 +4299,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Textures/T_Pteranodon_RAC.png"
     },
     {
-      "bytes": 5735,
+      "bytes": 3399,
       "path": "pterodactylus/metadata/ATT_Pterodactylus_Scale.json",
-      "sha256": "b25613d7c190e8d8e85656a2e8893cba126e5d6c16ece8b61176504d46e83bcf",
+      "sha256": "ebae28dcc023dcfde65f0f70c00c9215e14b8f6982be2a93842b60994cb653da",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pterodactylus/Attributes/ATT_Pterodactylus_Scale.json"
     },
     {
-      "bytes": 15784,
+      "bytes": 9383,
       "path": "pterodactylus/metadata/DT_PterodactylusAttributeCurves.json",
-      "sha256": "f4f1cb8105428b8a58ddf4d9a6db073fc4de3702faccbc9d339131c6ee98ed2f",
+      "sha256": "2476c89cc2bd7a5964cf27605303890358acb7d684369e79f9089d705e84027f",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pterodactylus/Attributes/DT_PterodactylusAttributeCurves.json"
     },
     {
-      "bytes": 3504,
+      "bytes": 2439,
       "path": "pterodactylus/metadata/DT_PterodactylusBalanceAttributes.json",
-      "sha256": "60c30664464aea1644c12e4f2e179f8204670ea8cd428ad34723593cd6aef00e",
+      "sha256": "916ca11284ffc6e388fedfba53561680953ba16c8a3d6db2e06350fdcf4b4d47",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pterodactylus/DT_PterodactylusBalanceAttributes.json"
     },
     {
-      "bytes": 6823,
+      "bytes": 5176,
       "path": "pterodactylus/metadata/MI_Pterodactylus_Body.json",
-      "sha256": "880822349a0b2adac0ad2723da4478e8ac4df40d1bb2e5546b2a375774ce0b16",
+      "sha256": "789c77ca0720ad12e6b650d295bebc70af35d9920060bf80b639a396602e6418",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/MI_Pterodactylus_Body.json"
     },
     {
-      "bytes": 2442,
+      "bytes": 1746,
       "path": "pterodactylus/metadata/MI_Pterodactylus_Eye.json",
-      "sha256": "c791549bf2a574a68f653f6f83e12513a8b6df70f36a85e8c88016ab45dd6a75",
+      "sha256": "87387ef7a82faa9a2ea4ae52d5186724ac279d99e83707fcbfc78fc6a636e4f9",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/MI_Pterodactylus_Eye.json"
     },
     {
@@ -4365,45 +4365,45 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_Teeth-Mouth-Claws.png"
     },
     {
-      "bytes": 5718,
+      "bytes": 3382,
       "path": "shared/metadata/ATT_Psittacosaurus_Scale.json",
-      "sha256": "466591f161b0826e6042280a1be346500cc9674a3783f0657d8b4dde2aed780e",
+      "sha256": "984b966bdb29eb0efee9eccad6af8ef26820eb878ac3821599105254b5095a2e",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Psittacosaurus/Attributes/ATT_Psittacosaurus_Scale.json"
     },
     {
-      "bytes": 2642,
+      "bytes": 1589,
       "path": "shared/metadata/Curve_AcceleratedMorph_Visual_Growth.json",
-      "sha256": "5940c88298b32b2b9a9009df15d54f838d64029305373d1a8873762ede76be38",
+      "sha256": "b99eec0caecc27798d17c610fbe26cd7d58b751330f6a305baa73feb2f1a155f",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Curve_AcceleratedMorph_Visual_Growth.json"
     },
     {
-      "bytes": 1590,
+      "bytes": 1295,
       "path": "shared/metadata/DA_DinosaurAssets.json",
-      "sha256": "fc02164eced879488806b2e86b1e8f9660b4f834109561aedd3b40061616d928",
+      "sha256": "ae870b01fe52cf9fbc71b685ed41071846649803e0c41cf2765e4f76a4f981c7",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/DA_DinosaurAssets.json"
     },
     {
-      "bytes": 586,
+      "bytes": 486,
       "path": "shared/metadata/DA_DinosaurAssetsSimplified.json",
-      "sha256": "98f9e1263fa08ba16177f26897c8ea20fd9e52e1ab4f67fdf5fb718eea65afe2",
+      "sha256": "d124d68afa1581c3aee0a419f8104edf2efbad94e2b35c65db83d47c3e13f5e2",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/DA_DinosaurAssetsSimplified.json"
     },
     {
-      "bytes": 20206,
+      "bytes": 12907,
       "path": "shared/metadata/DT_PsittacosaurusAttributeCurves.json",
-      "sha256": "da60d3031d8bee8ab8cf57e5a2f41890ae12fa8f0f9bd2f5b857558a23b297b4",
+      "sha256": "37d48f08863aa02a7edc9c55cd740c54917d6fb9a329b14c957a0c9ba460dac6",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Psittacosaurus/Attributes/DT_PsittacosaurusAttributeCurves.json"
     },
     {
-      "bytes": 68224815,
+      "bytes": 16311922,
       "path": "shared/metadata/DT_ServerSkinColors.json",
-      "sha256": "d60933996b03d559e5485ae635537e968698e45fce32d52a8a6d59060410b37d",
+      "sha256": "2647524b264debaa4a506ab03c441338e1fd6cc17d1fd32a746e328f03a2dce3",
       "source_path": "TheIsle/Content/TheIsle/UI/Menu/SkinPalette/DT_ServerSkinColors.json"
     },
     {
-      "bytes": 793558,
+      "bytes": 412279,
       "path": "shared/metadata/DT_SkinDataList.json",
-      "sha256": "c80f239bc0f4b88b99dd809f018d4aa5839997c1a0a8b2f4502fb2ede5822417",
+      "sha256": "1f9c461f0e786c6f79ccf141180921e0cbe4ff8a33d515cc5b035587c27208f7",
       "source_path": "TheIsle/Content/TheIsle/UI/Menu/SkinPalette/DT_SkinDataList.json"
     },
     {
@@ -4497,39 +4497,39 @@
       "source_path": "TheIsle/Content/TheIsle/Core/AI/Materials/VTX/Pterodactylus/VAT_SK_Pterodactylus_BoneWeightsTexture.hdr"
     },
     {
-      "bytes": 5906,
+      "bytes": 4253,
       "path": "stegosaurus/materials/MI_Stegosaurus_Body.json",
-      "sha256": "edd306ae6a3e1bafe85075560eb194401b5b974c4a3bfb43bd77021f91956185",
+      "sha256": "39ec9348854c3c28660797ce039971a7a1be6b9919b5699ff06eed28e30ed8b2",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Materials/MI_Stegosaurus_Body.json"
     },
     {
-      "bytes": 2210,
+      "bytes": 1600,
       "path": "stegosaurus/materials/MI_Stegosaurus_Eye.json",
-      "sha256": "5b339834754bd32962338721e2c579932cd59a8b06afa07e657676fb4cddb0b0",
+      "sha256": "87a6101177502bd8dfd16764cbb8c0bb58645ac3cf3173da8741d9b6b98c8081",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Materials/MI_Stegosaurus_Eye.json"
     },
     {
-      "bytes": 13941,
+      "bytes": 8049,
       "path": "stegosaurus/metadata/ATT_Stegosaurus_Scale.json",
-      "sha256": "f590734cf126f52d25fa01068912f09324198dde513ab7a860b9837570fe296d",
+      "sha256": "6258971c80fa1dd6ccc66e6b4eb90cd39ab90619c52ab4eb344a728c8c4864e0",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Stegosaurus/Attributes/ATT_Stegosaurus_Scale.json"
     },
     {
-      "bytes": 3000,
+      "bytes": 1788,
       "path": "stegosaurus/metadata/Curve_StegosaurusVisualGrowth.json",
-      "sha256": "a5071692e35cb64cf7a462c2e6be6a18e6b37015427a2ead40cdc80fbe04c49a",
+      "sha256": "308f4b6a7a7e802d88f544656518f0fb85f0e959da2b30db9e1e7e0e310718b7",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Stegosaurus/Curve_StegosaurusVisualGrowth.json"
     },
     {
-      "bytes": 19925,
+      "bytes": 12626,
       "path": "stegosaurus/metadata/DT_StegosaurusAttributeCurves.json",
-      "sha256": "25713e529a4190d00735a1e28ff02f753b602f1b8e8e6de22a44b3306ed731f4",
+      "sha256": "23f3ee2eb4a834b09fc9ae9612ff22cdaafe13d217e0e133a09d10dca9042a84",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Stegosaurus/Attributes/DT_StegosaurusAttributeCurves.json"
     },
     {
-      "bytes": 3109,
+      "bytes": 2156,
       "path": "stegosaurus/metadata/DT_StegosaurusBalanceAttributes.json",
-      "sha256": "df14aa965efc5c6debf082fa24f8b6e330ffbebe963bedbd34cda31407649247",
+      "sha256": "6745351fe102b68338642adc23c56e2c6f6d5ab344b9cc043d83ef690b77d1e4",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Stegosaurus/DT_StegosaurusBalanceAttributes.json"
     },
     {
@@ -4749,33 +4749,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Textures/T_Stegosaurus_RAC.png"
     },
     {
-      "bytes": 6311,
+      "bytes": 4635,
       "path": "tenontosaurus/materials/MI_Tenontosaurus_Body.json",
-      "sha256": "379ab78caaa5da0ee6ac2f2c2dae80641ebaa47d9f9d3a4b36f8272cda81c089",
+      "sha256": "4776884d6449d4594bb11383242a6c083f964be43e6f8b243e70a6bbf43dbd8d",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Materials/MI_Tenontosaurus_Body.json"
     },
     {
-      "bytes": 2217,
+      "bytes": 1607,
       "path": "tenontosaurus/materials/MI_Tenontosaurus_Eye.json",
-      "sha256": "a174160c1f3735d75da912c0deb6d86a57e366c9d140d7c3ef5688418647b80c",
+      "sha256": "6e8b2b0c2f15a6b79e371711126d2dd0c6b98d3ca0e087524798e99e1dc592be",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Materials/MI_Tenontosaurus_Eye.json"
     },
     {
-      "bytes": 10983,
+      "bytes": 6383,
       "path": "tenontosaurus/metadata/ATT_Tenontosaurus_Scale.json",
-      "sha256": "78eb7d0d34d2b7f80835499e9e71be2b7578714e3c936fffff2c2e93a1fd8183",
+      "sha256": "890a68be7d58ed16108e633687bea770e5a63ec20dbbded8aff28dadcdf4fb1e",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tenontosaurus/Attributes/ATT_Tenontosaurus_Scale.json"
     },
     {
-      "bytes": 18869,
+      "bytes": 11886,
       "path": "tenontosaurus/metadata/DT_TenontosaurusAttributeCurves.json",
-      "sha256": "ea706d7a4b74f5ca23fb7ac6d47b0bf4578d15ee1c90c1d4f7bf1b18854b591e",
+      "sha256": "c6df02c614881c455e7626c4fcb3af7c37c1932438e63c98fedfe5b1adb298e4",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tenontosaurus/Attributes/DT_TenontosaurusAttributeCurves.json"
     },
     {
-      "bytes": 2999,
+      "bytes": 2074,
       "path": "tenontosaurus/metadata/DT_TenontosaurusBalanceAttributes.json",
-      "sha256": "e6be683296f0e9362f9ff6af74509fda212c1b5567625699baa7e43c6ae3e790",
+      "sha256": "fb1c75210e113790269c17ae5cdcc35c1f37405dd86091c0ef48fe9996d96d1e",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tenontosaurus/DT_TenontosaurusBalanceAttributes.json"
     },
     {
@@ -4977,39 +4977,39 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Textures/Tenonto_Mask_Gore_Front_Feet.png"
     },
     {
-      "bytes": 5920,
+      "bytes": 4276,
       "path": "triceratops/materials/MI_Triceratops_Body.json",
-      "sha256": "b02dbcafdd32b759ed374554cea1174062da84e05a9ffb32faa349627935fb42",
+      "sha256": "4a5280e81a76c8b9cb3148a133fb6e0afdfa11bef6788d9f78c0054c4d05450c",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Materials/MI_Triceratops_Body.json"
     },
     {
-      "bytes": 2212,
+      "bytes": 1602,
       "path": "triceratops/materials/MI_Triceratops_Eye.json",
-      "sha256": "43966beeb028491d94723ed21826718b1f8d18b6ef44d0c245e8c4fe98e738cd",
+      "sha256": "d55317f7c9858d33f3bf3fe3b11731a3603a8d7f0be5d2ed7b1a5967bc01269f",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Materials/MI_Triceratops_Eye.json"
     },
     {
-      "bytes": 14687,
+      "bytes": 8497,
       "path": "triceratops/metadata/ATT_Triceratops_Scale.json",
-      "sha256": "a3461c2243694a571ab686836f4cced4c021c4b4d1da781c5a86ecadb7a9cf46",
+      "sha256": "fddfd3acbe4d351b2517b4ed18b65f270b77a33d27dbdd187c22a326f8137edf",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/Attributes/ATT_Triceratops_Scale.json"
     },
     {
-      "bytes": 3739,
+      "bytes": 2209,
       "path": "triceratops/metadata/Curve_TriceratopsVisualGrowth.json",
-      "sha256": "5bbdbcba407d90a46fc1c39b44395515882ef444d51c04c6cea35a7b46afe4eb",
+      "sha256": "9b1fcf66761910e15a9e975aec916f94f1115367890d7e4bf3d8c1a318aaf591",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/Curve_TriceratopsVisualGrowth.json"
     },
     {
-      "bytes": 16907,
+      "bytes": 10650,
       "path": "triceratops/metadata/DT_TriceratopsAttributeCurves.json",
-      "sha256": "19df3c559cc47a66207f0e1a266142e399ed17be00165101bd2739828ae63e33",
+      "sha256": "7c984919348f136ec20626b21ae9f84a4fc06cab0461a43d59c6e463ea38bd26",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/Attributes/DT_TriceratopsAttributeCurves.json"
     },
     {
-      "bytes": 3351,
+      "bytes": 2314,
       "path": "triceratops/metadata/DT_TriceratopsBalanceAttributes.json",
-      "sha256": "ef521619498145eb678c4e53209bb7a78937f311b9f17ceddd6764ee749aec73",
+      "sha256": "93cc405e46678388aa02fe1b345abcd778f25e4acd60b27494fe8f2397594fc4",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/DT_TriceratopsBalanceAttributes.json"
     },
     {
@@ -5271,33 +5271,33 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/T_Triceratops_VFX_M.png"
     },
     {
-      "bytes": 5774,
+      "bytes": 4130,
       "path": "troodon/materials/MI_Troodon_Body.json",
-      "sha256": "5b4f6909122cc3cd61eb5defb8d402aa30500be27a2e26457c45b167fb836961",
+      "sha256": "2f737871a38aa14b77a358864dcc64762bf1503f3de08c5be1ef3afb4a680d51",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Materials/MI_Troodon_Body.json"
     },
     {
-      "bytes": 2208,
+      "bytes": 1598,
       "path": "troodon/materials/MI_Troodon_Eye.json",
-      "sha256": "164e2bb786f42af0cdb339efc55661daed8a12af28e8dcc93128c6fba6787c9f",
+      "sha256": "0e1b75d43ac6c4ee324162608f0e8ac6023983e9642d9df5aea760a040690326",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Materials/MI_Troodon_Eye.json"
     },
     {
-      "bytes": 10945,
+      "bytes": 6345,
       "path": "troodon/metadata/ATT_Troodon_Scale.json",
-      "sha256": "2e46759397c123efbefc1d77c0e9e22a8b43457c5c1c94978da4b6bbc393250a",
+      "sha256": "5d612c2beb8801d11a99c50aced789b87e5c1e315ffc8415934dd60fbe68fa00",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Troodon/Attributes/ATT_Troodon_Scale.json"
     },
     {
-      "bytes": 20067,
+      "bytes": 12602,
       "path": "troodon/metadata/DT_TroodonAttributeCurves.json",
-      "sha256": "0357b161cec4f932bbfdd8bdbaae331932d52f8e036c91d26f74a4287fd8ab6d",
+      "sha256": "0385101a1c131a64a83c94605eeaff711ccb8612f381a91e7398905d2082be6f",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Troodon/Attributes/DT_TroodonAttributeCurves.json"
     },
     {
-      "bytes": 3190,
+      "bytes": 2209,
       "path": "troodon/metadata/DT_TroodonBalanceAttributes.json",
-      "sha256": "ce0e3b9561bcf7fd152db6dd796003357b8ffdfb6db83636028a9cf3047d7edf",
+      "sha256": "0e47120b0be8bda24eca573759762006e894c9f04569fd75c107c212d136275c",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Troodon/DT_TroodonBalanceAttributes.json"
     },
     {
@@ -5493,39 +5493,39 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Textures/T_Troodon_VFX_M.png"
     },
     {
-      "bytes": 5940,
+      "bytes": 4296,
       "path": "tyrannosaurus/materials/MI_Tyrannosaurus_Body.json",
-      "sha256": "16fb4ef1ebacfe79f2c38291ed0f5190acb493a6c841ac5244a915a06174a41d",
+      "sha256": "82963320481637008996ca453f54c30127120499c22001b1f7e0f797349ee0db",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Materials/MI_Tyrannosaurus_Body.json"
     },
     {
-      "bytes": 2214,
+      "bytes": 1604,
       "path": "tyrannosaurus/materials/MI_Tyrannosaurus_Eye.json",
-      "sha256": "a8685bb18d60bdb3d2591dee7d0257625427b5c92c93da6f3fe70634f2f2c796",
+      "sha256": "7955c4d89ab61fa4667b884ce682addb15d31ebeec02db7280aab64018a55098",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Materials/MI_Tyrannosaurus_Eye.json"
     },
     {
-      "bytes": 11713,
+      "bytes": 6795,
       "path": "tyrannosaurus/metadata/ATT_Tyrannosaurus_Scale.json",
-      "sha256": "b9e837d14775d8fa1af74c8326ca683cffbf39b4fe1560f63305160005345ad2",
+      "sha256": "fa0b2145371bc9dd27a4ab6246b087db99f8beffe6573da83a1b5cc2033b3915",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tyrannosaurus/Attributes/ATT_Tyrannosaurus_Scale.json"
     },
     {
-      "bytes": 3021,
+      "bytes": 1809,
       "path": "tyrannosaurus/metadata/Curve_TyrannosaurusVisualGrowth.json",
-      "sha256": "afce78c8c7e9de10584a8474103e3eee85b2745eacb677f9d2ee82076535ad0e",
+      "sha256": "c951354d00df0d553584ba6ce209f1dc215699c95b223b959f143b0b19863687",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tyrannosaurus/Curve_TyrannosaurusVisualGrowth.json"
     },
     {
-      "bytes": 20101,
+      "bytes": 12802,
       "path": "tyrannosaurus/metadata/DT_Tyrannosaurus_AttributeCurves.json",
-      "sha256": "843e88a031fff17f8883c368ed138962962abe18ab51de7292a21742ff08bcc6",
+      "sha256": "5b4cfa6e6876c1cf1bf81e7baa08e5dc33ed61253237960f169bf0fd09c76b2e",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tyrannosaurus/Attributes/DT_Tyrannosaurus_AttributeCurves.json"
     },
     {
-      "bytes": 3626,
+      "bytes": 2505,
       "path": "tyrannosaurus/metadata/DT_TyrannosaurusBalanceAttributes.json",
-      "sha256": "4bda42a11fbc565e3cce321e6fa6ee4dec1d4c5bc2ce92748919ecafeffdad26",
+      "sha256": "5b0af38b322aac03a10179b08bfbcc86009841800a9dd03ab4ffc41cddaa6eab",
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tyrannosaurus/DT_TyrannosaurusBalanceAttributes.json"
     },
     {
