@@ -1,5 +1,5 @@
 {
-  "animation_count": 413,
+  "animation_count": 414,
   "app_id": 376210,
   "branch": "evrima",
   "build_id": "26990233",
@@ -8,11 +8,11 @@
   "counts": {
     ".glb": 26,
     ".hdr": 3,
-    ".json": 117,
+    ".json": 144,
     ".png": 790
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v4-morph-seams-bcb9dfb7017c045687588f9731f8637b3d2e6ec6794c7176ea00b08c6100f3a4",
+  "extraction_fingerprint": "v4-morph-seams-8fd0f31dfacb04c7b256527274ef7d2ab8b3d83ebfc0f7a5903106e6abf0f396",
   "files": [
     {
       "bytes": 6038,
@@ -25,6 +25,12 @@
       "path": "allosaurus/materials/MI_Allosaurus_Eye.json",
       "sha256": "a7235296e25d05a2cab285fa682b7ffc5e4be20264226a30aaf826565c698b8e",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Materials/MI_Allosaurus_Eye.json"
+    },
+    {
+      "bytes": 11078,
+      "path": "allosaurus/metadata/ATT_Allosaurus_Scale.json",
+      "sha256": "db69f0ff83ee84bb40a95f56e42d62e07474c2dd605e0d607f0b9c7c3fb66325",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Allosaurus/Attributes/ATT_Allosaurus_Scale.json"
     },
     {
       "bytes": 20337,
@@ -223,6 +229,12 @@
       "path": "austroraptor/materials/MI_Austroraptor_Eye.json",
       "sha256": "e3542a60cb8de5d0dcec444efa20b20540765fa9f2cf94adb8be89e177e55964",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Austroraptor/Materials/MI_Austroraptor_Eye.json"
+    },
+    {
+      "bytes": 11812,
+      "path": "austroraptor/metadata/ATT_Austroraptor_Scale.json",
+      "sha256": "267245c65759639726c2cfb2570180338047b652d882bee4a34362d16d02f766",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Austroraptor/Attributes/ATT_Austroraptor_Scale.json"
     },
     {
       "bytes": 20517,
@@ -579,6 +591,12 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Beipiaosaurus/Materials/MI_Beipiaosaurus_Eye.json"
     },
     {
+      "bytes": 12471,
+      "path": "beipiaosaurus/metadata/ATT_Beipiaosaurus_Scale.json",
+      "sha256": "42ee13aed5318b6f7bc5b92c36f9a9c5e66c74aaf4d29993179f735a18d92312",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Beipiaosaurus/Attributes/ATT_Beipiaosaurus_Scale.json"
+    },
+    {
       "bytes": 21584,
       "path": "beipiaosaurus/metadata/DT_BeipiaosaurusAttributeCurves.json",
       "sha256": "20e684f0f15b104904e079371512b2df190377347909ac357d425d451d225638",
@@ -793,6 +811,12 @@
       "path": "carnotaurus/materials/MI_Carnotaurus_Eye.json",
       "sha256": "5abe83aefbdf8f37af66aa53662383d8480304f6394c296fd920ae69b5de2d1a",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Carnotaurus/Materials/MI_Carnotaurus_Eye.json"
+    },
+    {
+      "bytes": 13205,
+      "path": "carnotaurus/metadata/ATT_Carnotaurus_Scale.json",
+      "sha256": "b800b0fc1b175d8c7d1c74d2ca04783ac14d9c4a6f27521ce650c3e048b4c6ec",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Carnotaurus/Attributes/ATT_Carnotaurus_Scale.json"
     },
     {
       "bytes": 19925,
@@ -1041,6 +1065,12 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Ceratosaurus/Materials/MI_Cerato_Default_Eye.json"
     },
     {
+      "bytes": 13214,
+      "path": "ceratosaurus/metadata/ATT_Ceratosaurus_Scale.json",
+      "sha256": "262177a6f2e84c9394c8774b1a0e67ef72a8ff032dab16d14ec9280a02b3dfca",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Ceratosaurus/Attributes/ATT_Ceratosaurus_Scale.json"
+    },
+    {
       "bytes": 2280,
       "path": "ceratosaurus/metadata/Curve_CeratosaurusMorph_Visual_Growth.json",
       "sha256": "467370388cab455ec3ec65d5455b80a65db91cac34d02cae101527ad9e44b011",
@@ -1257,6 +1287,18 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Compsognathus/Materials/MI_Compsognathus_Eye.json"
     },
     {
+      "bytes": 5735,
+      "path": "compsognathus/metadata/ATT_Compsognathus_Scale.json",
+      "sha256": "7d85faf5df9a132da8f27a34b769864aa3f5fe481eb1135e942097b7b3bc0a41",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/ATT_Compsognathus_Scale.json"
+    },
+    {
+      "bytes": 5757,
+      "path": "compsognathus/metadata/ATT_CompsognathusSmall_Scale.json",
+      "sha256": "a6e4bccd6ca0ea9a62c060708bcd729449dbb2cb6968eb29ad8b2c41b6690b7e",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/ATT_CompsognathusSmall_Scale.json"
+    },
+    {
       "bytes": 15978,
       "path": "compsognathus/metadata/DT_CompsognathusAttributeCurves.json",
       "sha256": "819f00ce2071a6f9b98b31f4e41c967f9856c74303cf992b5290621025e58561",
@@ -1321,6 +1363,12 @@
       "path": "deinosuchus/materials/MI_Deinosuchus_Eye.json",
       "sha256": "57d2c062a8c4416a98449e85d73f17e9bac12dbe397990621e1ce0dcfce4a63f",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Deinosuchus/Materials/MI_Deinosuchus_Eye.json"
+    },
+    {
+      "bytes": 13205,
+      "path": "deinosuchus/metadata/ATT_Deinosuchus_Scale.json",
+      "sha256": "66a7384647031d8f6c406fa39437bf3d10c0057ee7316f009dd71dc4ed1a02a6",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Deinosuchus/Attributes/ATT_Deinosuchus_Scale.json"
     },
     {
       "bytes": 2269,
@@ -1501,6 +1549,12 @@
       "path": "diabloceratops/materials/MI_Diabloceratops_Body.json",
       "sha256": "e98ba67e1aece6539b1142f86e55ece7befdfac901e982673d79da65955d69e5",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Diabloceratops/Materials/MI_Diabloceratops_Body.json"
+    },
+    {
+      "bytes": 11722,
+      "path": "diabloceratops/metadata/ATT_Diabloceratops_Scale.json",
+      "sha256": "f14a1ec09cec1f8f4e0c37800eb8b8cd642e0cf30105957a08a7b50ff04caa32",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Diabloceratops/Attributes/ATT_Diabloceratops_Scale.json"
     },
     {
       "bytes": 1902,
@@ -1731,6 +1785,12 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dilophosaurus/Materials/MI_Dilophosaurus_Eye.json"
     },
     {
+      "bytes": 12463,
+      "path": "dilophosaurus/metadata/ATT_Dilophosaurus_Scale.json",
+      "sha256": "9ed7b411e8f415c3ecea6432f9b417dd169a5eef317eee3a58c818d3302d97bf",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dilophosaurus/Attributes/ATT_Dilophosaurus_Scale.json"
+    },
+    {
       "bytes": 19762,
       "path": "dilophosaurus/metadata/DT_DilophosaurusAttributeCurves.json",
       "sha256": "a291e9158cdc02c5e18c57a45a9240877e66dc76cd089c612a61ebed4c620a8e",
@@ -1915,6 +1975,12 @@
       "path": "dryosaurus/materials/MI_Dryosaurus_Eye.json",
       "sha256": "9e2716fb0e3608147285c630b1bbe8107c608ca9be8a03236c28fadd5d04ab3d",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Dryosaurus/Materials/MI_Dryosaurus_Eye.json"
+    },
+    {
+      "bytes": 12444,
+      "path": "dryosaurus/metadata/ATT_Dryosaurus_Scale.json",
+      "sha256": "3f7b314975ccebf83f34a50a2bb8afa0f762ce8c0e38283df540dece5f531e8a",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dryosaurus/Attributes/ATT_Dryosaurus_Scale.json"
     },
     {
       "bytes": 19838,
@@ -2133,6 +2199,12 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Gallimimus/Materials/MI_Gallimimus_Body.json"
     },
     {
+      "bytes": 11686,
+      "path": "gallimimus/metadata/ATT_Gallimimus_Scale.json",
+      "sha256": "eb6f0bdac1cf3dc606da941b8bf8e9a4b18e84160b1db74d390345dbc9ae6037",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Gallimimus/Attributes/ATT_Gallimimus_Scale.json"
+    },
+    {
       "bytes": 19838,
       "path": "gallimimus/metadata/DT_GallimimusAttributeCurves.json",
       "sha256": "a823cd2f32896c7de7b563f2e043334ff6944159acfa6d0a48adfc2cb674b85b",
@@ -2329,6 +2401,12 @@
       "path": "herrerasaurus/materials/MI_Herrerasaurus_Eye.json",
       "sha256": "408a8a811765a117214e5e5ca5b4cd3378d8daec086bd188a824c33033fd8835",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Herrerasaurus/Materials/MI_Herrerasaurus_Eye.json"
+    },
+    {
+      "bytes": 10221,
+      "path": "herrerasaurus/metadata/ATT_Herrerasaurus_Scale.json",
+      "sha256": "3d345ed53927b8c635f61c26b394659b887d04f76faa8691ecd33c6388623264",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Herrerasaurus/Attributes/ATT_Herrerasaurus_Scale.json"
     },
     {
       "bytes": 20099,
@@ -2667,6 +2745,12 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Hypsilophodon/Materials/MI_Hypsilophodon_Eye.json"
     },
     {
+      "bytes": 11695,
+      "path": "hypsilophodon/metadata/ATT_Hypsilophodon_Scale.json",
+      "sha256": "2932283396acbd3431cde9dd2ce33ef8c24b075c716d90494c7d817e105c6782",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Hypsilophodon/Attributes/ATT_Hypsilophodon_Scale.json"
+    },
+    {
       "bytes": 20099,
       "path": "hypsilophodon/metadata/DT_HypsilophodonAttributeCurves.json",
       "sha256": "6161fae05b8eab85aa31118f44318f02076f09c25339e8958436774aa541bbf5",
@@ -2877,6 +2961,12 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Kentrosaurus/Materials/MI_KentrosaurusBody.json"
     },
     {
+      "bytes": 8768,
+      "path": "kentrosaurus/metadata/ATT_Kentrosaurus_Scale.json",
+      "sha256": "4901252a6fc25dec68ce5ffe12ea6f8a6ce2b5e97928dd60a9b52a47444ae389",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Kentrosaurus/Attributes/ATT_Kentrosaurus_Scale.json"
+    },
+    {
       "bytes": 2294,
       "path": "kentrosaurus/metadata/Curve_KentrosaurusVisualGrowth.json",
       "sha256": "f6d2c98e244f1e30393efe1df49d64fd863fc88da8793d8cf685219d80de5d47",
@@ -3055,6 +3145,12 @@
       "path": "maiasaura/materials/MI_Maiasaura_Eye.json",
       "sha256": "ac3516ffc7bc9a80cdfa92b161f8d42afa552aba12e82ad58c46b76b25a15464",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Maiasaura/Materials/MI_Maiasaura_Eye.json"
+    },
+    {
+      "bytes": 11705,
+      "path": "maiasaura/metadata/ATT_Maiasaura_Scale.json",
+      "sha256": "d28231c9404c89a3bbe9e40db8a5d778fa4c3fad53b03a2b9067435576de0406",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Maiasaura/Attributes/ATT_Maiasaura_Scale.json"
     },
     {
       "bytes": 1898,
@@ -3247,6 +3343,12 @@
       "path": "omniraptor/materials/MI_Omniraptor_Eye.json",
       "sha256": "03eaef7eaaca42f1c9832ca3634bd73e7eb20a56d2ff184655e6b40487bbc639",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Materials/MI_Omniraptor_Eye.json"
+    },
+    {
+      "bytes": 12464,
+      "path": "omniraptor/metadata/ATT_Omniraptor_Scale.json",
+      "sha256": "ce807cc8d926c0a542f4ea506fbdeccf16f0947a2ecb2b8ef6d2462e7c4e0399",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Omniraptor/Attributes/ATT_Omniraptor_Scale.json"
     },
     {
       "bytes": 19977,
@@ -3573,6 +3675,12 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Oviraptor/Materials/MI_Oviraptor_Body.json"
     },
     {
+      "bytes": 7979,
+      "path": "oviraptor/metadata/ATT_Oviraptor_Scale.json",
+      "sha256": "aec5847654f1985577e847e3f1277d6984d70de849ab815f03829a9be5399893",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Oviraptor/Attributes/ATT_Oviraptor_Scale.json"
+    },
+    {
       "bytes": 19887,
       "path": "oviraptor/metadata/DT_OviraptorAttributeCurves.json",
       "sha256": "c63e29c996e23386041bc908208f1d0cbda872d694e9653fee9af6cb8e8ead16",
@@ -3751,6 +3859,12 @@
       "path": "pachycephalosaurus/materials/MI_Pachy_Eye_Base.json",
       "sha256": "aa89215da603d9a5ab9a6833e36e9210d4ceb07ac2727cb8e26c9966c5ee507d",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Materials/MI_Pachy_Eye_Base.json"
+    },
+    {
+      "bytes": 12474,
+      "path": "pachycephalosaurus/metadata/ATT_Pachycephalosaurus_Scale.json",
+      "sha256": "0397bfba8997d831a6050671f57478d9fdedf366ba236aee5787b0df78d3fed2",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pachycephalosaurus/Attributes/ATT_Pachycephalosaurus_Scale.json"
     },
     {
       "bytes": 20534,
@@ -4017,6 +4131,12 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Materials/MI_Pteranodon_Eye.json"
     },
     {
+      "bytes": 9500,
+      "path": "pteranodon/metadata/ATT_Pteranodon_Scale.json",
+      "sha256": "d22ecaf1913b168a45a6581753b85d912ae315444fd0825bb705c65fd96e172b",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pteranodon/Attributes/ATT_Pteranodon_Scale.json"
+    },
+    {
       "bytes": 20316,
       "path": "pteranodon/metadata/DT_PteranodonAttributeCurves.json",
       "sha256": "bed15f98ae8109d9aa6c34a510556514ebcc8ed6917f8447546617102956c5e7",
@@ -4029,9 +4149,9 @@
       "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pteranodon/DT_PteranodonBalanceAttributes.json"
     },
     {
-      "bytes": 3109020,
+      "bytes": 3175624,
       "path": "pteranodon/model.glb",
-      "sha256": "727e72c67262d2a6a97d53a9e5ee9465b6a99e983c382ad5b0b4acb5d764091f",
+      "sha256": "c278130154b5474206933a83edebe315dd4120e6bda2eb6c0a4ba7d198101e13",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Mesh/SK_Pteranodon.glb"
     },
     {
@@ -4179,6 +4299,12 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Textures/T_Pteranodon_RAC.png"
     },
     {
+      "bytes": 5735,
+      "path": "pterodactylus/metadata/ATT_Pterodactylus_Scale.json",
+      "sha256": "b25613d7c190e8d8e85656a2e8893cba126e5d6c16ece8b61176504d46e83bcf",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pterodactylus/Attributes/ATT_Pterodactylus_Scale.json"
+    },
+    {
       "bytes": 15784,
       "path": "pterodactylus/metadata/DT_PterodactylusAttributeCurves.json",
       "sha256": "f4f1cb8105428b8a58ddf4d9a6db073fc4de3702faccbc9d339131c6ee98ed2f",
@@ -4237,6 +4363,12 @@
       "path": "pterodactylus/textures/T_Pterodactylus_Teeth-Mouth-Claws.png",
       "sha256": "6b0d5bd16012853809cdafbe9241bc7c96270f41ea0e738202f754f96882f884",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/Textures/T_Pterodactylus_Teeth-Mouth-Claws.png"
+    },
+    {
+      "bytes": 5718,
+      "path": "shared/metadata/ATT_Psittacosaurus_Scale.json",
+      "sha256": "466591f161b0826e6042280a1be346500cc9674a3783f0657d8b4dde2aed780e",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Psittacosaurus/Attributes/ATT_Psittacosaurus_Scale.json"
     },
     {
       "bytes": 2642,
@@ -4375,6 +4507,12 @@
       "path": "stegosaurus/materials/MI_Stegosaurus_Eye.json",
       "sha256": "5b339834754bd32962338721e2c579932cd59a8b06afa07e657676fb4cddb0b0",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Stegosaurus/Materials/MI_Stegosaurus_Eye.json"
+    },
+    {
+      "bytes": 13941,
+      "path": "stegosaurus/metadata/ATT_Stegosaurus_Scale.json",
+      "sha256": "f590734cf126f52d25fa01068912f09324198dde513ab7a860b9837570fe296d",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Stegosaurus/Attributes/ATT_Stegosaurus_Scale.json"
     },
     {
       "bytes": 3000,
@@ -4623,6 +4761,12 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tenontosaurus/Materials/MI_Tenontosaurus_Eye.json"
     },
     {
+      "bytes": 10983,
+      "path": "tenontosaurus/metadata/ATT_Tenontosaurus_Scale.json",
+      "sha256": "78eb7d0d34d2b7f80835499e9e71be2b7578714e3c936fffff2c2e93a1fd8183",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tenontosaurus/Attributes/ATT_Tenontosaurus_Scale.json"
+    },
+    {
       "bytes": 18869,
       "path": "tenontosaurus/metadata/DT_TenontosaurusAttributeCurves.json",
       "sha256": "ea706d7a4b74f5ca23fb7ac6d47b0bf4578d15ee1c90c1d4f7bf1b18854b591e",
@@ -4843,6 +4987,12 @@
       "path": "triceratops/materials/MI_Triceratops_Eye.json",
       "sha256": "43966beeb028491d94723ed21826718b1f8d18b6ef44d0c245e8c4fe98e738cd",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Materials/MI_Triceratops_Eye.json"
+    },
+    {
+      "bytes": 14687,
+      "path": "triceratops/metadata/ATT_Triceratops_Scale.json",
+      "sha256": "a3461c2243694a571ab686836f4cced4c021c4b4d1da781c5a86ecadb7a9cf46",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/Attributes/ATT_Triceratops_Scale.json"
     },
     {
       "bytes": 3739,
@@ -5133,6 +5283,12 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Troodon/Materials/MI_Troodon_Eye.json"
     },
     {
+      "bytes": 10945,
+      "path": "troodon/metadata/ATT_Troodon_Scale.json",
+      "sha256": "2e46759397c123efbefc1d77c0e9e22a8b43457c5c1c94978da4b6bbc393250a",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Troodon/Attributes/ATT_Troodon_Scale.json"
+    },
+    {
       "bytes": 20067,
       "path": "troodon/metadata/DT_TroodonAttributeCurves.json",
       "sha256": "0357b161cec4f932bbfdd8bdbaae331932d52f8e036c91d26f74a4287fd8ab6d",
@@ -5347,6 +5503,12 @@
       "path": "tyrannosaurus/materials/MI_Tyrannosaurus_Eye.json",
       "sha256": "a8685bb18d60bdb3d2591dee7d0257625427b5c92c93da6f3fe70634f2f2c796",
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Materials/MI_Tyrannosaurus_Eye.json"
+    },
+    {
+      "bytes": 11713,
+      "path": "tyrannosaurus/metadata/ATT_Tyrannosaurus_Scale.json",
+      "sha256": "b9e837d14775d8fa1af74c8326ca683cffbf39b4fe1560f63305160005345ad2",
+      "source_path": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tyrannosaurus/Attributes/ATT_Tyrannosaurus_Scale.json"
     },
     {
       "bytes": 3021,
@@ -5631,7 +5793,7 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/T_Tyrannosaurus_VFX_M.png"
     }
   ],
-  "package_count": 1315,
+  "package_count": 1343,
   "packages": [
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Allosaurus/Animations/A_Allosaurus_Adult_Idle_Still.uasset",
@@ -6379,8 +6541,8 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette3/T_Omniraptor_palette3_RedLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4simple/T_Omniraptor_palettesimple_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_CyanLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4simple/T_Omniraptor_palettesimple_GreenLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Omniraptor/Textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_CyanLayer.uasset",
@@ -6512,6 +6674,7 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Textures/T_Pachycephalosaurus_Hatchling_Pattern.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Textures/T_Pachycephalosaurus_Juvenile_Pattern.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pachycephalosaurus/Textures/T_Pachycephalosaurus_Mask_TMC.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_FlapF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_GlideF.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_Idle.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pteranodon/Animations/A_Pteranodon_Adult_Quad_Idle.uasset",
@@ -6710,12 +6873,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-Simple/T_Triceratops_paletteSimple_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_BlueLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-Simple/T_Triceratops_paletteSimple_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-Simple/T_Triceratops_paletteSimple_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_CyanLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-Simple/T_Triceratops_paletteSimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-simple/T_Triceratops_paletteSimple_GreenLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette4-Simple/T_Triceratops_paletteSimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_Claws.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Triceratops/Textures/Gradients/Palette5/T_Triceratops_palette5_CyanLayer.uasset",
@@ -6854,12 +7017,12 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_MagentaLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_RedLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_YellowLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-simple/T_Tyrannosaurus_paletteSimple_BlueLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-simple/T_Tyrannosaurus_paletteSimple_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_CyanLayer.uasset",
-    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-simple/T_Tyrannosaurus_paletteSimple_GreenLayer.uasset",
+    "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_GreenLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_BlueLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_CyanLayer.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_GreenLayer.uasset",
@@ -6883,66 +7046,93 @@
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/T_Tyrannosaurus_Mask_TMC.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/T_Tyrannosaurus_N.uasset",
     "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/T_Tyrannosaurus_RAC.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Allosaurus/Attributes/ATT_Allosaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Allosaurus/Attributes/DT_AllosaurusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Allosaurus/DT_AllosaurusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Austroraptor/Attributes/ATT_Austroraptor_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Austroraptor/Attributes/DT_AustroraptorAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Austroraptor/DT_AustroraptorBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Beipiaosaurus/Attributes/ATT_Beipiaosaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Beipiaosaurus/Attributes/DT_BeipiaosaurusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Beipiaosaurus/DT_BeipiaosaurusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Carnotaurus/Attributes/ATT_Carnotaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Carnotaurus/Attributes/DT_CarnotaurusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Carnotaurus/DT_CarnotaurusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Ceratosaurus/Attributes/ATT_Ceratosaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Ceratosaurus/Attributes/DT_CeratosaurusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Ceratosaurus/Curve_CeratosaurusMorph_Visual_Growth.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Ceratosaurus/DT_CeratosaurusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/ATT_Compsognathus_Scale.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/ATT_CompsognathusSmall_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/DT_CompsognathusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/DT_CompsognathusSmallAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/DT_CompyBalanceAttributes.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Curve_AcceleratedMorph_Visual_Growth.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/DA_DinosaurAssets.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/DA_DinosaurAssetsSimplified.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Deinosuchus/Attributes/ATT_Deinosuchus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Deinosuchus/Attributes/DT_DeinosuchusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Deinosuchus/Curve_DeinosuchusVisualGrowth.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Deinosuchus/DT_DeinosuchusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Diabloceratops/Attributes/ATT_Diabloceratops_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Diabloceratops/Attributes/DT_DiabloceratopsAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Diabloceratops/Curve_DiabloceratopsVisualGrowth.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Diabloceratops/DT_DiabloceratopsBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dilophosaurus/Attributes/ATT_Dilophosaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dilophosaurus/Attributes/DT_DilophosaurusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dilophosaurus/DT_DilophosaurusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dryosaurus/Attributes/ATT_Dryosaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dryosaurus/Attributes/DT_DryosaurusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dryosaurus/DT_DryosaurusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Gallimimus/Attributes/ATT_Gallimimus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Gallimimus/Attributes/DT_GallimimusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Gallimimus/DT_GallimimusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Herrerasaurus/Attributes/ATT_Herrerasaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Herrerasaurus/Attributes/DT_HerrerasaurusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Herrerasaurus/DT_HerrerasaurusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Hypsilophodon/Attributes/ATT_Hypsilophodon_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Hypsilophodon/Attributes/DT_HypsilophodonAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Hypsilophodon/DT_HypsilophodonBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Kentrosaurus/Attributes/ATT_Kentrosaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Kentrosaurus/Attributes/DT_KentrosaurusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Kentrosaurus/Curve_KentrosaurusVisualGrowth.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Kentrosaurus/DT_KentrosaurusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Maiasaura/Attributes/ATT_Maiasaura_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Maiasaura/Attributes/DT_MaiasauraAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Maiasaura/Curve_MaiasauraVisualGrowth.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Maiasaura/DT_MaiasauraBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Omniraptor/Attributes/ATT_Omniraptor_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Omniraptor/Attributes/DT_OmniraptorAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Omniraptor/DT_OmniraptorBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Oviraptor/Attributes/ATT_Oviraptor_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Oviraptor/Attributes/DT_OviraptorAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Oviraptor/DT_OviraptorBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pachycephalosaurus/Attributes/ATT_Pachycephalosaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pachycephalosaurus/Attributes/DT_PachycephalosaurusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pachycephalosaurus/DT_PachycephalosaurusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Psittacosaurus/Attributes/ATT_Psittacosaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Psittacosaurus/Attributes/DT_PsittacosaurusAttributeCurves.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pteranodon/Attributes/ATT_Pteranodon_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pteranodon/Attributes/DT_PteranodonAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pteranodon/DT_PteranodonBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pterodactylus/Attributes/ATT_Pterodactylus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pterodactylus/Attributes/DT_PterodactylusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pterodactylus/DT_PterodactylusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Stegosaurus/Attributes/ATT_Stegosaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Stegosaurus/Attributes/DT_StegosaurusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Stegosaurus/Curve_StegosaurusVisualGrowth.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Stegosaurus/DT_StegosaurusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tenontosaurus/Attributes/ATT_Tenontosaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tenontosaurus/Attributes/DT_TenontosaurusAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tenontosaurus/DT_TenontosaurusBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/Attributes/ATT_Triceratops_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/Attributes/DT_TriceratopsAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/Curve_TriceratopsVisualGrowth.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/DT_TriceratopsBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Troodon/Attributes/ATT_Troodon_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Troodon/Attributes/DT_TroodonAttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Troodon/DT_TroodonBalanceAttributes.uasset",
+    "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tyrannosaurus/Attributes/ATT_Tyrannosaurus_Scale.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tyrannosaurus/Attributes/DT_Tyrannosaurus_AttributeCurves.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tyrannosaurus/Curve_TyrannosaurusVisualGrowth.uasset",
     "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tyrannosaurus/DT_TyrannosaurusBalanceAttributes.uasset",
@@ -7038,6 +7228,11 @@
         "name": "DA_DinosaurAssetsSimplified.json",
         "path": "shared/metadata/DA_DinosaurAssetsSimplified.json",
         "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/DA_DinosaurAssetsSimplified.json"
+      },
+      {
+        "name": "ATT_Psittacosaurus_Scale.json",
+        "path": "shared/metadata/ATT_Psittacosaurus_Scale.json",
+        "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Psittacosaurus/Attributes/ATT_Psittacosaurus_Scale.json"
       },
       {
         "name": "DT_PsittacosaurusAttributeCurves.json",
@@ -7201,6 +7396,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Allosaurus_Scale.json",
+          "path": "allosaurus/metadata/ATT_Allosaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Allosaurus/Attributes/ATT_Allosaurus_Scale.json"
+        },
         {
           "name": "DT_AllosaurusAttributeCurves.json",
           "path": "allosaurus/metadata/DT_AllosaurusAttributeCurves.json",
@@ -7800,6 +8000,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Austroraptor_Scale.json",
+          "path": "austroraptor/metadata/ATT_Austroraptor_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Austroraptor/Attributes/ATT_Austroraptor_Scale.json"
+        },
         {
           "name": "DT_AustroraptorAttributeCurves.json",
           "path": "austroraptor/metadata/DT_AustroraptorAttributeCurves.json",
@@ -8928,6 +9133,11 @@
       ],
       "metadata": [
         {
+          "name": "ATT_Beipiaosaurus_Scale.json",
+          "path": "beipiaosaurus/metadata/ATT_Beipiaosaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Beipiaosaurus/Attributes/ATT_Beipiaosaurus_Scale.json"
+        },
+        {
           "name": "DT_BeipiaosaurusAttributeCurves.json",
           "path": "beipiaosaurus/metadata/DT_BeipiaosaurusAttributeCurves.json",
           "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Beipiaosaurus/Attributes/DT_BeipiaosaurusAttributeCurves.json"
@@ -9565,6 +9775,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Carnotaurus_Scale.json",
+          "path": "carnotaurus/metadata/ATT_Carnotaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Carnotaurus/Attributes/ATT_Carnotaurus_Scale.json"
+        },
         {
           "name": "DT_CarnotaurusAttributeCurves.json",
           "path": "carnotaurus/metadata/DT_CarnotaurusAttributeCurves.json",
@@ -10239,6 +10454,11 @@
       ],
       "metadata": [
         {
+          "name": "ATT_Ceratosaurus_Scale.json",
+          "path": "ceratosaurus/metadata/ATT_Ceratosaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Ceratosaurus/Attributes/ATT_Ceratosaurus_Scale.json"
+        },
+        {
           "name": "DT_CeratosaurusAttributeCurves.json",
           "path": "ceratosaurus/metadata/DT_CeratosaurusAttributeCurves.json",
           "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Ceratosaurus/Attributes/DT_CeratosaurusAttributeCurves.json"
@@ -10872,6 +11092,16 @@
       ],
       "metadata": [
         {
+          "name": "ATT_Compsognathus_Scale.json",
+          "path": "compsognathus/metadata/ATT_Compsognathus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/ATT_Compsognathus_Scale.json"
+        },
+        {
+          "name": "ATT_CompsognathusSmall_Scale.json",
+          "path": "compsognathus/metadata/ATT_CompsognathusSmall_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/ATT_CompsognathusSmall_Scale.json"
+        },
+        {
           "name": "DT_CompsognathusAttributeCurves.json",
           "path": "compsognathus/metadata/DT_CompsognathusAttributeCurves.json",
           "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Compsognathus/Attributes/DT_CompsognathusAttributeCurves.json"
@@ -11260,6 +11490,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Deinosuchus_Scale.json",
+          "path": "deinosuchus/metadata/ATT_Deinosuchus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Deinosuchus/Attributes/ATT_Deinosuchus_Scale.json"
+        },
         {
           "name": "DT_DeinosuchusAttributeCurves.json",
           "path": "deinosuchus/metadata/DT_DeinosuchusAttributeCurves.json",
@@ -11876,6 +12111,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Diabloceratops_Scale.json",
+          "path": "diabloceratops/metadata/ATT_Diabloceratops_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Diabloceratops/Attributes/ATT_Diabloceratops_Scale.json"
+        },
         {
           "name": "DT_DiabloceratopsAttributeCurves.json",
           "path": "diabloceratops/metadata/DT_DiabloceratopsAttributeCurves.json",
@@ -12572,6 +12812,11 @@
       ],
       "metadata": [
         {
+          "name": "ATT_Dilophosaurus_Scale.json",
+          "path": "dilophosaurus/metadata/ATT_Dilophosaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dilophosaurus/Attributes/ATT_Dilophosaurus_Scale.json"
+        },
+        {
           "name": "DT_DilophosaurusAttributeCurves.json",
           "path": "dilophosaurus/metadata/DT_DilophosaurusAttributeCurves.json",
           "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dilophosaurus/Attributes/DT_DilophosaurusAttributeCurves.json"
@@ -13152,6 +13397,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Dryosaurus_Scale.json",
+          "path": "dryosaurus/metadata/ATT_Dryosaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Dryosaurus/Attributes/ATT_Dryosaurus_Scale.json"
+        },
         {
           "name": "DT_DryosaurusAttributeCurves.json",
           "path": "dryosaurus/metadata/DT_DryosaurusAttributeCurves.json",
@@ -13784,6 +14034,11 @@
       ],
       "metadata": [
         {
+          "name": "ATT_Gallimimus_Scale.json",
+          "path": "gallimimus/metadata/ATT_Gallimimus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Gallimimus/Attributes/ATT_Gallimimus_Scale.json"
+        },
+        {
           "name": "DT_GallimimusAttributeCurves.json",
           "path": "gallimimus/metadata/DT_GallimimusAttributeCurves.json",
           "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Gallimimus/Attributes/DT_GallimimusAttributeCurves.json"
@@ -14396,6 +14651,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Herrerasaurus_Scale.json",
+          "path": "herrerasaurus/metadata/ATT_Herrerasaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Herrerasaurus/Attributes/ATT_Herrerasaurus_Scale.json"
+        },
         {
           "name": "DT_HerrerasaurusAttributeCurves.json",
           "path": "herrerasaurus/metadata/DT_HerrerasaurusAttributeCurves.json",
@@ -15217,6 +15477,11 @@
       ],
       "metadata": [
         {
+          "name": "ATT_Hypsilophodon_Scale.json",
+          "path": "hypsilophodon/metadata/ATT_Hypsilophodon_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Hypsilophodon/Attributes/ATT_Hypsilophodon_Scale.json"
+        },
+        {
           "name": "DT_HypsilophodonAttributeCurves.json",
           "path": "hypsilophodon/metadata/DT_HypsilophodonAttributeCurves.json",
           "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Hypsilophodon/Attributes/DT_HypsilophodonAttributeCurves.json"
@@ -15826,6 +16091,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Kentrosaurus_Scale.json",
+          "path": "kentrosaurus/metadata/ATT_Kentrosaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Kentrosaurus/Attributes/ATT_Kentrosaurus_Scale.json"
+        },
         {
           "name": "DT_KentrosaurusAttributeCurves.json",
           "path": "kentrosaurus/metadata/DT_KentrosaurusAttributeCurves.json",
@@ -16438,6 +16708,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Maiasaura_Scale.json",
+          "path": "maiasaura/metadata/ATT_Maiasaura_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Maiasaura/Attributes/ATT_Maiasaura_Scale.json"
+        },
         {
           "name": "DT_MaiasauraAttributeCurves.json",
           "path": "maiasaura/metadata/DT_MaiasauraAttributeCurves.json",
@@ -17098,6 +17373,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Omniraptor_Scale.json",
+          "path": "omniraptor/metadata/ATT_Omniraptor_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Omniraptor/Attributes/ATT_Omniraptor_Scale.json"
+        },
         {
           "name": "DT_OmniraptorAttributeCurves.json",
           "path": "omniraptor/metadata/DT_OmniraptorAttributeCurves.json",
@@ -17924,6 +18204,11 @@
       ],
       "metadata": [
         {
+          "name": "ATT_Oviraptor_Scale.json",
+          "path": "oviraptor/metadata/ATT_Oviraptor_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Oviraptor/Attributes/ATT_Oviraptor_Scale.json"
+        },
+        {
           "name": "DT_OviraptorAttributeCurves.json",
           "path": "oviraptor/metadata/DT_OviraptorAttributeCurves.json",
           "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Oviraptor/Attributes/DT_OviraptorAttributeCurves.json"
@@ -18497,6 +18782,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Pachycephalosaurus_Scale.json",
+          "path": "pachycephalosaurus/metadata/ATT_Pachycephalosaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pachycephalosaurus/Attributes/ATT_Pachycephalosaurus_Scale.json"
+        },
         {
           "name": "DT_PachycephalosaurusAttributeCurves.json",
           "path": "pachycephalosaurus/metadata/DT_PachycephalosaurusAttributeCurves.json",
@@ -19132,6 +19422,10 @@
     {
       "animations": [
         {
+          "duration": 2,
+          "name": "A_Pteranodon_Adult_FlapF"
+        },
+        {
           "duration": 4,
           "name": "A_Pteranodon_Adult_GlideF"
         },
@@ -19203,6 +19497,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Pteranodon_Scale.json",
+          "path": "pteranodon/metadata/ATT_Pteranodon_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pteranodon/Attributes/ATT_Pteranodon_Scale.json"
+        },
         {
           "name": "DT_PteranodonAttributeCurves.json",
           "path": "pteranodon/metadata/DT_PteranodonAttributeCurves.json",
@@ -19721,6 +20020,11 @@
           "source": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Pterodactylus/MI_Pterodactylus_Eye.json"
         },
         {
+          "name": "ATT_Pterodactylus_Scale.json",
+          "path": "pterodactylus/metadata/ATT_Pterodactylus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pterodactylus/Attributes/ATT_Pterodactylus_Scale.json"
+        },
+        {
           "name": "DT_PterodactylusAttributeCurves.json",
           "path": "pterodactylus/metadata/DT_PterodactylusAttributeCurves.json",
           "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Pterodactylus/Attributes/DT_PterodactylusAttributeCurves.json"
@@ -19881,6 +20185,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Stegosaurus_Scale.json",
+          "path": "stegosaurus/metadata/ATT_Stegosaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Stegosaurus/Attributes/ATT_Stegosaurus_Scale.json"
+        },
         {
           "name": "DT_StegosaurusAttributeCurves.json",
           "path": "stegosaurus/metadata/DT_StegosaurusAttributeCurves.json",
@@ -20642,6 +20951,11 @@
       ],
       "metadata": [
         {
+          "name": "ATT_Tenontosaurus_Scale.json",
+          "path": "tenontosaurus/metadata/ATT_Tenontosaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tenontosaurus/Attributes/ATT_Tenontosaurus_Scale.json"
+        },
+        {
           "name": "DT_TenontosaurusAttributeCurves.json",
           "path": "tenontosaurus/metadata/DT_TenontosaurusAttributeCurves.json",
           "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tenontosaurus/Attributes/DT_TenontosaurusAttributeCurves.json"
@@ -21343,6 +21657,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Triceratops_Scale.json",
+          "path": "triceratops/metadata/ATT_Triceratops_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Triceratops/Attributes/ATT_Triceratops_Scale.json"
+        },
         {
           "name": "DT_TriceratopsAttributeCurves.json",
           "path": "triceratops/metadata/DT_TriceratopsAttributeCurves.json",
@@ -22183,6 +22502,11 @@
       ],
       "metadata": [
         {
+          "name": "ATT_Troodon_Scale.json",
+          "path": "troodon/metadata/ATT_Troodon_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Troodon/Attributes/ATT_Troodon_Scale.json"
+        },
+        {
           "name": "DT_TroodonAttributeCurves.json",
           "path": "troodon/metadata/DT_TroodonAttributeCurves.json",
           "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Troodon/Attributes/DT_TroodonAttributeCurves.json"
@@ -22941,6 +23265,11 @@
         }
       ],
       "metadata": [
+        {
+          "name": "ATT_Tyrannosaurus_Scale.json",
+          "path": "tyrannosaurus/metadata/ATT_Tyrannosaurus_Scale.json",
+          "source": "TheIsle/Content/TheIsle/Core/Characters/Dinosaurs/Tyrannosaurus/Attributes/ATT_Tyrannosaurus_Scale.json"
+        },
         {
           "name": "DT_Tyrannosaurus_AttributeCurves.json",
           "path": "tyrannosaurus/metadata/DT_Tyrannosaurus_AttributeCurves.json",
