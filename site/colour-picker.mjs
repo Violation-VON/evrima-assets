@@ -30,7 +30,7 @@ function drag(element,callback){
   });
 }
 
-export function createColourPicker(onChange){
+export function createColourPicker(onChange,onModeChange){
   const wheel=$('colourWheel'),marker=$('colourWheelMarker'),brightness=$('colourBrightness');
   const hex=$('colourHex'),preview=$('colourPreview'),gradient=$('colourGradient');
   const gradientMarker=$('colourGradientMarker'),gradientStatus=$('colourGradientStatus');
@@ -103,14 +103,15 @@ export function createColourPicker(onChange){
     $('customColourPanel').hidden=index!==0;
     $('paletteColourPanel').hidden=index!==1;
   }
-  buttons.forEach((button,index)=>button.addEventListener('click',()=>tab(index)));
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>{if(button.getAttribute('aria-selected')==='true')return;tab(index);onModeChange(index===1);}));
   tab(0);
   syncFields();
   drag(gradient,event=>{
     if(!enabled||!gradientReady)return;
     const r=gradient.getBoundingClientRect(),u=clamp((event.clientX-r.left)/r.width),v=clamp((event.clientY-r.top)/r.height);
     const x=Math.min(gradient.width-1,Math.floor(u*gradient.width)),y=Math.min(gradient.height-1,Math.floor(v*gradient.height));
-    const [red,green,blue]=samples.getImageData(x,y,1,1).data;
+    const data=gradientCache.get(gradientURL).pixels.data,i=(y*gradient.width+x)*4;
+    const [red,green,blue]=data.subarray(i,i+3);
     gradientMarker.style.left=(x+.5)/gradient.width*100+'%';
     gradientMarker.style.top=(y+.5)/gradient.height*100+'%';
     gradientMarker.hidden=false;
@@ -119,15 +120,52 @@ export function createColourPicker(onChange){
   function loadGradient(url){
     if(!gradientCache.has(url)){
       const image=new Image();
-      const record={image,ready:false,promise:null};
+      const record={image,ready:false,promise:null,pixels:null};
       record.promise=new Promise(resolve=>{
-        image.onload=()=>{record.ready=true;resolve(record);};
+        image.onload=()=>{
+          try{
+            const canvas=document.createElement('canvas');
+            canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+            const context=canvas.getContext('2d',{willReadFrequently:true});
+            context.drawImage(image,0,0);
+            record.pixels=context.getImageData(0,0,canvas.width,canvas.height);
+            record.ready=true;resolve(record);
+          }catch(error){console.warn('Palette could not be sampled',url,error);gradientCache.delete(url);resolve(null);}
+        };
         image.onerror=()=>{resolve(null);gradientCache.delete(url);};
         image.src=url;
       });
       gradientCache.set(url,record);
     }
     return gradientCache.get(url);
+  }
+  // Project to a real gradient sample, using display-space RGB distance.
+  function nearestSample(record,rgb){
+    if(!record?.pixels)return null;
+    const target=displayFromLinear(rgb).map(v=>v*255);
+    const {data,width}=record.pixels;
+    let best=-1,minimum=Infinity;
+    for(let i=0;i<data.length;i+=4){
+      if(data[i+3]===0)continue;
+      const distance=(data[i]-target[0])**2+(data[i+1]-target[1])**2+(data[i+2]-target[2])**2;
+      if(distance<minimum){best=i;minimum=distance;if(distance<1e-8)break;}
+    }
+    if(best<0)return null;
+    const pixel=best/4;
+    return {colour:linearFromDisplay(Array.from(data.subarray(best,best+3),v=>v/255)),x:(pixel%width+.5)/width,y:(Math.floor(pixel/width)+.5)/record.pixels.height,distance:minimum};
+  }
+  function nearestColour(url,rgb){
+    const record=loadGradient(url);
+    const project=r=>nearestSample(r,rgb)?.colour??null;
+    return record.ready?project(record):record.promise.then(project);
+  }
+  function markGradient(){
+    const sample=nearestSample(gradientCache.get(gradientURL),linear);
+    gradientMarker.hidden=!gradientReady||!sample||sample.distance>1e-5;
+    if(!gradientMarker.hidden){
+      gradientMarker.style.left=(sample.x*100)+'%';
+      gradientMarker.style.top=(sample.y*100)+'%';
+    }
   }
   function preload(urls){
     for(const url of new Set(urls))loadGradient(url);
@@ -143,8 +181,8 @@ export function createColourPicker(onChange){
       if(!record){gradientStatus.textContent='Palette unavailable';return;}
       const image=record.image;
       gradient.width=image.naturalWidth;gradient.height=image.naturalHeight;
-      samples.drawImage(image,0,0);
-      gradientReady=true;gradient.hidden=false;gradientStatus.textContent='';
+      samples.putImageData(record.pixels,0,0);
+      gradientReady=true;gradient.hidden=false;gradientStatus.textContent='';markGradient();
     };
     const record=loadGradient(url);
     if(record.ready)draw(record);else record.promise.then(draw);
@@ -153,11 +191,11 @@ export function createColourPicker(onChange){
     setColour(rgb){
       if(rgb.every((value,i)=>value===linear[i]))return;
       linear=[...rgb];hsv=rgbToHsv(displayFromLinear(linear),hsv[0]);
-      gradientMarker.hidden=true;syncFields();
+      syncFields();markGradient();
     },
-    setGradient, preload,
-    setEnabled(value){
-      enabled=value;$('skinColourPicker').hidden=!value;
+    setGradient, preload, nearestColour,
+    setEnabled(value,visible){
+      enabled=value;$('skinColourPicker').hidden=!visible;
     },
   };
 }

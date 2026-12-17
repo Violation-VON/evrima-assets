@@ -100,14 +100,14 @@ function updateSex(){
 function updateGrowth() {
   if(!model)return;
   const value=Number($('growth').value),g=value/100;
-  const prime=$('elderVariant').querySelector(':checked').value==='prime';
+  const prime=$('elderVariant').checked;
   $('elderVariant').disabled=false;
   const visual=visualGrowth(g,selected.nativeGrowth,prime);
   const weights=morphWeights(growthTargets,visual,prime);
   for(const [kind,weight] of Object.entries(weights))
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
   model.scale.copy(baseScale).multiplyScalar(scaleAt(g,selected?.scaleCurves,prime));
-  $('growthValue').textContent=value+'%';
+  $('growthValue').textContent=value.toFixed(1)+'%';
   if (!selected?.scaleCurves) $('growthValue').textContent += ' · Native scale unavailable';
   skin.setGrowth(g);
   updateSex();
