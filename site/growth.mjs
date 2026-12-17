@@ -66,23 +66,44 @@ function explicitMorphStage(name) {
   if(tokens.includes('adult'))return 'adult';
   return null;
 }
+// The shared client asset Curve_AcceleratedMorph_Visual_Growth contains
+// this exact post-adult segment. Species curves that end at adulthood do
+// not define an elder segment; use the shared morph curve for the preview
+// rather than suppressing their exported elder shape entirely.
+// Source: /Game/TheIsle/Core/Characters/Dinosaurs/Curve_AcceleratedMorph_Visual_Growth
+const sharedElderCurve = [
+  {
+    "Time": 0.75,
+    "Value": 0.75000006,
+    "InterpMode": "RCIM_Linear"
+  },
+  {
+    "Time": 0.875,
+    "Value": 1,
+    "InterpMode": "RCIM_Linear"
+  }
+];
+
+function elderProgress(g,keys) {
+  const start=evaluateCurve(keys,adultGrowth),end=evaluateCurve(keys,1);
+  if(end<=start+1e-6)return null;
+  return Math.max(0,Math.min(1,(evaluateCurve(keys,g)-start)/(end-start)));
+}
 function hasElderRamp(native) {
-  const keys=native?.curve;
-  return native?.flags?.bHasElderStage!==false && keys?.length>0 &&
-    evaluateCurve(keys,1)>evaluateCurve(keys,adultGrowth)+1e-6;
+  return native?.flags?.bHasElderStage!==false && !!native?.curve?.length &&
+    elderProgress(1,native.curve)!==null;
 }
 function visualGrowth(g,native,prime=false) {
   const keys=native?.curve;
-  if(!keys?.length)return Math.min(g,adultGrowth);
-  const adult=evaluateCurve(keys,adultGrowth);
-  const visual=evaluateCurve(keys,g);
   if(g<=adultGrowth){
-    const start=evaluateCurve(keys,0);
-    return adult>start?adultGrowth*Math.max(0,Math.min(1,(visual-start)/(adult-start))):Math.min(g,adultGrowth);
+    if(!keys?.length)return Math.max(0,g);
+    const start=evaluateCurve(keys,0),adult=evaluateCurve(keys,adultGrowth);
+    const visual=evaluateCurve(keys,g);
+    return adult>start?adultGrowth*Math.max(0,Math.min(1,(visual-start)/(adult-start))):Math.max(0,g);
   }
-  if(!prime||!hasElderRamp(native))return adultGrowth;
-  const end=evaluateCurve(keys,1);
-  return adultGrowth+(1-adultGrowth)*Math.max(0,Math.min(1,(visual-adult)/(end-adult)));
+  if(!prime||native?.flags?.bHasElderStage===false)return adultGrowth;
+  const curve=hasElderRamp(native)?keys:sharedElderCurve;
+  return adultGrowth+(1-adultGrowth)*elderProgress(g,curve);
 }
 function scaleAt(g,curves,prime=true){
   const keys=(prime?curves?.prime:curves?.ordinary);
