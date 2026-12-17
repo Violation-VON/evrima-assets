@@ -57,7 +57,8 @@ vec3 evrimaDecode(vec3 mask) {
   // Normalise non-black region hues before blending adjacent layers.
   float peak = max(mask.r, max(mask.g, mask.b));
   vec3 hue = mask / max(peak, 0.00001);
-  vec3 display = evrimaDisplay;
+  // Merge the display layer into the markings region for females.
+  vec3 display = mix(evrimaDisplay, evrimaMarkings, evrimaIsFemale);
   vec3 low = mix(mix(evrimaBody, display, hue.r),
                  mix(evrimaBelly, evrimaDetail, hue.r), hue.g);
   vec3 high = mix(mix(evrimaFlank, evrimaMarkings, hue.r),
@@ -251,7 +252,7 @@ class SkinPreview {
             mapN = normalize(vec3(mapN.xy + detailN.xy * 0.35,mapN.z * max(0.1,detailN.z)));
           }`));
     };
-    material.customProgramCacheKey=()=> 'evrima-mask-v9-alpha';
+    material.customProgramCacheKey=()=> 'evrima-mask-v10-sex';
     material.userData.evrimaShader=true;
     material.needsUpdate=true;
   }

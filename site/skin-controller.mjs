@@ -17,6 +17,8 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
   let defaults = {};
   let palette = initialPalette(defaults);
   let activeColour = 'body';
+  const activeColours = new Set([activeColour]);
+  const colourEdits = new Map();
   let picker = null;
   let female = false;
   let paletteMode = false;
@@ -79,11 +81,14 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
   function syncColourInputs(){
     const inputs=inputPalette(defaults,selections);
     const available=colourNames.filter(key=>!$('skin-'+key).hidden);
-    if(!available.includes(activeColour))activeColour=available[0]??null;
+    for(const key of activeColours)if(!available.includes(key))activeColours.delete(key);
+    if(!activeColours.size&&available.length)activeColours.add(available[0]);
+    if(!activeColours.has(activeColour))activeColour=[...activeColours].at(-1)??null;
     for(const key of colourNames){
       const button=$('skin-'+key);
       button.querySelector('.swatch-dot').style.backgroundColor='#'+new THREE.Color(...inputs[key]).getHexString();
-      button.setAttribute('aria-pressed',String(key===activeColour));
+      button.setAttribute('aria-pressed',String(activeColours.has(key)));
+      button.dataset.primary=String(key===activeColour);
     }
     picker?.setEnabled(!!activeColour,!!selected);
     if(activeColour){
@@ -158,21 +163,53 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
     picker?.preload(options.flatMap(p=>(p.themes??[]).flatMap(t=>(t.Value?.ColorsBySection??[]).map(section=>section.texture))).filter(Boolean).map(path=>assetURL('assets/'+path)));
     updateThemes();refreshSkinCode();
   }
+  function selectColour(name,multiple){
+    if(!multiple){
+      activeColours.clear();activeColours.add(name);activeColour=name;
+    }else if(activeColours.has(name)){
+      if(activeColours.size>1)activeColours.delete(name);
+    }else{
+      activeColours.add(name);activeColour=name;
+    }
+    syncColourInputs();
+  }
+  function applyColour(colour){
+    if(!activeColour)return;
+    const context=paletteRevision,edit=Symbol();
+    const update=()=>{
+      palette=effectivePalette(defaults,selections,editableRegions());
+      syncColourInputs();syncCodeFromControls();showSkinStage();
+    };
+    let changed=false;
+    for(const key of activeColours){
+      if($('skin-'+key).hidden)continue;
+      colourEdits.set(key,edit);
+      // The primary gradient supplies the exact colour. Other selected
+      // regions must use their own valid palette samples in palette mode.
+      const url=paletteMode&&key!==activeColour?gradientURL(key):null;
+      const result=url?picker.nearestColour(url,colour):colour;
+      if(result?.then){
+        result.then(value=>{
+          if(!value||context!==paletteRevision||colourEdits.get(key)!==edit)return;
+          selections[key]=[...value];update();
+        });
+      }else if(result){
+        selections[key]=[...result];changed=true;
+      }
+    }
+    if(changed)update();
+  }
   function colourControls(){
     for(const name of colourNames){
       const button=document.createElement('button');button.type='button';button.className='swatch';
       const title=document.createElement('span');title.textContent=name==='detail'?'Accents':name.replace(/([A-Z])/g,' $1');
       const swatch=document.createElement('span');swatch.className='swatch-dot';
       button.id='skin-'+name;button.hidden=true;button.setAttribute('aria-pressed','false');
-      button.addEventListener('click',()=>{activeColour=name;syncColourInputs();});
+      button.title='Ctrl-click to toggle selection';
+      button.addEventListener('click',event=>selectColour(name,event.ctrlKey||event.metaKey));
       button.append(title,swatch);$('skinColours').append(button);
     }
-    picker=createColourPicker(colour=>{
-      if(!activeColour||$('skin-'+activeColour).hidden)return;
-      selections[activeColour]=colour;
-      palette=effectivePalette(defaults,selections,editableRegions());
-      syncColourInputs();syncCodeFromControls();showSkinStage();
-    },mode=>{
+    picker=createColourPicker(applyColour,mode=>{
       paletteMode=mode;
       $('skinThemeRow').hidden=!mode;
       updateColourRegions();syncCodeFromControls();showSkinStage();
