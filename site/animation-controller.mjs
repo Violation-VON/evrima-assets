@@ -22,6 +22,7 @@ export function createAnimationController() {
   let postureQueue = [];
   let postureFinished = false;
   let fadingAction = null;
+  let motionTransition = null;
   let playing = false;
   let lastTimeline = 0;
   let loadClip = null;
@@ -81,6 +82,7 @@ export function createAnimationController() {
     postureQueue = [];
     postureFinished = false;
     fadingAction = null;
+    motionTransition = null;
     playing = false;
     $('loop').disabled = false;
     updatePostureButtons();
@@ -133,7 +135,9 @@ export function createAnimationController() {
     }
   }
   function clearMotionActions(keep=null){
-    for(const a of motionActions.values())if(a!==keep)a.stop();
+    const actions=new Set([...motionActions.values(),...(motionTransition?.weights.keys()??[])]);
+    for(const a of actions)if(a!==keep)a.stop();
+    motionTransition=null;
     motionActions.clear();
     if(keep)keep.stopFading().setEffectiveWeight(1).setEffectiveTimeScale(1);
   }
@@ -186,7 +190,7 @@ export function createAnimationController() {
     const next=mixer.clipAction(clips[index]).reset();
     next.time=Math.min(phase,1)*clips[index].duration;
     next.setEffectiveWeight(1).setEffectiveTimeScale(1);
-    if(preserve&&previous&&previous!==next&&wasPlaying){
+    if(previous&&previous!==next&&wasPlaying){
       const fade=Math.min(.18,clips[index].duration*.25);
       previous.fadeOut(fade);next.fadeIn(fade);fadingAction={action:previous,end:mixer.time+fade};
     }else if(previous&&previous!==next){previous.stop();}
@@ -194,28 +198,49 @@ export function createAnimationController() {
     $('motion').value=motion??'';$('scrub').disabled=false;$('play').disabled=false;
     mixer.update(0);syncTimeline();updatePostureButtons();
   }
-  function blendMotionGrowth(growth){
+  function updateMotionTransition(dt){
+    if(!motionTransition)return;
+    const transition=motionTransition;
+    transition.elapsed=Math.min(transition.duration,transition.elapsed+dt);
+    const t=transition.elapsed/transition.duration;
+    const weight=t*t*(3-2*t);
+    for(const [a,range] of transition.weights){
+      a.setEffectiveWeight(THREE.MathUtils.lerp(range.from,range.to,weight));
+      if(t===1&&range.to===0)a.stop();
+    }
+    if(t===1)motionTransition=null;
+  }
+  function blendMotionGrowth(growth,{crossfade=false,restart=false}={}){
     if(!mixer||!activeMotion||postureTarget)return;
     const blend=motionBlend(movements.find(m=>m.id===activeMotion),growth,activeVariant);
     if(!blend.length)return;
     const primary=blend.reduce((a,b)=>b.weight>a.weight?b:a);
     const duration=blend.reduce((sum,v)=>sum+clips[v.index].duration*v.weight,0);
-    const phase=action?THREE.MathUtils.clamp(action.time/Math.max(action.getClip().duration,.001),0,1):0;
+    const phase=!restart&&action?THREE.MathUtils.clamp(action.time/Math.max(action.getClip().duration,.001),0,1):0;
     if(fadingAction){fadingAction.action.stop();fadingAction=null;}
-    const wanted=new Set(blend.map(v=>v.index));
-    for(const [index,a] of motionActions)if(!wanted.has(index)){a.stop();motionActions.delete(index);}
-    if(action&&!blend.some(v=>clips[v.index]===action.getClip()))action.stop();
+    const previous=new Set([...motionActions.values(),...(motionTransition?.weights.keys()??[]),action].filter(Boolean));
+    const prior=new Map([...previous].map(a=>[a,a.getEffectiveWeight()]));
+    const shouldFade=previous.size>0&&(crossfade||!!motionTransition);
+    const weights=new Map([...prior].map(([a,from])=>[a,{from,to:0}]));
+    motionActions.clear();
     for(const v of blend){
-      let a=motionActions.get(v.index);
-      if(!a){
-        a=mixer.clipAction(clips[v.index]);
-        if(a!==action)a.reset();
-        a.play();motionActions.set(v.index,a);
-      }
+      const a=mixer.clipAction(clips[v.index]);
+      if(!previous.has(a))a.reset();
       a.stopFading().stopWarping();
       a.enabled=true;a.paused=false;
-      a.time=phase*clips[v.index].duration;
-      a.setEffectiveWeight(v.weight).setEffectiveTimeScale(clips[v.index].duration/Math.max(duration,.001));
+      if(!crossfade||!previous.has(a)||restart)a.time=phase*clips[v.index].duration;
+      const from=prior.get(a)??0;
+      a.setEffectiveWeight(shouldFade?from:v.weight)
+        .setEffectiveTimeScale(clips[v.index].duration/Math.max(duration,.001));
+      a.play();motionActions.set(v.index,a);
+      weights.set(a,{from,to:v.weight});
+    }
+    if(shouldFade){
+      for(const [a,{from}] of weights)a.stopFading().setEffectiveWeight(from);
+      motionTransition={weights,elapsed:0,duration:.3};
+    }else{
+      for(const [a,{to}] of weights)if(to===0)a.stop();
+      motionTransition=null;
     }
     action=motionActions.get(primary.index);
     setLoop();
@@ -223,7 +248,8 @@ export function createAnimationController() {
     const posture = identify(postureFamilies, primary.index);
     postureState = posture?.state ?? (activeMotion === 'sleep' ? 'sleeping' : 'standing');
     postureFamily = posture?.family ?? null;
-    mixer.update(0);syncTimeline();
+    $('motion').value=activeMotion;$('scrub').disabled=false;$('play').disabled=false;
+    mixer.update(0);syncTimeline();updatePostureButtons();
   }
   function configureVariants(group, preferred = '') {
     const variants = new Map();
@@ -243,7 +269,9 @@ export function createAnimationController() {
     const growth=Number($('growth').value)/100;
     const token=++intent;
     if(!await ensure([variant.index,...motionBlend(group,growth,activeVariant).map(v=>v.index)],token))return;
-    animationAge=age;startClip(variant.index,{motion:id});blendMotionGrowth(growth);
+    const restart=activeMotion!==id||(!playing&&action?.paused&&action.time>=action.getClip().duration);
+    cancelPosture();activeMotion=id;animationAge=age;playing=true;
+    blendMotionGrowth(growth,{crossfade:true,restart});
   }
   async function syncMotionGrowth(growth){
     if(postureTarget)return;
@@ -275,6 +303,7 @@ export function createAnimationController() {
 
   function tick(now, dt) {
     if (!mixer || !action || !playing) return;
+    updateMotionTransition(dt);
     mixer.update(dt * Number($('speed').value));
     if (fadingAction && mixer.time >= fadingAction.end) {
       fadingAction.action.stop();
@@ -285,6 +314,7 @@ export function createAnimationController() {
       if (!postureTarget) syncMotionGrowth(Number($('growth').value) / 100).catch(report);
     }
     if (!postureTarget && !$('loop').checked && action?.paused) {
+      updateMotionTransition(Infinity);
       playing = false;
       syncTimeline();
     } else if (now - lastTimeline >= 100) {
@@ -319,6 +349,7 @@ export function createAnimationController() {
     $('scrub').addEventListener('input', () => {
       if (!action) return;
       playing = false;
+      updateMotionTransition(Infinity);
       action.paused = false;
       action.enabled = true;
       action.time = Number($('scrub').value);

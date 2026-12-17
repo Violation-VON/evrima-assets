@@ -1,0 +1,144 @@
+import * as THREE from 'three';
+import {$} from './ui.mjs';
+
+const clamp=value=>Math.max(0,Math.min(1,value));
+const hue=(value)=>((value%1)+1)%1;
+function hsvToRgb([h,s,v]){
+  return [5,3,1].map(n=>{
+    const k=(n+6*h)%6;
+    return v-v*s*Math.max(0,Math.min(k,4-k,1));
+  });
+}
+function rgbToHsv([r,g,b],previousHue=0){
+  const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+  let h=previousHue;
+  if(d)h=hue((max===r?(g-b)/d:max===g?(b-r)/d+2:(r-g)/d+4)/6);
+  return [h,max?d/max:0,max];
+}
+const linearFromDisplay=rgb=>new THREE.Color().setRGB(...rgb,THREE.SRGBColorSpace).toArray();
+const displayFromLinear=rgb=>new THREE.Color(...rgb).convertLinearToSRGB().toArray().map(clamp);
+const hexFromLinear=rgb=>'#'+new THREE.Color(...rgb).getHexString().toUpperCase();
+
+function drag(element,callback){
+  element.addEventListener('pointerdown',event=>{
+    if(event.button!==0)return;
+    element.setPointerCapture(event.pointerId);
+    callback(event);
+  });
+  element.addEventListener('pointermove',event=>{
+    if(element.hasPointerCapture(event.pointerId))callback(event);
+  });
+}
+
+export function createColourPicker(onChange){
+  const wheel=$('colourWheel'),marker=$('colourWheelMarker'),brightness=$('colourBrightness');
+  const hex=$('colourHex'),preview=$('colourPreview'),gradient=$('colourGradient');
+  const gradientMarker=$('colourGradientMarker'),gradientStatus=$('colourGradientStatus');
+  const rgbFields=['R','G','B'].map(channel=>$('colour'+channel));
+  const values=wheel.getContext('2d'),samples=gradient.getContext('2d',{willReadFrequently:true});
+  const imageData=values.createImageData(wheel.width,wheel.height);
+  let hsv=[0,0,1],linear=[1,1,1],gradientURL=null,gradientReady=false,request=0,enabled=false;
+  // The wheel displays hue and saturation at full value; the slider controls value.
+  for(let y=0;y<wheel.height;y++)for(let x=0;x<wheel.width;x++){
+    const dx=(x+.5)/wheel.width*2-1,dy=(y+.5)/wheel.height*2-1;
+    const s=Math.hypot(dx,dy),i=(y*wheel.width+x)*4;
+    if(s>1)continue;
+    const rgb=hsvToRgb([hue(Math.atan2(dy,dx)/(2*Math.PI)),s,1]);
+    imageData.data.set([...rgb.map(v=>Math.round(v*255)),255],i);
+  }
+  values.putImageData(imageData,0,0);
+
+  function syncFields(skip=null){
+    const value=hexFromLinear(linear);
+    preview.style.backgroundColor=value;
+    preview.setAttribute('aria-label',value);
+    const angle=hsv[0]*2*Math.PI;
+    marker.style.left=(50+50*hsv[1]*Math.cos(angle))+'%';
+    marker.style.top=(50+50*hsv[1]*Math.sin(angle))+'%';
+    brightness.value=String(hsv[2]);
+    brightness.style.setProperty('--bright-colour','rgb('+hsvToRgb([hsv[0],hsv[1],1]).map(v=>Math.round(v*255)).join(' ')+')');
+    if(skip!==hex)hex.value=value;
+    for(let i=0;i<3;i++)if(skip!==rgbFields[i])rgbFields[i].value=linear[i].toFixed(6);
+  }
+  function change(rgb,{fromHSV=false,skip=null,fromGradient=false}={}){
+    linear=rgb.map(clamp);
+    if(!fromHSV)hsv=rgbToHsv(displayFromLinear(linear),hsv[0]);
+    if(!fromGradient)gradientMarker.hidden=true;
+    syncFields(skip);
+    onChange([...linear]);
+  }
+  function changeHSV(next){
+    hsv=next;
+    change(linearFromDisplay(hsvToRgb(hsv)),{fromHSV:true});
+  }
+  drag(wheel,event=>{
+    if(!enabled)return;
+    const r=wheel.getBoundingClientRect(),dx=(event.clientX-r.left)/r.width*2-1,dy=(event.clientY-r.top)/r.height*2-1;
+    changeHSV([hue(Math.atan2(dy,dx)/(2*Math.PI)),clamp(Math.hypot(dx,dy)),hsv[2]]);
+  });
+  brightness.addEventListener('input',()=>{
+    changeHSV([hsv[0],hsv[1],Number(brightness.value)]);
+  });
+  hex.addEventListener('input',()=>{
+    const raw=hex.value.trim().replace(/^#/,'');
+    if(/^[0-9a-f]{6}$/i.test(raw))change(new THREE.Color('#'+raw).toArray(),{skip:hex});
+  });
+  hex.addEventListener('blur',()=>syncFields());
+  $('copyColour').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(hexFromLinear(linear));}
+    catch{hex.select();}
+  });
+  for(const [i,field] of rgbFields.entries()){
+    field.addEventListener('input',()=>{
+      if(field.value.trim()===''||!Number.isFinite(field.valueAsNumber))return;
+      const next=[...linear];next[i]=clamp(field.valueAsNumber);
+      change(next,{skip:field});
+    });
+    field.addEventListener('blur',()=>syncFields());
+  }
+  const buttons=[$('customColourTab'),$('paletteColourTab')];
+  function tab(index){
+    for(const [i,button] of buttons.entries())button.setAttribute('aria-selected',String(index===i));
+    $('customColourPanel').hidden=index!==0;
+    $('paletteColourPanel').hidden=index!==1;
+  }
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>tab(index)));
+  tab(0);
+  syncFields();
+  drag(gradient,event=>{
+    if(!enabled||!gradientReady)return;
+    const r=gradient.getBoundingClientRect(),u=clamp((event.clientX-r.left)/r.width),v=clamp((event.clientY-r.top)/r.height);
+    const x=Math.min(gradient.width-1,Math.floor(u*gradient.width)),y=Math.min(gradient.height-1,Math.floor(v*gradient.height));
+    const [red,green,blue]=samples.getImageData(x,y,1,1).data;
+    gradientMarker.style.left=(x+.5)/gradient.width*100+'%';
+    gradientMarker.style.top=(y+.5)/gradient.height*100+'%';
+    gradientMarker.hidden=false;
+    change(linearFromDisplay([red/255,green/255,blue/255]),{fromGradient:true});
+  });
+  function setGradient(url){
+    if(url===gradientURL)return;
+    gradientURL=url;gradientReady=false;gradient.hidden=true;gradientMarker.hidden=true;
+    const token=++request;
+    gradientStatus.textContent=url?'Loading palette…':'No gradient for this colour';
+    if(!url)return;
+    const image=new Image();
+    image.onload=()=>{
+      if(token!==request)return;
+      gradient.width=image.naturalWidth;gradient.height=image.naturalHeight;
+      samples.drawImage(image,0,0);gradientReady=true;gradient.hidden=false;gradientStatus.textContent='';
+    };
+    image.onerror=()=>{if(token===request)gradientStatus.textContent='Palette unavailable';};
+    image.src=url;
+  }
+  return {
+    setColour(rgb){
+      if(rgb.every((value,i)=>value===linear[i]))return;
+      linear=[...rgb];hsv=rgbToHsv(displayFromLinear(linear),hsv[0]);
+      gradientMarker.hidden=true;syncFields();
+    },
+    setGradient,
+    setEnabled(value){
+      enabled=value;$('skinColourPicker').hidden=!value;
+    },
+  };
+}

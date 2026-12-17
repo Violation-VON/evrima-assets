@@ -3,6 +3,7 @@ import {$, setOptions} from './ui.mjs';
 import {colourNames, materialPalette, initialPalette, inputPalette, effectivePalette, mergeSelections} from './skin-palette.mjs';
 import {nativePatternIndex, patterns, SkinPreview} from './skin-renderer.mjs';
 import {decodeSkinCode, encodeSkinCode} from './skin-code.mjs';
+import {createColourPicker} from './colour-picker.mjs';
 
 // Skin inputs, native code and preview textures have a separate lifetime.
 export function createSkinController({getEntries, getModel, getMaterials, assetURL}) {
@@ -15,6 +16,8 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
   const selections = {};
   let defaults = {};
   let palette = initialPalette(defaults);
+  let activeColour = 'body';
+  let picker = null;
 
   function dispose() {
     skinRequest++;
@@ -40,7 +43,8 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
 
   function setSex(female) {
     skinPreview?.setSex(female);
-    $('skin-maleDisplay').disabled = female;
+    const display=$('skin-maleDisplay');
+    if(display.disabled!==female){display.disabled=female;syncColourInputs();}
   }
 
   function showSkinStage() {
@@ -66,7 +70,21 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
   }
   function syncColourInputs(){
     const inputs=inputPalette(defaults,selections);
-    for(const key of colourNames)$('skin-'+key).value='#'+new THREE.Color(...inputs[key]).getHexString();
+    const available=colourNames.filter(key=>!$('skin-'+key).hidden&&!$('skin-'+key).disabled);
+    if(!available.includes(activeColour))activeColour=available[0]??null;
+    for(const key of colourNames){
+      const button=$('skin-'+key);
+      button.querySelector('.swatch-dot').style.backgroundColor='#'+new THREE.Color(...inputs[key]).getHexString();
+      button.setAttribute('aria-pressed',String(key===activeColour));
+    }
+    picker?.setEnabled(!!activeColour);
+    if(activeColour){
+      picker?.setColour(inputs[activeColour]);
+      const reference=themeChoice()?.Value?.ColorsBySection?.find(
+        section=>codeSections[section.Key.toLowerCase()]===activeColour)?.texture;
+      const gradient=reference&&selected?.textures.find(texture=>texture.path==='assets/'+reference);
+      picker?.setGradient(gradient?assetURL(gradient.path):null);
+    }
   }
   function optionalSections(theme=themeChoice()){
     const sections=themeRegions(theme);
@@ -78,7 +96,7 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
     if(themes.length)$('skinTheme').value=String(themes[preferred]?preferred:0);
     const regions=themeRegions();
     palette=effectivePalette(defaults,selections,regions);
-    for(const name of colourNames)$('skin-'+name).parentElement.hidden=!regions.has(name);
+    for(const name of colourNames)$('skin-'+name).hidden=!regions.has(name);
     syncColourInputs();
   }
   function configureSkin(entry){
@@ -98,15 +116,19 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
   }
   function colourControls(){
     for(const name of colourNames){
-      const label=document.createElement('label');label.className='swatch';
+      const button=document.createElement('button');button.type='button';button.className='swatch';
       const title=document.createElement('span');title.textContent=name==='detail'?'Accents':name.replace(/([A-Z])/g,' $1');
-      const input=document.createElement('input');input.type='color';input.id='skin-'+name;
-      label.hidden=true;
-      input.value='#ffffff';
-      const update=()=>{if(label.hidden)return;selections[name]=new THREE.Color(input.value).toArray();palette=effectivePalette(defaults,selections,themeRegions());syncCodeFromControls();showSkinStage();};
-      input.addEventListener('input',update);input.addEventListener('change',update);
-      label.append(title,input);$('skinColours').append(label);
+      const swatch=document.createElement('span');swatch.className='swatch-dot';
+      button.id='skin-'+name;button.hidden=true;button.setAttribute('aria-pressed','false');
+      button.addEventListener('click',()=>{activeColour=name;syncColourInputs();});
+      button.append(title,swatch);$('skinColours').append(button);
     }
+    picker=createColourPicker(colour=>{
+      if(!activeColour||$('skin-'+activeColour).hidden||$('skin-'+activeColour).disabled)return;
+      selections[activeColour]=colour;
+      palette=effectivePalette(defaults,selections,themeRegions());
+      syncColourInputs();syncCodeFromControls();showSkinStage();
+    });
   }
   function refreshSkinCode(){
     if(!selected||editingCode)return;
