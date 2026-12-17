@@ -37,6 +37,7 @@ export function createColourPicker(onChange){
   const rgbFields=['R','G','B'].map(channel=>$('colour'+channel));
   const values=wheel.getContext('2d'),samples=gradient.getContext('2d',{willReadFrequently:true});
   const imageData=values.createImageData(wheel.width,wheel.height);
+  const gradientCache=new Map();
   let hsv=[0,0,1],linear=[1,1,1],gradientURL=null,gradientReady=false,request=0,enabled=false;
   // The wheel displays hue and saturation at full value; the slider controls value.
   for(let y=0;y<wheel.height;y++)for(let x=0;x<wheel.width;x++){
@@ -115,20 +116,38 @@ export function createColourPicker(onChange){
     gradientMarker.hidden=false;
     change(linearFromDisplay([red/255,green/255,blue/255]),{fromGradient:true});
   });
+  function loadGradient(url){
+    if(!gradientCache.has(url)){
+      const image=new Image();
+      const record={image,ready:false,promise:null};
+      record.promise=new Promise(resolve=>{
+        image.onload=()=>{record.ready=true;resolve(record);};
+        image.onerror=()=>{resolve(null);gradientCache.delete(url);};
+        image.src=url;
+      });
+      gradientCache.set(url,record);
+    }
+    return gradientCache.get(url);
+  }
+  function preload(urls){
+    for(const url of new Set(urls))loadGradient(url);
+  }
   function setGradient(url){
     if(url===gradientURL)return;
     gradientURL=url;gradientReady=false;gradient.hidden=true;gradientMarker.hidden=true;
     const token=++request;
     gradientStatus.textContent=url?'Loading palette…':'No gradient for this colour';
     if(!url)return;
-    const image=new Image();
-    image.onload=()=>{
+    const draw=record=>{
       if(token!==request)return;
+      if(!record){gradientStatus.textContent='Palette unavailable';return;}
+      const image=record.image;
       gradient.width=image.naturalWidth;gradient.height=image.naturalHeight;
-      samples.drawImage(image,0,0);gradientReady=true;gradient.hidden=false;gradientStatus.textContent='';
+      samples.drawImage(image,0,0);
+      gradientReady=true;gradient.hidden=false;gradientStatus.textContent='';
     };
-    image.onerror=()=>{if(token===request)gradientStatus.textContent='Palette unavailable';};
-    image.src=url;
+    const record=loadGradient(url);
+    if(record.ready)draw(record);else record.promise.then(draw);
   }
   return {
     setColour(rgb){
@@ -136,7 +155,7 @@ export function createColourPicker(onChange){
       linear=[...rgb];hsv=rgbToHsv(displayFromLinear(linear),hsv[0]);
       gradientMarker.hidden=true;syncFields();
     },
-    setGradient,
+    setGradient, preload,
     setEnabled(value){
       enabled=value;$('skinColourPicker').hidden=!value;
     },

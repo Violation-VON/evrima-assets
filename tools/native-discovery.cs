@@ -37,7 +37,7 @@
                                 hasVisualCurve = true;
                             }
                         }
-                        if (morphs.Count > 0)
+                        if (morphs.Count > 0 || visualCurve != null)
                         {
                             Console.WriteLine("EVRIMA_ASSET " + JsonConvert.SerializeObject(new
                             {
@@ -63,7 +63,8 @@
                         _ => pointer.Class?.Name.Text switch
                         {
                             "CurveFloat" or "CurveLinearColor" or "CurveVector" or
-                            "CurveTable" or "TIDinosaurAssets" => "metadata",
+                            "CurveTable" or "TIDinosaurAssets" or "AnimBlueprintGeneratedClass" or
+                            "BlendSpace" or "BlendSpace1D" => "metadata",
                             _ => ""
                         }
                     };

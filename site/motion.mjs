@@ -3,47 +3,53 @@ import {ageAt, growthStages as stages, growthAnchors as anchors, smoothBlend} fr
 
 const definitions = animationRules.motions;
 
-function clipInfo(clip, index) {
-  const match = clip.name.match(/^(?:a|am)_.+?_(hatchling|juvenile|subadult|adult|elder)_(.+)$/i);
-  const age = match?.[1].toLowerCase() ?? 'adult';
-  const name = match?.[2] ?? clip.name.replace(/^(?:a|am)_[^_]+_/i, '');
-  return {
-    index, age,
-    suffix: name.toLowerCase().replaceAll('_', ''),
-    label: name.replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' '),
-  };
+const format = name=>name.replace(/([a-z])([A-Z])/g,'$1 $2').replaceAll('_',' ');
+function clipInfo(clip,index) {
+  const match=clip.name.match(/^(a|am)_.+?_(hatchling|juvenile|subadult|adult|elder)_(.+)$/i);
+  const age=match?.[2].toLowerCase()??'adult';
+  const name=match?.[3]??clip.name.replace(/^(?:a|am)_[^_]+_/i,'');
+  return {index,age,name,suffix:name.toLowerCase().replaceAll('_',''),label:format(name),montage:match?.[1].toLowerCase()==='am'};
 }
-
+const directions='(?:F|B|L|R|FL|FR|LF|RF|BL|BR|SF|U|D|DL|DR|UL|UR)(?:\\d+)?';
+const directional=new RegExp('^(.+?)(?:_?'+directions+')$');
+const locomotion=[
+  ['quadwalk','Ground walk',/^quadwalk/],['quadrun','Ground run',/^quadrun/],
+  ['quadidle','Ground idle',/^quadidle/],['underwater','Underwater swim',/^underwaterswim/],
+  ['swimidle','Swim idle',/^swimidle/],['swim','Swim',/^(?:surface)?swim(?:surface)?(?:[fblr]|$)/],
+  ['walk','Walk',/^walk(?:[fblr]|$)/],['trot','Trot',/^trot(?:[fblr]|$)/],
+  ['run','Run',/^run(?:[fblrs]|hop|$)/],['fly','Fly',/^(?:fly|flight|flap)/],
+  ['glide','Glide',/^glide/],['sleep','Sleep',/^sleepidle/],['idle','Idle',/^idle/]
+];
+function familyFor(v){
+  const known=definitions.find(([, ,aliases])=>aliases.includes(v.suffix));
+  if(known)return known.slice(0,2);
+  const move=locomotion.find(([, ,pattern])=>pattern.test(v.suffix));
+  if(move)return move.slice(0,2);
+  const first=v.name.split('_')[0];
+  const direction=first.match(directional);
+  const natural=direction?.[1]??first.replace(/\d+$/,'');
+  // Group only names that share an explicit asset-name family. Keep the
+  // complete original suffix selectable rather than inventing a variant.
+  return ['clip:'+natural.toLowerCase(),format(natural)];
+}
 function motionGroups(clips) {
-  const variants = clips.map(clipInfo);
-  const groups = [];
-  const claimed = new Set();
-
-  for (const [id, label, aliases] of definitions) {
-    const matches = [];
-    for (const variant of variants) {
-      const priority = aliases.indexOf(variant.suffix);
-      if (priority >= 0) {
-        matches.push({...variant, priority});
-        claimed.add(variant.index);
-      }
-    }
-    if (matches.length) groups.push({id, label, variants: matches});
+  const groups=new Map();
+  for(const [index,clip] of clips.entries()){
+    if(clip.additiveType)continue; // An additive sequence requires its native graph/base pose.
+    const v=clipInfo(clip,index);
+    const [id,label]=familyFor(v);
+    if(!groups.has(id))groups.set(id,{id,label,variants:[]});
+    const group=groups.get(id);
+    const aliases=definitions.find(d=>d[0]===id)?.[2]??[];
+    const priority=aliases.includes(v.suffix)?aliases.indexOf(v.suffix):aliases.length+1;
+    group.variants.push({...v,priority:priority*2+Number(v.montage)});
   }
-
-  // Every remaining native sequence is selectable, including incomplete transitions.
-  const additional = new Map();
-  for (const variant of variants) {
-    if (claimed.has(variant.index)) continue;
-    const {suffix, label} = variant;
-    if (!additional.has(suffix)) {
-      additional.set(suffix, {id: 'clip:' + suffix, label, variants: []});
-    }
-    additional.get(suffix).variants.push({...variant, priority: 0});
-  }
-  return [...groups, ...additional.values()];
+  const rank=id=>definitions.findIndex(d=>d[0]===id);
+  return [...groups.values()].sort((a,b)=>{
+    const ar=rank(a.id),br=rank(b.id);
+    return (ar<0?Infinity:ar)-(br<0?Infinity:br)||a.label.localeCompare(b.label);
+  });
 }
-
 function compareVariant(a, b, preferred) {
   return Number(b.suffix === preferred) - Number(a.suffix === preferred)
     || a.priority - b.priority
@@ -53,7 +59,8 @@ function compareVariant(a, b, preferred) {
 function resolveMotion(group, age, preferred = '') {
   if (!group?.variants.length) return null;
   const target = stages.indexOf(age);
-  return [...group.variants].sort((a, b) =>
+  const exact=group.variants.filter(v=>v.suffix===preferred);
+  return [...(exact.length?exact:group.variants)].sort((a, b) =>
     Math.abs(stages.indexOf(a.age) - target) - Math.abs(stages.indexOf(b.age) - target)
     || Number(b.suffix === preferred) - Number(a.suffix === preferred)
     || a.priority - b.priority
@@ -64,7 +71,9 @@ function resolveMotion(group, age, preferred = '') {
 
 function motionBlend(group, growth, preferred = '') {
   if (!group?.variants.length) return [];
-  const variants = stages.map(age => group.variants
+  const exact=group.variants.filter(v=>v.suffix===preferred);
+  const source=exact.length?exact:group.variants;
+  const variants = stages.map(age => source
     .filter(variant => variant.age === age)
     .sort((a, b) => compareVariant(a, b, preferred))[0]).filter(Boolean);
   if (growth <= anchors[variants[0].age]) return [{...variants[0], weight: 1}];

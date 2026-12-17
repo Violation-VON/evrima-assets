@@ -572,9 +572,9 @@ def normalise(stage):
             for character in native_classes:
                 morphs = {stage: name for stage, name in character['morphs'].items()
                           if name in targets}
-                if not morphs:
-                    continue
                 curve = (character.get('visualCurve') or {}).get('Properties', {}).get('FloatCurve', {}).get('Keys', [])
+                if not morphs and not curve:
+                    continue
                 data = {'morphs': morphs, 'flags': character['flags'],
                         'curve': sorted(curve, key=lambda key: key['Time'])}
                 if data not in bindings:
@@ -592,8 +592,12 @@ def normalise(stage):
                           for binding in bindings if binding['curve']}
                 native['curve'] = json.loads(next(iter(curves))) if len(curves) == 1 else []
                 variant['nativeGrowth'] = native
-                if variant['model'] == entry['model']:
-                    entry['nativeGrowth'] = native
+            named_curves = [item['keys'] for item in entry['metadata']
+                            if item.get('kind') == 'visualGrowthCurve']
+            if len(named_curves) == 1 and not (variant['nativeGrowth'] or {}).get('curve'):
+                variant['nativeGrowth'] = {**(variant['nativeGrowth'] or {}), 'curve': named_curves[0]}
+            if variant['model'] == entry['model']:
+                entry['nativeGrowth'] = variant['nativeGrowth']
             body = material_for_role(materials, variant['materialSlots'], 'body')
             variant['skin'] = {
                 'bindings': {

@@ -18,6 +18,7 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
   let palette = initialPalette(defaults);
   let activeColour = 'body';
   let picker = null;
+  let female = false;
 
   function dispose() {
     skinRequest++;
@@ -41,15 +42,18 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
     skinPreview?.setGrowth(growth);
   }
 
-  function setSex(female) {
-    skinPreview?.setSex(female);
-    const display=$('skin-maleDisplay');
-    if(display.disabled!==female){display.disabled=female;syncColourInputs();}
+  function setSex(value) {
+    skinPreview?.setSex(value);
+    if(female===value)return;
+    female=value;
+    updateColourRegions();
+    showSkinStage();
+    refreshSkinCode();
   }
 
   function showSkinStage() {
     if(!getModel()||!skinPreview||!preparedSkin)return;
-    skinPreview.setSex($('sex').value==='female');
+    skinPreview.setSex($('sex').querySelector(':checked').value==='female');
     skinPreview.show(preparedSkin,Number($('growth').value)/100,getMaterials(),palette);
   }
   async function applyDefaultSkin() {
@@ -63,14 +67,16 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
   const codeSections={'male display':'maleDisplay',markings:'markings',flank:'flank',body:'body',underbelly:'underbelly',teeth:'teeth',mouth:'mouth',claws:'claws',accents:'detail',accent:'detail',detail:'detail',eyes:'eyes'};
   function patternChoice(){return selected?patterns(selected)[Number($('pattern').value)]:null;}
   function themeChoice(){return patternChoice()?.themes?.[Number($('skinTheme').value)];}
-  function themeRegions(theme=themeChoice()){
-    return theme
+  function themeRegions(theme=themeChoice(),includeHidden=false){
+    const regions=theme
       ? new Set((theme.Value?.ColorsBySection ?? []).map(section => codeSections[section.Key.toLowerCase()]).filter(Boolean))
       : new Set(Object.keys(defaults));
+    if(female&&!includeHidden)regions.delete('maleDisplay');
+    return regions;
   }
   function syncColourInputs(){
     const inputs=inputPalette(defaults,selections);
-    const available=colourNames.filter(key=>!$('skin-'+key).hidden&&!$('skin-'+key).disabled);
+    const available=colourNames.filter(key=>!$('skin-'+key).hidden);
     if(!available.includes(activeColour))activeColour=available[0]??null;
     for(const key of colourNames){
       const button=$('skin-'+key);
@@ -94,6 +100,9 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
     const themes=patternChoice()?.themes??[];
     setOptions($('skinTheme'),themes.map((t,i)=>[String(i),t.Key]),themes.length?undefined:'Unavailable');
     if(themes.length)$('skinTheme').value=String(themes[preferred]?preferred:0);
+    updateColourRegions();
+  }
+  function updateColourRegions(){
     const regions=themeRegions();
     palette=effectivePalette(defaults,selections,regions);
     for(const name of colourNames)$('skin-'+name).hidden=!regions.has(name);
@@ -101,6 +110,7 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
   }
   function configureSkin(entry){
     selected = entry;
+    female=$('sex').querySelector(':checked').value==='female';
     editingCode = false;
     const options=patterns(entry);
     setOptions($('pattern'),options.map((p,i)=>[String(i),p.name]));
@@ -112,6 +122,8 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
     palette=initialPalette(defaults);
     $('skinDefaultNote').textContent=defaults.body?'':'Native material colours unavailable; showing a neutral preview.';
     importedCode=null;$('skinVariation').value='1';
+    syncVariation();
+    picker?.preload(options.flatMap(p=>(p.themes??[]).flatMap(t=>(t.Value?.ColorsBySection??[]).map(section=>section.texture))).filter(Boolean).map(path=>assetURL('assets/'+path)));
     updateThemes();refreshSkinCode();
   }
   function colourControls(){
@@ -124,7 +136,7 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
       button.append(title,swatch);$('skinColours').append(button);
     }
     picker=createColourPicker(colour=>{
-      if(!activeColour||$('skin-'+activeColour).hidden||$('skin-'+activeColour).disabled)return;
+      if(!activeColour||$('skin-'+activeColour).hidden)return;
       selections[activeColour]=colour;
       palette=effectivePalette(defaults,selections,themeRegions());
       syncColourInputs();syncCodeFromControls();showSkinStage();
@@ -151,7 +163,7 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
     refreshSkinCode();
   }
   function applyCodeValues(code,pattern,theme,sourceTheme,sameSpecies){
-    $('pattern').value=String(pattern);updateThemes(theme);$('skinVariation').value=String(code.variation);
+    $('pattern').value=String(pattern);updateThemes(theme);$('skinVariation').value=String(code.variation);syncVariation();
     const names=sourceTheme?optionalSections(sourceTheme):null;
     if(names&&names.length===code.extra.length){
       code.extraNames=names;
@@ -169,8 +181,8 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
       extraNames:targetExtras,extra:[]};
     // Import only explicitly represented, editable colours; never erase saved input values.
     const regions=themeRegions();
-    const sourceRegions=sourceTheme?themeRegions(sourceTheme):new Set(Object.keys(code.colours));
-    mergeSelections(selections,code.colours,new Set([...regions].filter(key=>sourceRegions.has(key))));
+    const sourceRegions=sourceTheme?themeRegions(sourceTheme,true):new Set(Object.keys(code.colours));
+    mergeSelections(selections,code.colours,new Set([...themeRegions(themeChoice(),true)].filter(key=>sourceRegions.has(key))));
     palette=effectivePalette(defaults,selections,regions);
     syncColourInputs();
   }
@@ -210,9 +222,12 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
     }
   }
 
+  function syncVariation(){
+    $('skinVariationValue').textContent=['Small','Medium','Large'][Number($('skinVariation').value)];
+  }
   function bindControls() {
     $('pattern').addEventListener('change',()=>{updateThemes();syncCodeFromControls();showSkinStage();applyDefaultSkin();});
-    $('skinVariation').addEventListener('input',syncCodeFromControls);$('skinTheme').addEventListener('change',()=>{updateThemes(Number($('skinTheme').value));syncCodeFromControls();showSkinStage();});
+    $('skinVariation').addEventListener('input',()=>{syncVariation();syncCodeFromControls();});$('skinTheme').addEventListener('change',()=>{updateThemes(Number($('skinTheme').value));syncCodeFromControls();showSkinStage();});
     $('skinCode').addEventListener('input',editSkinCode);
     $('copySkin').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('skinCode').value);}catch{$('skinCode').select();}});
     colourControls();

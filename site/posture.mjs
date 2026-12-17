@@ -5,6 +5,7 @@ const stateRoles = {standing: 'stand', resting: 'rest', sleeping: 'sleeping'};
 function buildPostureFamilies(clips) {
   const groups = new Map();
   for (const [index, clip] of clips.entries()) {
+    if(clip.additiveType)continue;
     const match = clip.name.toLowerCase().match(/^a_.+?_(adult|juvenile|hatchling|subadult|elder)_(.+)$/);
     const age = match?.[1] ?? 'adult';
     const suffix = (match?.[2] ?? clip.name.replace(/^a_[^_]+_/i, '')).toLowerCase().replaceAll('_', '');

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {$, setOptions} from './ui.mjs';
 import {ageAt, motionGroups, resolveMotion, motionBlend} from './motion.mjs';
 import {buildPostureFamilies, selectFamily, identify, planPosture} from './posture.mjs';
+import {nativeTransitionTime, nativeBlendRoute} from './native-animation.mjs';
 
 // Playback, transitions, and animation UI share one model-scoped controller.
 export function createAnimationController() {
@@ -21,6 +22,8 @@ export function createAnimationController() {
   let postureTarget = null;
   let postureQueue = [];
   let postureFinished = false;
+  let afterPosture = null;
+  let nativeAnimation = null;
   let fadingAction = null;
   let motionTransition = null;
   let playing = false;
@@ -45,8 +48,9 @@ export function createAnimationController() {
   function report(error){console.error('Animation could not be loaded',error);}
 
 
-  function attach(model, animations, modelMeshes, fetchClip) {
+  function attach(model, animations, modelMeshes, fetchClip, graph) {
     root = model;
+    nativeAnimation=graph;
     clips = [...animations];
     loadClip = fetchClip;
     meshes = modelMeshes;
@@ -81,6 +85,7 @@ export function createAnimationController() {
     postureTarget = null;
     postureQueue = [];
     postureFinished = false;
+    afterPosture=null;nativeAnimation=null;
     fadingAction = null;
     motionTransition = null;
     playing = false;
@@ -142,12 +147,12 @@ export function createAnimationController() {
     if(keep)keep.stopFading().setEffectiveWeight(1).setEffectiveTimeScale(1);
   }
   function cancelPosture(){
-    postureQueue=[];postureTarget=null;postureFinished=false;
+    postureQueue=[];postureTarget=null;postureFinished=false;afterPosture=null;
     fadingAction?.action.stop();fadingAction=null;
     $('loop').disabled=false;
   }
   function advancePosture(){
-    if(!postureTarget||!postureQueue.length)return;
+    if(!postureTarget||!postureQueue.length)return false;
     postureFinished=false;
     const step=postureQueue.shift(),previous=action;
     if(fadingAction){fadingAction.action.stop();fadingAction=null;}
@@ -162,13 +167,20 @@ export function createAnimationController() {
       else previous.stop();
     }
     action=next;playing=true;
-    $('motion').value='';setOptions($('variant'),[],'Variant');$('loop').checked=!step.once;$('loop').disabled=step.once;
+    showMotionSelection(step.index);$('loop').checked=!step.once;$('loop').disabled=step.once;
     $('scrub').disabled=step.once;$('play').disabled=false;
     if(!step.once){postureState=postureTarget;postureTarget=null;postureQueue=[];
-      if(postureState==='standing'){const group=movements.find(m=>m.variants.some(v=>v.index===step.index));activeMotion=group?.id??null;$('motion').value=activeMotion??'';configureVariants(group,group?.variants.find(v=>v.index===step.index)?.suffix);}
+      const group=showMotionSelection(step.index);activeMotion=group?.id??null;
+      if(afterPosture){const resume=afterPosture;afterPosture=null;resume();mixer.update(0);syncTimeline();updatePostureButtons();return true;}
     }
     else postureState=null;
     mixer.update(0);syncTimeline();updatePostureButtons();
+  }
+  function showMotionSelection(index){
+    const group=movements.find(m=>m.variants.some(v=>v.index===index));
+    $('motion').value=group?.id??'';
+    configureVariants(group,group?.variants.find(v=>v.index===index)?.suffix);
+    return group;
   }
   async function requestPosture(target){
     if(!mixer||postureTarget)return;
@@ -195,7 +207,8 @@ export function createAnimationController() {
       previous.fadeOut(fade);next.fadeIn(fade);fadingAction={action:previous,end:mixer.time+fade};
     }else if(previous&&previous!==next){previous.stop();}
     action=next;setLoop();action.play();playing=preserve?wasPlaying:true;
-    $('motion').value=motion??'';$('scrub').disabled=false;$('play').disabled=false;
+    const group=showMotionSelection(index);activeMotion=motion??group?.id??null;
+    $('scrub').disabled=false;$('play').disabled=false;
     mixer.update(0);syncTimeline();updatePostureButtons();
   }
   function updateMotionTransition(dt){
@@ -204,13 +217,21 @@ export function createAnimationController() {
     transition.elapsed=Math.min(transition.duration,transition.elapsed+dt);
     const t=transition.elapsed/transition.duration;
     const weight=t*t*(3-2*t);
+    let routed=null;
+    if(transition.route){
+      const samples=transition.route;
+      const hi=Math.max(1,samples.findIndex(s=>s.t>=t));
+      const left=samples[hi-1],right=samples[hi];
+      const u=(t-left.t)/(right.t-left.t);
+      routed=new Map([[left.action,1-u],[right.action,u]]);
+    }
     for(const [a,range] of transition.weights){
-      a.setEffectiveWeight(THREE.MathUtils.lerp(range.from,range.to,weight));
+      a.setEffectiveWeight(routed?(routed.get(a)??0):THREE.MathUtils.lerp(range.from,range.to,weight));
       if(t===1&&range.to===0)a.stop();
     }
     if(t===1)motionTransition=null;
   }
-  function blendMotionGrowth(growth,{crossfade=false,restart=false}={}){
+  function blendMotionGrowth(growth,{crossfade=false,restart=false,duration:fadeDuration=.3,route=null}={}){
     if(!mixer||!activeMotion||postureTarget)return;
     const blend=motionBlend(movements.find(m=>m.id===activeMotion),growth,activeVariant);
     if(!blend.length)return;
@@ -220,7 +241,7 @@ export function createAnimationController() {
     if(fadingAction){fadingAction.action.stop();fadingAction=null;}
     const previous=new Set([...motionActions.values(),...(motionTransition?.weights.keys()??[]),action].filter(Boolean));
     const prior=new Map([...previous].map(a=>[a,a.getEffectiveWeight()]));
-    const shouldFade=previous.size>0&&(crossfade||!!motionTransition);
+    const shouldFade=previous.size>0&&(crossfade||!!motionTransition)&&fadeDuration>0;
     const weights=new Map([...prior].map(([a,from])=>[a,{from,to:0}]));
     motionActions.clear();
     for(const v of blend){
@@ -236,8 +257,20 @@ export function createAnimationController() {
       weights.set(a,{from,to:v.weight});
     }
     if(shouldFade){
+      let routeActions=null;
+      if(route&&blend.length===1&&previous.size===1){
+        routeActions=route.samples.map(sample=>{
+          const a=mixer.clipAction(clips[sample.index]);
+          if(!weights.has(a)){
+            a.reset();a.time=phase*a.getClip().duration;
+            a.setLoop(THREE.LoopRepeat,Infinity).setEffectiveWeight(0).setEffectiveTimeScale(1).play();
+            weights.set(a,{from:0,to:0});
+          }
+          return {action:a,t:sample.t};
+        });
+      }
       for(const [a,{from}] of weights)a.stopFading().setEffectiveWeight(from);
-      motionTransition={weights,elapsed:0,duration:.3};
+      motionTransition={weights,elapsed:0,duration:fadeDuration,route:routeActions};
     }else{
       for(const [a,{to}] of weights)if(to===0)a.stop();
       motionTransition=null;
@@ -261,17 +294,36 @@ export function createAnimationController() {
     $('variant').value = activeVariant;
     $('variant').disabled = variants.size < 2;
   }
-  async function selectMotion(id,preferred=''){
+  async function selectMotion(id,preferred='',fromPosture=false){
     const age=ageAt(Number($('growth').value)/100),group=movements.find(m=>m.id===id);
+    const previousVariant=activeVariant;
     configureVariants(group,preferred);
     const variant=resolveMotion(group,age,activeVariant);
     if(!variant)return;
     const growth=Number($('growth').value)/100;
     const token=++intent;
     if(!await ensure([variant.index,...motionBlend(group,growth,activeVariant).map(v=>v.index)],token))return;
-    const restart=activeMotion!==id||(!playing&&action?.paused&&action.time>=action.getClip().duration);
-    cancelPosture();activeMotion=id;animationAge=age;playing=true;
-    blendMotionGrowth(growth,{crossfade:true,restart});
+    const selectedVariant=activeVariant;
+    // Leave the currently playing posture through its authored wake/rise clips.
+    const dest=identify(postureFamilies,variant.index)?.state??'standing';
+    if(!fromPosture&&!postureTarget&&['resting','sleeping'].includes(postureState)&&dest==='standing'){
+      const steps=planPosture(postureFamily,postureState,'standing');
+      if(steps&&await ensure(steps.map(step=>step.index),token)){
+        clearMotionActions(action);activeMotion=null;postureTarget='standing';
+        postureQueue=steps;afterPosture=()=>selectMotion(id,selectedVariant,true).catch(report);
+        advancePosture();return;
+      }
+    }
+    const blend=motionBlend(group,growth,selectedVariant);
+    const route=!motionTransition&&blend.length===1&&motionActions.size<=1
+      ?nativeBlendRoute(nativeAnimation,clips,action?.getClip().name,clips[blend[0].index].name):null;
+    if(route&&!await ensure(route.samples.map(s=>s.index),token))return;
+    const transitionTime=route?.duration??nativeTransitionTime(nativeAnimation,activeMotion,previousVariant,id,selectedVariant);
+    const locomotionIds=['idle','walk','trot','run','swim','underwater','fly','glide','quadidle','quadwalk','quadrun'];
+    const sameLocomotion=locomotionIds.includes(activeMotion)&&locomotionIds.includes(id);
+    const restart=(!sameLocomotion&&activeMotion!==id)||(!playing&&action?.paused&&action.time>=action.getClip().duration);
+    cancelPosture();activeMotion=id;activeVariant=selectedVariant;animationAge=age;playing=true;
+    blendMotionGrowth(growth,{crossfade:true,restart,duration:transitionTime??.3,route});
   }
   async function syncMotionGrowth(growth){
     if(postureTarget)return;
@@ -310,8 +362,8 @@ export function createAnimationController() {
       fadingAction = null;
     }
     if (postureFinished) {
-      advancePosture();
-      if (!postureTarget) syncMotionGrowth(Number($('growth').value) / 100).catch(report);
+      const resumed=advancePosture();
+      if (!resumed&&!postureTarget) syncMotionGrowth(Number($('growth').value) / 100).catch(report);
     }
     if (!postureTarget && !$('loop').checked && action?.paused) {
       updateMotionTransition(Infinity);
@@ -324,7 +376,6 @@ export function createAnimationController() {
   }
 
   function bindControls() {
-    $('rest').addEventListener('click', restPose);
     for (const [id, target] of [['stand', 'standing'], ['sit', 'resting'], ['sleep', 'sleeping']]) {
       $(id).addEventListener('click', () => requestPosture(target).catch(report));
     }

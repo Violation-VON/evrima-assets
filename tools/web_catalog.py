@@ -12,6 +12,50 @@ def web_texture(path):
 def texture_entry(texture):
     return {field: texture[field] for field in ('name', 'path')}
 
+def animation_graph(stage, species):
+    # Keep only resolved state edges and blend-space samples, never raw graphs.
+    transitions, spaces = [], []
+    for item in species.get('metadata', []):
+        data = read_json(stage / item['path'])
+        if not isinstance(data, list):
+            continue
+        for obj in data:
+            if not isinstance(obj, dict):
+                continue
+            props = obj.get('Properties', {})
+            if obj.get('Type') == 'AnimBlueprintGeneratedClass':
+                for machine in props.get('BakedStateMachines') or []:
+                    states = machine.get('States', [])
+                    for edge in machine.get('Transitions', []):
+                        prev, nxt = edge.get('PreviousState'), edge.get('NextState')
+                        duration = edge.get('CrossfadeDuration')
+                        if (isinstance(prev, int) and isinstance(nxt, int) and
+                            0 <= prev < len(states) and 0 <= nxt < len(states) and
+                            isinstance(duration, (int, float)) and duration >= 0):
+                            transitions.append({'from': states[prev].get('StateName'),
+                                                'to': states[nxt].get('StateName'),
+                                                'duration': duration, 'blend': edge.get('BlendMode')})
+            elif obj.get('Type') in ('BlendSpace', 'BlendSpace1D'):
+                samples = []
+                for sample in props.get('SampleData') or []:
+                    ref = sample.get('Animation') or {}
+                    object_name = ref.get('ObjectName', '') if isinstance(ref, dict) else ''
+                    name = object_name.split("'")[1] if "'" in object_name else None
+                    value = sample.get('SampleValue', {})
+                    if name and all(isinstance(value.get(axis), (int, float)) for axis in ('X', 'Y', 'Z')):
+                        samples.append({'clip': name, 'position': [value[axis] for axis in ('X', 'Y', 'Z')]})
+                interpolation = []
+                for index in range(3):
+                    param = props.get('InterpolationParam' + (f'[{index}]' if index else ''), {})
+                    if isinstance(param, list):
+                        interpolation = param
+                        break
+                    interpolation.append(param)
+                if samples:
+                    spaces.append({'name': obj['Name'], 'samples': samples, 'interpolation': interpolation})
+    return {'transitions': transitions, 'blendSpaces': spaces}
+
+
 def species_entry(stage, species, file_sizes, objects, skin_rows, shared_materials):
     skin = species['skin']
     parameters = skin.get('parameters', {})
@@ -32,6 +76,7 @@ def species_entry(stage, species, file_sizes, objects, skin_rows, shared_materia
         'skinMasked': parameters.get('BlendMode') == 1 or parameters.get('Switches', {}).get('IsOpacity', False),
         'opacityMaskClipValue': parameters.get('Properties', {}).get('OpacityMaskClipValue'),
         'nativeGrowth': species.get('nativeGrowth'),
+        'animationGraph': animation_graph(stage, species),
     }
     materials = [(item, read_json(stage / item['path'])) for item in [*species['materials'], *shared_materials]]
     slots = species.get('materialSlots') or material_slots(read_glb(stage / model))

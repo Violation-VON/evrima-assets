@@ -39,8 +39,8 @@ async function readAnim(path) {
 
   const meta = attrs.get('METADATA'), raw = attrs.get('TRACKS');
   const frames = meta.int(), fps = meta.float();
-  meta.string(); meta.byte(); meta.byte(); meta.int();
-  // CUE4Parse resolves additive poses before serialising the tracks.
+  const refPosePath=meta.string(), additiveType=meta.byte(), refPoseType=meta.byte(), refFrame=meta.int();
+  // Preserve the native additive contract; a delta is not a standalone pose.
   const tracks = new Map();
   for (let i = raw.count(); i > 0; --i) {
     const bone = raw.string().toLowerCase();
@@ -54,7 +54,7 @@ async function readAnim(path) {
     tracks.set(bone, channels);
   }
 
-  return { name, objectPath, frames, fps, tracks };
+  return { name, objectPath, frames, fps, tracks, additiveType, refPosePath, refPoseType, refFrame };
 }
 
 async function openGlb(path) {
@@ -270,7 +270,8 @@ for (const [skeleton, group] of skeletonModels) {
     const name=digest(relative(root,source).replaceAll('\\','/').toLowerCase())+'.glb';
     await writeGlb(join(directory,name),compressGlb(state,MeshoptEncoder));
     const duration=Math.max(...clip.samplers.map(s=>state.doc.accessors[s.input].max[0]));
-    clips.push({name:clip.name,duration,path:'animations/'+bank+'/'+name});
+    clips.push({name:clip.name,duration,path:'animations/'+bank+'/'+name,
+      ...(anim.additiveType?{additiveType:anim.additiveType,refPosePath:anim.refPosePath,refPoseType:anim.refPoseType,refFrame:anim.refFrame}:{})});
   }
   banks[bank]=clips;
   console.log('Animation bank '+skeleton+': '+clips.length+' clips for '+group.length+' meshes');

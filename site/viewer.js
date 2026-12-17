@@ -7,7 +7,7 @@ import {CameraFramer} from './camera.mjs';
 import {disposeScene, prepareScene} from './model.mjs';
 
 import {patterns} from './skin-renderer.mjs';
-import {hasElderRamp,visualGrowth,morphWeights,scaleAt,adultGrowth,explicitMorphStage} from './growth.mjs';
+import {visualGrowth,morphWeights,scaleAt,explicitMorphStage} from './growth.mjs';
 
 import {$} from './ui.mjs';
 import {createAnimationController} from './animation-controller.mjs';
@@ -37,8 +37,8 @@ const skin = createSkinController({
 
 function setStatus(text) { status.textContent = text; }
 function enableModel(enabled) {
-  for (const id of ['frame','rest','motion','variant','play','scrub','growth','sex']) $(id).disabled = !enabled;
-  if(!enabled)for(const id of ['stand','sit','sleep'])$(id).disabled=true;
+  for (const id of ['frame','motion','variant','play','scrub','growth','sex']) $(id).disabled = !enabled;
+  if(!enabled)for(const id of ['stand','sit','sleep','elderVariant'])$(id).disabled=true;
   else { $('motion').disabled = !animation.movements.length; $('variant').disabled = true; animation.updatePostureButtons(); }
 }
 function disposeModel() {
@@ -68,7 +68,7 @@ function adoptModel(gltf) {
   baseScale = prepared.baseScale;
   scene.add(model);
   animation.attach(model, selected.animationClips ?? gltf.animations, meshes,
-    async descriptor => (await loader.loadAsync(assetURL(descriptor.path))).animations[0]);
+    async descriptor => (await loader.loadAsync(assetURL(descriptor.path))).animations[0], selected.animationGraph);
 
 }
 function frameModel(options) {
@@ -93,26 +93,21 @@ function morphControls() {
   }
 }
 function updateSex(){
-  const female=$('sex').value==='female';
+  const female=$('sex').querySelector(':checked').value==='female';
   skin.setSex(female);
   for(const [mesh,i] of sexTargets)mesh.morphTargetInfluences[i]=female?1:0;
 }
 function updateGrowth() {
   if(!model)return;
   const value=Number($('growth').value),g=value/100;
-  const elderAvailable=growthTargets.has('elder')&&g>=adultGrowth;
-  $('elderVariant').disabled=!elderAvailable;
-  const prime=elderAvailable&&$('elderVariant').value==='prime';
-  const nativeRamp=hasElderRamp(selected.nativeGrowth);
+  const prime=$('elderVariant').querySelector(':checked').value==='prime';
+  $('elderVariant').disabled=false;
   const visual=visualGrowth(g,selected.nativeGrowth,prime);
-  const weights=prime&&!nativeRamp
-    ? {hatchling:0,juvenile:0,subadult:0,adult:0,elder:1}
-    : morphWeights(growthTargets,visual,prime);
+  const weights=morphWeights(growthTargets,visual,prime);
   for(const [kind,weight] of Object.entries(weights))
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
   model.scale.copy(baseScale).multiplyScalar(scaleAt(g,selected?.scaleCurves,prime));
   $('growthValue').textContent=value+'%';
-  if(prime&&!nativeRamp) $('growthValue').textContent += ' · Direct elder morph preview';
   if (!selected?.scaleCurves) $('growthValue').textContent += ' · Native scale unavailable';
   skin.setGrowth(g);
   updateSex();

@@ -67,16 +67,22 @@ function explicitMorphStage(name) {
   return null;
 }
 function hasElderRamp(native) {
-  const keys = native?.curve;
-  return native?.flags?.bHasElderStage !== false && native?.morphs?.elder &&
-    keys?.length > 0 && Math.abs(evaluateCurve(keys, adultGrowth) - adultGrowth) < 1e-6 &&
-    evaluateCurve(keys, 1) > adultGrowth;
+  const keys=native?.curve;
+  return native?.flags?.bHasElderStage!==false && keys?.length>0 &&
+    evaluateCurve(keys,1)>evaluateCurve(keys,adultGrowth)+1e-6;
 }
-function visualGrowth(g, native, prime = false) {
-  const visual = Math.max(0, Math.min(1, evaluateCurve(native?.curve, g)));
-  // Never synthesise elder progression when the referenced curve has no ramp.
-  return prime && hasElderRamp(native) && g > adultGrowth
-    ? visual : Math.min(adultGrowth, visual);
+function visualGrowth(g,native,prime=false) {
+  const keys=native?.curve;
+  if(!keys?.length)return Math.min(g,adultGrowth);
+  const adult=evaluateCurve(keys,adultGrowth);
+  const visual=evaluateCurve(keys,g);
+  if(g<=adultGrowth){
+    const start=evaluateCurve(keys,0);
+    return adult>start?adultGrowth*Math.max(0,Math.min(1,(visual-start)/(adult-start))):Math.min(g,adultGrowth);
+  }
+  if(!prime||!hasElderRamp(native))return adultGrowth;
+  const end=evaluateCurve(keys,1);
+  return adultGrowth+(1-adultGrowth)*Math.max(0,Math.min(1,(visual-adult)/(end-adult)));
 }
 function scaleAt(g,curves,prime=true){
   const keys=(prime?curves?.prime:curves?.ordinary);

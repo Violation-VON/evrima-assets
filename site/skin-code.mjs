@@ -19,6 +19,7 @@ function decodeSkinCode(input){
   if(!match)throw Error('Invalid native skin code: expected species, three digits and 5–10 RGBA blocks.');
   const [,species,p,v,t,payload]=match;
   const pattern=Number(p),variation=Number(v),theme=Number(t);
+  if(variation>2)throw Error('Pattern variation must be between 0 and 2');
   const blocks=payload.toUpperCase().match(/.{8}/g), extra=blocks.slice(0,-5);
   const mapped=extra.length?null:[];
   const names=[...extra.map((_,i)=>'extra'+i),...base];
@@ -27,7 +28,7 @@ function decodeSkinCode(input){
   return {species,pattern,variation,theme,colours,alpha,extra,extraNames:mapped,unknownExtras:!mapped&&extra.length>0};
 }
 function encodeSkinCode({species,pattern,variation,theme,colours,alpha={},extra,extraNames}){
-  if(!/^[A-Za-z]+$/.test(species)||![pattern,variation,theme].every(digit))throw Error('Invalid skin-code header');
+  if(!/^[A-Za-z]+$/.test(species)||![pattern,variation,theme].every(digit)||variation>2)throw Error('Invalid skin-code header');
   const names=extraNames===undefined?[]:extraNames;
   const prefix=names===null?(extra??[]):names.map(name=>encodeColour(colours[name],alpha[name]??'FF'));
   if(prefix.some(x=>!validBlock(x))||prefix.length>5)throw Error('Invalid extra colour blocks');
