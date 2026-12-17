@@ -1,6 +1,6 @@
 """Blender-only Gateway export. Use cooked relationship audit and original material references."""
 from __future__ import annotations
-import argparse,collections,gzip,json,os,shutil,subprocess
+import argparse,collections,gzip,json,os,re,shutil,subprocess,time
 from pathlib import Path
 from world_geometry import patch as patch_index,replace
 from world_probe import GATEWAY
@@ -40,6 +40,28 @@ def patch(source):
                 System.IO.File.WriteAllText(gatewayCache, System.Text.Json.JsonSerializer.Serialize(paths));
             return new ExportResult(true, ObjectPath, paths);''')
     conv=source/"CUE4Parse-Conversion"
+    # World references only the unsuffixed primary mesh. In NaniteOnly mode,
+    # fall back to conventional geometry whenever Nanite produces no geometry.
+    dto=conv/"Dto/MeshDto.cs"
+    for fallback in ("ParseMeshRenderData(mesh.RenderData, quality, spline);",
+                     "ParseCollectionData(mesh.RenderData, mesh.GeometryCollection);"):
+        replace(dto,
+            "else if (LODs.Count == 0) // in case someone put NaniteOnly but there was no nanite to parse\n        {\n            "+fallback,
+            "if (LODs.Count == 0)\n        {\n            "+fallback)
+    # The converter previously forced a full managed GC per Nanite mesh,
+    # interrupting all parallel export workers. Pages are already unloaded.
+    replace(dto,"        GC.Collect();",
+        "        if (System.Environment.GetEnvironmentVariable(\"GATEWAY_REUSE_EXPORTS\") != \"1\") GC.Collect();")
+    base_exporter=conv/"Exporters/ExporterBase.cs"
+    replace(base_exporter,"            var files = BuildExportFiles(ct);",
+        """            var conversionTimer = System.Diagnostics.Stopwatch.StartNew();
+            var files = BuildExportFiles(ct);
+            var buildMilliseconds = conversionTimer.ElapsedMilliseconds;
+            conversionTimer.Restart();""")
+    replace(base_exporter,"            var paths = await Task.WhenAll(tasks).ConfigureAwait(false);",
+        """            var paths = await Task.WhenAll(tasks).ConfigureAwait(false);
+            if (System.Environment.GetEnvironmentVariable("GATEWAY_REUSE_EXPORTS") == "1")
+                System.Console.Error.WriteLine($"AssetTiming {GetType().Name} build={buildMilliseconds} write={conversionTimer.ElapsedMilliseconds}");""")
     file=conv/"Dto/ComponentDto.cs"
     s=file.read_text(encoding="utf-8-sig")
     start=s.index("    public bool ExcludeFromValidation")
@@ -131,11 +153,19 @@ def extract(work,audit,output,blender,batch_size,pilot=False):
             print(f"Blender source batch {i+1}/{len(batches)} ({len(batch)} packages)",flush=True)
             package_file=logs/f"{i:04d}.txt";package_file.write_text("\n".join(batch)+"\n")
             try:
+                started=time.monotonic()
                 result=run([*base,"-c",package_file,"-o",temp,"-y","-v","-f","world",
-                    "--mesh-format","USD","--mesh-quality","Highest","--nanite-format","NaniteFirst",
+                    "--mesh-format","USD","--mesh-quality","Highest","--nanite-format","NaniteOnly",
                     "--export-materials","true","--texture-format","PNG"],cwd=cli.parent,timeout=4200,
                     log=logs/f"{i:04d}.log",quiet=True)
                 ensure_export_ok(result)
+                conversion_seconds=time.monotonic()-started
+                timings={}
+                for kind,build,write in re.findall(r"AssetTiming (\w+) build=(\d+) write=(\d+)",result):
+                    entry=timings.setdefault(kind,{"count":0,"build_ms":0,"write_ms":0})
+                    entry["count"]+=1
+                    entry["build_ms"]+=int(build)
+                    entry["write_ms"]+=int(write)
                 stages=[]
                 for package in batch:
                     path=Path(package)
@@ -147,11 +177,15 @@ def extract(work,audit,output,blender,batch_size,pilot=False):
                 library=output/"libraries"/f"Gateway_{i:04d}.blend"
                 config.write_text(json.dumps({"stages":stages,"output":str(library.resolve()),
                     "report":str((output/f"batch-{i:04d}.json").resolve()),"collection":f"Gateway_{i:04d}"}))
+                started=time.monotonic()
                 subprocess.run([str(blender),"--background","--factory-startup","--python-exit-code","1",
                     "--python",str(script),"--","import",str(config)],check=True,timeout=5400)
                 results.append({"batch":i,"packages":len(batch),"library":library.name,
                     "reused_assets":result.count("Reusing converted Gateway asset") if isinstance(result,str) else None,
-                    "library_bytes":library.stat().st_size})
+                    "library_bytes":library.stat().st_size,
+                    "conversion_seconds":round(conversion_seconds,2),
+                    "blender_seconds":round(time.monotonic()-started,2),
+                    "exporter_timings":timings})
             except Exception as e:
                 results.append({"batch":i,"error":str(e)[:800]});raise
             finally:
