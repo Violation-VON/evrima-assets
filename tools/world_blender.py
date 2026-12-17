@@ -62,6 +62,52 @@ def patch(source):
         """            var paths = await Task.WhenAll(tasks).ConfigureAwait(false);
             if (System.Environment.GetEnvironmentVariable("GATEWAY_REUSE_EXPORTS") == "1")
                 System.Console.Error.WriteLine($"AssetTiming {GetType().Name} build={buildMilliseconds} write={conversionTimer.ElapsedMilliseconds}");""")
+    # The world preview consumes PNGs through USD material bindings.
+    # Preserve exact pixels, but avoid recompressing temporary files for size.
+    replace(conv/"Textures/TextureEncoder.cs",
+        "                using var data = bmp.Encode(SKEncodedImageFormat.Png, quality);",
+        """                using var pixmap = bmp.PeekPixels();
+                using var data = System.Environment.GetEnvironmentVariable("GATEWAY_REUSE_EXPORTS") == "1"
+                    ? pixmap.Encode(new SKPngEncoderOptions(SKPngEncoderFilterFlags.AllFilters, 1))
+                    : bmp.Encode(SKEncodedImageFormat.Png, quality);""")
+    # Queue textures at the point a USD binding resolves, rather than exporting
+    # every parameter (including textures which the preview never reads).
+    usd_material=conv/"Formats/Materials/UsdMaterialFormat.cs"
+    replace(usd_material,
+        "public sealed class UsdMaterialFormat : IMaterialExportFormat",
+        "public sealed class UsdMaterialFormat(System.Action<CUE4Parse.UE4.Assets.Exports.Texture.UTexture>? enqueueTexture = null) : IMaterialExportFormat")
+    replace(usd_material,
+        '            path = ExporterBase.Resolve(texture, packageDirectory, "png");',
+        '            enqueueTexture?.Invoke(texture);\n            path = ExporterBase.Resolve(texture, packageDirectory, "png");')
+    replace(conv/"Exporters/MaterialExporter.cs",
+        """        if (Session.Options.MeshFormat == EMeshFormat.USD)
+        {
+            files.Add(new UsdMaterialFormat().Build(ObjectName, parameters, SaveDirectory));
+        }""",
+        """        if (Session.Options.MeshFormat == EMeshFormat.USD)
+        {
+            if (System.Environment.GetEnvironmentVariable("GATEWAY_REUSE_EXPORTS") == "1")
+            {
+                files.Add(new UsdMaterialFormat(texture => Session.Add(texture)).Build(ObjectName, parameters, SaveDirectory));
+                return files;
+            }
+            files.Add(new UsdMaterialFormat().Build(ObjectName, parameters, SaveDirectory));
+        }""")
+    texture_exporter=conv/"Exporters/TextureExporter.cs"
+    replace(texture_exporter,
+        "            CTexture?[]? decoded = texture switch",
+        "            var textureTimer = System.Diagnostics.Stopwatch.StartNew();\n            CTexture?[]? decoded = texture switch")
+    replace(texture_exporter,
+        "            var mipSuffix = all ?",
+        """            var decodeMilliseconds = textureTimer.ElapsedMilliseconds;
+            textureTimer.Restart();
+            var mipSuffix = all ?""")
+    replace(texture_exporter,
+        '                files.Add(new ExportFile(ext, data, layered ? $"{mipSuffix}_LAYER{i}" : mipSuffix));\n            }',
+        """                files.Add(new ExportFile(ext, data, layered ? $"{mipSuffix}_LAYER{i}" : mipSuffix));
+            }
+            if (System.Environment.GetEnvironmentVariable("GATEWAY_REUSE_EXPORTS") == "1")
+                System.Console.Error.WriteLine($"TextureTiming decode={decodeMilliseconds} encode={textureTimer.ElapsedMilliseconds}");""")
     file=conv/"Dto/ComponentDto.cs"
     s=file.read_text(encoding="utf-8-sig")
     start=s.index("    public bool ExcludeFromValidation")
@@ -160,6 +206,11 @@ def extract(work,audit,output,blender,batch_size,pilot=False):
                     log=logs/f"{i:04d}.log",quiet=True)
                 ensure_export_ok(result)
                 conversion_seconds=time.monotonic()-started
+                texture_timings={"count":0,"decode_ms":0,"encode_ms":0}
+                for decode,encode in re.findall(r"TextureTiming decode=(\d+) encode=(\d+)",result):
+                    texture_timings["count"]+=1
+                    texture_timings["decode_ms"]+=int(decode)
+                    texture_timings["encode_ms"]+=int(encode)
                 timings={}
                 for kind,build,write in re.findall(r"AssetTiming (\w+) build=(\d+) write=(\d+)",result):
                     entry=timings.setdefault(kind,{"count":0,"build_ms":0,"write_ms":0})
@@ -185,7 +236,7 @@ def extract(work,audit,output,blender,batch_size,pilot=False):
                     "library_bytes":library.stat().st_size,
                     "conversion_seconds":round(conversion_seconds,2),
                     "blender_seconds":round(time.monotonic()-started,2),
-                    "exporter_timings":timings})
+                    "exporter_timings":timings,"texture_timings":texture_timings})
             except Exception as e:
                 results.append({"batch":i,"error":str(e)[:800]});raise
             finally:
