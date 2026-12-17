@@ -7,7 +7,7 @@ import {CameraFramer} from './camera.mjs';
 import {disposeScene, prepareScene} from './model.mjs';
 
 import {patterns} from './skin-renderer.mjs';
-import {hasElderRamp,visualGrowth,morphWeights,scaleAt,adultGrowth} from './growth.mjs';
+import {hasElderRamp,visualGrowth,morphWeights,scaleAt,adultGrowth,explicitMorphStage} from './growth.mjs';
 
 import {$} from './ui.mjs';
 import {createAnimationController} from './animation-controller.mjs';
@@ -81,13 +81,13 @@ function morphControls() {
   for(const mesh of meshes) {
     for(const [name,index] of Object.entries(mesh.morphTargetDictionary??{})) {
       mesh.morphTargetInfluences[index]=0;
-      for(const [stage,target] of Object.entries(bindings)) {
-        if(name!==target)continue;
-        if(stage==='female')sexTargets.push([mesh,index]);
-        else {
-          if(!growthTargets.has(stage))growthTargets.set(stage,[]);
-          growthTargets.get(stage).push([mesh,index]);
-        }
+      const native=Object.entries(bindings).find(([,target])=>target===name)?.[0];
+      const explicit=explicitMorphStage(name);
+      const stage=native??(explicit&&!bindings[explicit]?explicit:null);
+      if(stage==='female')sexTargets.push([mesh,index]);
+      else if(stage) {
+        if(!growthTargets.has(stage))growthTargets.set(stage,[]);
+        growthTargets.get(stage).push([mesh,index]);
       }
     }
   }
@@ -100,16 +100,19 @@ function updateSex(){
 function updateGrowth() {
   if(!model)return;
   const value=Number($('growth').value),g=value/100;
-  const elderAvailable=hasElderRamp(selected.nativeGrowth)&&growthTargets.has('elder')&&g>adultGrowth;
+  const elderAvailable=growthTargets.has('elder')&&g>=adultGrowth;
   $('elderVariant').disabled=!elderAvailable;
   const prime=elderAvailable&&$('elderVariant').value==='prime';
+  const nativeRamp=hasElderRamp(selected.nativeGrowth);
   const visual=visualGrowth(g,selected.nativeGrowth,prime);
-  const weights=morphWeights(growthTargets,visual,prime);
+  const weights=prime&&!nativeRamp
+    ? {hatchling:0,juvenile:0,subadult:0,adult:0,elder:1}
+    : morphWeights(growthTargets,visual,prime);
   for(const [kind,weight] of Object.entries(weights))
     for(const [mesh,i] of growthTargets.get(kind)??[])mesh.morphTargetInfluences[i]=weight;
   model.scale.copy(baseScale).multiplyScalar(scaleAt(g,selected?.scaleCurves,prime));
   $('growthValue').textContent=value+'%';
-  if(g>adultGrowth&&growthTargets.has('elder')&&!elderAvailable) $('growthValue').textContent += ' · Native elder progression unavailable';
+  if(prime&&!nativeRamp) $('growthValue').textContent += ' · Direct elder morph preview';
   if (!selected?.scaleCurves) $('growthValue').textContent += ' · Native scale unavailable';
   skin.setGrowth(g);
   updateSex();
@@ -211,14 +214,9 @@ try {
   }));
   const speciesSelect=$('species');
   speciesSelect.replaceChildren();
-  for(const native of [true,false]){
-    const group=document.createElement('optgroup');group.label=native?'Native skin codes':'No native skin code';
-    for(const [i,entry] of entries.entries()){
-      const hasCode=patterns(entry).some(p=>p.adult&&p.nativeIndex!==null&&p.themes?.length);
-      if(hasCode===native)group.append(new Option(entry.displayName ?? entry.name, String(i)));
-    }
-    if(group.children.length)speciesSelect.append(group);
-  }
+  const hasCode=entry=>patterns(entry).some(p=>p.adult&&p.nativeIndex!==null&&p.themes?.length);
+  const ordered=entries.map((entry,i)=>({entry,i})).sort((a,b)=>Number(hasCode(b.entry))-Number(hasCode(a.entry)));
+  for(const {entry,i} of ordered)speciesSelect.append(new Option(entry.displayName??entry.name,String(i)));
   speciesSelect.disabled=!entries.length;
   const hash=decodeURIComponent(location.hash.slice(1));
   let index = entries.findIndex(entry => entry.id.toLowerCase() === hash.toLowerCase());

@@ -430,8 +430,6 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     packages = sorted({asset['package'] for asset in assets}, key=str.casefold)
     run(['node', TOOLS/'animations.mjs', stage, index_path],
         timeout=None, log=logs/'animation-conversion.log')
-    from web_codecs import optimise_textures
-    optimise_textures(stage)
     # No cooked packages, intermediate mesh formats, or raw animations are published.
     for file in stage.rglob('*'):
         if file.is_file() and file.suffix.lower() not in ASSET_TYPES:
@@ -581,10 +579,21 @@ def normalise(stage):
                         'curve': sorted(curve, key=lambda key: key['Time'])}
                 if data not in bindings:
                     bindings.append(data)
-            if len(bindings) == 1:
-                variant['nativeGrowth'] = bindings[0]
+            if bindings:
+                native = {}
+                for field in ('morphs', 'flags'):
+                    values = collections.defaultdict(set)
+                    for binding in bindings:
+                        for key, value in binding[field].items():
+                            values[key].add(value)
+                    native[field] = {key: next(iter(items)) for key, items in values.items()
+                                     if len(items) == 1}
+                curves = {json.dumps(binding['curve'], sort_keys=True)
+                          for binding in bindings if binding['curve']}
+                native['curve'] = json.loads(next(iter(curves))) if len(curves) == 1 else []
+                variant['nativeGrowth'] = native
                 if variant['model'] == entry['model']:
-                    entry['nativeGrowth'] = bindings[0]
+                    entry['nativeGrowth'] = native
             body = material_for_role(materials, variant['materialSlots'], 'body')
             variant['skin'] = {
                 'bindings': {
@@ -741,6 +750,8 @@ def main():
                 'package_count': len(packages), 'packages': packages, 'counts': counts, 'skinned_glbs': skinned, 'animation_count': animation_count,
                 'extraction_fingerprint': os.environ.get('EVRIMA_EXTRACT_FINGERPRINT'), 'files': files}
     manifest = prepare_catalogue(stage, manifest)
+    from web_codecs import optimise_textures
+    manifest = optimise_textures(stage, manifest)
     print(f"Web assets: {manifest['counts']}; skinned GLBs: {skinned}; glTF animations: {animation_count}", flush=True)
     write_json(work/'export-manifest.json', manifest)
     if args.dry_run:

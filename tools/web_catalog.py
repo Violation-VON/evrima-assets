@@ -99,6 +99,7 @@ def prepare_catalogue(stage, manifest):
     textures = {texture['path']: texture for texture in shared['textures']}
     for entry in entries:
         textures.update((texture['path'], texture) for texture in entry['textures'])
+    used_textures = set()
     for entry in entries:
         referenced = {binding['path'] for binding in entry['skinBindings'].values()}
         referenced.update(entry['eyeTextures'].values())
@@ -106,22 +107,30 @@ def prepare_catalogue(stage, manifest):
             referenced.update(pattern['textures'].values())
             referenced.update(section['texture'] for theme in pattern['themes']
                               for section in theme['Value']['ColorsBySection'])
+        used_textures.update(referenced - {None})
         local = {texture['path'] for texture in entry['textures']}
         shared_paths = {texture['path'] for texture in shared['textures']}
         entry['textures'].extend(textures[path] for path in sorted(
             (referenced & textures.keys()) - local - shared_paths))
+    # Publish only textures linked by the model materials and skin data.
+    for entry in entries:
+        entry['textures'] = [texture for texture in entry['textures']
+                             if texture['path'] in used_textures]
+    shared['textures'] = [texture for texture in shared['textures']
+                          if texture['path'] in used_textures]
     manifest['species'] = entries
     manifest['shared'] = shared
     # Raw JSON, material descriptions and engine metadata are intermediates.
     manifest['files'] = [item for item in manifest['files']
-                         if Path(item['path']).suffix.lower() in ({'.glb'} | WEB_TEXTURES)]
+                         if Path(item['path']).suffix.lower() == '.glb' or item['path'] in used_textures]
     manifest['counts'] = {ext: sum(Path(item['path']).suffix.lower() == ext
                                    for item in manifest['files'])
                           for ext in ('.glb', '.png', '.webp')}
     manifest.pop('packages', None)
     manifest.pop('package_count', None)
     manifest['schema_version'] = 7
+    retained = {item['path'] for item in manifest['files']}
     for path in stage.rglob('*'):
-        if path.is_file() and path.suffix.lower() not in ({'.glb'} | WEB_TEXTURES):
+        if path.is_file() and path.relative_to(stage).as_posix() not in retained:
             path.unlink()
     return manifest

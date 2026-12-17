@@ -53,9 +53,22 @@ function evaluateCurve(keys, x) {
   }
   return keys.at(-1).Value;
 }
+// A named target is an explicit shape preview, not evidence of runtime eligibility.
+function explicitMorphStage(name) {
+  const n=name.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase();
+  const tokens=n.split(/[^a-z]+/);
+  if(tokens.some(t=>['gore','damage','death','wound'].includes(t)))return null;
+  if(tokens.includes('female'))return 'female';
+  if(tokens.includes('elder'))return 'elder';
+  if(tokens.some(t=>['hatchling','hatch'].includes(t)))return 'hatchling';
+  if(tokens.some(t=>['juvenile','juv'].includes(t)))return 'juvenile';
+  if(tokens.some(t=>['subadult','sub'].includes(t)))return 'subadult';
+  if(tokens.includes('adult'))return 'adult';
+  return null;
+}
 function hasElderRamp(native) {
   const keys = native?.curve;
-  return native?.flags?.bHasElderStage === true && native.morphs?.elder &&
+  return native?.flags?.bHasElderStage !== false && native?.morphs?.elder &&
     keys?.length > 0 && Math.abs(evaluateCurve(keys, adultGrowth) - adultGrowth) < 1e-6 &&
     evaluateCurve(keys, 1) > adultGrowth;
 }
@@ -88,4 +101,4 @@ function morphWeights(available,g,prime=true){
   return result;
 }
 
-export {evaluateCurve,hasElderRamp,visualGrowth,morphWeights,scaleAt};
+export {evaluateCurve,hasElderRamp,visualGrowth,morphWeights,scaleAt,explicitMorphStage};
