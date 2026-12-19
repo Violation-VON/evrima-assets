@@ -158,9 +158,10 @@ local function exportGameData()
             local speciesMigration = zone.bEligibleForSpeciesMigration
             local playerMigration = zone.bEligibleForPlayerMigration
             local sanctuary = zone.bJuvenilesZone or zone.bCarnivoreSanctuary
-            -- Patrol areas have the game's authored AdvancedFoodSpawner
-            -- label, regardless of which are assigned to a migration at runtime.
-            local patrol = label:find("_AdvancedFoodSpawner", 1, true) ~= nil
+            -- Both authored patrol labels were observed in the Gateway actor dump.
+            -- Neither depends on which areas are assigned to a migration at runtime.
+            local patrol = label:find("EPS_Patrol", 1, true) == 1 or
+                           label:find("_AdvancedFoodSpawner", 1, true) ~= nil
             local category
             if sanctuary then
                 category = "sanctuaries"

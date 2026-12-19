@@ -30,7 +30,7 @@ The existing dedicated-server mapping session also exports selected reflected ga
 
 - `assets/characters.json`: object keyed by the character directory ID (lowercase, matching `assets/characters/<id>/`), with `name` and `diet` fields from `TIGameModeBase.CookedClasses` and `AvailableClasses`. Disabled cooked characters are retained. Only the three character-selection categories are included: `herbivore`, `omnivore`, and `carnivore`, from the native diet enum.
 - `assets/zones/migration.json`: main edible spawners marked eligible for species or player migration, excluding patrol and sanctuary areas.
-- `assets/zones/patrol.json`: native edible spawners with authored `AdvancedFoodSpawner` zone labels, regardless of their current runtime migration assignment.
+- `assets/zones/patrol.json`: native edible spawners with authored `EPS_Patrol` and `AdvancedFoodSpawner` zone labels, regardless of their current runtime migration assignment.
 - `assets/zones/sanctuaries.json`: edible spawners marked as sanctuaries.
 Mass migration is a dynamic selection of an existing migration zone. No separate mass-migration geometry or live state is published.
 
