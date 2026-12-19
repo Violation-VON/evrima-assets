@@ -1,58 +1,785 @@
-[
-  {
-    "geometry": {
-      "center": {
-        "x": 5998.438786683046,
-        "y": 303013.91397669417,
-        "z": 24147.422118881324
-      },
-      "radius": 22017.34765625,
-      "type": "sphere"
+{
+  "EPS_PatrolCoastal0": {
+    "center": {
+      "x": 329645.1036460084,
+      "y": 62076.35745538031,
+      "z": 20361.376448
     },
-    "id": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2337702_1941290135",
-    "migrationZone": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484",
-    "name": "EPS_Swamp0_AdvancedFoodSpawner1"
+    "halfExtent": {
+      "x": 32000,
+      "y": 10000,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -59.999999535217846
+    },
+    "type": "box"
   },
-  {
-    "geometry": {
-      "center": {
-        "x": 6104.276747068352,
-        "y": 247322.10115962554,
-        "z": 21582.750557017607
-      },
-      "radius": 25148.37890625,
-      "type": "sphere"
+  "EPS_PatrolCoastal01": {
+    "center": {
+      "x": 540282.3906383328,
+      "y": -162060.90432669804,
+      "z": 20361.376448
     },
-    "id": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2337702_2099546136",
-    "migrationZone": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484",
-    "name": "EPS_Swamp0_AdvancedFoodSpawner2"
+    "radius": 28000,
+    "type": "sphere"
   },
-  {
-    "geometry": {
-      "center": {
-        "x": 54212.018753352655,
-        "y": 322032.4188547355,
-        "z": 23734.40701803405
-      },
-      "radius": 16096.0830078125,
-      "type": "sphere"
+  "EPS_PatrolCoastal03": {
+    "center": {
+      "x": -443084.0167159711,
+      "y": 320412.4905513245,
+      "z": 21106.501274118287
     },
-    "id": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2347702_1099022313",
-    "migrationZone": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484",
-    "name": "EPS_Swamp0_AdvancedFoodSpawner3"
+    "radius": 22552.115234375,
+    "type": "sphere"
   },
-  {
-    "geometry": {
-      "center": {
-        "x": 113828.11255566568,
-        "y": 293294.5614923765,
-        "z": 20932.179603280973
-      },
-      "radius": 28567.9140625,
-      "type": "sphere"
+  "EPS_PatrolCoastal04": {
+    "center": {
+      "x": -18302.423068881537,
+      "y": 369797.7327226794,
+      "z": 30489.25
     },
-    "id": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2347702_1160376314",
-    "migrationZone": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484",
-    "name": "EPS_Swamp0_AdvancedFoodSpawner4"
+    "halfExtent": {
+      "x": 48000,
+      "y": 18365.620199,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 46.12203634307857
+    },
+    "type": "box"
+  },
+  "EPS_PatrolCoastal06": {
+    "center": {
+      "x": -368154.1394425773,
+      "y": 10347.971000374175,
+      "z": 23648.261057999985
+    },
+    "halfExtent": {
+      "x": 40000,
+      "y": 20000,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -89.9999997288773
+    },
+    "type": "box"
+  },
+  "EPS_PatrolCoastal07": {
+    "center": {
+      "x": 403054.8556339086,
+      "y": -5898.579203173016,
+      "z": 21686.405450066417
+    },
+    "halfExtent": {
+      "x": 32000,
+      "y": 10000,
+      "z": 7764.515673
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 19.999999380290635
+    },
+    "type": "box"
+  },
+  "EPS_PatrolCoastal08": {
+    "center": {
+      "x": 344624.42441001197,
+      "y": 9369.80335988925,
+      "z": 21686.40545
+    },
+    "halfExtent": {
+      "x": 32000,
+      "y": 10000,
+      "z": 7764.515673
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 84.99999849648641
+    },
+    "type": "box"
+  },
+  "EPS_PatrolCoastal09": {
+    "center": {
+      "x": 502861.8317468798,
+      "y": -89559.74188462905,
+      "z": 18694.303780798404
+    },
+    "radius": 28000,
+    "type": "sphere"
+  },
+  "EPS_PatrolCoastal10": {
+    "center": {
+      "x": -364462.0720135598,
+      "y": 372209.7354482819,
+      "z": 21081.865334374997
+    },
+    "radius": 22552.115234375,
+    "type": "sphere"
+  },
+  "EPS_PatrolCoastal11": {
+    "center": {
+      "x": -238501.45744841354,
+      "y": 406412.296566871,
+      "z": 21380.212990624997
+    },
+    "radius": 22552.115234375,
+    "type": "sphere"
+  },
+  "EPS_PatrolCoastal12": {
+    "center": {
+      "x": -95305.12343446068,
+      "y": 309972.14570239454,
+      "z": 20709.020097835935
+    },
+    "radius": 22552.115234375,
+    "type": "sphere"
+  },
+  "EPS_PatrolCoastal21": {
+    "center": {
+      "x": 418581.7341653951,
+      "y": -472102.22038064525,
+      "z": 20709.020098
+    },
+    "radius": 22552.115234375,
+    "type": "sphere"
+  },
+  "EPS_PatrolCoastal22": {
+    "center": {
+      "x": 456642.3239579998,
+      "y": -432098.37440460786,
+      "z": 20709.020098
+    },
+    "radius": 22552.115234375,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland0": {
+    "center": {
+      "x": 438568.1009023481,
+      "y": -464117.3738513902,
+      "z": 27158.09890001367
+    },
+    "halfExtent": {
+      "x": 14085.971679,
+      "y": 50151.741349,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 14.999999883804524
+    },
+    "type": "box"
+  },
+  "EPS_PatrolGrassland02": {
+    "center": {
+      "x": -224992.81442428543,
+      "y": 284007.1404163602,
+      "z": 23456.67835050397
+    },
+    "radius": 20749.572265625,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland04": {
+    "center": {
+      "x": -194696.77120358887,
+      "y": 266556.3543965024,
+      "z": 21284.39745560937
+    },
+    "radius": 20749.572265625,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland05": {
+    "center": {
+      "x": 291400.09524213383,
+      "y": -457782.0578348828,
+      "z": 40416.11071571972
+    },
+    "radius": 12017.1875,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland06": {
+    "center": {
+      "x": 439916.1381830861,
+      "y": -303478.3966282304,
+      "z": 25519.311987875
+    },
+    "radius": 11448.845703125,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland07": {
+    "center": {
+      "x": 362643.150541252,
+      "y": -314440.16704567906,
+      "z": 39632.36042771875
+    },
+    "radius": 11810.5537109375,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland08": {
+    "center": {
+      "x": 344057.476223687,
+      "y": -344142.419884401,
+      "z": 41733.2861838249
+    },
+    "radius": 11810.5537109375,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland09": {
+    "center": {
+      "x": -261447.5352232237,
+      "y": 254247.02885650573,
+      "z": 22861.686263499996
+    },
+    "radius": 20749.572265625,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland16": {
+    "center": {
+      "x": 530107.0269348748,
+      "y": -206458.4107062218,
+      "z": 24599.955913943024
+    },
+    "radius": 16437.94921875,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland17": {
+    "center": {
+      "x": -289390.33707769593,
+      "y": 347473.3088081736,
+      "z": 21730.501902438442
+    },
+    "radius": 15790.8681640625,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland18": {
+    "center": {
+      "x": -249811.64954420473,
+      "y": 346953.0429263622,
+      "z": 21730.501902
+    },
+    "radius": 15790.8681640625,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland19": {
+    "center": {
+      "x": -347667.1587354282,
+      "y": 213156.4326918332,
+      "z": 21730.501902
+    },
+    "radius": 15790.8681640625,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland20": {
+    "center": {
+      "x": -315450.49374719814,
+      "y": 236315.37527071356,
+      "z": 21730.501902
+    },
+    "radius": 15790.8681640625,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland21": {
+    "center": {
+      "x": -279218.11128428427,
+      "y": 288176.3518269172,
+      "z": 21730.501902
+    },
+    "radius": 15790.8681640625,
+    "type": "sphere"
+  },
+  "EPS_PatrolGrassland23": {
+    "center": {
+      "x": -248431.7395734366,
+      "y": 25521.306696930413,
+      "z": 30319.268529841465
+    },
+    "radius": 15790.8681640625,
+    "type": "sphere"
+  },
+  "EPS_PatrolHighland0": {
+    "center": {
+      "x": 55062.08461779909,
+      "y": -81185.57065654831,
+      "z": 43425.1875
+    },
+    "halfExtent": {
+      "x": 13003.398582,
+      "y": 26094.160761,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -178.33805329829698
+    },
+    "type": "box"
+  },
+  "EPS_PatrolHighland01": {
+    "center": {
+      "x": -130706.83624333754,
+      "y": -52169.92704390567,
+      "z": 57054.67811704099
+    },
+    "halfExtent": {
+      "x": 13003.398582,
+      "y": 15785.547043,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -124.999999
+    },
+    "type": "box"
+  },
+  "EPS_PatrolHighland02": {
+    "center": {
+      "x": -50696.88427955015,
+      "y": -167007.86744764814,
+      "z": 57054.678117
+    },
+    "halfExtent": {
+      "x": 14412.562179,
+      "y": 11559.550728,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -124.999999
+    },
+    "type": "box"
+  },
+  "EPS_PatrolHighland03": {
+    "center": {
+      "x": -196.99300453452452,
+      "y": -162585.18668289756,
+      "z": 57054.678117
+    },
+    "halfExtent": {
+      "x": 14412.562179,
+      "y": 11559.550728,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -124.999999
+    },
+    "type": "box"
+  },
+  "EPS_PatrolHighland4": {
+    "center": {
+      "x": -115661.67132212978,
+      "y": -143173.87350944735,
+      "z": 48278.678117
+    },
+    "halfExtent": {
+      "x": 14412.562179,
+      "y": 11559.550728,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -124.999999
+    },
+    "type": "box"
+  },
+  "EPS_PatrolJungle0": {
+    "center": {
+      "x": 128530.24847481468,
+      "y": -284440.9566060154,
+      "z": 43186.74585851901
+    },
+    "halfExtent": {
+      "x": 20734.363938,
+      "y": 19817.313442,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 0
+    },
+    "type": "box"
+  },
+  "EPS_PatrolJungle01": {
+    "center": {
+      "x": 276796.26425,
+      "y": -181170.441412,
+      "z": 35071.899719
+    },
+    "halfExtent": {
+      "x": 20734.363938,
+      "y": 19817.313442,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 0
+    },
+    "type": "box"
+  },
+  "EPS_PatrolJungle02": {
+    "center": {
+      "x": -226030.2105629494,
+      "y": 3862.665620342981,
+      "z": 36031.341867521354
+    },
+    "radius": 19550.197265625,
+    "type": "sphere"
+  },
+  "EPS_PatrolJungle07": {
+    "center": {
+      "x": 258232.8651951984,
+      "y": -413519.4998425215,
+      "z": 40445.808245882676
+    },
+    "halfExtent": {
+      "x": 20734.363938,
+      "y": 19817.313442,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 0
+    },
+    "type": "box"
+  },
+  "EPS_PatrolJungle10": {
+    "center": {
+      "x": -286656.59198522824,
+      "y": -11542.077550889822,
+      "z": 36031.341868
+    },
+    "radius": 19550.197265625,
+    "type": "sphere"
+  },
+  "EPS_PatrolJungle11": {
+    "center": {
+      "x": -323360.4551331613,
+      "y": 24586.98548706785,
+      "z": 29133.196091129226
+    },
+    "radius": 19550.197265625,
+    "type": "sphere"
+  },
+  "EPS_PatrolJungle12": {
+    "center": {
+      "x": -252149.82859487753,
+      "y": 153307.87607790582,
+      "z": 29133.196091
+    },
+    "radius": 19550.197265625,
+    "type": "sphere"
+  },
+  "EPS_PatrolJungle13": {
+    "center": {
+      "x": -367019.32603716064,
+      "y": 182408.53793665115,
+      "z": 24629.979860335934
+    },
+    "radius": 19550.197265625,
+    "type": "sphere"
+  },
+  "EPS_PatrolJungle14": {
+    "center": {
+      "x": 125630.65987100301,
+      "y": -329355.7636615952,
+      "z": 30008.257678
+    },
+    "halfExtent": {
+      "x": 20734.363938,
+      "y": 19817.313442,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 0
+    },
+    "type": "box"
+  },
+  "EPS_PatrolRiver0": {
+    "center": {
+      "x": 176939.59117578168,
+      "y": 12744.888614495503,
+      "z": 29564.985452
+    },
+    "halfExtent": {
+      "x": 11485.930672,
+      "y": 20748.348103,
+      "z": 2434.370384
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -5.000000271122985
+    },
+    "type": "box"
+  },
+  "EPS_PatrolRiver01": {
+    "center": {
+      "x": 211574.0501232129,
+      "y": -90849.20721565968,
+      "z": 29564.985452
+    },
+    "halfExtent": {
+      "x": 26174.104082,
+      "y": 14145.408537,
+      "z": 2434.370384
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -94.99999976760924
+    },
+    "type": "box"
+  },
+  "EPS_PatrolRiver02": {
+    "center": {
+      "x": 293863.4565025671,
+      "y": -106998.50668116692,
+      "z": 29564.985452000008
+    },
+    "halfExtent": {
+      "x": 20986.900269,
+      "y": 13132.118039,
+      "z": 2434.370384
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -40.000000426050406
+    },
+    "type": "box"
+  },
+  "EPS_PatrolRiver03": {
+    "center": {
+      "x": 174845.27105861317,
+      "y": -48319.97461779715,
+      "z": 29564.985452
+    },
+    "halfExtent": {
+      "x": 26174.104082,
+      "y": 14145.408537,
+      "z": 2434.370384
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -45.00000038731855
+    },
+    "type": "box"
+  },
+  "EPS_PatrolRiver04": {
+    "center": {
+      "x": 132702.55096605248,
+      "y": 3888.4028264724275,
+      "z": 29564.985451999986
+    },
+    "halfExtent": {
+      "x": 25183.979844,
+      "y": 8988.210933,
+      "z": 2434.370384
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -89.99999965141366
+    },
+    "type": "box"
+  },
+  "EPS_PatrolRiver05": {
+    "center": {
+      "x": 205545.24886010666,
+      "y": 67947.83423892377,
+      "z": 29564.985452
+    },
+    "halfExtent": {
+      "x": 11485.930672,
+      "y": 20748.348103,
+      "z": 2434.370384
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -44.9999996901455
+    },
+    "type": "box"
+  },
+  "EPS_PatrolRiver06": {
+    "center": {
+      "x": 219804.79449842052,
+      "y": 32837.10660217938,
+      "z": 29564.985452
+    },
+    "halfExtent": {
+      "x": 7369.526475,
+      "y": 34382.932174,
+      "z": 2434.370384
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -59.99999957394998
+    },
+    "type": "box"
+  },
+  "EPS_PatrolSwamp0": {
+    "center": {
+      "x": 40308.72755341098,
+      "y": 332897.7021837146,
+      "z": 24734.462290072486
+    },
+    "halfExtent": {
+      "x": 25626.813198,
+      "y": 18049.998011,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 39.99999969014534
+    },
+    "type": "box"
+  },
+  "EPS_PatrolSwamp01": {
+    "center": {
+      "x": -32711.94823536642,
+      "y": 242559.6490701901,
+      "z": 24734.46229
+    },
+    "halfExtent": {
+      "x": 25626.813198,
+      "y": 18049.998011,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 35.387164562285875
+    },
+    "type": "box"
+  },
+  "EPS_PatrolSwamp02": {
+    "center": {
+      "x": 57186.27883976736,
+      "y": 233063.01758877203,
+      "z": 24734.46229
+    },
+    "halfExtent": {
+      "x": 25626.813198,
+      "y": 18049.998011,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -89.99999930282691
+    },
+    "type": "box"
+  },
+  "EPS_PatrolSwamp03": {
+    "center": {
+      "x": 141997.07229653126,
+      "y": 214938.12056638853,
+      "z": 24734.46229
+    },
+    "halfExtent": {
+      "x": 25626.813198,
+      "y": 18049.998011,
+      "z": 30
+    },
+    "rotation": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -89.999999
+    },
+    "type": "box"
+  },
+  "EPS_Swamp0_AdvancedFoodSpawner1": {
+    "center": {
+      "x": 5998.438786683046,
+      "y": 303013.91397669417,
+      "z": 24147.422118881324
+    },
+    "radius": 22017.34765625,
+    "type": "sphere"
+  },
+  "EPS_Swamp0_AdvancedFoodSpawner2": {
+    "center": {
+      "x": 6104.276747068352,
+      "y": 247322.10115962554,
+      "z": 21582.750557017607
+    },
+    "radius": 25148.37890625,
+    "type": "sphere"
+  },
+  "EPS_Swamp0_AdvancedFoodSpawner3": {
+    "center": {
+      "x": 54212.018753352655,
+      "y": 322032.4188547355,
+      "z": 23734.40701803405
+    },
+    "radius": 16096.0830078125,
+    "type": "sphere"
+  },
+  "EPS_Swamp0_AdvancedFoodSpawner4": {
+    "center": {
+      "x": 113828.11255566568,
+      "y": 293294.5614923765,
+      "z": 20932.179603280973
+    },
+    "radius": 28567.9140625,
+    "type": "sphere"
+  },
+  "EPS_Swamp0_AdvancedFoodSpawner5": {
+    "center": {
+      "x": 113829.112556,
+      "y": 293295.561492,
+      "z": 20932.179603
+    },
+    "radius": 28567.9140625,
+    "type": "sphere"
+  },
+  "EPS_Swamp0_AdvancedFoodSpawner6": {
+    "center": {
+      "x": 54213.018753,
+      "y": 322033.418855,
+      "z": 23734.407018
+    },
+    "radius": 16096.0830078125,
+    "type": "sphere"
+  },
+  "EPS_Swamp0_AdvancedFoodSpawner7": {
+    "center": {
+      "x": 33272.018753,
+      "y": 234212.418855,
+      "z": 20252.407018
+    },
+    "radius": 16096.0830078125,
+    "type": "sphere"
+  },
+  "EPS_Swamp0_AdvancedFoodSpawner8": {
+    "center": {
+      "x": 143023.018753,
+      "y": 231363.418855,
+      "z": 20252.407018
+    },
+    "radius": 16096.0830078125,
+    "type": "sphere"
   }
-]
+}
