@@ -92,8 +92,8 @@ local function zoneGeometry(zone)
         -- These are the game's generated polygon vertices, not a sampled
         -- visual approximation of its editor spline.
         local points = array()
-        for _, entry in ipairs(zone.SplineShapePointsList) do
-            points[#points + 1] = vector(entry:get())
+        for _, point in ipairs(zone.SplineShapePointsList) do
+            points[#points + 1] = vector(point)
         end
         assert(#points >= 3, "Missing generated polygon: " .. zone:GetFullName())
         return {type = "polygon", points = points}
@@ -105,20 +105,25 @@ local function exportGameData()
     local characters = {}
     -- The game mode exposes the cooked roster, including disabled species.
     -- EDietType is a native enum; do not infer diets from species names.
-    local dietNames = {[0] = "carnivore", [1] = "herbivore", [2] = "omnivore",
-                       [3] = "scavenger", [4] = "none"}
+    local dietNames = {[0] = "carnivore", [1] = "herbivore", [2] = "omnivore"}
     local modes = FindAllOf("TIGameModeBase") or {}
     for _, mode in ipairs(modes) do
         if placed(mode) then
             for _, field in ipairs({"CookedClasses", "AvailableClasses"}) do
-                for _, entry in ipairs(mode[field]) do
-                    local item = entry:get()
+                -- Indexing a native TArray returns the struct directly.
+                for _, item in ipairs(mode[field]) do
                     local name = item.Name:ToString()
-                    local diet = assert(dietNames[item.Diet], "Unknown EDietType for " .. name)
-                    if characters[name] then
-                        assert(characters[name].diet == diet, "Conflicting diet for " .. name)
-                    else
-                        characters[name] = {name = name, diet = diet}
+                    local diet = dietNames[item.Diet]
+                    -- Only entries belonging to the three character-selection
+                    -- categories are part of the published character catalogue.
+                    if diet then
+                        if characters[name] then
+                            assert(characters[name].diet == diet, "Conflicting diet for " .. name)
+                        else
+                            characters[name] = {name = name, diet = diet}
+                        end
+                    elseif item.Diet ~= 3 and item.Diet ~= 4 then
+                        error("Unknown EDietType for " .. name .. ": " .. tostring(item.Diet))
                     end
                 end
             end
@@ -127,7 +132,6 @@ local function exportGameData()
     assert(next(characters), "No native cooked character classes found")
 
     local zones = {migration = array(), patrol = array(), sanctuaries = array()}
-    local massMigration = array()
     local spawners = FindAllOf("TIEdibleSpawner") or {}
     -- Use both native links: the parent owns AssignedSpawnAreas and a
     -- subordinate area can reference its MasterMigrationZone.
@@ -155,8 +159,7 @@ local function exportGameData()
             local isPatrol = parentId ~= nil
             local isMigration = zone.bEligibleForSpeciesMigration or zone.bEligibleForPlayerMigration
             local isSanctuary = zone.bJuvenilesZone or zone.bCarnivoreSanctuary
-            local isMassMigration = zone.bBecameMassMigration
-            if isMigration or isPatrol or isSanctuary or isMassMigration then
+            if isMigration or isPatrol or isSanctuary then
                 local label = zone.ZoneDebugLabel:ToString()
                 local record = {id = id, name = label ~= "" and label or zone:GetName(),
                                 geometry = zoneGeometry(zone)}
@@ -166,9 +169,6 @@ local function exportGameData()
                 if isPatrol then
                     zones.patrol[#zones.patrol + 1] = {id = id, name = record.name,
                         geometry = record.geometry, migrationZone = parentId}
-                end
-                if isMassMigration then
-                    massMigration[#massMigration + 1] = record
                 end
                 if isSanctuary then
                     zones.sanctuaries[#zones.sanctuaries + 1] = {id = id, name = record.name,
@@ -180,7 +180,6 @@ local function exportGameData()
     end
     assert(#zones.migration > 0, "No native migration geometry found")
     assert(#zones.sanctuaries > 0, "No native sanctuary geometry found")
-    if #massMigration > 0 then zones["mass-migration"] = massMigration end
     for category, records in pairs(zones) do
         table.sort(records, function(a, b) return a.id < b.id end)
         print(string.format("[AutoMappingsDumper] %s: %d zones\n", category, #records))

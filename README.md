@@ -28,11 +28,11 @@ Models are geometry-only GLBs. Native animation clips are individual, losslessly
 
 The existing dedicated-server mapping session also exports selected reflected game data. Files are compact JSON and use the same build as the snapshot:
 
-- `assets/characters.json`: object keyed by the native character name, with `name` and `diet` fields from `TIGameModeBase.CookedClasses` and `AvailableClasses`. Disabled cooked characters are retained. The diet is the game's `EDietType`, not a name-based classification; if the native enum supplies `scavenger` or `none`, that value is preserved.
+- `assets/characters.json`: object keyed by the native character name, with `name` and `diet` fields from `TIGameModeBase.CookedClasses` and `AvailableClasses`. Disabled cooked characters are retained. Only the three character-selection categories are included: `herbivore`, `omnivore`, and `carnivore`, from the native diet enum.
 - `assets/zones/migration.json`: edible spawners marked eligible for species or player migration.
 - `assets/zones/patrol.json`: subordinate spawn areas linked by `AssignedSpawnAreas` or `MasterMigrationZone`, including their parent migration ID. In the current game these are the subordinate food-spawn areas, rather than a separately named native patrol actor class.
 - `assets/zones/sanctuaries.json`: edible spawners marked as juvenile or carnivore sanctuaries, with their corresponding flags.
-- `assets/zones/mass-migration.json`: only emitted if a spawner is actually marked `bBecameMassMigration` at extraction time. This is dynamic server state, not a fixed map region.
+Mass migration is a dynamic selection of an existing migration zone. No separate mass-migration geometry or live state is published.
 
 Each zone has its native actor ID, name, and a geometry object. Coordinates and distances use Unreal world-space centimetres (`x`, `y`, `z`); there is no map projection, axis swap, or conversion to metres. Spheres have `center` and scaled `radius`, boxes have `center`, scaled `halfExtent` and world `rotation` (pitch, yaw, and roll in degrees), and custom areas have the game's generated `SplineShapePointsList` polygon points in their native order. No bounding boxes are substituted for polygons.
 

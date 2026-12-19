@@ -654,8 +654,11 @@ def inventory(stage, source_paths):
 def add_game_data(stage, manifest, source):
     data = read_json(source)
     outputs = {'characters': ('characters.json', data['characters'])}
-    for category, records in data['zones'].items():
-        outputs[category] = (f'zones/{category}.json', records)
+    for category in ('migration', 'patrol', 'sanctuaries'):
+        outputs[category] = (f'zones/{category}.json', data['zones'][category])
+    if any(entry['diet'] not in {'herbivore', 'omnivore', 'carnivore'}
+           for entry in data['characters'].values()):
+        raise ValueError('Character catalogue contains a non-selection diet')
     manifest['data'] = {}
     for category, (relative, value) in outputs.items():
         path = stage / relative
