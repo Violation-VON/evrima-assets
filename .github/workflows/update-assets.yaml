@@ -155,7 +155,8 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/Mappings.usmap
             ${{ runner.temp }}/evrima-assets/mapping-provenance.json
-          key: evrima-mappings-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/dump-mappings.lua', 'tools/config.json') }}
+            ${{ runner.temp }}/evrima-assets/game-data.json
+          key: evrima-mappings-v2-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/dump-mappings.lua', 'tools/config.json') }}
       - name: Generate mappings
         if: steps.extraction.outputs.needed == 'true'
         shell: pwsh
@@ -171,7 +172,8 @@ jobs:
           path: |
             ${{ runner.temp }}/evrima-assets/Mappings.usmap
             ${{ runner.temp }}/evrima-assets/mapping-provenance.json
-          key: evrima-mappings-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/dump-mappings.lua', 'tools/config.json') }}
+            ${{ runner.temp }}/evrima-assets/game-data.json
+          key: evrima-mappings-v2-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/dump-mappings.lua', 'tools/config.json') }}
       - uses: actions/setup-dotnet@v6.1.0
         if: steps.extraction.outputs.needed == 'true'
         with:

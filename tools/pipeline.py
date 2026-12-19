@@ -226,6 +226,9 @@ def get_mappings(server, shipping, work, cfg, logs):
     status.unlink(missing_ok=True)
     env = os.environ.copy()
     env['EVRIMA_MAPPING_STATUS'] = str(status)
+    game_data = work/'game-data.json'
+    game_data.unlink(missing_ok=True)
+    env['EVRIMA_GAME_DATA'] = str(game_data)
     config_dir = server/'TheIsle/Saved/Config/WindowsServer'
     config_dir.mkdir(parents=True, exist_ok=True)
     # Match the working dedicated-server configuration in Violation-VON/dump.
@@ -518,6 +521,7 @@ def normalise(stage):
                         and 'Textures' in data else 'metadata')
             target = Path(slug) / category / rel.name
 
+        target = Path('characters') / target
         if target.as_posix().casefold() in used:
             suffix = hashlib.sha256(rel.as_posix().encode()).hexdigest()[:10]
             target = target.with_name(target.stem + '-' + suffix + target.suffix)
@@ -615,10 +619,12 @@ def normalise(stage):
     for bank, clips in animation_index['banks'].items():
         for clip in clips:
             path = clip['path']
-            target = dest / path
+            relative = (Path('characters') / path).as_posix()
+            target = dest / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(stage / path, target)
-            source_paths[path] = path
+            clip['path'] = relative
+            source_paths[relative] = path
     shared['animationBanks'] = animation_index['banks']
     shutil.rmtree(stage)
     dest.rename(stage)
@@ -635,13 +641,32 @@ def inventory(stage, source_paths):
         counts[path.suffix.lower()] += 1
         if path.suffix.lower() == '.glb':
             doc = read_glb(path)
-            if path.relative_to(stage).parts[0] != 'animations':
+            if path.relative_to(stage).parts[:2] != ('characters', 'animations'):
                 skinned += 1
             animation_count += len(doc.get('animations', []))
         relative = path.relative_to(stage).as_posix()
         files.append({'path': relative, 'bytes': path.stat().st_size,
                       'source_path': source_paths[relative]})
     return files, dict(sorted(counts.items())), skinned, animation_count
+
+
+
+def add_game_data(stage, manifest, source):
+    data = read_json(source)
+    outputs = {'characters': ('characters.json', data['characters'])}
+    for category, records in data['zones'].items():
+        outputs[category] = (f'zones/{category}.json', records)
+    manifest['data'] = {}
+    for category, (relative, value) in outputs.items():
+        path = stage / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value, separators=(',', ':'), ensure_ascii=False,
+                                   allow_nan=False) + '\n', encoding='utf-8', newline='\n')
+        manifest['data'][category] = relative
+        manifest['files'].append({'path': relative, 'bytes': path.stat().st_size,
+                                  'source_path': 'Gateway runtime reflection'})
+    manifest['counts']['.json'] = len(outputs)
+    manifest['schema_version'] = 8
 
 
 def output_changed(value):
@@ -733,7 +758,7 @@ def main():
         return
     mappings = work/'Mappings.usmap'
     mapping_info = work/'mapping-provenance.json'
-    if mappings.is_file() and mapping_info.is_file():
+    if mappings.is_file() and mapping_info.is_file() and (work/'game-data.json').is_file():
         ue4ss = json.loads(mapping_info.read_text(encoding='utf-8'))
         print(f'Reusing cached mappings for build {build}', flush=True)
     else:
@@ -756,6 +781,7 @@ def main():
     manifest = prepare_catalogue(stage, manifest)
     from web_codecs import optimise_textures
     manifest = optimise_textures(stage, manifest)
+    add_game_data(stage, manifest, work/'game-data.json')
     print(f"Web assets: {manifest['counts']}; skinned GLBs: {skinned}; glTF animations: {animation_count}", flush=True)
     write_json(work/'export-manifest.json', manifest)
     if args.dry_run:

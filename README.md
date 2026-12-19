@@ -4,9 +4,11 @@
 
 Web-ready animated glTF binary models and textures extracted from Evrima. Clone with Git LFS to obtain binary assets. The readable `manifest.json` contains model paths, animation names and durations, morph targets, material bindings, skin themes, and growth curves. Paths are relative to `assets/`.
 
-Raw Unreal JSON, material dumps, gameplay statistics, cooked packages, and conversion intermediates are not published. Extraction resolves them into the final manifest and deletes them before caching, committing, or deploying assets.
+Raw Unreal JSON, material dumps, cooked packages, and conversion intermediates are not published. Selected native gameplay data is published separately as described below. Extraction resolves them into the final manifest and deletes them before caching, committing, or deploying assets.
 
-- `assets/`: browser-ready binary assets.
+- `assets/characters/`: browser-ready character models, textures, and animation banks.
+- `assets/characters.json`: native character names and diets.
+- `assets/zones/`: Gateway zone geometry.
 - `manifest.json`: browser-facing asset catalogue.
 - `site/`: Three.js demo.
 - `tools/`: extraction and web packaging.
@@ -21,3 +23,17 @@ New snapshots use lossless `EXT_meshopt_compression` for compatible GLB geometry
 Animation conversion indexes native clip filenames and decodes each clip only for its matching model. Shared-skeleton meshes reuse the source files, without retaining decoded tracks for the entire library in memory.
 
 Models are geometry-only GLBs. Native animation clips are individual, losslessly compressed GLBs, stored once per original Unreal skeleton and fetched when selected. The readable manifest indexes animation banks; models sharing a skeleton reference the same bank. The cooked asset registry also supplies animation candidates outside the dinosaur directories, matched against the discovered skeletons.
+
+## Native gameplay data
+
+The existing dedicated-server mapping session also exports selected reflected game data. Files are compact JSON and use the same build as the snapshot:
+
+- `assets/characters.json`: object keyed by the native character name, with `name` and `diet` fields from `TIGameModeBase.CookedClasses` and `AvailableClasses`. Disabled cooked characters are retained. The diet is the game's `EDietType`, not a name-based classification; if the native enum supplies `scavenger` or `none`, that value is preserved.
+- `assets/zones/migration.json`: edible spawners marked eligible for species or player migration.
+- `assets/zones/patrol.json`: subordinate spawn areas linked by `AssignedSpawnAreas` or `MasterMigrationZone`, including their parent migration ID. In the current game these are the subordinate food-spawn areas, rather than a separately named native patrol actor class.
+- `assets/zones/sanctuaries.json`: edible spawners marked as juvenile or carnivore sanctuaries, with their corresponding flags.
+- `assets/zones/mass-migration.json`: only emitted if a spawner is actually marked `bBecameMassMigration` at extraction time. This is dynamic server state, not a fixed map region.
+
+Each zone has its native actor ID, name, and a geometry object. Coordinates and distances use Unreal world-space centimetres (`x`, `y`, `z`); there is no map projection, axis swap, or conversion to metres. Spheres have `center` and scaled `radius`, boxes have `center`, scaled `halfExtent` and world `rotation` (pitch, yaw, and roll in degrees), and custom areas have the game's generated `SplineShapePointsList` polygon points in their native order. No bounding boxes are substituted for polygons.
+
+Zone exports enumerate loaded Gateway world actors; the extraction refuses to publish a snapshot without migration and sanctuary geometry. The migration and patrol lists may overlap if the game itself assigns both roles. The `data` field in the manifest and Pages catalogue points to the generated files.
