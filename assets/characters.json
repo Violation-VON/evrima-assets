@@ -1,1 +1,98 @@
-{"Allosaurus":{"diet":"carnivore","name":"Allosaurus"},"Austroraptor":{"diet":"carnivore","name":"Austroraptor"},"Baryonyx":{"diet":"carnivore","name":"Baryonyx"},"Beipiaosaurus":{"diet":"omnivore","name":"Beipiaosaurus"},"Carnotaurus":{"diet":"carnivore","name":"Carnotaurus"},"Ceratosaurus":{"diet":"carnivore","name":"Ceratosaurus"},"Deinosuchus":{"diet":"carnivore","name":"Deinosuchus"},"Diabloceratops":{"diet":"herbivore","name":"Diabloceratops"},"Dilophosaurus":{"diet":"carnivore","name":"Dilophosaurus"},"Dryosaurus":{"diet":"herbivore","name":"Dryosaurus"},"Gallimimus":{"diet":"omnivore","name":"Gallimimus"},"Herrerasaurus":{"diet":"carnivore","name":"Herrerasaurus"},"Hypsilophodon":{"diet":"herbivore","name":"Hypsilophodon"},"Kentrosaurus":{"diet":"herbivore","name":"Kentrosaurus"},"Maiasaura":{"diet":"herbivore","name":"Maiasaura"},"Omniraptor":{"diet":"carnivore","name":"Omniraptor"},"Oviraptor":{"diet":"omnivore","name":"Oviraptor"},"Pachycephalosaurus":{"diet":"herbivore","name":"Pachycephalosaurus"},"Pteranodon":{"diet":"carnivore","name":"Pteranodon"},"Stegosaurus":{"diet":"herbivore","name":"Stegosaurus"},"Tenontosaurus":{"diet":"herbivore","name":"Tenontosaurus"},"Triceratops":{"diet":"herbivore","name":"Triceratops"},"Troodon":{"diet":"carnivore","name":"Troodon"},"Tyrannosaurus":{"diet":"carnivore","name":"Tyrannosaurus"}}
+{
+  "allosaurus": {
+    "diet": "carnivore",
+    "name": "Allosaurus"
+  },
+  "austroraptor": {
+    "diet": "carnivore",
+    "name": "Austroraptor"
+  },
+  "baryonyx": {
+    "diet": "carnivore",
+    "name": "Baryonyx"
+  },
+  "beipiaosaurus": {
+    "diet": "omnivore",
+    "name": "Beipiaosaurus"
+  },
+  "carnotaurus": {
+    "diet": "carnivore",
+    "name": "Carnotaurus"
+  },
+  "ceratosaurus": {
+    "diet": "carnivore",
+    "name": "Ceratosaurus"
+  },
+  "deinosuchus": {
+    "diet": "carnivore",
+    "name": "Deinosuchus"
+  },
+  "diabloceratops": {
+    "diet": "herbivore",
+    "name": "Diabloceratops"
+  },
+  "dilophosaurus": {
+    "diet": "carnivore",
+    "name": "Dilophosaurus"
+  },
+  "dryosaurus": {
+    "diet": "herbivore",
+    "name": "Dryosaurus"
+  },
+  "gallimimus": {
+    "diet": "omnivore",
+    "name": "Gallimimus"
+  },
+  "herrerasaurus": {
+    "diet": "carnivore",
+    "name": "Herrerasaurus"
+  },
+  "hypsilophodon": {
+    "diet": "herbivore",
+    "name": "Hypsilophodon"
+  },
+  "kentrosaurus": {
+    "diet": "herbivore",
+    "name": "Kentrosaurus"
+  },
+  "maiasaura": {
+    "diet": "herbivore",
+    "name": "Maiasaura"
+  },
+  "omniraptor": {
+    "diet": "carnivore",
+    "name": "Omniraptor"
+  },
+  "oviraptor": {
+    "diet": "omnivore",
+    "name": "Oviraptor"
+  },
+  "pachycephalosaurus": {
+    "diet": "herbivore",
+    "name": "Pachycephalosaurus"
+  },
+  "pteranodon": {
+    "diet": "carnivore",
+    "name": "Pteranodon"
+  },
+  "stegosaurus": {
+    "diet": "herbivore",
+    "name": "Stegosaurus"
+  },
+  "tenontosaurus": {
+    "diet": "herbivore",
+    "name": "Tenontosaurus"
+  },
+  "triceratops": {
+    "diet": "herbivore",
+    "name": "Triceratops"
+  },
+  "troodon": {
+    "diet": "carnivore",
+    "name": "Troodon"
+  },
+  "tyrannosaurus": {
+    "diet": "carnivore",
+    "name": "Tyrannosaurus"
+  }
+}

@@ -26,9 +26,9 @@ Models are geometry-only GLBs. Native animation clips are individual, losslessly
 
 ## Native gameplay data
 
-The existing dedicated-server mapping session also exports selected reflected game data. Files are compact JSON and use the same build as the snapshot:
+The existing dedicated-server mapping session also exports selected reflected game data. Files are indented, deterministically ordered JSON for readable Git diffs, and use the same build as the snapshot:
 
-- `assets/characters.json`: object keyed by the native character name, with `name` and `diet` fields from `TIGameModeBase.CookedClasses` and `AvailableClasses`. Disabled cooked characters are retained. Only the three character-selection categories are included: `herbivore`, `omnivore`, and `carnivore`, from the native diet enum.
+- `assets/characters.json`: object keyed by the character directory ID (lowercase, matching `assets/characters/<id>/`), with `name` and `diet` fields from `TIGameModeBase.CookedClasses` and `AvailableClasses`. Disabled cooked characters are retained. Only the three character-selection categories are included: `herbivore`, `omnivore`, and `carnivore`, from the native diet enum.
 - `assets/zones/migration.json`: edible spawners marked eligible for species or player migration.
 - `assets/zones/patrol.json`: subordinate spawn areas linked by `AssignedSpawnAreas` or `MasterMigrationZone`, including their parent migration ID. In the current game these are the subordinate food-spawn areas, rather than a separately named native patrol actor class.
 - `assets/zones/sanctuaries.json`: edible spawners marked as juvenile or carnivore sanctuaries, with their corresponding flags.

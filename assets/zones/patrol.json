@@ -1,1 +1,58 @@
-[{"geometry":{"center":{"x":5998.438786683046,"y":303013.91397669417,"z":24147.422118881324},"radius":22017.34765625,"type":"sphere"},"id":"BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2337702_1941290135","migrationZone":"BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484","name":"EPS_Swamp0_AdvancedFoodSpawner1"},{"geometry":{"center":{"x":6104.276747068352,"y":247322.10115962554,"z":21582.750557017607},"radius":25148.37890625,"type":"sphere"},"id":"BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2337702_2099546136","migrationZone":"BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484","name":"EPS_Swamp0_AdvancedFoodSpawner2"},{"geometry":{"center":{"x":54212.018753352655,"y":322032.4188547355,"z":23734.40701803405},"radius":16096.0830078125,"type":"sphere"},"id":"BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2347702_1099022313","migrationZone":"BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484","name":"EPS_Swamp0_AdvancedFoodSpawner3"},{"geometry":{"center":{"x":113828.11255566568,"y":293294.5614923765,"z":20932.179603280973},"radius":28567.9140625,"type":"sphere"},"id":"BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2347702_1160376314","migrationZone":"BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484","name":"EPS_Swamp0_AdvancedFoodSpawner4"}]
+[
+  {
+    "geometry": {
+      "center": {
+        "x": 5998.438786683046,
+        "y": 303013.91397669417,
+        "z": 24147.422118881324
+      },
+      "radius": 22017.34765625,
+      "type": "sphere"
+    },
+    "id": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2337702_1941290135",
+    "migrationZone": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484",
+    "name": "EPS_Swamp0_AdvancedFoodSpawner1"
+  },
+  {
+    "geometry": {
+      "center": {
+        "x": 6104.276747068352,
+        "y": 247322.10115962554,
+        "z": 21582.750557017607
+      },
+      "radius": 25148.37890625,
+      "type": "sphere"
+    },
+    "id": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2337702_2099546136",
+    "migrationZone": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484",
+    "name": "EPS_Swamp0_AdvancedFoodSpawner2"
+  },
+  {
+    "geometry": {
+      "center": {
+        "x": 54212.018753352655,
+        "y": 322032.4188547355,
+        "z": 23734.40701803405
+      },
+      "radius": 16096.0830078125,
+      "type": "sphere"
+    },
+    "id": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2347702_1099022313",
+    "migrationZone": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484",
+    "name": "EPS_Swamp0_AdvancedFoodSpawner3"
+  },
+  {
+    "geometry": {
+      "center": {
+        "x": 113828.11255566568,
+        "y": 293294.5614923765,
+        "z": 20932.179603280973
+      },
+      "radius": 28567.9140625,
+      "type": "sphere"
+    },
+    "id": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_581122B05AE2347702_1160376314",
+    "migrationZone": "BP_EdiblePlantsSpawnable_C /Game/TheIsle/Maps/Game/Gateway/Gateway.Gateway:PersistentLevel.BP_EdiblePlantsSpawnable_C_UAID_04D9F5F3DD739DAD01_1347649484",
+    "name": "EPS_Swamp0_AdvancedFoodSpawner4"
+  }
+]

@@ -18,7 +18,7 @@
     "sanctuaries": "zones/sanctuaries.json"
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v7-513af4769341ac7b9fb7b9831c556c04199c9ec1078471c5c50ccf65df44b700-three-0.187.0",
+  "extraction_fingerprint": "v7-d6f5f049be71da4a2f9eacb167f610104645795f42e93eb3267e631bee98dc6b-three-0.187.0",
   "files": [
     {
       "bytes": 1157980,
@@ -48301,22 +48301,22 @@
       "source_path": "TheIsle/Content/TheIsle/Characters/Dinosaurs/Tyrannosaurus/Textures/Tyrannosaurus_Grizzly_Juvenile_Test2.png"
     },
     {
-      "bytes": 1361,
+      "bytes": 1818,
       "path": "characters.json",
       "source_path": "Gateway runtime reflection"
     },
     {
-      "bytes": 327299,
+      "bytes": 592844,
       "path": "zones/migration.json",
       "source_path": "Gateway runtime reflection"
     },
     {
-      "bytes": 2026,
+      "bytes": 2411,
       "path": "zones/patrol.json",
       "source_path": "Gateway runtime reflection"
     },
     {
-      "bytes": 170973,
+      "bytes": 311074,
       "path": "zones/sanctuaries.json",
       "source_path": "Gateway runtime reflection"
     }

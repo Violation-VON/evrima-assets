@@ -661,7 +661,16 @@ def inventory(stage, source_paths):
 
 def add_game_data(stage, manifest, source):
     data = read_json(source)
-    outputs = {'characters': ('characters.json', data['characters'])}
+    # Use the same ID as the model's character directory, not the display name.
+    directories = {entry['name'].casefold(): PurePosixPath(entry['model']).parts[1]
+                   for entry in manifest['species']}
+    characters = {}
+    for name, entry in data['characters'].items():
+        character_id = directories.get(name.casefold(), name.casefold())
+        if character_id in characters:
+            raise ValueError(f'Duplicate character ID: {character_id}')
+        characters[character_id] = entry
+    outputs = {'characters': ('characters.json', characters)}
     for category in ('migration', 'patrol', 'sanctuaries'):
         outputs[category] = (f'zones/{category}.json', data['zones'][category])
     if any(entry['diet'] not in {'herbivore', 'omnivore', 'carnivore'}
@@ -671,7 +680,7 @@ def add_game_data(stage, manifest, source):
     for category, (relative, value) in outputs.items():
         path = stage / relative
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(value, separators=(',', ':'), ensure_ascii=False,
+        path.write_text(json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False,
                                    allow_nan=False) + '\n', encoding='utf-8', newline='\n')
         manifest['data'][category] = relative
         manifest['files'].append({'path': relative, 'bytes': path.stat().st_size,
