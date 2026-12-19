@@ -6,6 +6,11 @@ local function mark(status)
     file:close()
 end
 
+local function progress(stage)
+    mark("progress: " .. stage)
+    print("[AutoMappingsDumper] " .. stage .. "\n")
+end
+
 local function loadBlueprints()
     local helpers = StaticFindObject("/Script/AssetRegistry.Default__AssetRegistryHelpers")
     local registry = helpers:GetAssetRegistry()
@@ -92,8 +97,10 @@ local function zoneGeometry(zone)
         -- These are the game's generated polygon vertices, not a sampled
         -- visual approximation of its editor spline.
         local points = array()
-        for _, point in ipairs(zone.SplineShapePointsList) do
-            points[#points + 1] = vector(point)
+        local nativePoints = zone.SplineShapePointsList
+        local count = nativePoints:GetArrayNum()
+        for index = 1, count do
+            points[#points + 1] = vector(nativePoints[index])
         end
         assert(#points >= 3, "Missing generated polygon: " .. zone:GetFullName())
         return {type = "polygon", points = points}
@@ -106,12 +113,18 @@ local function exportGameData()
     -- The game mode exposes the cooked roster, including disabled species.
     -- EDietType is a native enum; do not infer diets from species names.
     local dietNames = {[0] = "carnivore", [1] = "herbivore", [2] = "omnivore"}
+    progress("Reading native character registry")
     local modes = FindAllOf("TIGameModeBase") or {}
     for _, mode in ipairs(modes) do
         if placed(mode) then
             for _, field in ipairs({"CookedClasses", "AvailableClasses"}) do
-                -- Indexing a native TArray returns the struct directly.
-                for _, item in ipairs(mode[field]) do
+                -- UE4SS v4.0.0 grows a TArray on out-of-bounds reads.
+                -- Never use ipairs on native arrays: snapshot Num and stay in bounds.
+                local nativeClasses = mode[field]
+                local count = nativeClasses:GetArrayNum()
+                progress(string.format("Reading %s (%d entries)", field, count))
+                for index = 1, count do
+                    local item = nativeClasses[index]
                     local name = item.Name:ToString()
                     local diet = dietNames[item.Diet]
                     -- Only entries belonging to the three character-selection
@@ -131,8 +144,10 @@ local function exportGameData()
     end
     assert(next(characters), "No native cooked character classes found")
 
+    progress("Finding native edible spawners")
     local zones = {migration = array(), patrol = array(), sanctuaries = array()}
     local spawners = FindAllOf("TIEdibleSpawner") or {}
+    progress(string.format("Reading migration relationships (%d spawners)", #spawners))
     -- Use both native links: the parent owns AssignedSpawnAreas and a
     -- subordinate area can reference its MasterMigrationZone.
     local parents = {}
@@ -144,6 +159,7 @@ local function exportGameData()
     end
     for _, zone in ipairs(spawners) do
         if placed(zone) then
+            mark("progress: Reading relationships for " .. zone:GetFullName())
             local parent = zone.MasterMigrationZone
             if placed(parent) then link(zone, parent) end
             zone.AssignedSpawnAreas:ForEach(function(element)
@@ -160,6 +176,7 @@ local function exportGameData()
             local isMigration = zone.bEligibleForSpeciesMigration or zone.bEligibleForPlayerMigration
             local isSanctuary = zone.bJuvenilesZone or zone.bCarnivoreSanctuary
             if isMigration or isPatrol or isSanctuary then
+                mark("progress: Reading geometry for " .. id)
                 local label = zone.ZoneDebugLabel:ToString()
                 local record = {id = id, name = label ~= "" and label or zone:GetName(),
                                 geometry = zoneGeometry(zone)}
@@ -184,6 +201,7 @@ local function exportGameData()
         table.sort(records, function(a, b) return a.id < b.id end)
         print(string.format("[AutoMappingsDumper] %s: %d zones\n", category, #records))
     end
+    progress("Writing native game data")
     local output = assert(io.open(os.getenv("EVRIMA_GAME_DATA"), "w"))
     output:write(json({characters = characters, zones = zones}))
     output:close()
@@ -196,6 +214,7 @@ RegisterLoadMapPostHook(function()
         local ok, err = pcall(function()
             loadBlueprints()
             DumpUSMAP(true)
+            progress("Mappings completed; exporting game data")
             exportGameData()
         end)
         if ok then

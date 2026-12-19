@@ -248,11 +248,17 @@ def get_mappings(server, shipping, work, cfg, logs):
                                 env=env, stdin=subprocess.DEVNULL, stdout=console, stderr=subprocess.STDOUT)
     try:
         deadline = time.monotonic() + cfg['mapping_timeout_seconds']
+        progress_deadline = None
+        last_progress = None
         while time.monotonic() < deadline:
             if status.exists():
                 value = status.read_text(encoding='utf-8').strip()
                 if value.startswith('error:'):
-                    raise RuntimeError('UE4SS DumpUSMAP failed: ' + value[:500])
+                    raise RuntimeError('UE4SS mapping/game data export failed: ' + value[:500])
+                if value.startswith('progress:') and value != last_progress:
+                    last_progress = value
+                    progress_deadline = time.monotonic() + 120
+                    print(value, flush=True)
                 if value == 'ok':
                     files = [p for p in shipping.parent.rglob('*.usmap')]
                     if not files:
@@ -262,9 +268,11 @@ def get_mappings(server, shipping, work, cfg, logs):
                     print(f'Generated mapping file {source.name}', flush=True)
                     return target, provenance
             if proc.poll() is not None:
-                raise RuntimeError(f'Server exited before mappings were ready ({proc.returncode})')
+                raise RuntimeError(f'Server exited before extraction completed ({proc.returncode})')
+            if progress_deadline is not None and time.monotonic() >= progress_deadline:
+                raise RuntimeError(f'Native data extraction stalled at {last_progress}')
             time.sleep(2)
-        raise RuntimeError('Timed out waiting for UE4SS mapping dump')
+        raise RuntimeError(f'Timed out waiting for UE4SS extraction; last stage: {last_progress or "mapping generation"}')
     finally:
         if proc.poll() is None:
             subprocess.run(['taskkill', '/PID', str(proc.pid), '/T', '/F'], capture_output=True)
