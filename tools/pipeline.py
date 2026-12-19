@@ -676,6 +676,12 @@ def add_game_data(stage, manifest, source):
     if any(entry['diet'] not in {'herbivore', 'omnivore', 'carnivore'}
            for entry in data['characters'].values()):
         raise ValueError('Character catalogue contains a non-selection diet')
+    # A gameplay-only refresh replaces the previous data inventory, without
+    # duplicating existing entries or touching binary files.
+    old_data_paths = set(manifest.get('data', {}).values())
+    manifest['files'] = [item for item in manifest['files'] if item['path'] not in old_data_paths]
+    for relative in old_data_paths - {relative for relative, _ in outputs.values()}:
+        (stage / relative).unlink(missing_ok=True)
     manifest['data'] = {}
     for category, (relative, value) in outputs.items():
         path = stage / relative
@@ -686,7 +692,7 @@ def add_game_data(stage, manifest, source):
         manifest['files'].append({'path': relative, 'bytes': path.stat().st_size,
                                   'source_path': 'Gateway runtime reflection'})
     manifest['counts']['.json'] = len(outputs)
-    manifest['schema_version'] = 8
+    manifest['schema_version'] = 9
 
 
 def output_changed(value):
@@ -727,7 +733,7 @@ def main():
     parser.add_argument('--work', type=Path, default=ROOT/'.work')
     parser.add_argument('--force', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--phase', choices=('build', 'server', 'mappings', 'client', 'extract', 'publish'), default='extract')
+    parser.add_argument('--phase', choices=('build', 'server', 'mappings', 'client', 'extract', 'refresh-data', 'publish'), default='extract')
     parser.add_argument('--build-id')
     parser.add_argument('--client-build-id')
     parser.add_argument('--client-manifest')
@@ -745,6 +751,19 @@ def main():
         publish_snapshot(work / 'staged-assets', manifest, previous_path)
         return
     previous = json.loads(previous_path.read_text(encoding='utf-8')) if previous_path.exists() else {}
+    if args.phase == 'refresh-data':
+        if (previous.get('build_id') != args.client_build_id or
+                previous.get('server_build_id') != args.build_id or
+                previous.get('client_manifest') != args.client_manifest):
+            raise RuntimeError('Cannot refresh gameplay data across different builds')
+        stage = work/'staged-assets'
+        shutil.rmtree(stage, ignore_errors=True)
+        shutil.copytree(ROOT/'assets', stage)
+        add_game_data(stage, previous, work/'game-data.json')
+        previous['extraction_fingerprint'] = os.environ['EVRIMA_EXTRACT_FINGERPRINT']
+        previous['tools']['ue4ss'] = read_json(work/'mapping-provenance.json')
+        write_json(work/'export-manifest.json', previous)
+        return
     if args.phase == 'client':
         download_client(work, cfg, args.client_manifest)
         return

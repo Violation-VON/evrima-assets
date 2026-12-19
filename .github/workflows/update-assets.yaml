@@ -124,8 +124,19 @@ jobs:
         env:
           CACHED: ${{ steps.snapshot-cache.outputs.cache-hit }}
           COMMITTED: ${{ steps.committed.outputs.reused }}
+          PREVIOUS_REF: ${{ github.event.before }}
+          BUILD_ID: ${{ steps.build.outputs.client_build_id }}
+          SERVER_BUILD: ${{ steps.build.outputs.build_id }}
+          CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
+          FORCE: ${{ inputs.force || false }}
         run: |
-          "needed=$($env:CACHED -ne 'true' -and $env:COMMITTED -ne 'true')".ToLowerInvariant() >> $env:GITHUB_OUTPUT
+          $needed = $env:CACHED -ne 'true' -and $env:COMMITTED -ne 'true'
+          # This push changes only gameplay data extraction, not binary extraction.
+          # Reuse the known predecessor snapshot only if both Steam builds match.
+          $old = Get-Content -Raw manifest.json | ConvertFrom-Json
+          $dataOnly = $needed -and $env:FORCE -ne 'true' -and $env:PREVIOUS_REF -eq '2c01a764fa31fb6393a88ee9c757d3c5b6a39875' -and $old.build_id -eq $env:BUILD_ID -and $old.server_build_id -eq $env:SERVER_BUILD -and $old.client_manifest -eq $env:CLIENT_MANIFEST
+          "needed=$needed".ToLowerInvariant() >> $env:GITHUB_OUTPUT
+          "data_only=$dataOnly".ToLowerInvariant() >> $env:GITHUB_OUTPUT
       - name: Restore clean server installation
         if: steps.extraction.outputs.needed == 'true'
         id: server-cache
@@ -175,62 +186,62 @@ jobs:
             ${{ runner.temp }}/evrima-assets/game-data.json
           key: evrima-mappings-v2-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/dump-mappings.lua', 'tools/config.json') }}
       - uses: actions/setup-dotnet@v6.1.0
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true'
         with:
           dotnet-version: '10.0.x'
       - name: Restore source-built exporter
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true'
         id: cli-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
           key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
       - name: Build exporter with ACL
-        if: steps.extraction.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true' && steps.cli-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: ./tools/build-exporter.ps1
       - name: Cache exporter
-        if: steps.extraction.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true' && steps.cli-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
           key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
       - name: Restore AES scanner
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true'
         id: scanner-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
           key: evrima-scanner-${{ hashFiles('tools/build-scanner.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Build AES scanner
-        if: steps.extraction.outputs.needed == 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: ./tools/build-scanner.ps1
       - name: Cache compiled scanner
-        if: steps.extraction.outputs.needed == 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
           key: evrima-scanner-${{ hashFiles('tools/build-scanner.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Restore Steam depot downloader
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true'
         id: downloader-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-depotdownloader
           key: evrima-dd-${{ hashFiles('tools/build-downloader.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Build Steam depot downloader
-        if: steps.extraction.outputs.needed == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: ./tools/build-downloader.ps1
       - name: Cache Steam depot downloader
-        if: steps.extraction.outputs.needed == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-depotdownloader
           key: evrima-dd-${{ hashFiles('tools/build-downloader.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Download owned Windows client archives
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true'
         shell: pwsh
         env:
           STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
@@ -260,11 +271,11 @@ jobs:
           path: ${{ runner.temp }}/evrima-three/node_modules
           key: evrima-three-${{ env.THREE_VERSION }}-meshopt-${{ env.MESHOPT_VERSION }}
       - name: Install lossless texture encoder
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true'
         run: python -m pip install Pillow==13.0.0
       - name: Extract assets
         id: extract
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.extraction.outputs.data_only != 'true'
         shell: pwsh
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
@@ -276,8 +287,21 @@ jobs:
           $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
           python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase extract --build-id $env:BUILD_ID --client-build-id $env:CLIENT_BUILD_ID --client-manifest $env:CLIENT_MANIFEST --force --dry-run
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Refresh gameplay data without re-extracting binaries
+        id: refresh-data
+        if: steps.extraction.outputs.data_only == 'true'
+        shell: pwsh
+        env:
+          BUILD_ID: ${{ steps.build.outputs.build_id }}
+          CLIENT_BUILD_ID: ${{ steps.build.outputs.client_build_id }}
+          CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
+        run: |
+          git lfs pull
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/pipeline.py --phase refresh-data --build-id $env:BUILD_ID --client-build-id $env:CLIENT_BUILD_ID --client-manifest $env:CLIENT_MANIFEST --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache extracted assets
-        if: (steps.extract.conclusion == 'success' || steps.committed.outputs.reused == 'true') && steps.snapshot-cache.outputs.cache-hit != 'true'
+        if: (steps.extract.conclusion == 'success' || steps.refresh-data.conclusion == 'success' || steps.committed.outputs.reused == 'true') && steps.snapshot-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: |

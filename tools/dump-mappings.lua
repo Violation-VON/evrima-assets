@@ -145,62 +145,51 @@ local function exportGameData()
     assert(next(characters), "No native cooked character classes found")
 
     progress("Finding native edible spawners")
-    local zones = {migration = array(), patrol = array(), sanctuaries = array()}
+    local zones = {migration = {}, patrol = {}, sanctuaries = {}}
+    local counts = {migration = 0, patrol = 0, sanctuaries = 0}
     local spawners = FindAllOf("TIEdibleSpawner") or {}
-    progress(string.format("Reading migration relationships (%d spawners)", #spawners))
-    -- Use both native links: the parent owns AssignedSpawnAreas and a
-    -- subordinate area can reference its MasterMigrationZone.
-    local parents = {}
-    local function link(child, parent)
-        local id = child:GetFullName()
-        local parentId = parent:GetFullName()
-        assert(not parents[id] or parents[id] == parentId, "Conflicting migration parents: " .. id)
-        parents[id] = parentId
-    end
+    local unknown = {}
+    local placedCount = 0
     for _, zone in ipairs(spawners) do
         if placed(zone) then
-            mark("progress: Reading relationships for " .. zone:GetFullName())
-            local parent = zone.MasterMigrationZone
-            if placed(parent) then link(zone, parent) end
-            zone.AssignedSpawnAreas:ForEach(function(element)
-                local child = element:get()
-                if placed(child) then link(child, zone) end
-            end)
-        end
-    end
-    for _, zone in ipairs(spawners) do
-        if placed(zone) then
-            local id = zone:GetFullName()
-            local parentId = parents[id]
-            local isPatrol = parentId ~= nil
-            local isMigration = zone.bEligibleForSpeciesMigration or zone.bEligibleForPlayerMigration
-            local isSanctuary = zone.bJuvenilesZone or zone.bCarnivoreSanctuary
-            if isMigration or isPatrol or isSanctuary then
-                mark("progress: Reading geometry for " .. id)
-                local label = zone.ZoneDebugLabel:ToString()
-                local record = {id = id, name = label ~= "" and label or zone:GetName(),
-                                geometry = zoneGeometry(zone)}
-                if isMigration then
-                    zones.migration[#zones.migration + 1] = record
-                end
-                if isPatrol then
-                    zones.patrol[#zones.patrol + 1] = {id = id, name = record.name,
-                        geometry = record.geometry, migrationZone = parentId}
-                end
-                if isSanctuary then
-                    zones.sanctuaries[#zones.sanctuaries + 1] = {id = id, name = record.name,
-                        geometry = record.geometry, juvenile = zone.bJuvenilesZone,
-                        carnivore = zone.bCarnivoreSanctuary}
-                end
+            placedCount = placedCount + 1
+            local label = zone.ZoneDebugLabel:ToString()
+            assert(label ~= "", "Edible spawner has no native zone name")
+            local speciesMigration = zone.bEligibleForSpeciesMigration
+            local playerMigration = zone.bEligibleForPlayerMigration
+            local sanctuary = zone.bJuvenilesZone or zone.bCarnivoreSanctuary
+            -- Patrol areas have the game's authored AdvancedFoodSpawner
+            -- label, regardless of which are assigned to a migration at runtime.
+            local patrol = label:find("_AdvancedFoodSpawner", 1, true) ~= nil
+            local category
+            if sanctuary then
+                category = "sanctuaries"
+            elseif patrol then
+                category = "patrol"
+            elseif speciesMigration or playerMigration then
+                category = "migration"
+            else
+                unknown[#unknown + 1] = label
+            end
+            print(string.format("[AutoMappingsDumper] Zone %s: %s (species=%s player=%s sanctuary=%s)\n",
+                label, category or "unclassified", tostring(speciesMigration),
+                tostring(playerMigration), tostring(sanctuary)))
+            if category then
+                assert(zones[category][label] == nil, "Duplicate native zone name: " .. label)
+                mark("progress: Reading geometry for " .. label)
+                zones[category][label] = zoneGeometry(zone)
+                counts[category] = counts[category] + 1
             end
         end
     end
-    assert(#zones.migration > 0, "No native migration geometry found")
-    assert(#zones.sanctuaries > 0, "No native sanctuary geometry found")
-    for category, records in pairs(zones) do
-        table.sort(records, function(a, b) return a.id < b.id end)
-        print(string.format("[AutoMappingsDumper] %s: %d zones\n", category, #records))
+    assert(#unknown == 0, "Unclassified edible spawners: " .. table.concat(unknown, ", "))
+    local total = 0
+    for category, count in pairs(counts) do
+        assert(count > 0, "No native " .. category .. " geometry found")
+        total = total + count
+        print(string.format("[AutoMappingsDumper] %s: %d zones\n", category, count))
     end
+    assert(total == placedCount, "Zone classification lost placed spawners")
     progress("Writing native game data")
     local output = assert(io.open(os.getenv("EVRIMA_GAME_DATA"), "w"))
     output:write(json({characters = characters, zones = zones}))
