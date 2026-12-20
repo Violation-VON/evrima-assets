@@ -208,11 +208,23 @@ def prepare(work, repo, target):
         file.write("ready=true\n")
 
 
+def registry_value(output):
+    """Read one npm view field across CLI versions, rejecting ambiguous results."""
+    value = json.loads(output) if output.strip() else None
+    if isinstance(value, list):
+        if len(value) > 1:
+            raise ValueError(f"Expected a single npm registry value, got {value!r}")
+        value = value[0] if value else None
+    if value is not None and not isinstance(value, str):
+        raise ValueError(f"Unexpected npm registry value: {value!r}")
+    return value
+
+
 def registry_integrity(spec):
     result = subprocess.run(["npm", "view", spec, "dist.integrity", "--json", "--prefer-online"],
                             cwd=ROOT, text=True, capture_output=True)
     if result.returncode == 0:
-        return json.loads(result.stdout) if result.stdout.strip() else None
+        return registry_value(result.stdout)
     if "E404" in result.stderr or "E404" in result.stdout:
         return None
     raise RuntimeError(f"Cannot inspect {spec}: {result.stderr}")
@@ -228,7 +240,7 @@ def verify_packages(work, state):
         spec = f"@evrima-assets/{name}@{state['version']}"
         existing = registry_integrity(spec)
         if existing is not None and existing != integrity:
-            raise ValueError(f"Registry contains different content at {spec}; retry the original release workflow")
+            raise ValueError(f"Registry contains different content at {spec}: expected {integrity}, got {existing}; retry the original release workflow")
 
 
 def publish_packages(work, state):
@@ -315,14 +327,14 @@ def publish(work, repo):
     # Only expose latest once the exact downloadable archive exists.
     for name in PACKAGE_NAMES:
         spec = f"@evrima-assets/{name}@{state['version']}"
-        latest = json.loads(npm("view", spec, "dist-tags.latest", "--json", "--prefer-online", capture=True) or "null")
+        latest = registry_value(npm("view", spec, "dist-tags.latest", "--json", "--prefer-online", capture=True))
         if latest and re.fullmatch(r"\d+\.\d+\.\d+", latest) and tuple(map(int, latest.split("."))) > tuple(map(int, state["version"].split("."))):
             raise ValueError("Refusing to downgrade latest")
         if latest != state["version"]:
             npm("dist-tag", "add", spec, "latest")
     for name in PACKAGE_NAMES:
         spec = f"@evrima-assets/{name}@{state['version']}"
-        candidate = json.loads(npm("view", spec, "dist-tags.candidate", "--json", "--prefer-online", capture=True) or "null")
+        candidate = registry_value(npm("view", spec, "dist-tags.candidate", "--json", "--prefer-online", capture=True))
         if candidate == state["version"]:
             npm("dist-tag", "rm", f"@evrima-assets/{name}", "candidate")
     manifest = read(work / "manifest.json")
