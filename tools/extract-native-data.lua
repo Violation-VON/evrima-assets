@@ -1,14 +1,14 @@
-local dumped = false
+local extracted = false
 
 local function mark(status)
-    local file = io.open(os.getenv("EVRIMA_MAPPING_STATUS"), "w")
+    local file = io.open(os.getenv("EVRIMA_NATIVE_DATA_STATUS"), "w")
     file:write(status)
     file:close()
 end
 
 local function progress(stage)
     mark("progress: " .. stage)
-    print("[AutoMappingsDumper] " .. stage .. "\n")
+    print("[NativeDataExtractor] " .. stage .. "\n")
 end
 
 local function loadBlueprints()
@@ -30,7 +30,7 @@ local function loadBlueprints()
             LoadAsset(path)
         end
     end
-    print(string.format("[AutoMappingsDumper] Processed %d Blueprint assets\n", #paths))
+    print(string.format("[NativeDataExtractor] Processed %d Blueprint assets\n", #paths))
 end
 
 
@@ -308,7 +308,7 @@ local function exportGameData()
             else
                 unknown[#unknown + 1] = label
             end
-            print(string.format("[AutoMappingsDumper] Zone %s: %s (species=%s player=%s sanctuary=%s)\n",
+            print(string.format("[NativeDataExtractor] Zone %s: %s (species=%s player=%s sanctuary=%s)\n",
                 label, category or "unclassified", tostring(speciesMigration),
                 tostring(playerMigration), tostring(sanctuary)))
             if category then
@@ -324,7 +324,7 @@ local function exportGameData()
     for category, count in pairs(counts) do
         assert(count > 0, "No native " .. category .. " geometry found")
         total = total + count
-        print(string.format("[AutoMappingsDumper] %s: %d zones\n", category, count))
+        print(string.format("[NativeDataExtractor] %s: %d zones\n", category, count))
     end
     assert(total == placedCount, "Zone classification lost placed spawners")
     local mutations = exportMutations()
@@ -335,8 +335,8 @@ local function exportGameData()
 end
 
 RegisterLoadMapPostHook(function()
-    if dumped then return end
-    dumped = true
+    if extracted then return end
+    extracted = true
     ExecuteInGameThread(function()
         local ok, err = pcall(function()
             loadBlueprints()
@@ -346,10 +346,10 @@ RegisterLoadMapPostHook(function()
         end)
         if ok then
             mark("ok")
-            print("[AutoMappingsDumper] Mapping dump returned\n")
+            print("[NativeDataExtractor] Native data extraction completed\n")
         else
             mark("error: " .. tostring(err))
-            print("[AutoMappingsDumper] Mapping dump failed: " .. tostring(err) .. "\n")
+            print("[NativeDataExtractor] Native data extraction failed: " .. tostring(err) .. "\n")
         end
     end, EGameThreadMethod.EngineTick)
 end)

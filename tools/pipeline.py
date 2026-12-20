@@ -200,7 +200,7 @@ def get_keys(shipping, work):
     return keys, revision
 
 
-def get_mappings(server, shipping, work, cfg, logs):
+def extract_native_data(server, shipping, work, cfg, logs):
     archive, provenance = release_asset('UE4SS-RE/RE-UE4SS', cfg['ue4ss_tag'],
         lambda n: n == cfg['ue4ss_asset'], work)
     extract_zip(archive, shipping.parent)
@@ -210,11 +210,11 @@ def get_mappings(server, shipping, work, cfg, logs):
     for marker in mods.glob('*/enabled.txt'):
         marker.unlink()
     # Disable all bundled mods, especially console/GUI mods.
-    (mods/'mods.txt').write_text('AutoMappingsDumper : 1\n', encoding='utf-8')
-    mod_scripts = mods/'AutoMappingsDumper/Scripts'
+    (mods/'mods.txt').write_text('NativeDataExtractor : 1\n', encoding='utf-8')
+    mod_scripts = mods/'NativeDataExtractor/Scripts'
     mod_scripts.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(TOOLS/'dump-mappings.lua', mod_scripts/'main.lua')
-    (mods/'AutoMappingsDumper/enabled.txt').touch()
+    shutil.copy2(TOOLS/'extract-native-data.lua', mod_scripts/'main.lua')
+    (mods/'NativeDataExtractor/enabled.txt').touch()
     settings = runtime/'UE4SS-settings.ini'
     if settings.exists():
         text = settings.read_text(encoding='utf-8-sig')
@@ -222,10 +222,10 @@ def get_mappings(server, shipping, work, cfg, logs):
         settings.write_text(text, encoding='utf-8')
     for path in shipping.parent.rglob('*.usmap'):
         path.unlink()
-    status = work/'mapping-status.txt'
+    status = work/'native-data-status.txt'
     status.unlink(missing_ok=True)
     env = os.environ.copy()
-    env['EVRIMA_MAPPING_STATUS'] = str(status)
+    env['EVRIMA_NATIVE_DATA_STATUS'] = str(status)
     game_data = work/'game-data.json'
     game_data.unlink(missing_ok=True)
     env['EVRIMA_GAME_DATA'] = str(game_data)
@@ -241,7 +241,7 @@ def get_mappings(server, shipping, work, cfg, logs):
     target = work/'Mappings.usmap'
     target.unlink(missing_ok=True)
     # Direct shipping process avoids leaving the wrapper's child alive.
-    print('Launching Evrima dedicated server; waiting for UE4SS mapping dump.', flush=True)
+    print('Launching Evrima dedicated server; waiting for native data and USMAP extraction.', flush=True)
     console_path = work/'server-console.log'
     with console_path.open('wb') as console:
         proc = subprocess.Popen([str(shipping), *cfg['server_args']], cwd=shipping.parent,
@@ -254,7 +254,7 @@ def get_mappings(server, shipping, work, cfg, logs):
             if status.exists():
                 value = status.read_text(encoding='utf-8').strip()
                 if value.startswith('error:'):
-                    raise RuntimeError('UE4SS mapping/game data export failed: ' + value[:500])
+                    raise RuntimeError('Native data extraction failed: ' + value[:500])
                 if value.startswith('progress:') and value != last_progress:
                     last_progress = value
                     progress_deadline = time.monotonic() + 120
@@ -265,7 +265,7 @@ def get_mappings(server, shipping, work, cfg, logs):
                         files = [p for p in server.rglob('*.usmap')]
                     source = files[0]
                     shutil.copyfile(source, target)
-                    print(f'Generated mapping file {source.name}', flush=True)
+                    print(f'Extracted native game data and generated {source.name}', flush=True)
                     return target, provenance
             if proc.poll() is not None:
                 raise RuntimeError(f'Server exited before extraction completed ({proc.returncode})')
@@ -768,7 +768,7 @@ def main():
     parser.add_argument('--work', type=Path, default=ROOT/'.work')
     parser.add_argument('--force', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--phase', choices=('build', 'server', 'mappings', 'client', 'extract', 'refresh-data', 'publish'), default='extract')
+    parser.add_argument('--phase', choices=('build', 'server', 'native-data', 'client', 'extract', 'refresh-data', 'publish'), default='extract')
     parser.add_argument('--build-id')
     parser.add_argument('--client-build-id')
     parser.add_argument('--client-manifest')
@@ -796,7 +796,7 @@ def main():
         shutil.copytree(ROOT/'assets', stage)
         add_game_data(stage, previous, work/'game-data.json')
         previous['extraction_fingerprint'] = os.environ['EVRIMA_EXTRACT_FINGERPRINT']
-        previous['tools']['ue4ss'] = read_json(work/'mapping-provenance.json')
+        previous['tools']['ue4ss'] = read_json(work/'native-data-provenance.json')
         write_json(work/'export-manifest.json', previous)
         return
     if args.phase == 'client':
@@ -831,14 +831,14 @@ def main():
     if args.phase == 'server':
         return
     mappings = work/'Mappings.usmap'
-    mapping_info = work/'mapping-provenance.json'
+    mapping_info = work/'native-data-provenance.json'
     if mappings.is_file() and mapping_info.is_file() and (work/'game-data.json').is_file():
         ue4ss = json.loads(mapping_info.read_text(encoding='utf-8'))
-        print(f'Reusing cached mappings for build {build}', flush=True)
+        print(f'Reusing cached native data and mappings for build {build}', flush=True)
     else:
-        mappings, ue4ss = get_mappings(server, shipping, work, cfg, logs)
+        mappings, ue4ss = extract_native_data(server, shipping, work, cfg, logs)
         write_json(mapping_info, ue4ss)
-    if args.phase == 'mappings':
+    if args.phase == 'native-data':
         return
     client_shipping, client_paks = client_files(work)
     keys, scanner = get_keys(client_shipping, work)
