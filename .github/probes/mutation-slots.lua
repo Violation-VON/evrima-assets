@@ -152,7 +152,7 @@ end
 local function probeMutationSlots(actor, mode)
     local base = StaticFindObject("/Script/TheIsle.TICharacterBase")
     local availableFunctions = {}
-    local class = base
+    local class = actor:GetClass()
     while class:IsValid() do
         class:ForEachFunction(function(func)
             local name = func:GetFName():ToString()
@@ -167,7 +167,7 @@ local function probeMutationSlots(actor, mode)
         end)
         class = class:GetSuperStruct()
     end
-    class = base
+    class = actor:GetClass()
     while class:IsValid() do
         class:ForEachProperty(function(prop)
             local name = prop:GetFName():ToString()
