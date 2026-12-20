@@ -153,7 +153,7 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
     const options=patterns(entry);
     setOptions($('pattern'),options.map((p,i)=>[String(i),p.name]));
     for(const option of $('pattern').options)if(!options[Number(option.value)]?.adult)option.disabled=true;
-    const base=entry.skinBindings?.Adult_Base_ColorOverlay?.path;
+    const base=entry.skinBindings?.adultBaseColorOverlay?.path;
     const preferred=options.findIndex(t=>base&&t.adult?.path==='assets/'+base),first=options.findIndex(t=>t.adult);
     $('pattern').value=String(preferred>=0?preferred:Math.max(0,first));
     defaults=materialPalette(entry);

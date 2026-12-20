@@ -3,15 +3,15 @@ import {ageAt, growthStages as stages, growthAnchors as anchors, smoothBlend} fr
 
 const definitions = animationRules.motions;
 
-const format = name=>name.replace(/([a-z])([A-Z])/g,'$1 $2').replaceAll('_',' ');
+const format = name=>name.replace(/([a-z])([A-Z])/g,'$1 $2').replaceAll('-',' ');
 function clipInfo(clip,index) {
-  const match=clip.name.match(/^(a|am)_.+?_(hatchling|juvenile|subadult|adult|elder)_(.+)$/i);
+  const match=clip.name.match(/^(a|am)-.+?-(hatchling|juvenile|subadult|adult|elder)-(.+)$/i);
   const age=match?.[2].toLowerCase()??'adult';
-  const name=match?.[3]??clip.name.replace(/^(?:a|am)_[^_]+_/i,'');
-  return {index,age,name,suffix:name.toLowerCase().replaceAll('_',''),label:format(name),montage:match?.[1].toLowerCase()==='am'};
+  const name=match?.[3]??clip.name.replace(/^(?:a|am)-[^-]+-/i,'');
+  return {index,age,name,suffix:name.toLowerCase().replaceAll('-',''),label:format(name),montage:match?.[1].toLowerCase()==='am'};
 }
 const directions='(?:F|B|L|R|FL|FR|LF|RF|BL|BR|SF|U|D|DL|DR|UL|UR)(?:\\d+)?';
-const directional=new RegExp('^(.+?)(?:_?'+directions+')$');
+const directional=new RegExp('^(.+?)(?:-?'+directions+')$');
 const locomotion=[
   ['quadwalk','Ground walk',/^quadwalk/],['quadrun','Ground run',/^quadrun/],
   ['quadidle','Ground idle',/^quadidle/],['underwater','Underwater swim',/^underwaterswim/],
@@ -25,7 +25,7 @@ function familyFor(v){
   if(known)return known.slice(0,2);
   const move=locomotion.find(([, ,pattern])=>pattern.test(v.suffix));
   if(move)return move.slice(0,2);
-  const first=v.name.split('_')[0];
+  const first=v.name.split('-')[0];
   const direction=first.match(directional);
   const natural=direction?.[1]??first.replace(/\d+$/,'');
   // Group only names that share an explicit asset-name family. Keep the

@@ -12,7 +12,7 @@ function patterns(entry) {
   }
   const fallback = Object.fromEntries(stages.map(stage => [
     stage,
-    textureAt(entry, entry.skinBindings?.[stage[0].toUpperCase() + stage.slice(1) + '_Base_ColorOverlay']?.path),
+    textureAt(entry, entry.skinBindings?.[stage + 'BaseColorOverlay']?.path),
   ]));
   return fallback.adult ? [{name: 'Material default', nativeIndex: null, ...fallback}] : [];
 }
@@ -167,11 +167,11 @@ class SkinPreview {
     this.eyeUniforms={
       evrimaPupilMap:{value:this.white},
       evrimaIrisPrimary:{value:new THREE.Vector3(...palette.eyes)},
-      evrimaIrisSecondary:{value:new THREE.Vector3(...eyeColour(colors.Color_Iris_Secondary,palette.eyes))},
-      evrimaSclera:{value:new THREE.Vector3(...eyeColour(colors.Color_Sclera,[0.015,0.015,0.015]))},
-      evrimaIrisScale:{value:eyeScalar(scalars.Iris_Scale,0.6)},
-      evrimaPupilScale:{value:eyeScalar(scalars['Pupil Scale'],0.4)},
-      evrimaIrisOutline:{value:eyeScalar(scalars.Iris_Outline_Scale,0.8)}
+      evrimaIrisSecondary:{value:new THREE.Vector3(...eyeColour(colors.colorIrisSecondary,palette.eyes))},
+      evrimaSclera:{value:new THREE.Vector3(...eyeColour(colors.colorSclera,[0.015,0.015,0.015]))},
+      evrimaIrisScale:{value:eyeScalar(scalars.irisScale,0.6)},
+      evrimaPupilScale:{value:eyeScalar(scalars['pupilScale'],0.4)},
+      evrimaIrisOutline:{value:eyeScalar(scalars.irisOutlineScale,0.8)}
     };
     this.setPalette(palette);
   }
@@ -197,24 +197,24 @@ class SkinPreview {
     const entry=this.entry;
     if(this.disposed)return null;
     const referenced = key => textureAt(entry, entry.skinBindings?.[key]?.path);
-    const normal = referenced('Base_NormalMap');
-    const rac = referenced('Base_RoughAlbedoCavityMap');
-    const tmc = referenced('Base_Mask');
-    const detail=referenced('Detail_NormalMap');
-    const detailScale=Number(entry.skinScalars?.Detail_Scale);
-    const point=Number(entry.skinScalars?.HatchlingToJuvenilePoint);
+    const normal = referenced('baseNormalMap');
+    const rac = referenced('baseRoughAlbedoCavityMap');
+    const tmc = referenced('baseMask');
+    const detail=referenced('detailNormalMap');
+    const detailScale=Number(entry.skinScalars?.detailScale);
+    const point=Number(entry.skinScalars?.hatchlingToJuvenilePoint);
     const juvenilePoint=Number.isFinite(point)&&point>0&&point < adultGrowth ? point : growthAnchors.juvenile;
     const pattern=patterns(entry)[index];
     const sections=new Set((pattern?.themes??[]).flatMap(t=>(t.Value?.ColorsBySection??[]).map(c=>c.Key.toLowerCase())));
     const redChannel = !sections.size || ['male display', 'markings', 'accents', 'accent', 'detail'].some(section => sections.has(section));
     const sources=stages.map(stage=>{
-      const key=stage[0].toUpperCase()+stage.slice(1)+'_Base_ColorOverlay';
+      const key=stage+'BaseColorOverlay';
       return choosePattern(entry,stage,index)??referenced(key);
     });
     const eyeReference = key => textureAt(entry, entry.eyeTextures?.[key]);
     const [normalMap,racMap,tmcMap,detailMap,irisMap,pupilMap,...maps]=await Promise.all([
       this.texture(normal),this.texture(rac),this.texture(tmc),this.texture(detail),
-      this.texture(eyeReference('Iris Texture')),this.texture(eyeReference('Pupil Texture')),
+      this.texture(eyeReference('irisTexture')),this.texture(eyeReference('pupilTexture')),
       ...sources.map(t=>this.texture(t))
     ]);
     if(detailMap){detailMap.wrapS=detailMap.wrapT=THREE.RepeatWrapping;detailMap.needsUpdate=true;this.renderer.initTexture(detailMap);}

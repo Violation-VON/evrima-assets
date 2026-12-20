@@ -17,6 +17,7 @@ on:
       - 'tools/build-*.ps1'
       - 'tools/native-discovery.cs'
       - 'tools/build_pages.py'
+      - 'tools/export_names.py'
       - 'site/**'
   workflow_dispatch:
     inputs:
@@ -68,7 +69,7 @@ jobs:
         env:
           EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/asset_metadata.py', 'tools/web_catalog.py', 'tools/web_codecs.py', 'tools/meshopt.mjs', 'tools/animations.mjs', 'tools/extract-native-data.lua', 'tools/config.json', 'tools/build-*.ps1', 'tools/native-discovery.cs') }}
           PACKAGING_HASH: ${{ hashFiles('packages/**', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py') }}
-          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', 'tools/asset_metadata.py') }}
+          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', 'tools/asset_metadata.py', 'tools/export_names.py') }}
         run: |
           "EVRIMA_EXTRACT_FINGERPRINT=v8-$env:EXTRACT_HASH-three-$env:THREE_VERSION-meshopt-$env:MESHOPT_VERSION" >> $env:GITHUB_ENV
           "EVRIMA_VIEWER_FINGERPRINT=$env:VIEWER_HASH" >> $env:GITHUB_ENV
@@ -317,13 +318,6 @@ jobs:
           $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
           python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase extract --build-id $env:BUILD_ID --client-build-id $env:CLIENT_BUILD_ID --client-manifest $env:CLIENT_MANIFEST --force --dry-run
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Generate TypeScript package data from the extracted snapshot
-        if: steps.build.outputs.needed == 'true'
-        shell: pwsh
-        run: |
-          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          python tools/generate_packages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache extracted assets
         if: (steps.extract.conclusion == 'success' || steps.committed.outputs.reused == 'true') && steps.snapshot-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
@@ -332,6 +326,20 @@ jobs:
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
           key: evrima-snapshot-${{ env.EVRIMA_EXTRACT_FINGERPRINT }}-${{ steps.build.outputs.client_build_id }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}
+      - name: Normalize resolved export names
+        if: steps.build.outputs.needed == 'true'
+        shell: pwsh
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          python tools/export_names.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Generate TypeScript package data from the extracted snapshot
+        if: steps.build.outputs.needed == 'true'
+        shell: pwsh
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          python tools/generate_packages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package model inspector
         if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
         shell: pwsh
@@ -345,6 +353,27 @@ jobs:
         uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: ${{ runner.temp }}/evrima-pages
+      - name: Commit generated package source
+        if: steps.upload-pages.conclusion == 'success' && inputs.dry_run != true
+        shell: pwsh
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          $checkedOut = (git rev-parse HEAD).Trim()
+          $remote = git ls-remote --exit-code origin "refs/heads/$env:BRANCH"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (($remote -split '\s+')[0] -ne $checkedOut) { exit 0 }
+          git add -- packages/data packages/models
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          if ($LASTEXITCODE -ne 1) { exit $LASTEXITCODE }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(assets): update generated package source"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git push origin "HEAD:refs/heads/$env:BRANCH"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Release binaries and commit metadata
         id: publish-assets
         # Paused until npm publishing and GitHub release finalisation are coordinated.

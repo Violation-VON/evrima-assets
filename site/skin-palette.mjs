@@ -1,9 +1,9 @@
 // Extracted material parameters are linear RGB, not sRGB.
 const fields={
-  body:'Color4_CyanLayer',flank:'Color3_BlueLayer',underbelly:'Color2_GreenLayer',
-  markings:'Color5_MagentaLayer',maleDisplay:'Color1_RedLayer',
-  detail:'Color6_YellowLayer',eyes:'Color_Iris_Primary',
-  teeth:'TeethColor',mouth:'MouthColor',claws:'ClawColor'
+  body:'color4CyanLayer',flank:'color3BlueLayer',underbelly:'color2GreenLayer',
+  markings:'color5MagentaLayer',maleDisplay:'color1RedLayer',
+  detail:'color6YellowLayer',eyes:'colorIrisPrimary',
+  teeth:'teethColor',mouth:'mouthColor',claws:'clawColor'
 };
 export const colourNames=Object.keys(fields);
 export function materialPalette(entry){
