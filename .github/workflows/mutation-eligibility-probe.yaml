@@ -32,7 +32,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/evrima-assets/server
           key: evrima-server-v1-${{ steps.build.outputs.id }}
-      - name: Inspect live mutation functions and eligibility
+      - name: Inspect live mutation functions with quest flags satisfied
         shell: pwsh
         env:
           BUILD_ID: ${{ steps.build.outputs.id }}
