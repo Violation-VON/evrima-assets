@@ -9,3 +9,9 @@ __pycache__/
 .work-assets-next/
 .work-assets-previous/
 .work-manifest-next.json
+
+node_modules/
+packages/*/dist/
+packages/meta/src/generated/
+assets/characters/
+

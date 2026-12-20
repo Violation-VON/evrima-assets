@@ -2,11 +2,11 @@
 
 [Interactive demo](https://violation-von.github.io/evrima-assets/)
 
-Web-ready animated glTF binary models and textures extracted from Evrima. Clone with Git LFS to obtain binary assets. The readable `manifest.json` contains model paths, animation names and durations, morph targets, material bindings, skin themes, and growth curves. Paths are relative to `assets/`.
+Web-ready animated glTF binary models and textures extracted from Evrima. Versioned binary assets are distributed through GitHub Releases rather than committed to the branch. The readable `manifest.json` contains model paths, animation names and durations, morph targets, material bindings, skin themes, and growth curves. Paths are relative to `assets/`.
 
 Raw Unreal JSON, material dumps, cooked packages, and conversion intermediates are not published. Selected native gameplay data is published separately as described below. Extraction resolves them into the final manifest and deletes them before caching, committing, or deploying assets.
 
-- `assets/characters/`: browser-ready character models, textures, and animation banks.
+- `characters/` (inside the release archive and installed models package): browser-ready character models, textures, and shared animation banks.
 - `assets/characters.json`: native character names and diets.
 - `assets/mutations.json`: native mutation definitions and eligibility categories.
 - `assets/zones/`: Gateway zone geometry.
@@ -39,3 +39,32 @@ Mass migration is a dynamic selection of an existing migration zone. No separate
 Each file is an object keyed by the native `ZoneDebugLabel`, with geometry as its value. No transient actor ID, live migration assignment, or classification flags are included. Coordinates and distances use Unreal world-space centimetres (`x`, `y`, `z`); there is no map projection, axis swap, or conversion to metres. Spheres have `center` and scaled `radius`, boxes have `center`, scaled `halfExtent` and world `rotation` (pitch, yaw, and roll in degrees), and custom areas have the game's generated `SplineShapePointsList` polygon points in their native order. No bounding boxes are substituted for polygons.
 
 Zone exports enumerate the native `TIMigrationManager.AllEdibleSpawners` registry in Gateway. Migration, patrol, and sanctuary categories are mutually exclusive. Non-sanctuary food spawners with migration disabled are excluded, including subordinate food spawners; they are not independent zones. Missing flags, invalid or duplicate entries, empty required categories, or a mismatch in the total registered count fail extraction. The `data` field in the manifest and Pages catalogue points to the generated files.
+
+## npm packages
+
+`@evrima-assets/meta` exports browser-safe, dependency-free ESM generated from the native gameplay JSON and the asset catalogue. TypeScript interfaces live with their corresponding modules. The binary paths are relative to the models package and are not rewritten to a CDN URL.
+
+```ts
+import { characters, mutations, migrationZones, patrolZones, sanctuaries } from '@evrima-assets/meta';
+```
+
+`@evrima-assets/models` contains the installation CLI and a version-specific archive URL, byte length, and SHA-256 digest. Its package exports map `./characters/*` to the files installed under `characters/`. The tarball deliberately excludes these binary files; the postinstall command `evrima-assets --output .` downloads and verifies the release archive before unpacking it. Node 22+ and a compatible `tar` executable on PATH are required for installation, not at browser runtime. Install scripts must be explicitly permitted in package managers that block them. Vite, if used by the consumer, can resolve GLB URLs using its own asset import syntax:
+
+```ts
+import modelUrl from '@evrima-assets/models/characters/stegosaurus/model.glb?url';
+```
+
+Other runtimes and bundlers may resolve or serve the same package subpath directly. The CLI is not exported to browser code. Use the same CLI for a manual download:
+
+```sh
+npx --ignore-scripts @evrima-assets/models@0.1.0 --output ./assets
+```
+
+`--output` is the directory in which `characters/` is created. The invoked package version determines the exact archive; the CLI does not look up `latest` at runtime. It caches the verified archive and refuses to overwrite an unmanaged character directory.
+
+### Automated releases
+
+The existing hourly job (minute 17 UTC) detects client/server Steam build changes and restores the current release if its extraction cache is evicted. On changed content or package source it builds the two npm tarballs, uploads an archive and release descriptor to a draft GitHub Release, publishes the release, then commits only the gameplay JSON, catalogue, and `release.json`. The first run migrates the previously committed binary snapshot only after successful release publication. The release version is incremented independently of the Steam build IDs. Git history is not rewritten.
+
+npm publishing is gated by repository variable `NPM_PUBLISH_ENABLED=true`. Bootstrap the two public package names in the `evrima-assets` npm scope with the exact npm tarballs attached to the GitHub Release. Configure each package's Trusted Publisher for organization `Violation-VON`, repository `evrima-assets`, workflow `update-assets.yaml`, allowing direct publishing and dist-tag management. Then set the repository variable. The scheduled job publishes missing versions and verifies existing registry tarball integrity before promoting both packages to `latest`. No long-lived npm token is needed. Enable immutable releases in the repository settings to prevent replacing a published release asset.
+
