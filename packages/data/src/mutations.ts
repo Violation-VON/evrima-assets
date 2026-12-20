@@ -11,10 +11,10 @@ export interface Mutation {
     values: [number, number, number];
 }
 
-export const mutations: Record<string, Mutation> = {
+export const mutations = {
     "Accelerated Prey Drive": {
         "description": "Deal more damage to animals with low health",
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -38,7 +38,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Augmented Tapetum": {
         "description": "Have increased vision at night",
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "exceptional": true,
         "femaleOnly": false,
         "requiresUnlock": true,
@@ -50,7 +50,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Barometric Sensitivity": {
         "description": "Receive an indication prior to storms or droughts, no value",
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "exceptional": true,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -62,7 +62,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Cannibalistic": {
         "description": "For species that are not, by default, cannibals. Adds their own species as a preferred prey for nutrients, no value",
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "exceptional": true,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -170,7 +170,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Hematophagy": {
         "description": "Restore some thirst when eating",
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -182,7 +182,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Hemomania": {
         "description": "Do extra damage on a bleeding target",
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -218,7 +218,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Hypermetabolic Inanition": {
         "description": "The less hunger you have, the more damage you deal",
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "exceptional": true,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -230,7 +230,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Hypervigilance": {
         "description": "Increases camera angles when eating and drinking. Increases footsteps audio from others",
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -314,7 +314,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Osteophagic": {
         "description": "Able to consume bones to regenerate fractures faster",
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": true,
@@ -350,7 +350,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Photosynthetic Regeneration": {
         "description": "Regenerates stamina faster during the day",
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -434,7 +434,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Social Behavior": {
         "description": "Increased group size. Only applies to group leader",
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "exceptional": true,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -470,7 +470,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Truculency": {
         "description": "Bucking has a higher chance to dismount latched animals",
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -494,7 +494,7 @@ export const mutations: Record<string, Mutation> = {
     },
     "Xerocole Adaptation": {
         "description": "Gain some water when eating plants",
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -504,4 +504,4 @@ export const mutations: Record<string, Mutation> = {
             0.25
         ]
     }
-};
+} satisfies Record<string, Mutation>;

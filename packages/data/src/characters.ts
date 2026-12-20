@@ -1,9 +1,9 @@
 // Generated from extracted game data. Do not edit by hand.
 
 export const enum Diet {
-    Herbivore = "herbivore",
-    Omnivore = "omnivore",
-    Carnivore = "carnivore",
+    HERBIVORE = "herbivore",
+    OMNIVORE = "omnivore",
+    CARNIVORE = "carnivore",
 }
 
 export interface Character {
@@ -11,101 +11,101 @@ export interface Character {
     diet: Diet;
 }
 
-export const characters: Record<string, Character> = {
+export const characters = {
     "allosaurus": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Allosaurus"
     },
     "austroraptor": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Austroraptor"
     },
     "baryonyx": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Baryonyx"
     },
     "beipiaosaurus": {
-        "diet": Diet.Omnivore,
+        "diet": Diet.OMNIVORE,
         "name": "Beipiaosaurus"
     },
     "carnotaurus": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Carnotaurus"
     },
     "ceratosaurus": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Ceratosaurus"
     },
     "deinosuchus": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Deinosuchus"
     },
     "diabloceratops": {
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "name": "Diabloceratops"
     },
     "dilophosaurus": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Dilophosaurus"
     },
     "dryosaurus": {
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "name": "Dryosaurus"
     },
     "gallimimus": {
-        "diet": Diet.Omnivore,
+        "diet": Diet.OMNIVORE,
         "name": "Gallimimus"
     },
     "herrerasaurus": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Herrerasaurus"
     },
     "hypsilophodon": {
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "name": "Hypsilophodon"
     },
     "kentrosaurus": {
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "name": "Kentrosaurus"
     },
     "maiasaura": {
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "name": "Maiasaura"
     },
     "omniraptor": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Omniraptor"
     },
     "oviraptor": {
-        "diet": Diet.Omnivore,
+        "diet": Diet.OMNIVORE,
         "name": "Oviraptor"
     },
     "pachycephalosaurus": {
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "name": "Pachycephalosaurus"
     },
     "pteranodon": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Pteranodon"
     },
     "stegosaurus": {
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "name": "Stegosaurus"
     },
     "tenontosaurus": {
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "name": "Tenontosaurus"
     },
     "triceratops": {
-        "diet": Diet.Herbivore,
+        "diet": Diet.HERBIVORE,
         "name": "Triceratops"
     },
     "troodon": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Troodon"
     },
     "tyrannosaurus": {
-        "diet": Diet.Carnivore,
+        "diet": Diet.CARNIVORE,
         "name": "Tyrannosaurus"
     }
-};
+} satisfies Record<string, Character>;

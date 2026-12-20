@@ -68,7 +68,7 @@ local function array() return setmetatable({}, arrayType) end
 
 local function vector(v)
     assert(type(v.X) == "number" and type(v.Y) == "number" and type(v.Z) == "number", "Invalid native vector")
-    return {x = v.X, y = v.Y, z = v.Z}
+    return setmetatable({v.X, v.Y, v.Z}, arrayType)
 end
 
 local function rotation(r)

@@ -1,9 +1,7 @@
-import type { Zone } from "./dist/zones.js";
-
 declare const data: {
-    migrationZones: Record<string, Zone>;
-    patrolZones: Record<string, Zone>;
-    sanctuaries: Record<string, Zone>;
+    migrationZones: typeof import("./dist/zones.js").migrationZones;
+    patrolZones: typeof import("./dist/zones.js").patrolZones;
+    sanctuaries: typeof import("./dist/zones.js").sanctuaries;
 };
 
 export default data;

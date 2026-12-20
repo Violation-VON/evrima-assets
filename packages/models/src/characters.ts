@@ -50,7 +50,7 @@ import { model as model_triceratops } from "./characters/triceratops.js";
 import { model as model_troodon } from "./characters/troodon.js";
 import { model as model_tyrannosaurus } from "./characters/tyrannosaurus.js";
 
-export const animationBanks: Record<string, Animation[]> = {
+export const animationBanks = {
     "12434996300ab50810eef9afa7b270bd9dc31938c95498163d5ee15a0e103536": bank_12434996300ab50810eef9afa7b270bd9dc31938c95498163d5ee15a0e103536,
     "1718c79ce905da258671e10ae1c657b6563ede1dbe56f842675cf163cf2a8645": bank_1718c79ce905da258671e10ae1c657b6563ede1dbe56f842675cf163cf2a8645,
     "4095997e8c13f1f4c71933c5aab4e962444698fd1735550ed7144883bd719107": bank_4095997e8c13f1f4c71933c5aab4e962444698fd1735550ed7144883bd719107,
@@ -75,7 +75,7 @@ export const animationBanks: Record<string, Animation[]> = {
     "ee86efb731459ec87fc370299d4aef7697464ee005aeb8269313663b38051916": bank_ee86efb731459ec87fc370299d4aef7697464ee005aeb8269313663b38051916,
     "fa2925a92e96fe7116bd58bf3c2dab6ff011bf59d616c57ed582daed3f0b2cc3": bank_fa2925a92e96fe7116bd58bf3c2dab6ff011bf59d616c57ed582daed3f0b2cc3,
     "fb5d9ec55c2b7a726714ab5021a95a4bdc25305755edbdb005163fbf1b044b49": bank_fb5d9ec55c2b7a726714ab5021a95a4bdc25305755edbdb005163fbf1b044b49,
-};
+} satisfies Record<string, Animation[]>;
 
 export const sharedTextures: Texture[] = [
     {
@@ -128,7 +128,7 @@ export const sharedTextures: Texture[] = [
     }
 ];
 
-export const models: Record<string, CharacterModel> = {
+export const models = {
     "allosaurus": model_allosaurus,
     "austroraptor": model_austroraptor,
     "baryonyx": model_baryonyx,
@@ -153,4 +153,4 @@ export const models: Record<string, CharacterModel> = {
     "triceratops": model_triceratops,
     "troodon": model_troodon,
     "tyrannosaurus": model_tyrannosaurus,
-};
+} satisfies Record<string, CharacterModel>;

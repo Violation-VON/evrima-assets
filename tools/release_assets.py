@@ -19,7 +19,7 @@ from generate_packages import read
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "release.json"
 ARCHIVE = "characters.tar.gz"
-TAG_PREFIX = "assets-v"
+TAG_PREFIX = "v"
 PACKAGE_NAMES = ("data", "models")
 
 

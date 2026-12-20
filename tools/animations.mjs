@@ -244,8 +244,16 @@ for (const model of models) {
 
 // Each native animation is a standalone glTF animation, shared by all
 // models authored against the same original Unreal skeleton.
-for (const [skeleton, group] of skeletonModels) {
-  const bank=digest(skeleton), directory=join(bankRoot,bank);
+// The native skeleton object name is the public bank ID. The full object
+// path still controls grouping and collisions are never silently merged.
+const bankNames = new Map();
+for (const skeleton of skeletonModels.keys()) {
+  const name = skeleton.split(/[/.]/).at(-1).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  if (!name || bankNames.has(name)) throw new Error('Ambiguous native skeleton bank name: '+skeleton+' / '+bankNames.get(name));
+  bankNames.set(name, skeleton);
+}
+for (const [bank, skeleton] of bankNames) {
+  const group=skeletonModels.get(skeleton), directory=join(bankRoot,bank);
   await mkdir(directory,{recursive:true});
   const names=new Map();
   for (const model of group) {

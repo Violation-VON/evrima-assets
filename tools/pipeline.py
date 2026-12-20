@@ -17,6 +17,7 @@ import urllib.request
 import zipfile
 
 from web_catalog import prepare_catalogue
+from generate_packages import zone_literal
 from asset_metadata import material_for_role, material_role, material_slots, object_path, read_glb, read_json, scale_curves, texture_path
 
 CLIENT_APP = 376210
@@ -731,14 +732,15 @@ def add_game_data(stage, manifest, source):
     for category, (relative, value) in outputs.items():
         path = stage / relative
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False,
-                                   allow_nan=False) + '\n', encoding='utf-8', newline='\n')
+        serialized = (zone_literal(value, indent=2, sort_keys=True) if category in {'migration', 'patrol', 'sanctuaries'}
+                      else json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False))
+        path.write_text(serialized + '\n', encoding='utf-8', newline='\n')
         manifest['data'][category] = relative
         manifest['files'].append({'path': relative, 'bytes': path.stat().st_size,
                                   'source_path': ('TIGameModeBase.LifecycleMutations; TICharacterBase.GetAllEnabledLifecycleMutations' if category == 'mutations'
                                                   else 'Gateway runtime reflection')})
     manifest['counts']['.json'] = len(outputs)
-    manifest['schema_version'] = 10
+    manifest['schema_version'] = 11
 
 
 def output_changed(value):

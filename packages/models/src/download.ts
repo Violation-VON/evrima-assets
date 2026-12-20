@@ -123,7 +123,7 @@ async function main(): Promise<void> {
         version: string;
         repository: { url: string };
     };
-    const url = repository.url.replace(/\.git$/, "") + "/releases/download/assets-v" + version + "/characters.tar.gz";
+    const url = repository.url.replace(/\.git$/, "") + "/releases/download/v" + version + "/characters.tar.gz";
     const sha256 = (await readFile(new URL("../characters.sha256", import.meta.url), "utf8")).trim();
     await install({ version, url, sha256 }, resolve(values.output!));
 }

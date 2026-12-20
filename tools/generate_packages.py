@@ -18,6 +18,13 @@ def literal(value):
     return json.dumps(value, ensure_ascii=False, indent=4, allow_nan=False)
 
 
+def zone_literal(value, indent=4, sort_keys=False):
+    # Keep each coordinate tuple on one line for compact, point-by-point diffs.
+    number = r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?"
+    pattern = rf"\[\s*({number}),\s*({number}),\s*({number})\s*\]"
+    return re.sub(pattern, r"[\1, \2, \3]", json.dumps(value, ensure_ascii=False, indent=indent, sort_keys=sort_keys, allow_nan=False))
+
+
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8", newline="\n")
@@ -26,15 +33,15 @@ def write(path, content):
 def data_literal(value):
     # Serialize the extracted diet strings as their corresponding enum members.
     return re.sub(r'("diet": )"(herbivore|omnivore|carnivore)"',
-                  lambda match: match[1] + "Diet." + match[2].capitalize(), literal(value))
+                  lambda match: match[1] + "Diet." + match[2].upper(), literal(value))
 
 
 def generate_data(data, output):
     src = output / "src"
     write(src / "characters.ts", HEADER + """export const enum Diet {
-    Herbivore = "herbivore",
-    Omnivore = "omnivore",
-    Carnivore = "carnivore",
+    HERBIVORE = "herbivore",
+    OMNIVORE = "omnivore",
+    CARNIVORE = "carnivore",
 }
 
 export interface Character {
@@ -42,7 +49,7 @@ export interface Character {
     diet: Diet;
 }
 
-export const characters: Record<string, Character> = """ + data_literal(data["characters"]) + ";\n")
+export const characters = """ + data_literal(data["characters"]) + " satisfies Record<string, Character>;\n")
     write(src / "mutations.ts", HEADER + """import { Diet } from "./characters.js";
 
 export interface Mutation {
@@ -54,17 +61,13 @@ export interface Mutation {
     values: [number, number, number];
 }
 
-export const mutations: Record<string, Mutation> = """ + data_literal(data["mutations"]) + ";\n")
+export const mutations = """ + data_literal(data["mutations"]) + " satisfies Record<string, Mutation>;\n")
     zones = {
         "migrationZones": data["migration"],
         "patrolZones": data["patrol"],
         "sanctuaries": data["sanctuaries"],
     }
-    write(src / "zones.ts", HEADER + """export interface Vector {
-    x: number;
-    y: number;
-    z: number;
-}
+    write(src / "zones.ts", HEADER + """export type Vector = [x: number, y: number, z: number];
 
 export interface Rotation {
     pitch: number;
@@ -92,9 +95,9 @@ export interface Polygon {
 
 export type Zone = Sphere | Box | Polygon;
 
-""" + "\n".join(f"export const {name}: Record<string, Zone> = {literal(value)};\n"
+""" + "\n".join(f"export const {name} = {zone_literal(value)} satisfies Record<string, Zone>;\n"
                  for name, value in zones.items()))
-    write(output / "zones.json", literal(zones) + "\n")
+    write(output / "zones.json", zone_literal(zones) + "\n")
 
 
 def schema_keys(mapping):
@@ -133,7 +136,7 @@ def model_fields(model):
 
 
 def ident(value):
-    if not re.fullmatch(r"[a-z0-9_]+", value):
+    if not re.fullmatch(r"[a-z0-9_]+(?:-[a-z0-9_]+)*", value):
         raise ValueError(f"Unexpected model or animation-bank identifier: {value}")
     return value
 
@@ -157,8 +160,9 @@ def generate_models(manifest, output):
         write(src / "animations" / f"{bank}.ts", HEADER +
               'import type { Animation } from "../models.js";\n\n' +
               f"export const animations: Animation[] = {literal(animations)};\n")
-        imports.append(f'import {{ animations as bank_{bank} }} from "./animations/{bank}.js";')
-        bank_entries.append(f'    "{bank}": bank_{bank},')
+        alias = "bank_" + bank.replace("-", "_")
+        imports.append(f'import {{ animations as {alias} }} from "./animations/{bank}.js";')
+        bank_entries.append(f'    "{bank}": {alias},')
     for key, model in sorted(models.items()):
         key = ident(key)
         bank = ident(model["animationBank"])
@@ -173,9 +177,9 @@ def generate_models(manifest, output):
         model_entries.append(f'    "{key}": model_{key},')
     write(src / "characters.ts", HEADER + 'import type { Animation, CharacterModel, Texture } from "./models.js";\n' +
           "\n".join(imports) + "\n\n" +
-          "export const animationBanks: Record<string, Animation[]> = {\n" + "\n".join(bank_entries) + "\n};\n\n" +
+          "export const animationBanks = {\n" + "\n".join(bank_entries) + "\n} satisfies Record<string, Animation[]>;\n\n" +
           f"export const sharedTextures: Texture[] = {literal(manifest['shared']['textures'])};\n\n" +
-          "export const models: Record<string, CharacterModel> = {\n" + "\n".join(model_entries) + "\n};\n")
+          "export const models = {\n" + "\n".join(model_entries) + "\n} satisfies Record<string, CharacterModel>;\n")
 
 
 def generate(stage: Path, manifest_path: Path, packages: Path = ROOT / "packages"):

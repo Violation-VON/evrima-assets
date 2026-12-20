@@ -23,7 +23,7 @@ New snapshots use lossless `EXT_meshopt_compression` for compatible GLB geometry
 
 Animation conversion indexes native clip filenames and decodes each clip only for its matching model. Shared-skeleton meshes reuse the source files, without retaining decoded tracks for the entire library in memory.
 
-Models are geometry-only GLBs. Native animation clips are individual, losslessly compressed GLBs, stored once per original Unreal skeleton and fetched when selected. The readable manifest indexes animation banks; models sharing a skeleton reference the same bank. The cooked asset registry also supplies animation candidates outside the dinosaur directories, matched against the discovered skeletons.
+Models are geometry-only GLBs. Native animation clips are individual, losslessly compressed GLBs, stored once per original Unreal skeleton and fetched when selected. The readable manifest indexes animation banks by the normalized native skeleton object name; models sharing the same full native skeleton path reference the same bank. Ambiguous bank names fail extraction rather than merge different skeletons. The cooked asset registry also supplies animation candidates outside the dinosaur directories, matched against the discovered skeletons.
 
 ## Native gameplay data
 
@@ -36,13 +36,13 @@ The `NativeDataExtractor` UE4SS mod (`tools/extract-native-data.lua`) extracts r
 - `assets/zones/sanctuaries.json`: edible spawners marked as sanctuaries.
 Mass migration is a dynamic selection of an existing migration zone. No separate mass-migration geometry or live state is published.
 
-Each file is an object keyed by the native `ZoneDebugLabel`, with geometry as its value. No transient actor ID, live migration assignment, or classification flags are included. Coordinates and distances use Unreal world-space centimetres (`x`, `y`, `z`); there is no map projection, axis swap, or conversion to metres. Spheres have `center` and scaled `radius`, boxes have `center`, scaled `halfExtent` and world `rotation` (pitch, yaw, and roll in degrees), and custom areas have the game's generated `SplineShapePointsList` polygon points in their native order. No bounding boxes are substituted for polygons.
+Each file is an object keyed by the native `ZoneDebugLabel`, with geometry as its value. No transient actor ID, live migration assignment, or classification flags are included. Coordinates and distances use Unreal world-space centimetres, with each vector serialized as `[x, y, z]`; there is no map projection, axis swap, or conversion to metres. Spheres have `center` and scaled `radius`, boxes have `center`, scaled `halfExtent` and world `rotation` (pitch, yaw, and roll in degrees), and custom areas have the game's generated `SplineShapePointsList` polygon points in their native order. No bounding boxes are substituted for polygons.
 
 Zone exports enumerate the native `TIMigrationManager.AllEdibleSpawners` registry in Gateway. Migration, patrol, and sanctuary categories are mutually exclusive. Non-sanctuary food spawners with migration disabled are excluded, including subordinate food spawners; they are not independent zones. Missing flags, invalid or duplicate entries, empty required categories, or a mismatch in the total registered count fail extraction. The `data` field in the manifest and Pages catalogue points to the generated files.
 
 ## npm packages
 
-`@evrima-assets/data` exports browser-safe, dependency-free ESM generated from the native gameplay JSON and the asset catalogue. TypeScript interfaces live with their corresponding modules. The binary paths are relative to the models package and are not rewritten to a CDN URL.
+`@evrima-assets/data` exports browser-safe, dependency-free ESM generated from the native gameplay JSON and the asset catalogue. TypeScript interfaces live with their corresponding modules. The generated dictionaries retain their exact keys (for example, `keyof typeof characters`), and the diet enum uses `Diet.HERBIVORE`, `Diet.OMNIVORE`, and `Diet.CARNIVORE`. The binary paths are relative to the models package and are not rewritten to a CDN URL.
 
 ```ts
 import { characters, Diet, mutations, migrationZones, patrolZones, sanctuaries } from "@evrima-assets/data";
@@ -67,7 +67,7 @@ npx --ignore-scripts @evrima-assets/models@0.1.1 --output ./assets
 
 ### Automated releases
 
-The hourly job (minute 17 UTC) independently checks the viewer and the published asset snapshot. Releases require the repository Actions variable `NPM_RELEASE_ENABLED=true`. The next version after the existing GitHub tag is 0.1.1.
+The hourly job (minute 17 UTC) independently checks the viewer and the published asset snapshot. Releases require the repository Actions variable `NPM_RELEASE_ENABLED=true`. New release tags use `v<version>` (starting with `v0.1.1`); the existing `assets-v0.1.0` tag is unchanged.
 
 The workflow packs both npm packages and the verified binary archive into a temporary Actions artifact. The publish job publishes both immutable npm versions with a temporary `candidate` dist-tag, checks their registry integrity, and only then creates and publishes the GitHub release containing `characters.tar.gz`. Once the release archive's SHA-256 is validated, both packages are promoted to `latest` and the published snapshot is committed. The npm tarballs are not GitHub release assets. Existing tags and releases are never replaced.
 
