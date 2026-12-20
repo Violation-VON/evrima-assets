@@ -682,9 +682,7 @@ def mutation_catalogue(native):
         result[name] = {
             'description': row['MutationDescription'],
             'diet': diet,
-            'effectValue': row['EffectValue'],
-            'effectValueLife2': row['EffectValueLife2'],
-            'effectValueLife3': row['EffectValueLife3'],
+            'values': [row['EffectValue'], row['EffectValueLife2'], row['EffectValueLife3']],
             'requiresUnlock': row['bHasRequirement'],
             'slots': slots,
         }

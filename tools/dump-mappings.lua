@@ -145,6 +145,73 @@ reflectedValue = function(value, property)
     error("Unsupported native mutation field " .. property:GetFullName() .. " (" .. kind .. ")")
 end
 
+-- Diagnostic probe of the native selection API; run only on the isolated
+-- extraction server. This does not assign sex eligibility from names.
+local function probeMutationEligibility(mode)
+    local base = StaticFindObject("/Script/TheIsle.TICharacterBase")
+    local function describeFunctions(class)
+        class:ForEachFunction(function(func)
+            local name = func:GetFName():ToString()
+            if name:lower():find("mutation", 1, true) or name:lower():find("female", 1, true) then
+                local args = {}
+                func:ForEachProperty(function(prop)
+                    args[#args + 1] = prop:GetFName():ToString() .. ":" .. prop:GetClass():GetFName():ToString()
+                end)
+                print("[AutoMappingsDumper] Eligibility function " .. name .. "(" .. table.concat(args, ",") .. ")\n")
+            end
+        end)
+    end
+    describeFunctions(base)
+    describeFunctions(mode:GetClass())
+    local roster = mode.CookedClasses
+    local seen = {}
+    local function names(entries)
+        local result = {}
+        local count = type(entries) == "table" and #entries or entries:GetArrayNum()
+        for index = 1, count do
+            local row = entries[index]
+            if type(entries) == "table" then row = row:get() end
+            result[#result + 1] = row.MutationName:ToString()
+        end
+        table.sort(result)
+        return table.concat(result, ",")
+    end
+    for index = 1, roster:GetArrayNum() do
+        local entry = roster[index]
+        if entry.Diet <= 2 and not seen[entry.Diet] then
+            local chosen
+            entry:GetProperty():GetStruct():ForEachProperty(function(property)
+                local name = property:GetFName():ToString()
+                local kind = property:GetClass():GetFName():ToString()
+                print("[AutoMappingsDumper] Eligibility roster field " .. name .. ":" .. kind .. "\n")
+                if kind == "ClassProperty" then
+                    local class = entry[name]
+                    if class:IsValid() and class:IsChildOf(base) then chosen = class end
+                end
+            end)
+            if chosen then
+                local name = entry.Name:ToString()
+                local world = mode:GetWorld()
+                progress("Probing native mutation availability for " .. name)
+                local actor = world:SpawnActor(chosen, {X = 0, Y = 0, Z = 100000}, {Pitch = 0, Yaw = 0, Roll = 0})
+                if actor:IsValid() then
+                    for _, female in ipairs({false, true}) do
+                        actor.CustomizerData.bIsFemale = female
+                        local actual = actor:IsFemale()
+                        assert(actual == female, "Native sex did not change")
+                        local prefix = "[AutoMappingsDumper] Eligibility " .. name .. " female=" .. tostring(actual)
+                        print(prefix .. " LifecycleMutationsList=" .. names(actor.LifecycleMutationsList) .. "\n")
+                        print(prefix .. " LifecycleMutationsListAll=" .. names(actor.LifecycleMutationsListAll) .. "\n")
+                        local ok, available = pcall(function() return names(actor:GetAllEnabledLifecycleMutations()) end)
+                        print(prefix .. " GetAllEnabledLifecycleMutations=" .. tostring(available) .. "\n")
+                    end
+                    seen[entry.Diet] = true
+                end
+            end
+        end
+    end
+end
+
 local function exportMutations()
     progress("Reading native lifecycle mutation definitions")
     local definition = StaticFindObject("/Script/TheIsle.MutationsData")
@@ -156,6 +223,8 @@ local function exportMutations()
     for _, mode in ipairs(FindAllOf("TIGameModeBase") or {}) do
         if placed(mode) then
             local entries = mode.LifecycleMutations
+            local ok, err = pcall(function() probeMutationEligibility(mode) end)
+            if not ok then print('[AutoMappingsDumper] Eligibility probe error: ' .. tostring(err) .. '\n') end
             for index = 1, entries:GetArrayNum() do
                 local row = reflectedStruct(entries[index], definition)
                 local name = row.MutationName
