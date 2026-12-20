@@ -31,7 +31,6 @@ local function loadBlueprints()
         end
     end
     print(string.format("[AutoMappingsDumper] Processed %d Blueprint assets\n", #paths))
-    return paths
 end
 
 
@@ -146,115 +145,35 @@ reflectedValue = function(value, property)
     error("Unsupported native mutation field " .. property:GetFullName() .. " (" .. kind .. ")")
 end
 
-local function exportMutations(blueprints)
+local function exportMutations()
     progress("Reading native lifecycle mutation definitions")
-    local base = StaticFindObject("/Script/TheIsle.TICharacterBase")
     local definition = StaticFindObject("/Script/TheIsle.MutationsData")
-    assert(base:IsValid() and definition:IsValid(), "Native mutation class or struct missing")
+    assert(definition:IsValid(), "Native mutation struct missing")
     local mutations = {}
     local count = 0
-    local function readRows(entries, label)
-        local size = entries:GetArrayNum()
-        if size == 0 then return end
-        progress(string.format("Reading %d mutation definitions from %s", size, label))
-        for index = 1, size do
-            local row = reflectedStruct(entries[index], definition)
-            local name = row.MutationName
-            assert(type(name) == "string" and name ~= "" and name ~= "None",
-                   "Native mutation has no name")
-            row.MutationName = nil
-            if mutations[name] then
-                assert(json(mutations[name]) == json(row),
-                       "Different native definitions for mutation " .. name .. " on " .. label)
-            else
+    -- The live game mode owns the complete authored mutation registry.
+    -- Character CDO arrays are empty; individual pawns can have filtered lists.
+    for _, mode in ipairs(FindAllOf("TIGameModeBase") or {}) do
+        if placed(mode) then
+            local entries = mode.LifecycleMutations
+            for index = 1, entries:GetArrayNum() do
+                local row = reflectedStruct(entries[index], definition)
+                local name = row.MutationName
+                assert(type(name) == "string" and name ~= "" and name ~= "None",
+                       "Native mutation has no name")
+                row.MutationName = nil
+                assert(mutations[name] == nil, "Duplicate native mutation name: " .. name)
                 mutations[name] = row
                 count = count + 1
             end
         end
     end
-    local function describe(class, object)
-        while class:IsValid() do
-            class:ForEachProperty(function(property)
-                local name = property:GetFName():ToString()
-                if name:lower():find("mutation", 1, true) then
-                    local kind = property:GetClass():GetFName():ToString()
-                    local suffix = ""
-                    if kind == "ArrayProperty" then
-                        local entries = object[name]
-                        suffix = " (" .. entries:GetArrayNum() .. " entries)"
-                        local inner = property:GetInner()
-                        if inner:GetClass():GetFName():ToString() == "StructProperty" then
-                            local struct = inner:GetStruct()
-                            suffix = suffix .. " " .. struct:GetFullName()
-                            if entries:GetArrayNum() > 0 and struct:GetFullName() == definition:GetFullName() then
-                                readRows(entries, object:GetFullName() .. "." .. name)
-                            end
-                        end
-                    end
-                    print("[AutoMappingsDumper] Native field " .. property:GetFullName() .. " " .. kind .. suffix .. "\n")
-                end
-            end)
-            class = class:GetSuperStruct()
-        end
-    end
-    local function readActor(actor)
-        if not actor:IsValid() then return end
-        local label = actor:GetFullName()
-        readRows(actor.LifecycleMutationsList, label)
-    end
-    -- Server actor instances initialise their mutation list at runtime.
-    local actors = FindAllOf("TICharacterBase") or {}
-    print("[AutoMappingsDumper] Found " .. #actors .. " character actors\n")
-    for _, actor in ipairs(actors) do
-        if placed(actor) then readActor(actor) end
-    end
-    for _, state in ipairs(FindAllOf("TIGameStateBase") or {}) do
-        if placed(state) then describe(state:GetClass(), state) end
-    end
-    for _, mode in ipairs(FindAllOf("TIGameModeBase") or {}) do
-        if placed(mode) then describe(mode:GetClass(), mode) end
-    end
-    describe(base, base:GetCDO())
-    if count == 0 then
-        -- Use a native playable class in the isolated extraction server, not a
-        -- guessed mutation list. Class refs come directly from the cooked roster.
-        for _, mode in ipairs(FindAllOf("TIGameModeBase") or {}) do
-            if placed(mode) then
-                local roster = mode.CookedClasses
-                for index = 1, roster:GetArrayNum() do
-                    local entry = roster[index]
-                    local chosen
-                    entry:GetProperty():GetStruct():ForEachProperty(function(property)
-                        local field = property:GetFName():ToString()
-                        local kind = property:GetClass():GetFName():ToString()
-                        if kind == "ClassProperty" then
-                            local class = entry[field]
-                            if class:IsValid() and class:IsChildOf(base) then chosen = class end
-                        end
-                    end)
-                    if chosen then
-                        progress("Initialising native character " .. chosen:GetFullName())
-                        local world = mode:GetWorld()
-                        local actor = world:SpawnActor(chosen, {X = 0, Y = 0, Z = 100000}, {Pitch = 0, Yaw = 0, Roll = 0})
-                        if actor:IsValid() then
-                            readActor(actor)
-                            if count > 0 then break end
-                        end
-                    end
-                end
-            end
-        end
-    end
     assert(count > 0, "No native lifecycle mutations found")
     progress(string.format("Read %d native lifecycle mutations", count))
-    -- Keep native field names and values visible in runner output for verification.
-    for name, row in pairs(mutations) do
-        print("[AutoMappingsDumper] Mutation " .. name .. ": " .. json(row) .. "\n")
-    end
     return mutations
 end
 
-local function exportGameData(blueprints)
+local function exportGameData()
     local characters = {}
     -- The game mode exposes the cooked roster, including disabled species.
     -- EDietType is a native enum; do not infer diets from species names.
@@ -337,7 +256,7 @@ local function exportGameData(blueprints)
         print(string.format("[AutoMappingsDumper] %s: %d zones\n", category, count))
     end
     assert(total == placedCount, "Zone classification lost placed spawners")
-    local mutations = exportMutations(blueprints)
+    local mutations = exportMutations()
     progress("Writing native game data")
     local output = assert(io.open(os.getenv("EVRIMA_GAME_DATA"), "w"))
     output:write(json({characters = characters, zones = zones, mutations = mutations}))
@@ -349,10 +268,10 @@ RegisterLoadMapPostHook(function()
     dumped = true
     ExecuteInGameThread(function()
         local ok, err = pcall(function()
-            local blueprints = loadBlueprints()
+            loadBlueprints()
             DumpUSMAP(true)
             progress("Mappings completed; exporting game data")
-            exportGameData(blueprints)
+            exportGameData()
         end)
         if ok then
             mark("ok")

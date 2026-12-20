@@ -1,330 +1,560 @@
 {
   "Accelerated Prey Drive": {
-    "EffectValue": 0.10000000149011612,
-    "EffectValueLife2": 0.15000000596046448,
-    "EffectValueLife3": 0.20000000298023224,
-    "MutationDescription": "Deal more damage to animals with low health",
-    "MutationType": "ETIMutationTypes::Carnivore",
-    "bHasRequirement": false
+    "description": "Deal more damage to animals with low health",
+    "diet": "carnivore",
+    "effectValue": 0.10000000149011612,
+    "effectValueLife2": 0.15000000596046448,
+    "effectValueLife3": 0.20000000298023224,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Advanced Gestation": {
-    "EffectValue": 0.5,
-    "EffectValueLife2": 0.75,
-    "EffectValueLife3": 1,
-    "MutationDescription": "Faster Egg Gestation/Incubation/Cooldown Rate",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Faster Egg Gestation/Incubation/Cooldown Rate",
+    "diet": "any",
+    "effectValue": 0.5,
+    "effectValueLife2": 0.75,
+    "effectValueLife3": 1,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Augmented Tapetum": {
-    "EffectValue": 1,
-    "EffectValueLife2": 2,
-    "EffectValueLife3": 3,
-    "MutationDescription": "Have increased vision at night",
-    "MutationType": "ETIMutationTypes::CarnivoreExceptional",
-    "bHasRequirement": true
+    "description": "Have increased vision at night",
+    "diet": "carnivore",
+    "effectValue": 1,
+    "effectValueLife2": 2,
+    "effectValueLife3": 3,
+    "requiresUnlock": true,
+    "slots": [
+      2,
+      4
+    ]
   },
   "Barometric Sensitivity": {
-    "EffectValue": 1,
-    "EffectValueLife2": 1,
-    "EffectValueLife3": 1,
-    "MutationDescription": "Receive an indication prior to storms or droughts, no value",
-    "MutationType": "ETIMutationTypes::HerbivoreExceptional",
-    "bHasRequirement": false
+    "description": "Receive an indication prior to storms or droughts, no value",
+    "diet": "herbivore",
+    "effectValue": 1,
+    "effectValueLife2": 1,
+    "effectValueLife3": 1,
+    "requiresUnlock": false,
+    "slots": [
+      2,
+      4
+    ]
   },
   "Cannibalistic": {
-    "EffectValue": 1,
-    "EffectValueLife2": 1,
-    "EffectValueLife3": 1,
-    "MutationDescription": "For species that are not, by default, cannibals. Adds their own species as a preferred prey for nutrients, no value",
-    "MutationType": "ETIMutationTypes::CarnivoreExceptional",
-    "bHasRequirement": false
+    "description": "For species that are not, by default, cannibals. Adds their own species as a preferred prey for nutrients, no value",
+    "diet": "carnivore",
+    "effectValue": 1,
+    "effectValueLife2": 1,
+    "effectValueLife3": 1,
+    "requiresUnlock": false,
+    "slots": [
+      2,
+      4
+    ]
   },
   "Cellular Regeneration": {
-    "EffectValue": 0.10000000149011612,
-    "EffectValueLife2": 0.15000000596046448,
-    "EffectValueLife3": 0.25,
-    "MutationDescription": "Recovers health slightly faster",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Recovers health slightly faster",
+    "diet": "any",
+    "effectValue": 0.10000000149011612,
+    "effectValueLife2": 0.15000000596046448,
+    "effectValueLife3": 0.25,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Congenital Hypoalgesia": {
-    "EffectValue": 0.15000000596046448,
-    "EffectValueLife2": 0.20000000298023224,
-    "EffectValueLife3": 0.25,
-    "MutationDescription": "Reduce incoming damage when fighting larger species",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Reduce incoming damage when fighting larger species",
+    "diet": "any",
+    "effectValue": 0.15000000596046448,
+    "effectValueLife2": 0.20000000298023224,
+    "effectValueLife3": 0.25,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Efficient Digestion": {
-    "EffectValue": 0.20000000298023224,
-    "EffectValueLife2": 0.25,
-    "EffectValueLife3": 0.30000001192092896,
-    "MutationDescription": "Your food drains more slowly",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Your food drains more slowly",
+    "diet": "any",
+    "effectValue": 0.20000000298023224,
+    "effectValueLife2": 0.25,
+    "effectValueLife3": 0.30000001192092896,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Enhanced Digestion": {
-    "EffectValue": 0.10000000149011612,
-    "EffectValueLife2": 0.15000000596046448,
-    "EffectValueLife3": 0.25,
-    "MutationDescription": "Decrease nutrition decay rate",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": true
+    "description": "Decrease nutrition decay rate",
+    "diet": "any",
+    "effectValue": 0.10000000149011612,
+    "effectValueLife2": 0.15000000596046448,
+    "effectValueLife3": 0.25,
+    "requiresUnlock": true,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Enlarged meniscus": {
-    "EffectValue": 1,
-    "EffectValueLife2": 1,
-    "EffectValueLife3": 1,
-    "MutationDescription": "Fall damage hits stamina before draining health, no value",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Fall damage hits stamina before draining health, no value",
+    "diet": "any",
+    "effectValue": 1,
+    "effectValueLife2": 1,
+    "effectValueLife3": 1,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Epidermal Fibrosis": {
-    "EffectValue": 0.15000000596046448,
-    "EffectValueLife2": 0.20000000298023224,
-    "EffectValueLife3": 0.25,
-    "MutationDescription": "Increase bleed resistance",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Increase bleed resistance",
+    "diet": "any",
+    "effectValue": 0.15000000596046448,
+    "effectValueLife2": 0.20000000298023224,
+    "effectValueLife3": 0.25,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Featherweight": {
-    "EffectValue": 0.15000000596046448,
-    "EffectValueLife2": 0.3499999940395355,
-    "EffectValueLife3": 0.5,
-    "MutationDescription": "Your footprints fade much faster",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Your footprints fade much faster",
+    "diet": "any",
+    "effectValue": 0.15000000596046448,
+    "effectValueLife2": 0.3499999940395355,
+    "effectValueLife3": 0.5,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Heightened Ghrelin": {
-    "EffectValue": 0.25,
-    "EffectValueLife2": 0.5,
-    "EffectValueLife3": 0.75,
-    "MutationDescription": "Increase overeating capacity by a large amount",
-    "MutationType": "ETIMutationTypes::GenericExceptional",
-    "bHasRequirement": true
+    "description": "Increase overeating capacity by a large amount",
+    "diet": "any",
+    "effectValue": 0.25,
+    "effectValueLife2": 0.5,
+    "effectValueLife3": 0.75,
+    "requiresUnlock": true,
+    "slots": [
+      2,
+      4
+    ]
   },
   "Hematophagy": {
-    "EffectValue": 0.15000000596046448,
-    "EffectValueLife2": 0.25,
-    "EffectValueLife3": 0.3499999940395355,
-    "MutationDescription": "Restore some thirst when eating",
-    "MutationType": "ETIMutationTypes::Carnivore",
-    "bHasRequirement": false
+    "description": "Restore some thirst when eating",
+    "diet": "carnivore",
+    "effectValue": 0.15000000596046448,
+    "effectValueLife2": 0.25,
+    "effectValueLife3": 0.3499999940395355,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Hemomania": {
-    "EffectValue": 0.05000000074505806,
-    "EffectValueLife2": 0.07000000029802322,
-    "EffectValueLife3": 0.10000000149011612,
-    "MutationDescription": "Do extra damage on a bleeding target",
-    "MutationType": "ETIMutationTypes::Carnivore",
-    "bHasRequirement": false
+    "description": "Do extra damage on a bleeding target",
+    "diet": "carnivore",
+    "effectValue": 0.05000000074505806,
+    "effectValueLife2": 0.07000000029802322,
+    "effectValueLife3": 0.10000000149011612,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Hydrodynamic": {
-    "EffectValue": 0.15000000596046448,
-    "EffectValueLife2": 0.20000000298023224,
-    "EffectValueLife3": 0.25,
-    "MutationDescription": "Increased swimming speed",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Increased swimming speed",
+    "diet": "any",
+    "effectValue": 0.15000000596046448,
+    "effectValueLife2": 0.20000000298023224,
+    "effectValueLife3": 0.25,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Hydroregenerative": {
-    "EffectValue": 0.25,
-    "EffectValueLife2": 0.5,
-    "EffectValueLife3": 0.75,
-    "MutationDescription": "Recover health faster during rain",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Recover health faster during rain",
+    "diet": "any",
+    "effectValue": 0.25,
+    "effectValueLife2": 0.5,
+    "effectValueLife3": 0.75,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Hypermetabolic Inanition": {
-    "EffectValue": 0.15000000596046448,
-    "EffectValueLife2": 0.20000000298023224,
-    "EffectValueLife3": 0.25,
-    "MutationDescription": "The less hunger you have, the more damage you deal",
-    "MutationType": "ETIMutationTypes::CarnivoreExceptional",
-    "bHasRequirement": false
+    "description": "The less hunger you have, the more damage you deal",
+    "diet": "carnivore",
+    "effectValue": 0.15000000596046448,
+    "effectValueLife2": 0.20000000298023224,
+    "effectValueLife3": 0.25,
+    "requiresUnlock": false,
+    "slots": [
+      2,
+      4
+    ]
   },
   "Hypervigilance": {
-    "EffectValue": 0.5,
-    "EffectValueLife2": 0.6000000238418579,
-    "EffectValueLife3": 0.699999988079071,
-    "MutationDescription": "Increases camera angles when eating and drinking. Increases footsteps audio from others",
-    "MutationType": "ETIMutationTypes::Herbivore",
-    "bHasRequirement": false
+    "description": "Increases camera angles when eating and drinking. Increases footsteps audio from others",
+    "diet": "herbivore",
+    "effectValue": 0.5,
+    "effectValueLife2": 0.6000000238418579,
+    "effectValueLife3": 0.699999988079071,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Increased Inspiratory Capacity": {
-    "EffectValue": 0.15000000596046448,
-    "EffectValueLife2": 0.20000000298023224,
-    "EffectValueLife3": 0.25,
-    "MutationDescription": "Increased O2 capacity",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Increased O2 capacity",
+    "diet": "any",
+    "effectValue": 0.15000000596046448,
+    "effectValueLife2": 0.20000000298023224,
+    "effectValueLife3": 0.25,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Infrasound Communication": {
-    "EffectValue": 0.5,
-    "EffectValueLife2": 0.6000000238418579,
-    "EffectValueLife3": 0.699999988079071,
-    "MutationDescription": "Make significantly less noise when talking in chat",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Make significantly less noise when talking in chat",
+    "diet": "any",
+    "effectValue": 0.5,
+    "effectValueLife2": 0.6000000238418579,
+    "effectValueLife3": 0.699999988079071,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Multichambered Lungs": {
-    "EffectValue": 0.05000000074505806,
-    "EffectValueLife2": 0.10000000149011612,
-    "EffectValueLife3": 0.15000000596046448,
-    "MutationDescription": "Reduce stamina regeneration threshold",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": true
+    "description": "Reduce stamina regeneration threshold",
+    "diet": "any",
+    "effectValue": 0.05000000074505806,
+    "effectValueLife2": 0.10000000149011612,
+    "effectValueLife3": 0.15000000596046448,
+    "requiresUnlock": true,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "NHJ-INF": {
-    "EffectValue": 1,
-    "EffectValueLife2": 1,
-    "EffectValueLife3": 1,
-    "MutationDescription": "N&%J3, 8iU$&#@0, no value",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "N&%J3, 8iU$&#@0, no value",
+    "diet": "any",
+    "effectValue": 1,
+    "effectValueLife2": 1,
+    "effectValueLife3": 1,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "NHJ-UND": {
-    "EffectValue": 1,
-    "EffectValueLife2": 1,
-    "EffectValueLife3": 1,
-    "MutationDescription": "N&%J3, 7ie%$*#, no value",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "N&%J3, 7ie%$*#, no value",
+    "diet": "any",
+    "effectValue": 1,
+    "effectValueLife2": 1,
+    "effectValueLife3": 1,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Nocturnal": {
-    "EffectValue": 0.05000000074505806,
-    "EffectValueLife2": 0.07000000029802322,
-    "EffectValueLife3": 0.10000000149011612,
-    "MutationDescription": "Faster health / locked health recovery during the night",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Faster health / locked health recovery during the night",
+    "diet": "any",
+    "effectValue": 0.05000000074505806,
+    "effectValueLife2": 0.07000000029802322,
+    "effectValueLife3": 0.10000000149011612,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Osteophagic": {
-    "EffectValue": 0.15000000596046448,
-    "EffectValueLife2": 0.20000000298023224,
-    "EffectValueLife3": 0.30000001192092896,
-    "MutationDescription": "Able to consume bones to regenerate fractures faster",
-    "MutationType": "ETIMutationTypes::Carnivore",
-    "bHasRequirement": true
+    "description": "Able to consume bones to regenerate fractures faster",
+    "diet": "carnivore",
+    "effectValue": 0.15000000596046448,
+    "effectValueLife2": 0.20000000298023224,
+    "effectValueLife3": 0.30000001192092896,
+    "requiresUnlock": true,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Osteosclerosis": {
-    "EffectValue": 0.20000000298023224,
-    "EffectValueLife2": 0.25,
-    "EffectValueLife3": 0.30000001192092896,
-    "MutationDescription": "Resist or Reduce Fracture damage",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Resist or Reduce Fracture damage",
+    "diet": "any",
+    "effectValue": 0.20000000298023224,
+    "effectValueLife2": 0.25,
+    "effectValueLife3": 0.30000001192092896,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Parthenogenesis": {
-    "EffectValue": 1,
-    "EffectValueLife2": 1,
-    "EffectValueLife3": 1,
-    "MutationDescription": "Allows the player to nest without a mate, no value",
-    "MutationType": "ETIMutationTypes::GenericExceptional",
-    "bHasRequirement": false
+    "description": "Allows the player to nest without a mate, no value",
+    "diet": "any",
+    "effectValue": 1,
+    "effectValueLife2": 1,
+    "effectValueLife3": 1,
+    "requiresUnlock": false,
+    "slots": [
+      2,
+      4
+    ]
   },
   "Photosynthetic Regeneration": {
-    "EffectValue": 0.10000000149011612,
-    "EffectValueLife2": 0.15000000596046448,
-    "EffectValueLife3": 0.20000000298023224,
-    "MutationDescription": "Regenerates stamina faster during the day",
-    "MutationType": "ETIMutationTypes::Herbivore",
-    "bHasRequirement": false
+    "description": "Regenerates stamina faster during the day",
+    "diet": "herbivore",
+    "effectValue": 0.10000000149011612,
+    "effectValueLife2": 0.15000000596046448,
+    "effectValueLife3": 0.20000000298023224,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Photosynthetic Tissue": {
-    "EffectValue": 0.05000000074505806,
-    "EffectValueLife2": 0.07000000029802322,
-    "EffectValueLife3": 0.10000000149011612,
-    "MutationDescription": "Faster health / locked health recovery during the day",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Faster health / locked health recovery during the day",
+    "diet": "any",
+    "effectValue": 0.05000000074505806,
+    "effectValueLife2": 0.07000000029802322,
+    "effectValueLife3": 0.10000000149011612,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Prolific Reproduction": {
-    "EffectValue": 0.10000000149011612,
-    "EffectValueLife2": 0.15000000596046448,
-    "EffectValueLife3": 0.20000000298023224,
-    "MutationDescription": "Your babies have increased health and stamina regen. Your babies require less food. Your babies grow faster",
-    "MutationType": "ETIMutationTypes::GenericExceptional",
-    "bHasRequirement": false
+    "description": "Your babies have increased health and stamina regen. Your babies require less food. Your babies grow faster",
+    "diet": "any",
+    "effectValue": 0.10000000149011612,
+    "effectValueLife2": 0.15000000596046448,
+    "effectValueLife3": 0.20000000298023224,
+    "requiresUnlock": false,
+    "slots": [
+      2,
+      4
+    ]
   },
   "Reabsorption": {
-    "EffectValue": 1,
-    "EffectValueLife2": 2,
-    "EffectValueLife3": 3,
-    "MutationDescription": "Recover a small amount of water during the rainy weather or while swimming in drinkable water",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Recover a small amount of water during the rainy weather or while swimming in drinkable water",
+    "diet": "any",
+    "effectValue": 1,
+    "effectValueLife2": 2,
+    "effectValueLife3": 3,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Reinforced Tendons": {
-    "EffectValue": 0.25,
-    "EffectValueLife2": 0.3499999940395355,
-    "EffectValueLife3": 0.5,
-    "MutationDescription": "Jumping costs less stamina",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": true
+    "description": "Jumping costs less stamina",
+    "diet": "any",
+    "effectValue": 0.25,
+    "effectValueLife2": 0.3499999940395355,
+    "effectValueLife3": 0.5,
+    "requiresUnlock": true,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Reniculate Kidneys": {
-    "EffectValue": 1,
-    "EffectValueLife2": 1,
-    "EffectValueLife3": 1,
-    "MutationDescription": "Can drink saltwater, no value",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": true
+    "description": "Can drink saltwater, no value",
+    "diet": "any",
+    "effectValue": 1,
+    "effectValueLife2": 1,
+    "effectValueLife3": 1,
+    "requiresUnlock": true,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Sequential Hermaphroditism": {
-    "EffectValue": 1,
-    "EffectValueLife2": 1,
-    "EffectValueLife3": 1,
-    "MutationDescription": "Taking this mutation will change your asset sex. Does not inherit by offspring, no value",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Taking this mutation will change your asset sex. Does not inherit by offspring, no value",
+    "diet": "any",
+    "effectValue": 1,
+    "effectValueLife2": 1,
+    "effectValueLife3": 1,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Social Behavior": {
-    "EffectValue": 1.5,
-    "EffectValueLife2": 2,
-    "EffectValueLife3": 3,
-    "MutationDescription": "Increased group size. Only applies to group leader",
-    "MutationType": "ETIMutationTypes::HerbivoreExceptional",
-    "bHasRequirement": false
+    "description": "Increased group size. Only applies to group leader",
+    "diet": "herbivore",
+    "effectValue": 1.5,
+    "effectValueLife2": 2,
+    "effectValueLife3": 3,
+    "requiresUnlock": false,
+    "slots": [
+      2,
+      4
+    ]
   },
   "Submerged Optical Retention": {
-    "EffectValue": 0.05000000074505806,
-    "EffectValueLife2": 0.10000000149011612,
-    "EffectValueLife3": 0.20000000298023224,
-    "MutationDescription": "Increased underwater vision range",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Increased underwater vision range",
+    "diet": "any",
+    "effectValue": 0.05000000074505806,
+    "effectValueLife2": 0.10000000149011612,
+    "effectValueLife3": 0.20000000298023224,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Sustained Hydration": {
-    "EffectValue": 0.20000000298023224,
-    "EffectValueLife2": 0.25,
-    "EffectValueLife3": 0.30000001192092896,
-    "MutationDescription": "Your water drains more slowly",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Your water drains more slowly",
+    "diet": "any",
+    "effectValue": 0.20000000298023224,
+    "effectValueLife2": 0.25,
+    "effectValueLife3": 0.30000001192092896,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Truculency": {
-    "EffectValue": 0.05000000074505806,
-    "EffectValueLife2": 0.10000000149011612,
-    "EffectValueLife3": 0.15000000596046448,
-    "MutationDescription": "Bucking has a higher chance to dismount latched animals",
-    "MutationType": "ETIMutationTypes::Herbivore",
-    "bHasRequirement": false
+    "description": "Bucking has a higher chance to dismount latched animals",
+    "diet": "herbivore",
+    "effectValue": 0.05000000074505806,
+    "effectValueLife2": 0.10000000149011612,
+    "effectValueLife3": 0.15000000596046448,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Wader": {
-    "EffectValue": 0.25,
-    "EffectValueLife2": 0.5,
-    "EffectValueLife3": 0.75,
-    "MutationDescription": "Less hindered when wading through shallow water",
-    "MutationType": "ETIMutationTypes::Generic",
-    "bHasRequirement": false
+    "description": "Less hindered when wading through shallow water",
+    "diet": "any",
+    "effectValue": 0.25,
+    "effectValueLife2": 0.5,
+    "effectValueLife3": 0.75,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "Xerocole Adaptation": {
-    "EffectValue": 0.15000000596046448,
-    "EffectValueLife2": 0.20000000298023224,
-    "EffectValueLife3": 0.25,
-    "MutationDescription": "Gain some water when eating plants",
-    "MutationType": "ETIMutationTypes::Herbivore",
-    "bHasRequirement": false
+    "description": "Gain some water when eating plants",
+    "diet": "herbivore",
+    "effectValue": 0.15000000596046448,
+    "effectValueLife2": 0.20000000298023224,
+    "effectValueLife3": 0.25,
+    "requiresUnlock": false,
+    "slots": [
+      1,
+      2,
+      3,
+      4
+    ]
   }
 }

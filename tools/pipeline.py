@@ -659,6 +659,40 @@ def inventory(stage, source_paths):
 
 
 
+def mutation_catalogue(native):
+    # ETIMutationTypes distinguishes diet and exceptional mutations.
+    # Exceptional mutations are selectable in slots 2 and 4; regular
+    # mutations can use any unlocked slot. This slot convention is also
+    # documented at https://thefreakingisle.com/shop/mutations?guide=mutations.
+    types = {
+        'Generic': ('any', [1, 2, 3, 4]),
+        'Herbivore': ('herbivore', [1, 2, 3, 4]),
+        'Carnivore': ('carnivore', [1, 2, 3, 4]),
+        'GenericExceptional': ('any', [2, 4]),
+        'HerbivoreExceptional': ('herbivore', [2, 4]),
+        'CarnivoreExceptional': ('carnivore', [2, 4]),
+    }
+    result = {}
+    for name, row in native.items():
+        kind = row['MutationType']
+        prefix = 'ETIMutationTypes::'
+        if not kind.startswith(prefix) or kind.removeprefix(prefix) not in types:
+            raise ValueError(f'Unknown native mutation type: {kind}')
+        diet, slots = types[kind.removeprefix(prefix)]
+        result[name] = {
+            'description': row['MutationDescription'],
+            'diet': diet,
+            'effectValue': row['EffectValue'],
+            'effectValueLife2': row['EffectValueLife2'],
+            'effectValueLife3': row['EffectValueLife3'],
+            'requiresUnlock': row['bHasRequirement'],
+            'slots': slots,
+        }
+    if not result:
+        raise ValueError('Native mutation catalogue is empty')
+    return result
+
+
 def add_game_data(stage, manifest, source):
     data = read_json(source)
     # Use the same ID as the model's character directory, not the display name.
@@ -671,9 +705,7 @@ def add_game_data(stage, manifest, source):
             raise ValueError(f'Duplicate character ID: {character_id}')
         characters[character_id] = entry
     outputs = {'characters': ('characters.json', characters),
-               'mutations': ('mutations.json', data['mutations'])}
-    if not data['mutations']:
-        raise ValueError('Native mutation catalogue is empty')
+               'mutations': ('mutations.json', mutation_catalogue(data['mutations']))}
     for category in ('migration', 'patrol', 'sanctuaries'):
         outputs[category] = (f'zones/{category}.json', data['zones'][category])
     if any(entry['diet'] not in {'herbivore', 'omnivore', 'carnivore'}
@@ -693,7 +725,7 @@ def add_game_data(stage, manifest, source):
                                    allow_nan=False) + '\n', encoding='utf-8', newline='\n')
         manifest['data'][category] = relative
         manifest['files'].append({'path': relative, 'bytes': path.stat().st_size,
-                                  'source_path': ('TICharacterBase.LifecycleMutationsList' if category == 'mutations'
+                                  'source_path': ('TIGameModeBase.LifecycleMutations' if category == 'mutations'
                                                   else 'Gateway runtime reflection')})
     manifest['counts']['.json'] = len(outputs)
     manifest['schema_version'] = 10

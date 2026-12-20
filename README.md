@@ -8,6 +8,7 @@ Raw Unreal JSON, material dumps, cooked packages, and conversion intermediates a
 
 - `assets/characters/`: browser-ready character models, textures, and animation banks.
 - `assets/characters.json`: native character names and diets.
+- `assets/mutations.json`: native mutation definitions and eligibility categories.
 - `assets/zones/`: Gateway zone geometry.
 - `manifest.json`: browser-facing asset catalogue.
 - `site/`: Three.js demo.
@@ -29,6 +30,7 @@ Models are geometry-only GLBs. Native animation clips are individual, losslessly
 The existing dedicated-server mapping session also exports selected reflected game data. Files are indented, deterministically ordered JSON for readable Git diffs, and use the same build as the snapshot:
 
 - `assets/characters.json`: object keyed by the character directory ID (lowercase, matching `assets/characters/<id>/`), with `name` and `diet` fields from `TIGameModeBase.CookedClasses` and `AvailableClasses`. Disabled cooked characters are retained. Only the three character-selection categories are included: `herbivore`, `omnivore`, and `carnivore`, from the native diet enum.
+- `assets/mutations.json`: object keyed by the native mutation name from the live `TIGameModeBase.LifecycleMutations` registry (`FMutationsData`). Contains `description`, `effectValue`, `effectValueLife2`, `effectValueLife3`, `diet`, `requiresUnlock`, and `slots`. Diet and slot categories are decoded from `ETIMutationTypes`: `Generic` means `any`, `Herbivore` and `Carnivore` retain their named diet, and exceptional variants use slots 2 and 4 rather than all four ([slot convention cross-check](https://thefreakingisle.com/shop/mutations?guide=mutations)). `requiresUnlock` is the native `bHasRequirement` flag; it is not an inferred quest description or a guarantee of species-specific eligibility. Effect values retain the native units and numbers, not percentages. All authored entries, including internal-looking names, are preserved.
 - `assets/zones/migration.json`: main edible spawners marked eligible for species or player migration, excluding patrol and sanctuary areas.
 - `assets/zones/patrol.json`: native edible spawners with authored `EPS_Patrol` and `AdvancedFoodSpawner` zone labels, regardless of their current runtime migration assignment.
 - `assets/zones/sanctuaries.json`: edible spawners marked as sanctuaries.
