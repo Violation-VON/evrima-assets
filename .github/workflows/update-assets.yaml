@@ -47,6 +47,7 @@ jobs:
       MESHOPT_VERSION: '1.3.0'
     outputs:
       site_ready: ${{ steps.pages.outputs.ready }}
+      release_ready: ${{ steps.release-artifact.conclusion == 'success' }}
       build_id: ${{ steps.build.outputs.client_build_id }}
       server_build_id: ${{ steps.build.outputs.build_id }}
       client_manifest: ${{ steps.build.outputs.client_manifest }}
@@ -68,7 +69,7 @@ jobs:
         shell: pwsh
         env:
           EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/asset_metadata.py', 'tools/web_catalog.py', 'tools/web_codecs.py', 'tools/meshopt.mjs', 'tools/animations.mjs', 'tools/extract-native-data.lua', 'tools/config.json', 'tools/build-*.ps1', 'tools/native-discovery.cs') }}
-          PACKAGING_HASH: ${{ hashFiles('packages/**', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py') }}
+          PACKAGING_HASH: ${{ hashFiles('packages/data/package.json', 'packages/data/tsconfig.json', 'packages/data/**/*.json.d.ts', 'packages/data/src/index.ts', 'packages/models/package.json', 'packages/models/tsconfig.json', 'packages/models/src/models.ts', 'packages/models/src/index.ts', 'packages/models/src/download.ts', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py', 'tools/export_names.py') }}
           VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', 'tools/asset_metadata.py', 'tools/export_names.py') }}
         run: |
           "EVRIMA_EXTRACT_FINGERPRINT=v8-$env:EXTRACT_HASH-three-$env:THREE_VERSION-meshopt-$env:MESHOPT_VERSION" >> $env:GITHUB_ENV
@@ -94,6 +95,8 @@ jobs:
         shell: pwsh
         env:
           FORCE: ${{ inputs.force || false }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          PUBLISH_ENABLED: ${{ vars.NPM_RELEASE_ENABLED == 'true' }}
           IS_PUSH: ${{ github.event_name == 'push' }}
           BOOTSTRAP: ${{ steps.bootstrap.outputs.reusable }}
         run: |
@@ -108,17 +111,23 @@ jobs:
           } else {
             python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase build --force
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            if ($env:FORCE -ne 'true' -and $env:IS_PUSH -ne 'true') {
-              $outputs = Get-Content -Raw $env:GITHUB_OUTPUT | ConvertFrom-StringData
-              try {
-                $live = Invoke-RestMethod -Uri "https://violation-von.github.io/evrima-assets/catalog.json?check=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -TimeoutSec 15
-                if ($live.client_manifest -eq $outputs.client_manifest -and $live.server_build_id -eq $outputs.build_id -and $live.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT -and $live.viewer_revision -eq $env:EVRIMA_VIEWER_FINGERPRINT) {
-                  'needed=false' >> $env:GITHUB_OUTPUT
-                  Write-Host 'Build and deployed viewer are current.'
-                }
-              } catch { Write-Host 'No matching live catalog; package and deploy.' }
-            }
           }
+          $outputs = Get-Content -Raw $env:GITHUB_OUTPUT | ConvertFrom-StringData
+          $siteNeeded = $true
+          if ($env:FORCE -ne 'true') {
+            try {
+              $live = Invoke-RestMethod -Uri "https://violation-von.github.io/evrima-assets/catalog.json?check=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -TimeoutSec 15
+              $siteNeeded = !($live.client_manifest -eq $outputs.client_manifest -and $live.server_build_id -eq $outputs.build_id -and $live.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT -and $live.viewer_revision -eq $env:EVRIMA_VIEWER_FINGERPRINT)
+            } catch { Write-Host 'No matching live catalog; package and deploy.' }
+          }
+          $release = if (Test-Path release.json) { Get-Content -Raw release.json | ConvertFrom-Json } else { $null }
+          $releaseNeeded = $env:PUBLISH_ENABLED -eq 'true' -and $env:DRY_RUN -ne 'true' -and (
+            !$release -or !$published -or $release.packaging_fingerprint -ne $env:EVRIMA_PACKAGING_FINGERPRINT -or
+            $published.build_id -ne $outputs.client_build_id -or $published.server_build_id -ne $outputs.build_id -or
+            $published.client_manifest -ne $outputs.client_manifest -or $published.extraction_fingerprint -ne $env:EVRIMA_EXTRACT_FINGERPRINT -or $env:FORCE -eq 'true')
+          "site_needed=$siteNeeded".ToLowerInvariant() >> $env:GITHUB_OUTPUT
+          "release_needed=$releaseNeeded".ToLowerInvariant() >> $env:GITHUB_OUTPUT
+          "needed=$($siteNeeded -or $releaseNeeded -or $env:FORCE -eq 'true' -or $env:DRY_RUN -eq 'true')".ToLowerInvariant() >> $env:GITHUB_OUTPUT
       - name: Restore extracted assets
         if: steps.build.outputs.needed == 'true' && inputs.force != true
         id: snapshot-cache
@@ -341,20 +350,21 @@ jobs:
           python tools/generate_packages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package model inspector
-        if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
+        if: steps.build.outputs.site_needed == 'true' && inputs.dry_run != true
         shell: pwsh
         run: |
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
           python tools/build_pages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json') (Join-Path $env:RUNNER_TEMP 'evrima-three/node_modules/three') (Join-Path $env:RUNNER_TEMP 'evrima-pages')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Upload Pages artifact
-        if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
+        if: steps.build.outputs.site_needed == 'true' && inputs.dry_run != true
         id: upload-pages
         uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: ${{ runner.temp }}/evrima-pages
       - name: Commit generated package source
-        if: steps.upload-pages.conclusion == 'success' && inputs.dry_run != true
+        id: source
+        if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
         shell: pwsh
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
@@ -366,7 +376,7 @@ jobs:
           git add -- packages/data packages/models
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git diff --cached --quiet
-          if ($LASTEXITCODE -eq 0) { exit 0 }
+          if ($LASTEXITCODE -eq 0) { "target=$checkedOut" >> $env:GITHUB_OUTPUT; exit 0 }
           if ($LASTEXITCODE -ne 1) { exit $LASTEXITCODE }
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -374,58 +384,44 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git push origin "HEAD:refs/heads/$env:BRANCH"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Release binaries and commit metadata
-        id: publish-assets
-        # Paused until npm publishing and GitHub release finalisation are coordinated.
-        if: ${{ false }}
+          "target=$((git rev-parse HEAD).Trim())" >> $env:GITHUB_OUTPUT
+      - name: Prepare coordinated release
+        id: prepare-release
+        if: steps.build.outputs.release_needed == 'true' && steps.source.outputs.target != ''
+        shell: pwsh
+        env:
+          TARGET: ${{ steps.source.outputs.target }}
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          python tools/release_assets.py prepare --work $work --target $env:TARGET
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Record unchanged asset snapshot
+        if: steps.prepare-release.outputs.unchanged == 'true'
         shell: pwsh
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
-          GH_TOKEN: ${{ github.token }}
         run: |
-          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          # A new viewer/extractor commit may arrive during a long extraction.
-          # Do not publish a stale snapshot or overwrite the newer branch.
-          $checkedOut = (git rev-parse HEAD).Trim()
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          function Test-Superseded {
-            $remote = git ls-remote --exit-code origin "refs/heads/$env:BRANCH"
-            if ($LASTEXITCODE -ne 0) { throw 'Cannot verify current remote branch' }
-            return (($remote -split '\s+')[0] -ne $checkedOut)
-          }
-          if (Test-Superseded) {
-            Write-Host 'Build superseded by a newer commit; skipping publication.'
-            'superseded=true' >> $env:GITHUB_OUTPUT
-            exit 0
-          }
-          python tools/release_assets.py release --work $work
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if (Test-Superseded) {
-            'superseded=true' >> $env:GITHUB_OUTPUT
-            exit 0
-          }
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- assets manifest.json release.json packages/data packages/models
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git add -- manifest.json
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 0) { exit 0 }
           if ($LASTEXITCODE -ne 1) { exit $LASTEXITCODE }
-          $build = (Get-Content manifest.json -Raw | ConvertFrom-Json).build_id
-          git commit -m "chore(assets): update Evrima build $build"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(assets): record unchanged upstream snapshot"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git push origin "HEAD:refs/heads/$env:BRANCH"
-          if ($LASTEXITCODE -ne 0) {
-            $pushExit = $LASTEXITCODE
-            if (Test-Superseded) {
-              Write-Host 'Branch advanced during publication; skipping obsolete deployment.'
-              'superseded=true' >> $env:GITHUB_OUTPUT
-              exit 0
-            }
-            exit $pushExit
-          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload release handoff
+        id: release-artifact
+        if: steps.prepare-release.outputs.ready == 'true'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coordinated-release
+          path: ${{ runner.temp }}/evrima-assets/release-output
+          compression-level: 0
+          retention-days: 90
       - name: Mark Pages snapshot ready
-        if: steps.upload-pages.conclusion == 'success' && steps.publish-assets.outputs.superseded != 'true'
+        if: steps.upload-pages.conclusion == 'success' && steps.source.outputs.target != ''
         id: pages
         shell: pwsh
         run: "'ready=true' >> $env:GITHUB_OUTPUT"
@@ -440,11 +436,10 @@ jobs:
 
   npm:
     needs: extract
-    # Do not publish the previously staged npm artefacts automatically.
-    if: ${{ false }}
+    if: vars.NPM_RELEASE_ENABLED == 'true' && needs.extract.outputs.release_ready == 'true' && inputs.dry_run != true
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       id-token: write
     steps:
       - uses: actions/checkout@v7.0.1
@@ -459,13 +454,28 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.14'
-      - name: Publish release packages if not already published
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: coordinated-release
+          path: ${{ runner.temp }}/evrima-npm
+      - name: Install npm with trusted publishing support
+        run: npm install -g npm@12.2.3
+      - name: Publish both npm versions, then release the archive
         env:
           GH_TOKEN: ${{ github.token }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ ! -f release.json ]; then echo "No released snapshot"; exit 0; fi
-          npm install -g npm@12.2.3
-          python tools/release_assets.py npm --work "${RUNNER_TEMP}/evrima-npm"
+          python tools/release_assets.py publish --work "${RUNNER_TEMP}/evrima-npm"
+      - name: Commit published snapshot
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets manifest.json release.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(assets): record coordinated release"
+          git push origin "HEAD:refs/heads/$BRANCH"
 
   deploy:
     needs: extract

@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import time
 import shutil
 import subprocess
 import tarfile
@@ -158,7 +159,12 @@ def build_packages(stage, manifest_path, output, version, archive):
     return packages
 
 
-def release(work, repo, target):
+def next_version(state):
+    major, minor, patch = map(int, state["version"].split(".")) if state else (0, 1, -1)
+    return f"{major}.{minor}.{patch + 1}"
+
+
+def prepare(work, repo, target):
     stage, manifest_path = work / "staged-assets", work / "export-manifest.json"
     manifest = read(manifest_path)
     files = inventory(stage, manifest)
@@ -166,35 +172,15 @@ def release(work, repo, target):
     snapshot = snapshot_id(files, manifest, packaging)
     state = read(STATE) if STATE.exists() else None
     if state and state["snapshot"] == snapshot:
-        print(f"Release {state['tag']} already contains this snapshot.", flush=True)
-        return state
-    releases = json.loads(run("gh", "release", "list", "--limit", "1000", "--json", "tagName,name,isDraft", capture=True))
-    existing = [r for r in releases if re.fullmatch(r"assets-v\d+\.\d+\.\d+", r["tagName"])]
-    matching = None
-    for candidate in existing:
-        if state and tuple(map(int, candidate["tagName"].removeprefix(TAG_PREFIX).split("."))) <= tuple(map(int, state["version"].split("."))):
-            continue
-        description = json.loads(run("gh", "release", "view", candidate["tagName"], "--json", "body", capture=True))
-        if f"<!-- snapshot:{snapshot} -->" in description.get("body", ""):
-            matching = candidate
-            break
-    if matching:
-        tag = matching["tagName"]
-        version = tag.removeprefix(TAG_PREFIX)
-        if not matching["isDraft"]:
-            download_release(tag, "release.json", work)
-            record = read(work / "release.json")
-            if record["snapshot"] != snapshot or record["tag"] != tag:
-                raise ValueError("Release descriptor mismatch")
-            return record
-    else:
-        versions = [tuple(map(int, r["tagName"].removeprefix(TAG_PREFIX).split("."))) for r in existing]
-        if state:
-            versions.append(tuple(map(int, state["version"].split("."))))
-        major, minor, patch = max(versions, default=(0, 1, -1))
-        version = f"{major}.{minor}.{patch + 1}"
-        tag = TAG_PREFIX + version
-
+        print("Snapshot already published.")
+        # Identical asset bytes may accompany a new upstream build. Record the
+        # new provenance without allocating another package version or tag.
+        shutil.copyfile(manifest_path, ROOT / "manifest.json")
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as file:
+            file.write("unchanged=true\n")
+        return
+    version = next_version(state)
+    tag = TAG_PREFIX + version
     output = work / "release-output"
     shutil.rmtree(output, ignore_errors=True)
     output.mkdir()
@@ -202,77 +188,164 @@ def release(work, repo, target):
     archive_files(files, binary)
     if binary.stat().st_size >= 2 * 1024**3:
         raise ValueError("Binary archive exceeds GitHub's per-release-asset limit")
-    archive = {"version": version, "url": f"https://github.com/{repo}/releases/download/{tag}/{ARCHIVE}",
-               "sha256": digest(binary).hexdigest()}
+    archive = {"sha256": digest(binary).hexdigest(),
+               "url": f"https://github.com/{repo}/releases/download/{tag}/{ARCHIVE}"}
     packages = build_packages(stage, manifest_path, output, version, archive)
     record = {"version": version, "tag": tag, "snapshot": snapshot,
-              "packaging_fingerprint": packaging, "archive": archive, "packages": packages}
+              "packaging_fingerprint": packaging, "archive": archive,
+              "packages": packages, "target": target,
+              "previous_version": state["version"] if state else None}
     write(output / "release.json", record)
-    if not matching:
-        run("gh", "release", "create", tag, "--draft", "--target", target,
-            "--title", f"Evrima assets {version}",
-            "--notes", f"Client build {manifest['build_id']}; server build {manifest['server_build_id']}.\n\n<!-- snapshot:{snapshot} -->")
-    run("gh", "release", "upload", tag, str(binary), str(output / "release.json"),
-        *(str(output / value["file"]) for value in packages.values()), "--clobber")
-    run("gh", "release", "edit", tag, "--draft=false")
-    return record
+    shutil.copyfile(manifest_path, output / "manifest.json")
+    for path in manifest["data"].values():
+        destination = output / "assets" / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(stage / path, destination)
+    # Package tarballs are only a private-to-the-workflow handoff, not release assets.
+    for name in PACKAGE_NAMES:
+        shutil.rmtree(output / name)
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as file:
+        file.write("ready=true\n")
 
 
-def commit_metadata(work, repo, target):
-    record = release(work, repo, target)
-    stage, manifest_path = work / "staged-assets", work / "export-manifest.json"
-    manifest = read(manifest_path)
+def registry_integrity(spec):
+    result = subprocess.run(["npm", "view", spec, "dist.integrity", "--json", "--prefer-online"],
+                            cwd=ROOT, text=True, capture_output=True)
+    if result.returncode == 0:
+        return json.loads(result.stdout) if result.stdout.strip() else None
+    if "E404" in result.stderr or "E404" in result.stdout:
+        return None
+    raise RuntimeError(f"Cannot inspect {spec}: {result.stderr}")
+
+
+def verify_packages(work, state):
+    for name in PACKAGE_NAMES:
+        package = state["packages"][name]
+        file = work / package["file"]
+        integrity = "sha512-" + base64.b64encode(digest(file, "sha512").digest()).decode()
+        if integrity != package["integrity"]:
+            raise ValueError(f"Package integrity mismatch: {name}")
+        spec = f"@evrima-assets/{name}@{state['version']}"
+        existing = registry_integrity(spec)
+        if existing is not None and existing != integrity:
+            raise ValueError(f"Registry contains different content at {spec}; retry the original release workflow")
+
+
+def publish_packages(work, state):
+    verify_packages(work, state)
+    for name in PACKAGE_NAMES:
+        package = state["packages"][name]
+        spec = f"@evrima-assets/{name}@{state['version']}"
+        if registry_integrity(spec) is None:
+            npm("publish", str(work / package["file"]), "--access", "public", "--tag", "candidate", "--ignore-scripts")
+        for attempt in range(10):
+            observed = registry_integrity(spec)
+            if observed == package["integrity"]:
+                break
+            if observed is not None:
+                raise ValueError(f"Registry contains different content at {spec}")
+            time.sleep(3)
+        else:
+            raise ValueError(f"Registry failed integrity verification for {spec}")
+
+
+def get_release(repo, tag):
+    releases = json.loads(run("gh", "api", "--paginate", "--slurp",
+                              f"repos/{repo}/releases?per_page=100", capture=True))
+    matches = [item for page in releases for item in page if item["tag_name"] == tag]
+    if len(matches) > 1:
+        raise ValueError(f"Duplicate releases for {tag}")
+    return matches[0] if matches else None
+
+
+def verify_release(release, state):
+    if f"<!-- snapshot:{state['snapshot']} -->" not in (release.get("body") or ""):
+        raise ValueError("Existing release belongs to a different snapshot")
+    if release["target_commitish"] != state["target"]:
+        raise ValueError("Existing release belongs to a different source commit")
+    assets = release["assets"]
+    if any(asset["name"] != ARCHIVE for asset in assets) or len(assets) > 1:
+        raise ValueError("Unexpected release assets; refusing to replace them")
+    if assets and (assets[0]["state"] != "uploaded" or assets[0].get("digest") != "sha256:" + state["archive"]["sha256"]):
+        raise ValueError("Existing archive differs from the verified package checksum")
+    return bool(assets)
+
+
+def publish(work, repo):
+    state = read(work / "release.json")
+    tag = state["tag"]
+    validate_archive(work / ARCHIVE, state["archive"])
+    # Fail before any publication if the tag is already occupied by other content.
+    existing = get_release(repo, tag)
+    if existing:
+        verify_release(existing, state)
+    else:
+        refs = run("git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}", capture=True)
+        if refs:
+            raise ValueError(f"Tag {tag} already exists without a matching release")
+    current = read(STATE) if STATE.exists() else None
+    if current and current["version"] not in (state["previous_version"], state["version"]):
+        raise ValueError("Release state advanced; refusing to publish an older snapshot")
+    if current and current["version"] == state["version"] and current["snapshot"] != state["snapshot"]:
+        raise ValueError("Release state contains different content")
+    publish_packages(work, state)
+    # Both immutable npm versions must exist and match before creating any Git tag.
+    if not existing:
+        run("gh", "release", "create", tag, "--draft", "--target", state["target"],
+            "--title", f"Evrima assets {state['version']}",
+            "--notes", f"<!-- snapshot:{state['snapshot']} -->")
+        existing = get_release(repo, tag)
+    if not verify_release(existing, state):
+        if not existing["draft"]:
+            raise ValueError("Published release is missing its archive; refusing to mutate it")
+        run("gh", "release", "upload", tag, str(work / ARCHIVE))
+        existing = get_release(repo, tag)
+        if not verify_release(existing, state):
+            raise ValueError("Archive upload failed")
+    if existing["draft"]:
+        run("gh", "release", "edit", tag, "--draft=false")
+    published = get_release(repo, tag)
+    if not published or published["draft"] or not verify_release(published, state):
+        raise ValueError("GitHub release is not published")
+    refs = run("git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}", capture=True)
+    tag_refs = {ref: sha for sha, ref in (line.split() for line in refs.splitlines())}
+    tagged_commit = tag_refs.get(f"refs/tags/{tag}^{{}}", tag_refs.get(f"refs/tags/{tag}"))
+    if tagged_commit != state["target"]:
+        raise ValueError("Published tag points to a different source commit")
+    # Only expose latest once the exact downloadable archive exists.
+    for name in PACKAGE_NAMES:
+        spec = f"@evrima-assets/{name}@{state['version']}"
+        latest = json.loads(npm("view", spec, "dist-tags.latest", "--json", "--prefer-online", capture=True) or "null")
+        if latest and re.fullmatch(r"\d+\.\d+\.\d+", latest) and tuple(map(int, latest.split("."))) > tuple(map(int, state["version"].split("."))):
+            raise ValueError("Refusing to downgrade latest")
+        if latest != state["version"]:
+            npm("dist-tag", "add", spec, "latest")
+    for name in PACKAGE_NAMES:
+        spec = f"@evrima-assets/{name}@{state['version']}"
+        candidate = json.loads(npm("view", spec, "dist-tags.candidate", "--json", "--prefer-online", capture=True) or "null")
+        if candidate == state["version"]:
+            npm("dist-tag", "rm", f"@evrima-assets/{name}", "candidate")
+    manifest = read(work / "manifest.json")
     for path in manifest["data"].values():
         destination = ROOT / "assets" / path
         destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(stage / path, destination)
-    shutil.copyfile(manifest_path, ROOT / "manifest.json")
-    write(STATE, record)
-    # The complete verified binary archive exists before removing anything from the checkout.
-    shutil.rmtree(ROOT / "assets/characters", ignore_errors=True)
-    print(f"Ready to commit game data for {record['tag']}", flush=True)
-
-
-def publish_npm(work):
-    state = read(STATE)
-    for name in PACKAGE_NAMES:
-        record = state["packages"][name]
-        download_release(state["tag"], record["file"], work)
-        file = work / record["file"]
-        integrity = "sha512-" + base64.b64encode(digest(file, "sha512").digest()).decode()
-        if integrity != record["integrity"]:
-            raise ValueError(f"Package integrity mismatch: {name}")
-        spec = f"@evrima-assets/{name}@{state['version']}"
-        command = ["npm.cmd" if os.name == "nt" else "npm", "view", spec, "dist.integrity", "--json"]
-        result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-        if result.returncode == 0:
-            published = json.loads(result.stdout) if result.stdout.strip() else None
-            if published != integrity:
-                raise ValueError(f"Registry contains different content at {spec}")
-        elif "E404" in result.stderr or "E404" in result.stdout:
-            npm("publish", str(file), "--access", "public", "--tag", "candidate", "--ignore-scripts")
-        else:
-            raise RuntimeError(f"Cannot inspect {spec}: {result.stderr}")
-    for name in PACKAGE_NAMES:
-        latest = json.loads(npm("view", f"@evrima-assets/{name}@{state['version']}", "dist-tags.latest", "--json", capture=True) or "null")
-        if latest != state["version"]:
-            if latest and re.fullmatch(r"\d+\.\d+\.\d+", latest) and tuple(map(int, latest.split("."))) > tuple(map(int, state["version"].split("."))):
-                raise ValueError(f"Refusing to downgrade latest tag: {name}")
-            npm("dist-tag", "add", f"@evrima-assets/{name}@{state['version']}", "latest")
+        shutil.copyfile(work / "assets" / path, destination)
+    shutil.copyfile(work / "manifest.json", ROOT / "manifest.json")
+    write(STATE, state)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("restore", "release", "npm"))
+    parser.add_argument("phase", choices=("restore", "prepare", "publish"))
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "Violation-VON/evrima-assets"))
-    parser.add_argument("--target", default=os.environ.get("GITHUB_SHA", "main"))
+    parser.add_argument("--target")
     args = parser.parse_args()
     args.work = args.work.resolve()
     args.work.mkdir(parents=True, exist_ok=True)
     if args.phase == "restore":
         restore(args.work)
-    elif args.phase == "release":
-        commit_metadata(args.work, args.repo, args.target)
+    elif args.phase == "prepare":
+        prepare(args.work, args.repo, args.target or run("git", "rev-parse", "HEAD", capture=True))
     else:
-        publish_npm(args.work)
+        publish(args.work, args.repo)

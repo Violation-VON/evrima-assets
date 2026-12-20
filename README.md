@@ -60,13 +60,19 @@ Raw JSON is also exported by the data package: `@evrima-assets/data/characters.j
 Other runtimes and bundlers may resolve or serve the same package subpath directly. The CLI is not exported to browser code. Use the same CLI for a manual download:
 
 ```sh
-npx --ignore-scripts @evrima-assets/models@0.1.0 --output ./assets
+npx --ignore-scripts @evrima-assets/models@0.1.1 --output ./assets
 ```
 
 `--output` is the directory in which `characters/` is created. The invoked package version determines the exact archive; the CLI does not look up `latest` at runtime. It caches the verified archive and refuses to overwrite an unmanaged character directory.
 
 ### Automated releases
 
-The hourly job (minute 17 UTC) continues to check the client and server builds and update the viewer when its inputs change. GitHub release creation and npm publication are temporarily paused. The existing release is retained unchanged. Before enabling automatic publication, coordinate both npm packages with the same GitHub release version so a new public tag is not created before npm publication succeeds.
+The hourly job (minute 17 UTC) independently checks the viewer and the published asset snapshot. Releases require the repository Actions variable `NPM_RELEASE_ENABLED=true`. The next version after the existing GitHub tag is 0.1.1.
 
+The workflow packs both npm packages and the verified binary archive into a temporary Actions artifact. The publish job publishes both immutable npm versions with a temporary `candidate` dist-tag, checks their registry integrity, and only then creates and publishes the GitHub release containing `characters.tar.gz`. Once the release archive's SHA-256 is validated, both packages are promoted to `latest` and the published snapshot is committed. The npm tarballs are not GitHub release assets. Existing tags and releases are never replaced.
 
+First publication requires an npm organization named `evrima-assets` and a short-lived granular read/write token scoped to that organization, with permission to publish and bypass 2FA for automation. Add it as the GitHub Actions secret `NPM_TOKEN`; never commit it. Create the Actions variable `NPM_RELEASE_ENABLED=true` only when ready to publish, then run Update Evrima assets without force or dry_run.
+
+After the first successful publication, configure trusted publishing for both packages on npmjs.com: GitHub Actions, owner `Violation-VON`, repository `evrima-assets`, workflow `update-assets.yaml`, no environment, allow direct publishing and dist-tag management. Remove the GitHub token secret and revoke the npm token after verifying trusted publishing. Newly configured trusted publishers must complete their first successful publish within npm's validation window.
+
+GitHub and npm do not offer a shared atomic transaction. If a publication fails, rerun the failed job of the original workflow so it uses the same prepared artifact instead of creating a different package version. It verifies already-published versions and existing release assets before continuing. Do not delete or overwrite the tag or publish different bytes at the same version.
