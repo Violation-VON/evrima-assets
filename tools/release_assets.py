@@ -261,16 +261,26 @@ def publish_packages(work, state):
             raise ValueError(f"Registry failed integrity verification for {spec}")
 
 
-def get_release(repo, tag):
+def get_release(repo, state):
     releases = json.loads(run("gh", "api", "--paginate", "--slurp",
                               f"repos/{repo}/releases?per_page=100", capture=True))
-    matches = [item for page in releases for item in page if item["tag_name"] == tag]
+    marker = f"<!-- snapshot:{state['snapshot']} -->"
+    matches = [item for page in releases for item in page
+               if item["tag_name"] == state["tag"] or
+               (item["draft"] and item["tag_name"].startswith("untagged-") and
+                marker in (item.get("body") or ""))]
     if len(matches) > 1:
-        raise ValueError(f"Duplicate releases for {tag}")
+        raise ValueError(f"Duplicate releases for {state['tag']}")
     return matches[0] if matches else None
 
 
+def refresh_release(repo, release):
+    return json.loads(run("gh", "api", f"repos/{repo}/releases/{release['id']}", capture=True))
+
+
 def verify_release(release, state):
+    if release["tag_name"] != state["tag"] and not (release["draft"] and release["tag_name"].startswith("untagged-")):
+        raise ValueError("Existing release belongs to a different tag")
     if f"<!-- snapshot:{state['snapshot']} -->" not in (release.get("body") or ""):
         raise ValueError("Existing release belongs to a different snapshot")
     if release["target_commitish"] != state["target"]:
@@ -288,7 +298,7 @@ def publish(work, repo):
     tag = state["tag"]
     validate_archive(work / ARCHIVE, state["archive"])
     # Fail before any publication if the tag is already occupied by other content.
-    existing = get_release(repo, tag)
+    existing = get_release(repo, state)
     if existing:
         verify_release(existing, state)
     else:
@@ -303,20 +313,25 @@ def publish(work, repo):
     publish_packages(work, state)
     # Both immutable npm versions must exist and match before creating any Git tag.
     if not existing:
-        run("gh", "release", "create", tag, "--draft", "--target", state["target"],
-            "--title", f"Evrima assets {state['version']}",
-            "--notes", f"<!-- snapshot:{state['snapshot']} -->")
-        existing = get_release(repo, tag)
+        existing = json.loads(run("gh", "api", "--method", "POST", f"repos/{repo}/releases",
+                                  "-f", f"tag_name={tag}", "-f", f"target_commitish={state['target']}",
+                                  "-f", f"name=Evrima assets {state['version']}",
+                                  "-f", f"body=<!-- snapshot:{state['snapshot']} -->",
+                                  "-F", "draft=true", capture=True))
     if not verify_release(existing, state):
         if not existing["draft"]:
             raise ValueError("Published release is missing its archive; refusing to mutate it")
-        run("gh", "release", "upload", tag, str(work / ARCHIVE))
-        existing = get_release(repo, tag)
+        run("gh", "release", "upload", existing["tag_name"], str(work / ARCHIVE))
+        existing = refresh_release(repo, existing)
         if not verify_release(existing, state):
             raise ValueError("Archive upload failed")
     if existing["draft"]:
-        run("gh", "release", "edit", tag, "--draft=false")
-    published = get_release(repo, tag)
+        published = json.loads(run("gh", "api", "--method", "PATCH",
+                                   f"repos/{repo}/releases/{existing['id']}",
+                                   "-f", f"tag_name={tag}", "-f", f"target_commitish={state['target']}",
+                                   "-F", "draft=false", capture=True))
+    else:
+        published = existing
     if not published or published["draft"] or not verify_release(published, state):
         raise ValueError("GitHub release is not published")
     refs = run("git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}", capture=True)
