@@ -1,13 +1,21 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "target": "ES2015",
+    "module": "ES2020",
+    "moduleResolution": "Bundler",
     "rootDir": "src",
     "outDir": "dist",
     "strict": true,
-    "types": ["node"],
-    "skipLibCheck": true
+    "types": [
+      "node"
+    ],
+    "skipLibCheck": true,
+    "declaration": true,
+    "lib": [
+      "ES2020"
+    ]
   },
-  "include": ["src/**/*.ts"]
+  "include": [
+    "src/**/*.ts"
+  ]
 }

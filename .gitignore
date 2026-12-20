@@ -12,6 +12,5 @@ __pycache__/
 
 node_modules/
 packages/*/dist/
-packages/meta/src/generated/
 assets/characters/
 

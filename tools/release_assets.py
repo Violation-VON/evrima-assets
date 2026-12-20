@@ -13,13 +13,13 @@ import shutil
 import subprocess
 import tarfile
 
-from generate_packages import generate, read
+from generate_packages import read
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "release.json"
 ARCHIVE = "characters.tar.gz"
 TAG_PREFIX = "assets-v"
-PACKAGE_NAMES = ("meta", "models")
+PACKAGE_NAMES = ("data", "models")
 
 
 def run(*args, cwd=ROOT, capture=False):
@@ -121,7 +121,7 @@ def restore(work):
 
 def build_packages(stage, manifest_path, output, version, archive):
     npm("ci", "--ignore-scripts", "--no-audit", "--no-fund")
-    generate(stage, manifest_path, ROOT / "packages/meta/src/generated")
+    manifest = read(manifest_path)
     tsc = ROOT / "node_modules/typescript/bin/tsc"
     for name in PACKAGE_NAMES:
         source = ROOT / "packages" / name
@@ -129,6 +129,21 @@ def build_packages(stage, manifest_path, output, version, archive):
         run("node", str(tsc), "-p", str(source / "tsconfig.json"))
         package = output / name
         package.mkdir()
+        if name == "data":
+            # Keep const enum in source, but publish a non-ambient-const declaration
+            # alongside the preserved runtime enum for isolatedModules consumers.
+            declaration = source / "dist/characters.d.ts"
+            declaration.write_text(declaration.read_text(encoding="utf-8").replace("const enum Diet", "enum Diet"),
+                                   encoding="utf-8", newline="\n")
+            shutil.copyfile(source / "zones.json", package / "zones.json")
+            for key, path in manifest["data"].items():
+                destination = package / path
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(stage / path, destination)
+            for declaration in source.rglob("*.json.d.ts"):
+                destination = package / declaration.relative_to(source)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(declaration, destination)
         shutil.copytree(source / "dist", package / "dist")
         metadata = read(source / "package.json")
         metadata["version"] = version

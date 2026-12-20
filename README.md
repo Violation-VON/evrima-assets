@@ -42,17 +42,20 @@ Zone exports enumerate the native `TIMigrationManager.AllEdibleSpawners` registr
 
 ## npm packages
 
-`@evrima-assets/meta` exports browser-safe, dependency-free ESM generated from the native gameplay JSON and the asset catalogue. TypeScript interfaces live with their corresponding modules. The binary paths are relative to the models package and are not rewritten to a CDN URL.
+`@evrima-assets/data` exports browser-safe, dependency-free ESM generated from the native gameplay JSON and the asset catalogue. TypeScript interfaces live with their corresponding modules. The binary paths are relative to the models package and are not rewritten to a CDN URL.
 
 ```ts
-import { characters, mutations, migrationZones, patrolZones, sanctuaries } from '@evrima-assets/meta';
+import { characters, Diet, mutations, migrationZones, patrolZones, sanctuaries } from "@evrima-assets/data";
+import { models, animationBanks, sharedTextures } from "@evrima-assets/models";
 ```
 
-`@evrima-assets/models` contains the installation CLI and a plain-text `characters.sha256` file containing the expected SHA-256 digest. Its package exports map `./characters/*` to the files installed under `characters/`. The tarball deliberately excludes these binary files; the postinstall command `evrima-assets --output .` derives the release archive URL from the package version and repository in `package.json`, then downloads it and checks its SHA-256 before unpacking it. Node 22+ and a compatible `tar` executable on PATH are required for installation, not at browser runtime. Install scripts must be explicitly permitted in package managers that block them. Vite, if used by the consumer, can resolve GLB URLs using its own asset import syntax:
+`@evrima-assets/models` contains the installation CLI and a plain-text `characters.sha256` file containing the expected SHA-256 digest. Its package exports map `./characters/*` to the files installed under `characters/`. The tarball deliberately excludes these binary files; the postinstall command `evrima-assets --output .` derives the release archive URL from the package version and repository in `package.json`, then downloads it and checks its SHA-256 before unpacking it. The downloader is an npm-compatible CLI using Node-compatible filesystem and process APIs; a compatible `tar` executable is needed when running it. Neither the data nor model metadata imports the CLI or has a Node engine requirement. Install scripts must be explicitly permitted in package managers that block them. Vite, if used by the consumer, can resolve GLB URLs using its own asset import syntax:
 
 ```ts
 import modelUrl from '@evrima-assets/models/characters/stegosaurus/model.glb?url';
 ```
+
+Raw JSON is also exported by the data package: `@evrima-assets/data/characters.json`, `@evrima-assets/data/mutations.json`, `@evrima-assets/data/zones.json` (all three zone groups), and `@evrima-assets/data/zones/{migration,patrol,sanctuaries}.json`. TypeScript-aware resolvers that honor package exports can use the accompanying declarations. Use your runtime's JSON import syntax.
 
 Other runtimes and bundlers may resolve or serve the same package subpath directly. The CLI is not exported to browser code. Use the same CLI for a manual download:
 

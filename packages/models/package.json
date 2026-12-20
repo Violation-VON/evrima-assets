@@ -3,8 +3,15 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Complete Evrima character meshes, textures and animations",
-  "files": ["dist", "characters.sha256"],
+  "files": [
+    "dist",
+    "characters.sha256"
+  ],
   "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./characters/*": "./characters/*"
   },
   "bin": {
@@ -13,12 +20,11 @@
   "scripts": {
     "postinstall": "evrima-assets --output ."
   },
-  "engines": {
-    "node": ">=22"
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Violation-VON/evrima-assets.git"
   },
-  "publishConfig": {"access": "public"}
+  "publishConfig": {
+    "access": "public"
+  }
 }
