@@ -31,6 +31,7 @@ local function loadBlueprints()
         end
     end
     print(string.format("[AutoMappingsDumper] Processed %d Blueprint assets\n", #paths))
+    return paths
 end
 
 
@@ -108,7 +109,87 @@ local function zoneGeometry(zone)
     error("Unknown EShapes value: " .. tostring(shape))
 end
 
-local function exportGameData()
+
+-- Read native fields, including enum labels, without parsing UI strings or
+-- maintaining a second list of mutation names or eligibility rules.
+local reflectedValue
+local function reflectedStruct(value, definition)
+    local result = {}
+    definition:ForEachProperty(function(property)
+        local name = property:GetFName():ToString()
+        result[name] = reflectedValue(value[name], property)
+    end)
+    return result
+end
+
+reflectedValue = function(value, property)
+    local kind = property:GetClass():GetFName():ToString()
+    if kind == "EnumProperty" then
+        return property:GetEnum():GetNameByValue(value):ToString()
+    elseif kind == "ArrayProperty" then
+        local result = array()
+        local inner = property:GetInner()
+        for index = 1, value:GetArrayNum() do
+            result[index] = reflectedValue(value[index], inner)
+        end
+        return result
+    elseif kind == "StructProperty" then
+        return reflectedStruct(value, property:GetStruct())
+    elseif kind == "NameProperty" or kind == "TextProperty" or kind == "StrProperty" then
+        return value:ToString()
+    elseif type(value) == "boolean" or type(value) == "number" or type(value) == "string" then
+        return value
+    elseif kind == "ObjectProperty" or kind == "ClassProperty" then
+        if value:IsValid() then return value:GetFullName() end
+        return nil
+    end
+    error("Unsupported native mutation field " .. property:GetFullName() .. " (" .. kind .. ")")
+end
+
+local function exportMutations(blueprints)
+    progress("Reading native lifecycle mutation definitions")
+    local base = StaticFindObject("/Script/TheIsle.TICharacterBase")
+    local definition = StaticFindObject("/Script/TheIsle.MutationsData")
+    assert(base:IsValid() and definition:IsValid(), "Native mutation class or struct missing")
+    local mutations = {}
+    local count = 0
+    local function readClass(class)
+        local defaults = class:GetCDO()
+        if not defaults:IsValid() then return end
+        local entries = defaults.LifecycleMutationsList
+        local size = entries:GetArrayNum()
+        for index = 1, size do
+            local row = reflectedStruct(entries[index], definition)
+            local name = row.MutationName
+            assert(type(name) == "string" and name ~= "" and name ~= "None",
+                   "Native mutation has no name")
+            row.MutationName = nil
+            if mutations[name] then
+                assert(json(mutations[name]) == json(row),
+                       "Different native definitions for mutation " .. name .. " on " .. class:GetFullName())
+            else
+                mutations[name] = row
+                count = count + 1
+            end
+        end
+    end
+    readClass(base)
+    for _, path in ipairs(blueprints) do
+        local class = StaticFindObject(path)
+        if class:IsValid() and class:type() == "UClass" and class:IsChildOf(base) then
+            readClass(class)
+        end
+    end
+    assert(count > 0, "No native lifecycle mutations found")
+    progress(string.format("Read %d native lifecycle mutations", count))
+    -- Keep native field names and values visible in runner output for verification.
+    for name, row in pairs(mutations) do
+        print("[AutoMappingsDumper] Mutation " .. name .. ": " .. json(row) .. "\n")
+    end
+    return mutations
+end
+
+local function exportGameData(blueprints)
     local characters = {}
     -- The game mode exposes the cooked roster, including disabled species.
     -- EDietType is a native enum; do not infer diets from species names.
@@ -191,9 +272,10 @@ local function exportGameData()
         print(string.format("[AutoMappingsDumper] %s: %d zones\n", category, count))
     end
     assert(total == placedCount, "Zone classification lost placed spawners")
+    local mutations = exportMutations(blueprints)
     progress("Writing native game data")
     local output = assert(io.open(os.getenv("EVRIMA_GAME_DATA"), "w"))
-    output:write(json({characters = characters, zones = zones}))
+    output:write(json({characters = characters, zones = zones, mutations = mutations}))
     output:close()
 end
 
@@ -202,10 +284,10 @@ RegisterLoadMapPostHook(function()
     dumped = true
     ExecuteInGameThread(function()
         local ok, err = pcall(function()
-            loadBlueprints()
+            local blueprints = loadBlueprints()
             DumpUSMAP(true)
             progress("Mappings completed; exporting game data")
-            exportGameData()
+            exportGameData(blueprints)
         end)
         if ok then
             mark("ok")

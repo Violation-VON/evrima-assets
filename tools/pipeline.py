@@ -670,7 +670,10 @@ def add_game_data(stage, manifest, source):
         if character_id in characters:
             raise ValueError(f'Duplicate character ID: {character_id}')
         characters[character_id] = entry
-    outputs = {'characters': ('characters.json', characters)}
+    outputs = {'characters': ('characters.json', characters),
+               'mutations': ('mutations.json', data['mutations'])}
+    if not data['mutations']:
+        raise ValueError('Native mutation catalogue is empty')
     for category in ('migration', 'patrol', 'sanctuaries'):
         outputs[category] = (f'zones/{category}.json', data['zones'][category])
     if any(entry['diet'] not in {'herbivore', 'omnivore', 'carnivore'}
@@ -690,9 +693,10 @@ def add_game_data(stage, manifest, source):
                                    allow_nan=False) + '\n', encoding='utf-8', newline='\n')
         manifest['data'][category] = relative
         manifest['files'].append({'path': relative, 'bytes': path.stat().st_size,
-                                  'source_path': 'Gateway runtime reflection'})
+                                  'source_path': ('TICharacterBase.LifecycleMutationsList' if category == 'mutations'
+                                                  else 'Gateway runtime reflection')})
     manifest['counts']['.json'] = len(outputs)
-    manifest['schema_version'] = 9
+    manifest['schema_version'] = 10
 
 
 def output_changed(value):

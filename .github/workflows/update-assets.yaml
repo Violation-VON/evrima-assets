@@ -134,7 +134,7 @@ jobs:
           # This push changes only gameplay data extraction, not binary extraction.
           # Reuse the known predecessor snapshot only if both Steam builds match.
           $old = Get-Content -Raw manifest.json | ConvertFrom-Json
-          $dataOnly = $needed -and $env:FORCE -ne 'true' -and ($env:PREVIOUS_REF -in @('2c01a764fa31fb6393a88ee9c757d3c5b6a39875','9f0b64ebcb935ef8d1c06f8fb8d293f22c9a8049')) -and $old.build_id -eq $env:BUILD_ID -and $old.server_build_id -eq $env:SERVER_BUILD -and $old.client_manifest -eq $env:CLIENT_MANIFEST
+          $dataOnly = $needed -and $env:FORCE -ne 'true' -and ($env:PREVIOUS_REF -in @('31ee981964cad958e3e5da4cbbdde490597b8d1a')) -and $old.build_id -eq $env:BUILD_ID -and $old.server_build_id -eq $env:SERVER_BUILD -and $old.client_manifest -eq $env:CLIENT_MANIFEST
           "needed=$needed".ToLowerInvariant() >> $env:GITHUB_OUTPUT
           "data_only=$dataOnly".ToLowerInvariant() >> $env:GITHUB_OUTPUT
       - name: Restore clean server installation
