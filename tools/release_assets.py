@@ -171,7 +171,28 @@ def prepare(work, repo, target):
     packaging = os.environ["EVRIMA_PACKAGING_FINGERPRINT"]
     snapshot = snapshot_id(files, manifest, packaging)
     state = read(STATE) if STATE.exists() else None
-    if state and state["snapshot"] == snapshot:
+    unchanged = False
+    if state:
+        old_fingerprint = state.get("snapshot_fingerprint", state["packaging_fingerprint"])
+        if snapshot_id(files, manifest, old_fingerprint) == state["snapshot"]:
+            unchanged = state["packaging_fingerprint"] == packaging
+            if not unchanged:
+                # A tooling change is not a new release if the actual published bytes are identical.
+                check = work / "release-check"
+                shutil.rmtree(check, ignore_errors=True)
+                check.mkdir()
+                try:
+                    archive_files(files, check / ARCHIVE)
+                    if digest(check / ARCHIVE).hexdigest() == state["archive"]["sha256"]:
+                        unchanged = build_packages(stage, manifest_path, check, state["version"], state["archive"]) == state["packages"]
+                finally:
+                    shutil.rmtree(check, ignore_errors=True)
+                if unchanged:
+                    # Preserve the snapshot marker on the immutable GitHub release.
+                    state["snapshot_fingerprint"] = old_fingerprint
+                    state["packaging_fingerprint"] = packaging
+                    write(STATE, state)
+    if unchanged:
         print("Snapshot already published.")
         # Identical asset bytes may accompany a new upstream build. Record the
         # new provenance without allocating another package version or tag.
