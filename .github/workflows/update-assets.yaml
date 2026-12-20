@@ -6,12 +6,18 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/update-assets.yaml'
-      - 'tools/**'
+      - 'tools/pipeline.py'
+      - 'tools/asset_metadata.py'
+      - 'tools/web_catalog.py'
+      - 'tools/web_codecs.py'
+      - 'tools/meshopt.mjs'
+      - 'tools/animations.mjs'
+      - 'tools/extract-native-data.lua'
+      - 'tools/config.json'
+      - 'tools/build-*.ps1'
+      - 'tools/native-discovery.cs'
+      - 'tools/build_pages.py'
       - 'site/**'
-      - 'packages/**'
-      - 'package.json'
-      - 'package-lock.json'
   workflow_dispatch:
     inputs:
       force:
@@ -62,7 +68,7 @@ jobs:
         env:
           EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/asset_metadata.py', 'tools/web_catalog.py', 'tools/web_codecs.py', 'tools/meshopt.mjs', 'tools/animations.mjs', 'tools/extract-native-data.lua', 'tools/config.json', 'tools/build-*.ps1', 'tools/native-discovery.cs') }}
           PACKAGING_HASH: ${{ hashFiles('packages/**', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py') }}
-          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', 'tools/asset_metadata.py', '.github/workflows/update-assets.yaml') }}
+          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', 'tools/asset_metadata.py') }}
         run: |
           "EVRIMA_EXTRACT_FINGERPRINT=v8-$env:EXTRACT_HASH-three-$env:THREE_VERSION-meshopt-$env:MESHOPT_VERSION" >> $env:GITHUB_ENV
           "EVRIMA_VIEWER_FINGERPRINT=$env:VIEWER_HASH" >> $env:GITHUB_ENV
@@ -105,8 +111,7 @@ jobs:
               $outputs = Get-Content -Raw $env:GITHUB_OUTPUT | ConvertFrom-StringData
               try {
                 $live = Invoke-RestMethod -Uri "https://violation-von.github.io/evrima-assets/catalog.json?check=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -TimeoutSec 15
-                $release = if (Test-Path release.json) { Get-Content -Raw release.json | ConvertFrom-Json } else { $null }
-                if ($release -and $release.packaging_fingerprint -eq $env:EVRIMA_PACKAGING_FINGERPRINT -and $published -and $published.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT -and $published.build_id -eq $outputs.client_build_id -and $published.server_build_id -eq $outputs.build_id -and $published.client_manifest -eq $outputs.client_manifest -and $live.client_manifest -eq $outputs.client_manifest -and $live.server_build_id -eq $outputs.build_id -and $live.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT -and $live.viewer_revision -eq $env:EVRIMA_VIEWER_FINGERPRINT) {
+                if ($live.client_manifest -eq $outputs.client_manifest -and $live.server_build_id -eq $outputs.build_id -and $live.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT -and $live.viewer_revision -eq $env:EVRIMA_VIEWER_FINGERPRINT) {
                   'needed=false' >> $env:GITHUB_OUTPUT
                   Write-Host 'Build and deployed viewer are current.'
                 }
@@ -335,7 +340,8 @@ jobs:
           path: ${{ runner.temp }}/evrima-pages
       - name: Release binaries and commit metadata
         id: publish-assets
-        if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
+        # Paused until npm publishing and GitHub release finalisation are coordinated.
+        if: ${{ false }}
         shell: pwsh
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
@@ -383,7 +389,7 @@ jobs:
             exit $pushExit
           }
       - name: Mark Pages snapshot ready
-        if: steps.upload-pages.conclusion == 'success' && steps.publish-assets.conclusion == 'success' && steps.publish-assets.outputs.superseded != 'true'
+        if: steps.upload-pages.conclusion == 'success' && steps.publish-assets.outputs.superseded != 'true'
         id: pages
         shell: pwsh
         run: "'ready=true' >> $env:GITHUB_OUTPUT"
@@ -398,7 +404,8 @@ jobs:
 
   npm:
     needs: extract
-    if: vars.NPM_PUBLISH_ENABLED == 'true' && inputs.dry_run != true && needs.extract.result == 'success'
+    # Do not publish the previously staged npm artefacts automatically.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

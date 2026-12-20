@@ -48,7 +48,7 @@ Zone exports enumerate the native `TIMigrationManager.AllEdibleSpawners` registr
 import { characters, mutations, migrationZones, patrolZones, sanctuaries } from '@evrima-assets/meta';
 ```
 
-`@evrima-assets/models` contains the installation CLI and a version-specific archive URL, byte length, and SHA-256 digest. Its package exports map `./characters/*` to the files installed under `characters/`. The tarball deliberately excludes these binary files; the postinstall command `evrima-assets --output .` downloads and verifies the release archive before unpacking it. Node 22+ and a compatible `tar` executable on PATH are required for installation, not at browser runtime. Install scripts must be explicitly permitted in package managers that block them. Vite, if used by the consumer, can resolve GLB URLs using its own asset import syntax:
+`@evrima-assets/models` contains the installation CLI and a plain-text `characters.sha256` file containing the expected SHA-256 digest. Its package exports map `./characters/*` to the files installed under `characters/`. The tarball deliberately excludes these binary files; the postinstall command `evrima-assets --output .` derives the release archive URL from the package version and repository in `package.json`, then downloads it and checks its SHA-256 before unpacking it. Node 22+ and a compatible `tar` executable on PATH are required for installation, not at browser runtime. Install scripts must be explicitly permitted in package managers that block them. Vite, if used by the consumer, can resolve GLB URLs using its own asset import syntax:
 
 ```ts
 import modelUrl from '@evrima-assets/models/characters/stegosaurus/model.glb?url';
@@ -64,7 +64,6 @@ npx --ignore-scripts @evrima-assets/models@0.1.0 --output ./assets
 
 ### Automated releases
 
-The existing hourly job (minute 17 UTC) detects client/server Steam build changes and restores the current release if its extraction cache is evicted. On changed content or package source it builds the two npm tarballs, uploads an archive and release descriptor to a draft GitHub Release, publishes the release, then commits only the gameplay JSON, catalogue, and `release.json`. The first run migrates the previously committed binary snapshot only after successful release publication. The release version is incremented independently of the Steam build IDs. Git history is not rewritten.
+The hourly job (minute 17 UTC) continues to check the client and server builds and update the viewer when its inputs change. GitHub release creation and npm publication are temporarily paused. The existing release is retained unchanged. Before enabling automatic publication, coordinate both npm packages with the same GitHub release version so a new public tag is not created before npm publication succeeds.
 
-npm publishing is gated by repository variable `NPM_PUBLISH_ENABLED=true`. Bootstrap the two public package names in the `evrima-assets` npm scope with the exact npm tarballs attached to the GitHub Release. Configure each package's Trusted Publisher for organization `Violation-VON`, repository `evrima-assets`, workflow `update-assets.yaml`, allowing direct publishing and dist-tag management. Then set the repository variable. The scheduled job publishes missing versions and verifies existing registry tarball integrity before promoting both packages to `latest`. No long-lived npm token is needed. Enable immutable releases in the repository settings to prevent replacing a published release asset.
 

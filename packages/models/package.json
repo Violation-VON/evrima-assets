@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Complete Evrima character meshes, textures and animations",
-  "files": ["dist", "archive.json"],
+  "files": ["dist", "characters.sha256"],
   "exports": {
     "./characters/*": "./characters/*"
   },

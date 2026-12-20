@@ -13,10 +13,9 @@ interface Archive {
     version: string;
     url: string;
     sha256: string;
-    bytes: number;
 }
 
-const markerName = '.evrima-assets.json';
+const markerName = '.evrima-assets.sha256';
 
 async function sha256(path: string): Promise<string> {
     const hash = createHash('sha256');
@@ -26,7 +25,7 @@ async function sha256(path: string): Promise<string> {
 
 async function validArchive(path: string, archive: Archive): Promise<boolean> {
     try {
-        return (await stat(path)).size === archive.bytes && await sha256(path) === archive.sha256;
+        return await sha256(path) === archive.sha256;
     } catch (error) {
         if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false;
         throw error;
@@ -41,8 +40,8 @@ async function exists(path: string): Promise<boolean> {
     }
 }
 
-async function readMarker(path: string): Promise<Archive | undefined> {
-    try { return JSON.parse(await readFile(join(path, markerName), 'utf8')) as Archive; }
+async function readMarker(path: string): Promise<string | undefined> {
+    try { return (await readFile(join(path, markerName), 'utf8')).trim(); }
     catch (error) {
         if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
         throw error;
@@ -58,11 +57,11 @@ async function getArchive(archive: Archive): Promise<string> {
     if (await validArchive(target, archive)) return target;
     const temp = target + '.' + randomUUID() + '.tmp';
     try {
-        console.log('Downloading Evrima assets ' + archive.version + ' (' + archive.bytes + ' bytes)');
+        console.log('Downloading Evrima assets ' + archive.version);
         const response = await fetch(archive.url, { redirect: 'follow' });
         if (!response.ok || !response.body) throw new Error('Download failed: HTTP ' + response.status);
         await pipeline(Readable.fromWeb(response.body as import('node:stream/web').ReadableStream), createWriteStream(temp, { flags: 'wx' }));
-        if (!await validArchive(temp, archive)) throw new Error('Downloaded archive failed SHA-256 or size verification');
+        if (!await validArchive(temp, archive)) throw new Error('Downloaded archive failed SHA-256 verification');
         try { await rename(temp, target); }
         catch (error) {
             // Another installation may have filled the same cache entry.
@@ -81,12 +80,11 @@ async function extractArchive(path: string, directory: string): Promise<void> {
 }
 
 async function install(archive: Archive, output: string): Promise<void> {
-    if (!/^[a-f0-9]{64}$/.test(archive.sha256) || !Number.isSafeInteger(archive.bytes) ||
-        archive.bytes <= 0 || !archive.url.startsWith('https://')) throw new Error('Invalid archive descriptor');
+    if (!/^[a-f0-9]{64}$/.test(archive.sha256)) throw new Error('Invalid archive SHA-256');
     await mkdir(output, { recursive: true });
     const destination = join(output, 'characters');
     const current = await readMarker(destination);
-    if (current?.sha256 === archive.sha256) {
+    if (current === archive.sha256) {
         console.log('Evrima assets already installed: ' + archive.version);
         return;
     }
@@ -101,7 +99,7 @@ async function install(archive: Archive, output: string): Promise<void> {
         // Only a release archive whose exact hash is pinned by this package reaches tar.
         await extractArchive(path, temporary);
         if (!(await stat(extracted)).isDirectory()) throw new Error('Archive does not contain characters/');
-        await writeFile(join(extracted, markerName), JSON.stringify(archive, null, 2) + '\n');
+        await writeFile(join(extracted, markerName), archive.sha256 + '\n');
         if (current) await rename(destination, backup);
         try { await rename(extracted, destination); }
         catch (error) {
@@ -121,8 +119,13 @@ async function main(): Promise<void> {
         console.log('Usage: evrima-assets [--output DIRECTORY]\nDownloads the assets for this exact package version into DIRECTORY/characters.');
         return;
     }
-    const archive = JSON.parse(await readFile(new URL('../archive.json', import.meta.url), 'utf8')) as Archive;
-    await install(archive, resolve(values.output!));
+    const { version, repository } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')) as {
+        version: string;
+        repository: { url: string };
+    };
+    const url = repository.url.replace(/\.git$/, '') + '/releases/download/assets-v' + version + '/characters.tar.gz';
+    const sha256 = (await readFile(new URL('../characters.sha256', import.meta.url), 'utf8')).trim();
+    await install({ version, url, sha256 }, resolve(values.output!));
 }
 
 main().catch(error => {

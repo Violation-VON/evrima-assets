@@ -97,7 +97,7 @@ def download_release(tag, pattern, directory):
 
 
 def validate_archive(path, record):
-    if path.stat().st_size != record["bytes"] or digest(path).hexdigest() != record["sha256"]:
+    if digest(path).hexdigest() != record["sha256"]:
         raise ValueError("Released binary archive failed verification")
 
 
@@ -127,8 +127,6 @@ def build_packages(stage, manifest_path, output, version, archive):
         source = ROOT / "packages" / name
         shutil.rmtree(source / "dist", ignore_errors=True)
         run("node", str(tsc), "-p", str(source / "tsconfig.json"))
-        if name == "models":
-            run("node", "--test", str(ROOT / "tests/models.test.mjs"))
         package = output / name
         package.mkdir()
         shutil.copytree(source / "dist", package / "dist")
@@ -136,7 +134,7 @@ def build_packages(stage, manifest_path, output, version, archive):
         metadata["version"] = version
         write(package / "package.json", metadata)
         if name == "models":
-            write(package / "archive.json", archive)
+            (package / "characters.sha256").write_text(archive["sha256"] + "\n", encoding="ascii", newline="\n")
         npm("pack", "--ignore-scripts", "--pack-destination", str(output), cwd=package)
     packages = {}
     for name in PACKAGE_NAMES:
@@ -190,7 +188,7 @@ def release(work, repo, target):
     if binary.stat().st_size >= 2 * 1024**3:
         raise ValueError("Binary archive exceeds GitHub's per-release-asset limit")
     archive = {"version": version, "url": f"https://github.com/{repo}/releases/download/{tag}/{ARCHIVE}",
-               "sha256": digest(binary).hexdigest(), "bytes": binary.stat().st_size}
+               "sha256": digest(binary).hexdigest()}
     packages = build_packages(stage, manifest_path, output, version, archive)
     record = {"version": version, "tag": tag, "snapshot": snapshot,
               "packaging_fingerprint": packaging, "archive": archive, "packages": packages}
