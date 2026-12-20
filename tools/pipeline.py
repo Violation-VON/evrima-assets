@@ -10,6 +10,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
+import struct
 import sys
 import time
 import urllib.request
@@ -659,18 +660,25 @@ def inventory(stage, source_paths):
 
 
 
+def native_float32(value):
+    """Shortest decimal that preserves the exact native single-precision value."""
+    original = struct.pack('!f', value)
+    for digits in range(1, 10):
+        candidate = float(format(value, f'.{digits}g'))
+        if struct.pack('!f', candidate) == original:
+            return int(candidate) if candidate.is_integer() else candidate
+    raise ValueError(f'Cannot round-trip native float32: {value}')
+
+
 def mutation_catalogue(native):
-    # ETIMutationTypes distinguishes diet and exceptional mutations.
-    # Exceptional mutations are selectable in slots 2 and 4; regular
-    # mutations can use any unlocked slot. This slot convention is also
-    # documented at https://thefreakingisle.com/shop/mutations?guide=mutations.
+    # Decode the native enum without inferring which slots accept a mutation.
     types = {
-        'Generic': ('any', [1, 2, 3, 4]),
-        'Herbivore': ('herbivore', [1, 2, 3, 4]),
-        'Carnivore': ('carnivore', [1, 2, 3, 4]),
-        'GenericExceptional': ('any', [2, 4]),
-        'HerbivoreExceptional': ('herbivore', [2, 4]),
-        'CarnivoreExceptional': ('carnivore', [2, 4]),
+        'Generic': ('any', False),
+        'Herbivore': ('herbivore', False),
+        'Carnivore': ('carnivore', False),
+        'GenericExceptional': ('any', True),
+        'HerbivoreExceptional': ('herbivore', True),
+        'CarnivoreExceptional': ('carnivore', True),
     }
     result = {}
     for name, row in native.items():
@@ -678,14 +686,17 @@ def mutation_catalogue(native):
         prefix = 'ETIMutationTypes::'
         if not kind.startswith(prefix) or kind.removeprefix(prefix) not in types:
             raise ValueError(f'Unknown native mutation type: {kind}')
-        diet, slots = types[kind.removeprefix(prefix)]
+        diet, exceptional = types[kind.removeprefix(prefix)]
+        if row['sex'] not in {'any', 'female'}:
+            raise ValueError(f'Mutation sex restriction cannot be represented as femaleOnly: {name}')
         result[name] = {
             'description': row['MutationDescription'],
             'diet': diet,
-            'values': [row['EffectValue'], row['EffectValueLife2'], row['EffectValueLife3']],
+            'values': [native_float32(row[field]) for field in
+                       ('EffectValue', 'EffectValueLife2', 'EffectValueLife3')],
             'requiresUnlock': row['bHasRequirement'],
-            'sex': row['sex'],
-            'slots': slots,
+            'femaleOnly': row['sex'] == 'female',
+            'exceptional': exceptional,
         }
     if not result:
         raise ValueError('Native mutation catalogue is empty')
