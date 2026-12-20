@@ -67,7 +67,7 @@ npx --ignore-scripts @evrima-assets/models@0.1.1 --output ./assets
 
 ### Automated releases
 
-The hourly job (minute 17 UTC) independently checks the viewer and the published asset snapshot. Releases require the repository Actions variable `NPM_RELEASE_ENABLED=true`. New release tags use `v<version>` (starting with `v0.1.1`); the existing `assets-v0.1.0` tag is unchanged.
+The hourly job (minute 17 UTC) independently checks the viewer and the published asset snapshot. Changed snapshots are published automatically after the initial coordinated npm release. New release tags use `v<version>` (starting with `v0.1.1`); the existing `assets-v0.1.0` tag is unchanged.
 
 The workflow packs both npm packages and the verified binary archive into a temporary Actions artifact. The publish job publishes both immutable npm versions with a temporary `candidate` dist-tag, checks their registry integrity, and only then creates and publishes the GitHub release containing `characters.tar.gz`. Once the release archive's SHA-256 is validated, both packages are promoted to `latest` and the published snapshot is committed. The npm tarballs are not GitHub release assets. Existing tags and releases are never replaced.
 
@@ -75,7 +75,7 @@ The workflow uses npm trusted publishing (GitHub Actions OIDC) exclusively. No n
 
 To bootstrap packages that do not yet exist on npm:
 
-1. Create or use the npm organization `evrima-assets` with permission to publish public packages. Keep `NPM_RELEASE_ENABLED` unset until bootstrap is complete.
+1. Create or use the npm organization `evrima-assets` with permission to publish public packages.
 2. Run [Update Evrima assets](https://github.com/Violation-VON/evrima-assets/actions/workflows/update-assets.yaml) on the default branch with `prepare_only` enabled. Download and unpack the `npm-packages` Actions artifact from that run. It contains the actual versioned packages, not placeholders.
 3. Publish those exact tarballs from your authenticated npm CLI using interactive 2FA:
 
@@ -86,8 +86,9 @@ To bootstrap packages that do not yet exist on npm:
    ```
 
 4. Configure trusted publishing for both packages on npmjs.com: GitHub Actions, owner `Violation-VON`, repository `evrima-assets`, workflow `update-assets.yaml`, no environment, allow direct publishing and dist-tag management.
-5. Run the same workflow again with `resume_run_id` set to the preparation run's numeric ID and `prepare_only` disabled. It verifies the exact npm tarballs, publishes the corresponding GitHub archive, and promotes the packages via OIDC. It does not re-extract or rebuild the packages.
-6. After successful completion, set the Actions repository variable `NPM_RELEASE_ENABLED=true`. Future upstream changes are published automatically using OIDC.
+5. Run the same workflow again with `resume_run_id` set to the preparation run's numeric ID (the number following `/actions/runs/` in its URL) and `prepare_only` disabled. The independent resume job verifies the exact npm tarballs, publishes the corresponding GitHub archive, and promotes the packages via OIDC. It does not re-extract or rebuild the packages.
+
+The completed release record enables automatic publication from that point onward, with no repository variable to configure. Until that first release is recorded, ordinary hourly runs only update the viewer; they cannot compete with an in-progress bootstrap.
 
 npm requires newly configured trusted publishers to complete their first successful publication within its validation window. If that window expires before the next release, reconfigure the trusted publishers before publishing again.
 

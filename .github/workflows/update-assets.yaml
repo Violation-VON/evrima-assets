@@ -105,7 +105,6 @@ jobs:
           FORCE: ${{ inputs.force || false }}
           DRY_RUN: ${{ inputs.dry_run || false }}
           PREPARE_ONLY: ${{ inputs.prepare_only || false }}
-          PUBLISH_ENABLED: ${{ vars.NPM_RELEASE_ENABLED == 'true' }}
           IS_PUSH: ${{ github.event_name == 'push' }}
           BOOTSTRAP: ${{ steps.bootstrap.outputs.reusable }}
         run: |
@@ -130,7 +129,9 @@ jobs:
             } catch { Write-Host 'No matching live catalog; package and deploy.' }
           }
           $release = if (Test-Path release.json) { Get-Content -Raw release.json | ConvertFrom-Json } else { $null }
-          $releaseNeeded = ($env:PUBLISH_ENABLED -eq 'true' -or $env:PREPARE_ONLY -eq 'true') -and $env:DRY_RUN -ne 'true' -and (
+          # The legacy release has no data package; only an explicit preparation may bootstrap it.
+          $bootstrapComplete = $null -ne $release -and $null -ne $release.packages.data -and $null -ne $release.packages.models
+          $releaseNeeded = ($bootstrapComplete -or $env:PREPARE_ONLY -eq 'true') -and $env:DRY_RUN -ne 'true' -and (
             !$release -or !$published -or $release.packaging_fingerprint -ne $env:EVRIMA_PACKAGING_FINGERPRINT -or
             $published.build_id -ne $outputs.client_build_id -or $published.server_build_id -ne $outputs.build_id -or
             $published.client_manifest -ne $outputs.client_manifest -or $published.extraction_fingerprint -ne $env:EVRIMA_EXTRACT_FINGERPRINT -or $env:FORCE -eq 'true')
@@ -458,14 +459,13 @@ jobs:
       ${{ !failure() && !cancelled() &&
           github.ref_name == github.event.repository.default_branch &&
           inputs.prepare_only != true && inputs.dry_run != true &&
-          (inputs.resume_run_id != '' ||
-           (vars.NPM_RELEASE_ENABLED == 'true' && needs.extract.outputs.release_ready == 'true')) }}
+          inputs.resume_run_id == '' && needs.extract.outputs.release_ready == 'true' }}
     runs-on: ubuntu-latest
-    permissions:
+    permissions: &publish_permissions
       contents: write
       id-token: write
       actions: read
-    steps:
+    steps: &publish_steps
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
@@ -514,6 +514,14 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "chore(assets): record coordinated release"
           git push origin "HEAD:refs/heads/$BRANCH"
+
+  resume:
+    if: >-
+      ${{ github.ref_name == github.event.repository.default_branch &&
+          inputs.resume_run_id != '' && inputs.prepare_only != true && inputs.dry_run != true }}
+    runs-on: ubuntu-latest
+    permissions: *publish_permissions
+    steps: *publish_steps
 
   deploy:
     needs: extract
