@@ -209,7 +209,9 @@ local function probeMutationEligibility(mode)
                         end
                     end
                     print("[AutoMappingsDumper] Eligibility seeded " .. required:GetArrayNum() .. " unlock flags for " .. name .. "\n")
-                    actor:UpdateAllMutationsLists()
+                    -- The list getter itself evaluates sex and unlock flags.
+                    local ok, err = pcall(function() mode:UpdateAllMutationsLists() end)
+                    print('[AutoMappingsDumper] Eligibility update lists=' .. tostring(ok) .. ' ' .. tostring(err) .. '\n')
                     for _, female in ipairs({false, true}) do
                         actor.CustomizerData.bIsFemale = female
                         local actual = actor:IsFemale()
