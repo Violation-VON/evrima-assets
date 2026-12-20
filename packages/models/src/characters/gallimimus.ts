@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/4821379d001b74b937ba844366415a0243dd5c96af61d02f4112860b703c8450.js";
+import { animations } from "../animations/skel-gallimimus.js";
 
 export const model: CharacterModel = {
-    "animationBank": "4821379d001b74b937ba844366415a0243dd5c96af61d02f4112860b703c8450",
+    "animationBank": "skel-gallimimus",
     "animationGraph": {
         "blendSpaces": [
             {

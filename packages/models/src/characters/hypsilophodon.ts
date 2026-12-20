@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/5e4a62b3cee1aeaa1af7992dc58e934631ee2aad206c0905a907b400d650e69f.js";
+import { animations } from "../animations/skel-hypsilophodon.js";
 
 export const model: CharacterModel = {
-    "animationBank": "5e4a62b3cee1aeaa1af7992dc58e934631ee2aad206c0905a907b400d650e69f",
+    "animationBank": "skel-hypsilophodon",
     "animationGraph": {
         "blendSpaces": [
             {

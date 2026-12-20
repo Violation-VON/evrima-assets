@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/dd3812b970b4e053449339f396ab7285be4882c4d46f93b7eeb8d74487f8ed4f.js";
+import { animations } from "../animations/skel-diabloceratops.js";
 
 export const model: CharacterModel = {
-    "animationBank": "dd3812b970b4e053449339f396ab7285be4882c4d46f93b7eeb8d74487f8ed4f",
+    "animationBank": "skel-diabloceratops",
     "animationGraph": {
         "blendSpaces": [
             {

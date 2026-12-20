@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/be2d22dc67f894363619ecda566fd7361d7beb6edc00387cdb638ee3f4313f98.js";
+import { animations } from "../animations/skel-allosaurus.js";
 
 export const model: CharacterModel = {
-    "animationBank": "be2d22dc67f894363619ecda566fd7361d7beb6edc00387cdb638ee3f4313f98",
+    "animationBank": "skel-allosaurus",
     "animationGraph": {
         "blendSpaces": [
             {

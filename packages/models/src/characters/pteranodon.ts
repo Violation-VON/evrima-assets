@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/8089c5a75e57adce7e44ae7a2ce529cf129e835b0e89e82a65348a27bdd8a1e0.js";
+import { animations } from "../animations/skel-pteranodon.js";
 
 export const model: CharacterModel = {
-    "animationBank": "8089c5a75e57adce7e44ae7a2ce529cf129e835b0e89e82a65348a27bdd8a1e0",
+    "animationBank": "skel-pteranodon",
     "animationGraph": {
         "blendSpaces": [
             {

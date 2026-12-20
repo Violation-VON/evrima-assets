@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/12434996300ab50810eef9afa7b270bd9dc31938c95498163d5ee15a0e103536.js";
+import { animations } from "../animations/skel-maiasaura.js";
 
 export const model: CharacterModel = {
-    "animationBank": "12434996300ab50810eef9afa7b270bd9dc31938c95498163d5ee15a0e103536",
+    "animationBank": "skel-maiasaura",
     "animationGraph": {
         "blendSpaces": [
             {

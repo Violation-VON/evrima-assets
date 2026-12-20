@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/bdd774908098a1917f8381a574797a262d494e9555ed9cdf741bc6466ce182e8.js";
+import { animations } from "../animations/skel-omniraptor.js";
 
 export const model: CharacterModel = {
-    "animationBank": "bdd774908098a1917f8381a574797a262d494e9555ed9cdf741bc6466ce182e8",
+    "animationBank": "skel-omniraptor",
     "animationGraph": {
         "blendSpaces": [
             {

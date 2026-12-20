@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/fa2925a92e96fe7116bd58bf3c2dab6ff011bf59d616c57ed582daed3f0b2cc3.js";
+import { animations } from "../animations/skel-troodon.js";
 
 export const model: CharacterModel = {
-    "animationBank": "fa2925a92e96fe7116bd58bf3c2dab6ff011bf59d616c57ed582daed3f0b2cc3",
+    "animationBank": "skel-troodon",
     "animationGraph": {
         "blendSpaces": [
             {

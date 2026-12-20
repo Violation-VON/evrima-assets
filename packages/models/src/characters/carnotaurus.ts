@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/fb5d9ec55c2b7a726714ab5021a95a4bdc25305755edbdb005163fbf1b044b49.js";
+import { animations } from "../animations/skel-carnotaurus.js";
 
 export const model: CharacterModel = {
-    "animationBank": "fb5d9ec55c2b7a726714ab5021a95a4bdc25305755edbdb005163fbf1b044b49",
+    "animationBank": "skel-carnotaurus",
     "animationGraph": {
         "blendSpaces": [
             {

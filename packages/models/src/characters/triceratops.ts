@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/c4f9af13ab611a1a66d167c1480204b74123dcfe9f1ed22c73c8ebf1b987611e.js";
+import { animations } from "../animations/skel-triceratops.js";
 
 export const model: CharacterModel = {
-    "animationBank": "c4f9af13ab611a1a66d167c1480204b74123dcfe9f1ed22c73c8ebf1b987611e",
+    "animationBank": "skel-triceratops",
     "animationGraph": {
         "blendSpaces": [
             {

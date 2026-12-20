@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/b3abde479486d96d3a53619beb691171ab7fe4e6119b884be9d8dc8a4a22685c.js";
+import { animations } from "../animations/skel-baryonyx.js";
 
 export const model: CharacterModel = {
-    "animationBank": "b3abde479486d96d3a53619beb691171ab7fe4e6119b884be9d8dc8a4a22685c",
+    "animationBank": "skel-baryonyx",
     "animationGraph": {
         "blendSpaces": [
             {

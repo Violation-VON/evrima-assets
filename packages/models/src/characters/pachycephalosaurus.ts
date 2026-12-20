@@ -1,10 +1,10 @@
 // Generated from extracted game data. Do not edit by hand.
 
 import type { CharacterModel } from "../models.js";
-import { animations } from "../animations/1718c79ce905da258671e10ae1c657b6563ede1dbe56f842675cf163cf2a8645.js";
+import { animations } from "../animations/skel-pachycephalosaurus.js";
 
 export const model: CharacterModel = {
-    "animationBank": "1718c79ce905da258671e10ae1c657b6563ede1dbe56f842675cf163cf2a8645",
+    "animationBank": "skel-pachycephalosaurus",
     "animationGraph": {
         "blendSpaces": [
             {
