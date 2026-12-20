@@ -1,0 +1,22 @@
+{
+  "archive": {
+    "bytes": 740694217,
+    "sha256": "7cf90d7085ba1bc78bb153ac3c0331f9d6c46b655554949a58419521c6e88828",
+    "url": "https://github.com/Violation-VON/evrima-assets/releases/download/assets-v0.1.0/characters.tar.gz",
+    "version": "0.1.0"
+  },
+  "packages": {
+    "meta": {
+      "file": "evrima-assets-meta-0.1.0.tgz",
+      "integrity": "sha512-r9hCu3JuEXKgoPBIhbh+mAQo8P3gJb45PGQG1ieuE0U7nwXvSSXsZr2clKpfJVK4oD1v8CWteLtmsNJ5/bmlVg=="
+    },
+    "models": {
+      "file": "evrima-assets-models-0.1.0.tgz",
+      "integrity": "sha512-AgHzFaj6rH3BLldZUikKm4rTxVqB38k00c1AFkqhfHZH5RVZrERt0wtP+ABqeK+BQSJqaE9+pX6HIs+atOkhdQ=="
+    }
+  },
+  "packaging_fingerprint": "648ae6ca96d14765cc49bec69305fee3e160a9c1b577108a01371195c671f4e4",
+  "snapshot": "b0cb6475da5904b60dbfb1252502b9c2eef4e1f4681e219ac59b0ac1db5e2f64",
+  "tag": "assets-v0.1.0",
+  "version": "0.1.0"
+}

@@ -19,7 +19,7 @@
     "sanctuaries": "zones/sanctuaries.json"
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v7-5a321bad692c2cb01554b5facbbcf1a053b54a596b8b0bb426000a31e6551a4d-three-0.187.0",
+  "extraction_fingerprint": "v8-2ef83f8f2af68b36d3bb57c86d20d6ab5e7315fd0cbd14cd9a159aa6b693d42f-three-0.187.0-meshopt-1.3.0",
   "files": [
     {
       "bytes": 1157980,
