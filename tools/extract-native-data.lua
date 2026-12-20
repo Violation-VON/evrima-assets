@@ -280,53 +280,63 @@ local function exportGameData()
     end
     assert(next(characters), "No native cooked character classes found")
 
-    progress("Finding native edible spawners")
+    progress("Reading native migration manager's spawner registry")
     local zones = {migration = {}, patrol = {}, sanctuaries = {}}
     local counts = {migration = 0, patrol = 0, sanctuaries = 0}
-    local spawners = FindAllOf("TIEdibleSpawner") or {}
-    local unknown = {}
-    local placedCount = 0
-    for _, zone in ipairs(spawners) do
-        if placed(zone) then
-            placedCount = placedCount + 1
-            local label = zone.ZoneDebugLabel:ToString()
-            assert(label ~= "", "Edible spawner has no native zone name")
-            local speciesMigration = zone.bEligibleForSpeciesMigration
-            local playerMigration = zone.bEligibleForPlayerMigration
-            local sanctuary = zone.bJuvenilesZone or zone.bCarnivoreSanctuary
-            -- Both authored patrol labels were observed in the Gateway actor dump.
-            -- Neither depends on which areas are assigned to a migration at runtime.
-            local patrol = label:find("EPS_Patrol", 1, true) == 1 or
-                           label:find("_AdvancedFoodSpawner", 1, true) ~= nil
-            local category
-            if sanctuary then
-                category = "sanctuaries"
-            elseif patrol then
-                category = "patrol"
-            elseif speciesMigration or playerMigration then
-                category = "migration"
-            else
-                unknown[#unknown + 1] = label
-            end
-            print(string.format("[NativeDataExtractor] Zone %s: %s (species=%s player=%s sanctuary=%s)\n",
-                label, category or "unclassified", tostring(speciesMigration),
-                tostring(playerMigration), tostring(sanctuary)))
-            if category then
-                assert(zones[category][label] == nil, "Duplicate native zone name: " .. label)
-                mark("progress: Reading geometry for " .. label)
-                zones[category][label] = zoneGeometry(zone)
-                counts[category] = counts[category] + 1
-            end
+    local managers = FindAllOf("TIMigrationManager") or {}
+    local registry
+    for _, manager in ipairs(managers) do
+        if manager:IsValid() and manager.AllEdibleSpawners:GetArrayNum() > 0 then
+            assert(not registry, "Multiple populated native migration registries")
+            registry = manager.AllEdibleSpawners
         end
     end
-    assert(#unknown == 0, "Unclassified edible spawners: " .. table.concat(unknown, ", "))
-    local total = 0
+    assert(registry, "Native migration manager has no registered spawners")
+    local seen = {}
+    local excluded = 0
+    local registeredCount = registry:GetArrayNum()
+    for index = 1, registeredCount do
+        local zone = registry[index]
+        assert(zone:IsValid(), "Invalid native registered spawner")
+        local label = zone.ZoneDebugLabel:ToString()
+        assert(label ~= "" and not seen[label], "Missing or duplicate native zone name: " .. label)
+        seen[label] = true
+        local speciesMigration = zone.bEligibleForSpeciesMigration
+        local playerMigration = zone.bEligibleForPlayerMigration
+        local migrationEnabled = zone.bShouldUseMigration
+        local sanctuary = zone.bJuvenilesZone or zone.bCarnivoreSanctuary
+        assert(type(speciesMigration) == "boolean" and type(playerMigration) == "boolean" and
+               type(migrationEnabled) == "boolean" and type(sanctuary) == "boolean",
+               "Missing native spawner flags: " .. label)
+        local category
+        if sanctuary then
+            category = "sanctuaries"
+        elseif migrationEnabled then
+            -- Patrol is the legacy export name for migration-enabled spawners
+            -- that cannot independently be selected for either migration type.
+            category = (speciesMigration or playerMigration) and "migration" or "patrol"
+        else
+            -- Ordinary food spawners are not eligible zones even if their
+            -- eligibility flags have the default value of true.
+            excluded = excluded + 1
+        end
+        print(string.format("[NativeDataExtractor] Zone %s: %s (enabled=%s species=%s player=%s sanctuary=%s)\n",
+            label, category or "excluded food spawner", tostring(migrationEnabled),
+            tostring(speciesMigration), tostring(playerMigration), tostring(sanctuary)))
+        if category then
+            mark("progress: Reading geometry for " .. label)
+            zones[category][label] = zoneGeometry(zone)
+            counts[category] = counts[category] + 1
+        end
+    end
+    local total = excluded
     for category, count in pairs(counts) do
         assert(count > 0, "No native " .. category .. " geometry found")
         total = total + count
         print(string.format("[NativeDataExtractor] %s: %d zones\n", category, count))
     end
-    assert(total == placedCount, "Zone classification lost placed spawners")
+    assert(total == registeredCount, "Zone classification lost registered spawners")
+    print(string.format("[NativeDataExtractor] Excluded %d non-migration food spawners\n", excluded))
     local mutations = exportMutations()
     progress("Writing native game data")
     local output = assert(io.open(os.getenv("EVRIMA_GAME_DATA"), "w"))

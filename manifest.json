@@ -19,7 +19,7 @@
     "sanctuaries": "zones/sanctuaries.json"
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v7-cc2a8caecfd754890377c98799a63ad4d8cb122fd333aa7f4eb1b51d97242641-three-0.187.0",
+  "extraction_fingerprint": "v7-5a321bad692c2cb01554b5facbbcf1a053b54a596b8b0bb426000a31e6551a4d-three-0.187.0",
   "files": [
     {
       "bytes": 1157980,
@@ -48317,7 +48317,7 @@
       "source_path": "Gateway runtime reflection"
     },
     {
-      "bytes": 15723,
+      "bytes": 14108,
       "path": "zones/patrol.json",
       "source_path": "Gateway runtime reflection"
     },
