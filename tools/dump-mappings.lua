@@ -145,70 +145,73 @@ reflectedValue = function(value, property)
     error("Unsupported native mutation field " .. property:GetFullName() .. " (" .. kind .. ")")
 end
 
--- Diagnostic probe of the native selection API; run only on the isolated
--- extraction server. This does not assign sex eligibility from names.
-local function probeMutationEligibility(mode)
+-- Sex eligibility is executable game logic, not a field of FMutationsData.
+-- Compare the native getter on an isolated character of each native diet,
+-- after satisfying only the mutation registry's explicit unlock requirements.
+local function mutationSexEligibility(mode, mutations)
     local base = StaticFindObject("/Script/TheIsle.TICharacterBase")
-    local function describeFunctions(class)
-        class:ForEachFunction(function(func)
-            local name = func:GetFName():ToString()
-            if name:lower():find("mutation", 1, true) or name:lower():find("female", 1, true) then
-                local args = {}
-                func:ForEachProperty(function(prop)
-                    args[#args + 1] = prop:GetFName():ToString() .. ":" .. prop:GetClass():GetFName():ToString()
-                end)
-                print("[AutoMappingsDumper] Eligibility function " .. name .. "(" .. table.concat(args, ",") .. ")\n")
-            end
-        end)
-    end
-    describeFunctions(base)
-    describeFunctions(mode:GetClass())
     local roster = mode.CookedClasses
-    local seen = {}
-    local function names(entries)
+    local observed = {}
+    local tested = {}
+    local function available(actor, female)
+        actor.CustomizerData.bIsFemale = female
+        assert(actor:IsFemale() == female, "Native character sex did not change")
+        local entries = actor:GetAllEnabledLifecycleMutations()
         local result = {}
         local count = type(entries) == "table" and #entries or entries:GetArrayNum()
         for index = 1, count do
             local row = entries[index]
             if type(entries) == "table" then row = row:get() end
-            result[#result + 1] = row.MutationName:ToString()
+            local name = row.MutationName:ToString()
+            assert(mutations[name], "Unknown available mutation: " .. name)
+            result[name] = true
         end
-        table.sort(result)
-        return table.concat(result, ",")
+        assert(next(result), "Native mutation availability query returned no entries")
+        return result
     end
     for index = 1, roster:GetArrayNum() do
         local entry = roster[index]
-        if entry.Diet <= 2 and not seen[entry.Diet] then
-            local chosen
-            entry:GetProperty():GetStruct():ForEachProperty(function(property)
-                local name = property:GetFName():ToString()
-                local kind = property:GetClass():GetFName():ToString()
-                print("[AutoMappingsDumper] Eligibility roster field " .. name .. ":" .. kind .. "\n")
-                if kind == "ClassProperty" then
-                    local class = entry[name]
-                    if class:IsValid() and class:IsChildOf(base) then chosen = class end
-                end
-            end)
-            if chosen then
+        local diet = entry.Diet
+        if diet >= 0 and diet <= 2 and not tested[diet] then
+            local path = entry.Class:GetObjectID():GetAssetPathName():ToString()
+            local class = StaticFindObject(path)
+            if class:IsValid() and class:IsChildOf(base) then
                 local name = entry.Name:ToString()
-                local world = mode:GetWorld()
-                progress("Probing native mutation availability for " .. name)
-                local actor = world:SpawnActor(chosen, {X = 0, Y = 0, Z = 100000}, {Pitch = 0, Yaw = 0, Roll = 0})
+                progress("Reading native mutation sex restrictions for " .. name)
+                local actor = mode:GetWorld():SpawnActor(class, {X = 0, Y = 0, Z = 100000},
+                                                        {Pitch = 0, Yaw = 0, Roll = 0})
                 if actor:IsValid() then
-                    for _, female in ipairs({false, true}) do
-                        actor.CustomizerData.bIsFemale = female
-                        local actual = actor:IsFemale()
-                        assert(actual == female, "Native sex did not change")
-                        local prefix = "[AutoMappingsDumper] Eligibility " .. name .. " female=" .. tostring(actual)
-                        print(prefix .. " LifecycleMutationsList=" .. names(actor.LifecycleMutationsList) .. "\n")
-                        print(prefix .. " LifecycleMutationsListAll=" .. names(actor.LifecycleMutationsListAll) .. "\n")
-                        local ok, available = pcall(function() return names(actor:GetAllEnabledLifecycleMutations()) end)
-                        print(prefix .. " GetAllEnabledLifecycleMutations=" .. tostring(available) .. "\n")
+                    local required = actor.MutationsRequirementsData.UnlockRequiredMutations
+                    local definitions = mode.LifecycleMutations
+                    for i = 1, definitions:GetArrayNum() do
+                        local mutation = definitions[i]
+                        if mutation.bHasRequirement then
+                            required[required:GetArrayNum() + 1] = FName(mutation.MutationName:ToString())
+                        end
                     end
-                    seen[entry.Diet] = true
+                    mode:UpdateAllMutationsLists()
+                    local male = available(actor, false)
+                    local female = available(actor, true)
+                    for mutation in pairs(mutations) do
+                        local sex
+                        if male[mutation] and female[mutation] then sex = "any"
+                        elseif male[mutation] then sex = "male"
+                        elseif female[mutation] then sex = "female" end
+                        if sex then
+                            assert(not observed[mutation] or observed[mutation] == sex,
+                                   "Native sex restrictions disagree across diets: " .. mutation)
+                            observed[mutation] = sex
+                        end
+                    end
+                    tested[diet] = true
                 end
             end
         end
+    end
+    assert(tested[0] and tested[1] and tested[2], "Could not query all native diet categories")
+    for name, row in pairs(mutations) do
+        assert(observed[name], "Native sex eligibility missing: " .. name)
+        row.sex = observed[name]
     end
 end
 
@@ -223,8 +226,6 @@ local function exportMutations()
     for _, mode in ipairs(FindAllOf("TIGameModeBase") or {}) do
         if placed(mode) then
             local entries = mode.LifecycleMutations
-            local ok, err = pcall(function() probeMutationEligibility(mode) end)
-            if not ok then print('[AutoMappingsDumper] Eligibility probe error: ' .. tostring(err) .. '\n') end
             for index = 1, entries:GetArrayNum() do
                 local row = reflectedStruct(entries[index], definition)
                 local name = row.MutationName
@@ -235,6 +236,7 @@ local function exportMutations()
                 mutations[name] = row
                 count = count + 1
             end
+            mutationSexEligibility(mode, mutations)
         end
     end
     assert(count > 0, "No native lifecycle mutations found")

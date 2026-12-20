@@ -3,6 +3,7 @@
     "description": "Deal more damage to animals with low health",
     "diet": "carnivore",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -19,6 +20,7 @@
     "description": "Faster Egg Gestation/Incubation/Cooldown Rate",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "female",
     "slots": [
       1,
       2,
@@ -35,6 +37,7 @@
     "description": "Have increased vision at night",
     "diet": "carnivore",
     "requiresUnlock": true,
+    "sex": "any",
     "slots": [
       2,
       4
@@ -49,6 +52,7 @@
     "description": "Receive an indication prior to storms or droughts, no value",
     "diet": "herbivore",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       2,
       4
@@ -63,6 +67,7 @@
     "description": "For species that are not, by default, cannibals. Adds their own species as a preferred prey for nutrients, no value",
     "diet": "carnivore",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       2,
       4
@@ -77,6 +82,7 @@
     "description": "Recovers health slightly faster",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -93,6 +99,7 @@
     "description": "Reduce incoming damage when fighting larger species",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -109,6 +116,7 @@
     "description": "Your food drains more slowly",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -125,6 +133,7 @@
     "description": "Decrease nutrition decay rate",
     "diet": "any",
     "requiresUnlock": true,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -141,6 +150,7 @@
     "description": "Fall damage hits stamina before draining health, no value",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -157,6 +167,7 @@
     "description": "Increase bleed resistance",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -173,6 +184,7 @@
     "description": "Your footprints fade much faster",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -189,6 +201,7 @@
     "description": "Increase overeating capacity by a large amount",
     "diet": "any",
     "requiresUnlock": true,
+    "sex": "any",
     "slots": [
       2,
       4
@@ -203,6 +216,7 @@
     "description": "Restore some thirst when eating",
     "diet": "carnivore",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -219,6 +233,7 @@
     "description": "Do extra damage on a bleeding target",
     "diet": "carnivore",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -235,6 +250,7 @@
     "description": "Increased swimming speed",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -251,6 +267,7 @@
     "description": "Recover health faster during rain",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -267,6 +284,7 @@
     "description": "The less hunger you have, the more damage you deal",
     "diet": "carnivore",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       2,
       4
@@ -281,6 +299,7 @@
     "description": "Increases camera angles when eating and drinking. Increases footsteps audio from others",
     "diet": "herbivore",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -297,6 +316,7 @@
     "description": "Increased O2 capacity",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -313,6 +333,7 @@
     "description": "Make significantly less noise when talking in chat",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -329,6 +350,7 @@
     "description": "Reduce stamina regeneration threshold",
     "diet": "any",
     "requiresUnlock": true,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -345,6 +367,7 @@
     "description": "N&%J3, 8iU$&#@0, no value",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -361,6 +384,7 @@
     "description": "N&%J3, 7ie%$*#, no value",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -377,6 +401,7 @@
     "description": "Faster health / locked health recovery during the night",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -393,6 +418,7 @@
     "description": "Able to consume bones to regenerate fractures faster",
     "diet": "carnivore",
     "requiresUnlock": true,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -409,6 +435,7 @@
     "description": "Resist or Reduce Fracture damage",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -425,6 +452,7 @@
     "description": "Allows the player to nest without a mate, no value",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "female",
     "slots": [
       2,
       4
@@ -439,6 +467,7 @@
     "description": "Regenerates stamina faster during the day",
     "diet": "herbivore",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -455,6 +484,7 @@
     "description": "Faster health / locked health recovery during the day",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -471,6 +501,7 @@
     "description": "Your babies have increased health and stamina regen. Your babies require less food. Your babies grow faster",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "female",
     "slots": [
       2,
       4
@@ -485,6 +516,7 @@
     "description": "Recover a small amount of water during the rainy weather or while swimming in drinkable water",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -501,6 +533,7 @@
     "description": "Jumping costs less stamina",
     "diet": "any",
     "requiresUnlock": true,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -517,6 +550,7 @@
     "description": "Can drink saltwater, no value",
     "diet": "any",
     "requiresUnlock": true,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -533,6 +567,7 @@
     "description": "Taking this mutation will change your asset sex. Does not inherit by offspring, no value",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -549,6 +584,7 @@
     "description": "Increased group size. Only applies to group leader",
     "diet": "herbivore",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       2,
       4
@@ -563,6 +599,7 @@
     "description": "Increased underwater vision range",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -579,6 +616,7 @@
     "description": "Your water drains more slowly",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -595,6 +633,7 @@
     "description": "Bucking has a higher chance to dismount latched animals",
     "diet": "herbivore",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -611,6 +650,7 @@
     "description": "Less hindered when wading through shallow water",
     "diet": "any",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,
@@ -627,6 +667,7 @@
     "description": "Gain some water when eating plants",
     "diet": "herbivore",
     "requiresUnlock": false,
+    "sex": "any",
     "slots": [
       1,
       2,

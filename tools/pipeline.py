@@ -684,6 +684,7 @@ def mutation_catalogue(native):
             'diet': diet,
             'values': [row['EffectValue'], row['EffectValueLife2'], row['EffectValueLife3']],
             'requiresUnlock': row['bHasRequirement'],
+            'sex': row['sex'],
             'slots': slots,
         }
     if not result:
@@ -723,7 +724,7 @@ def add_game_data(stage, manifest, source):
                                    allow_nan=False) + '\n', encoding='utf-8', newline='\n')
         manifest['data'][category] = relative
         manifest['files'].append({'path': relative, 'bytes': path.stat().st_size,
-                                  'source_path': ('TIGameModeBase.LifecycleMutations' if category == 'mutations'
+                                  'source_path': ('TIGameModeBase.LifecycleMutations; TICharacterBase.GetAllEnabledLifecycleMutations' if category == 'mutations'
                                                   else 'Gateway runtime reflection')})
     manifest['counts']['.json'] = len(outputs)
     manifest['schema_version'] = 10
