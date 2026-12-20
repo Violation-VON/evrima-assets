@@ -1,0 +1,44 @@
+name: Probe native mutation eligibility
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mutation-eligibility-probe.yaml'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          lfs: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Read published server build
+        id: build
+        shell: pwsh
+        run: |
+          $published = Get-Content -Raw manifest.json | ConvertFrom-Json
+          "id=$($published.server_build_id)" >> $env:GITHUB_OUTPUT
+      - name: Restore clean server installation
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: ${{ runner.temp }}/evrima-assets/server
+          key: evrima-server-v1-${{ steps.build.outputs.id }}
+      - name: Inspect live mutation functions and eligibility
+        shell: pwsh
+        env:
+          BUILD_ID: ${{ steps.build.outputs.id }}
+        run: |
+          Copy-Item .github/probes/mutation-eligibility.lua tools/dump-mappings.lua -Force
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          python tools/pipeline.py --phase mappings --build-id $env:BUILD_ID --work $work --force
+          $code = $LASTEXITCODE
+          Get-ChildItem (Join-Path $work 'logs') -File | Select-String -Pattern 'Eligibility|Probing native mutation' | ForEach-Object { $_.Line }
+          exit $code
