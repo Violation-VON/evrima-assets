@@ -200,6 +200,16 @@ local function probeMutationEligibility(mode)
                 progress("Probing native mutation availability for " .. name)
                 local actor = world:SpawnActor(chosen, {X = 0, Y = 0, Z = 100000}, {Pitch = 0, Yaw = 0, Roll = 0})
                 if actor:IsValid() then
+                    local required = actor.MutationsRequirementsData.UnlockRequiredMutations
+                    local entries = mode.LifecycleMutations
+                    for i = 1, entries:GetArrayNum() do
+                        local mutation = entries[i]
+                        if mutation.bHasRequirement then
+                            required[required:GetArrayNum() + 1] = FName(mutation.MutationName:ToString())
+                        end
+                    end
+                    print("[AutoMappingsDumper] Eligibility seeded " .. required:GetArrayNum() .. " unlock flags for " .. name .. "\n")
+                    actor:UpdateAllMutationsLists()
                     for _, female in ipairs({false, true}) do
                         actor.CustomizerData.bIsFemale = female
                         local actual = actor:IsFemale()

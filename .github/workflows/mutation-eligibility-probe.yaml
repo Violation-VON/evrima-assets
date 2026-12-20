@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/mutation-eligibility-probe.yaml'
+      - '.github/probes/mutation-eligibility.lua'
 
 permissions:
   contents: read
