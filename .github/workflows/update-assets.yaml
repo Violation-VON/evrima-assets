@@ -29,6 +29,14 @@ on:
         description: Extract without publishing or committing
         type: boolean
         default: false
+      prepare_only:
+        description: Prepare the release artifacts without publishing
+        type: boolean
+        default: false
+      resume_run_id:
+        description: Run ID of a successful preparation to publish
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -39,7 +47,7 @@ concurrency:
 
 jobs:
   extract:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == github.event.repository.default_branch && inputs.resume_run_id == ''
     runs-on: windows-2025
     timeout-minutes: 120
     env:
@@ -96,6 +104,7 @@ jobs:
         env:
           FORCE: ${{ inputs.force || false }}
           DRY_RUN: ${{ inputs.dry_run || false }}
+          PREPARE_ONLY: ${{ inputs.prepare_only || false }}
           PUBLISH_ENABLED: ${{ vars.NPM_RELEASE_ENABLED == 'true' }}
           IS_PUSH: ${{ github.event_name == 'push' }}
           BOOTSTRAP: ${{ steps.bootstrap.outputs.reusable }}
@@ -121,10 +130,11 @@ jobs:
             } catch { Write-Host 'No matching live catalog; package and deploy.' }
           }
           $release = if (Test-Path release.json) { Get-Content -Raw release.json | ConvertFrom-Json } else { $null }
-          $releaseNeeded = $env:PUBLISH_ENABLED -eq 'true' -and $env:DRY_RUN -ne 'true' -and (
+          $releaseNeeded = ($env:PUBLISH_ENABLED -eq 'true' -or $env:PREPARE_ONLY -eq 'true') -and $env:DRY_RUN -ne 'true' -and (
             !$release -or !$published -or $release.packaging_fingerprint -ne $env:EVRIMA_PACKAGING_FINGERPRINT -or
             $published.build_id -ne $outputs.client_build_id -or $published.server_build_id -ne $outputs.build_id -or
             $published.client_manifest -ne $outputs.client_manifest -or $published.extraction_fingerprint -ne $env:EVRIMA_EXTRACT_FINGERPRINT -or $env:FORCE -eq 'true')
+          if ($env:PREPARE_ONLY -eq 'true') { $siteNeeded = $false }
           "site_needed=$siteNeeded".ToLowerInvariant() >> $env:GITHUB_OUTPUT
           "release_needed=$releaseNeeded".ToLowerInvariant() >> $env:GITHUB_OUTPUT
           "needed=$($siteNeeded -or $releaseNeeded -or $env:FORCE -eq 'true' -or $env:DRY_RUN -eq 'true')".ToLowerInvariant() >> $env:GITHUB_OUTPUT
@@ -420,6 +430,14 @@ jobs:
           path: ${{ runner.temp }}/evrima-assets/release-output
           compression-level: 0
           retention-days: 90
+      - name: Upload npm packages for interactive first publication
+        if: steps.prepare-release.outputs.ready == 'true' && inputs.prepare_only == true
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: npm-packages
+          path: ${{ runner.temp }}/evrima-assets/release-output/*.tgz
+          if-no-files-found: error
+          retention-days: 90
       - name: Mark Pages snapshot ready
         if: steps.upload-pages.conclusion == 'success' && steps.source.outputs.target != ''
         id: pages
@@ -436,11 +454,17 @@ jobs:
 
   npm:
     needs: extract
-    if: vars.NPM_RELEASE_ENABLED == 'true' && needs.extract.outputs.release_ready == 'true' && inputs.dry_run != true
+    if: >-
+      ${{ !failure() && !cancelled() &&
+          github.ref_name == github.event.repository.default_branch &&
+          inputs.prepare_only != true && inputs.dry_run != true &&
+          (inputs.resume_run_id != '' ||
+           (vars.NPM_RELEASE_ENABLED == 'true' && needs.extract.outputs.release_ready == 'true')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write
+      actions: read
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -454,16 +478,30 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.14'
+      - name: Verify the preparation run
+        if: inputs.resume_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          [[ "$RESUME_RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RESUME_RUN_ID" |
+            jq -e --arg branch "$BRANCH" '
+              (.path | split("@")[0]) == ".github/workflows/update-assets.yaml" and
+              .head_branch == $branch and .conclusion == "success"
+            ' > /dev/null
       - uses: actions/download-artifact@v8.0.1
         with:
           name: coordinated-release
+          run-id: ${{ inputs.resume_run_id || github.run_id }}
+          github-token: ${{ github.token }}
           path: ${{ runner.temp }}/evrima-npm
       - name: Install npm with trusted publishing support
         run: npm install -g npm@12.2.3
       - name: Publish both npm versions, then release the archive
         env:
           GH_TOKEN: ${{ github.token }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           python tools/release_assets.py publish --work "${RUNNER_TEMP}/evrima-npm"
       - name: Commit published snapshot

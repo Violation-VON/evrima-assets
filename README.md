@@ -71,8 +71,24 @@ The hourly job (minute 17 UTC) independently checks the viewer and the published
 
 The workflow packs both npm packages and the verified binary archive into a temporary Actions artifact. The publish job publishes both immutable npm versions with a temporary `candidate` dist-tag, checks their registry integrity, and only then creates and publishes the GitHub release containing `characters.tar.gz`. Once the release archive's SHA-256 is validated, both packages are promoted to `latest` and the published snapshot is committed. The npm tarballs are not GitHub release assets. Existing tags and releases are never replaced.
 
-First publication requires an npm organization named `evrima-assets` and a short-lived granular read/write token scoped to that organization, with permission to publish and bypass 2FA for automation. Add it as the GitHub Actions secret `NPM_TOKEN`; never commit it. Create the Actions variable `NPM_RELEASE_ENABLED=true` only when ready to publish, then run Update Evrima assets without force or dry_run.
+The workflow uses npm trusted publishing (GitHub Actions OIDC) exclusively. No npm token or secret is required.
 
-After the first successful publication, configure trusted publishing for both packages on npmjs.com: GitHub Actions, owner `Violation-VON`, repository `evrima-assets`, workflow `update-assets.yaml`, no environment, allow direct publishing and dist-tag management. Remove the GitHub token secret and revoke the npm token after verifying trusted publishing. Newly configured trusted publishers must complete their first successful publish within npm's validation window.
+To bootstrap packages that do not yet exist on npm:
+
+1. Create or use the npm organization `evrima-assets` with permission to publish public packages. Keep `NPM_RELEASE_ENABLED` unset until bootstrap is complete.
+2. Run [Update Evrima assets](https://github.com/Violation-VON/evrima-assets/actions/workflows/update-assets.yaml) on the default branch with `prepare_only` enabled. Download and unpack the `npm-packages` Actions artifact from that run. It contains the actual versioned packages, not placeholders.
+3. Publish those exact tarballs from your authenticated npm CLI using interactive 2FA:
+
+   ```sh
+   npm login
+   npm publish ./evrima-assets-data-0.1.1.tgz --access public --tag candidate --ignore-scripts
+   npm publish ./evrima-assets-models-0.1.1.tgz --access public --tag candidate --ignore-scripts
+   ```
+
+4. Configure trusted publishing for both packages on npmjs.com: GitHub Actions, owner `Violation-VON`, repository `evrima-assets`, workflow `update-assets.yaml`, no environment, allow direct publishing and dist-tag management.
+5. Run the same workflow again with `resume_run_id` set to the preparation run's numeric ID and `prepare_only` disabled. It verifies the exact npm tarballs, publishes the corresponding GitHub archive, and promotes the packages via OIDC. It does not re-extract or rebuild the packages.
+6. After successful completion, set the Actions repository variable `NPM_RELEASE_ENABLED=true`. Future upstream changes are published automatically using OIDC.
+
+npm requires newly configured trusted publishers to complete their first successful publication within its validation window. If that window expires before the next release, reconfigure the trusted publishers before publishing again.
 
 GitHub and npm do not offer a shared atomic transaction. If a publication fails, rerun the failed job of the original workflow so it uses the same prepared artifact instead of creating a different package version. It verifies already-published versions and existing release assets before continuing. Do not delete or overwrite the tag or publish different bytes at the same version.
