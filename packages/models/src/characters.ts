@@ -79,52 +79,52 @@ export const animationBanks: Record<string, Animation[]> = {
 
 export const sharedTextures: Texture[] = [
     {
-        "name": "DefaultTexture.webp",
-        "path": "characters/shared/textures/DefaultTexture.webp"
+        "name": "defaulttexture.webp",
+        "path": "characters/shared/textures/defaulttexture.webp"
     },
     {
-        "name": "T_AnimalEyes_Iris_1.webp",
-        "path": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp"
+        "name": "animaleyes-iris-1.webp",
+        "path": "characters/shared/textures/character/eye/animaleyes-iris-1.webp"
     },
     {
-        "name": "T_AnimalEyes_Iris_2.webp",
-        "path": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp"
+        "name": "animaleyes-iris-2.webp",
+        "path": "characters/shared/textures/character/eye/animaleyes-iris-2.webp"
     },
     {
-        "name": "T_AnimalEyes_Pupil_1.webp",
-        "path": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp"
+        "name": "animaleyes-pupil-1.webp",
+        "path": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp"
     },
     {
-        "name": "T_AnimalEyes_Pupil_2.webp",
-        "path": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_2.webp"
+        "name": "animaleyes-pupil-2.webp",
+        "path": "characters/shared/textures/character/eye/animaleyes-pupil-2.webp"
     },
     {
-        "name": "T_AnimalEyes_Pupil_3.webp",
-        "path": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp"
+        "name": "animaleyes-pupil-3.webp",
+        "path": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp"
     },
     {
-        "name": "T_DinoSkinDetail_1_N.webp",
-        "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_1_N.webp"
+        "name": "dinoskindetail-1-n.webp",
+        "path": "characters/shared/textures/character/skin/dinoskindetail-1-n.webp"
     },
     {
-        "name": "T_DinoSkinDetail_4_N.webp",
-        "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_4_N.webp"
+        "name": "dinoskindetail-4-n.webp",
+        "path": "characters/shared/textures/character/skin/dinoskindetail-4-n.webp"
     },
     {
-        "name": "T_DinoSkinDetail_5_N.webp",
-        "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "name": "dinoskindetail-5-n.webp",
+        "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
     },
     {
-        "name": "T_DinoDetail4_N.webp",
-        "path": "characters/shared/textures/T_DinoDetail4_N.webp"
+        "name": "dinodetail4-n.webp",
+        "path": "characters/shared/textures/dinodetail4-n.webp"
     },
     {
-        "name": "T_DinoDetail4A_N.webp",
-        "path": "characters/shared/textures/T_DinoDetail4A_N.webp"
+        "name": "dinodetail4a-n.webp",
+        "path": "characters/shared/textures/dinodetail4a-n.webp"
     },
     {
-        "name": "T_RexAdult_Base_M.webp",
-        "path": "characters/shared/textures/T_RexAdult_Base_M.webp"
+        "name": "t-rex-adult-base-m.webp",
+        "path": "characters/shared/textures/t-rex-adult-base-m.webp"
     }
 ];
 

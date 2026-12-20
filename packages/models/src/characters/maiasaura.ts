@@ -13,46 +13,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Biped_Sliding",
+                "name": "bs-maiasaura-adult-biped-sliding",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_SlideB",
+                        "clip": "a-maiasaura-adult-biped-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_SlideB",
+                        "clip": "a-maiasaura-adult-biped-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_SlideF",
+                        "clip": "a-maiasaura-adult-biped-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_SlideL",
+                        "clip": "a-maiasaura-adult-biped-slideL",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_SlideR",
+                        "clip": "a-maiasaura-adult-biped-slideR",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -69,70 +69,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Biped_Walking_AdditiveLean",
+                "name": "bs-maiasaura-adult-biped-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_RunF_Lean_L",
+                        "clip": "a-maiasaura-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_TrotF_Lean_L",
+                        "clip": "a-maiasaura-adult-biped-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_WalkF_Lean_L",
+                        "clip": "a-maiasaura-adult-biped-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_WalkF_Lean_L",
+                        "clip": "a-maiasaura-adult-biped-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_WalkF_Lean_R",
+                        "clip": "a-maiasaura-adult-biped-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_WalkF_Lean_R",
+                        "clip": "a-maiasaura-adult-biped-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_TrotF_Lean_R",
+                        "clip": "a-maiasaura-adult-biped-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_RunF_Lean_R",
+                        "clip": "a-maiasaura-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -149,54 +149,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Grazing",
+                "name": "bs-maiasaura-adult-grazing",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveF",
+                        "clip": "a-maiasaura-adult-graze-moveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveL",
+                        "clip": "a-maiasaura-adult-graze-moveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveR",
+                        "clip": "a-maiasaura-adult-graze-moveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveR",
+                        "clip": "a-maiasaura-adult-graze-moveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveL",
+                        "clip": "a-maiasaura-adult-graze-moveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveF",
+                        "clip": "a-maiasaura-adult-graze-moveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -213,54 +213,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Grazing_Biped",
+                "name": "bs-maiasaura-adult-grazing-biped",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveF",
+                        "clip": "a-maiasaura-adult-biped-graze-moveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveL",
+                        "clip": "a-maiasaura-adult-biped-graze-moveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveR",
+                        "clip": "a-maiasaura-adult-biped-graze-moveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveR",
+                        "clip": "a-maiasaura-adult-biped-graze-moveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveL",
+                        "clip": "a-maiasaura-adult-biped-graze-moveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveF",
+                        "clip": "a-maiasaura-adult-biped-graze-moveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -273,30 +273,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_HillSlide",
+                "name": "bs-maiasaura-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_HillSlideF",
+                        "clip": "a-maiasaura-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_HillSlideL",
+                        "clip": "a-maiasaura-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_HillSlideR",
+                        "clip": "a-maiasaura-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -310,38 +310,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Jumping",
+                "name": "bs-maiasaura-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_JumpHorizDescend",
+                        "clip": "a-maiasaura-adult-jumpHorizDescend",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_JumpHorizDescend",
+                        "clip": "a-maiasaura-adult-jumpHorizDescend",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_JumpHorizDescend",
+                        "clip": "a-maiasaura-adult-jumpHorizDescend",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_JumpHorizDescend",
+                        "clip": "a-maiasaura-adult-jumpHorizDescend",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     }
                 ]
@@ -355,38 +355,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Jumping_Biped",
+                "name": "bs-maiasaura-adult-jumping-biped",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Jump_Horz_Biped_Fall",
+                        "clip": "a-maiasaura-jump-horz-biped-fall",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Jump_Horz_Biped_Fall",
+                        "clip": "a-maiasaura-jump-horz-biped-fall",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Jump_Horz_Biped_Fall",
+                        "clip": "a-maiasaura-jump-horz-biped-fall",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Jump_Horz_Biped_Fall",
+                        "clip": "a-maiasaura-jump-horz-biped-fall",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     }
                 ]
@@ -397,46 +397,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Sliding",
+                "name": "bs-maiasaura-adult-sliding",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_SlideB",
+                        "clip": "a-maiasaura-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SlideB",
+                        "clip": "a-maiasaura-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SlideF",
+                        "clip": "a-maiasaura-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SlideL",
+                        "clip": "a-maiasaura-adult-slideL",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SlideR",
+                        "clip": "a-maiasaura-adult-slideR",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -453,78 +453,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Swimming",
+                "name": "bs-maiasaura-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_SwimF",
+                        "clip": "a-maiasaura-adult-swimF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SwimF",
+                        "clip": "a-maiasaura-adult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SwimF",
+                        "clip": "a-maiasaura-adult-swimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SwimL",
+                        "clip": "a-maiasaura-adult-swimL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SwimL",
+                        "clip": "a-maiasaura-adult-swimL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SwimL",
+                        "clip": "a-maiasaura-adult-swimL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SwimR",
+                        "clip": "a-maiasaura-adult-swimR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SwimR",
+                        "clip": "a-maiasaura-adult-swimR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_SwimR",
+                        "clip": "a-maiasaura-adult-swimR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -541,102 +541,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Walking",
+                "name": "bs-maiasaura-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_WalkF",
+                        "clip": "a-maiasaura-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_WalkF",
+                        "clip": "a-maiasaura-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_TrotF",
+                        "clip": "a-maiasaura-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_RunF",
+                        "clip": "a-maiasaura-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_RunL",
+                        "clip": "a-maiasaura-adult-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_TrotL",
+                        "clip": "a-maiasaura-adult-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_TrotR",
+                        "clip": "a-maiasaura-adult-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_RunR",
+                        "clip": "a-maiasaura-adult-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_WalkL",
+                        "clip": "a-maiasaura-adult-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_WalkR",
+                        "clip": "a-maiasaura-adult-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_WalkL",
+                        "clip": "a-maiasaura-adult-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_WalkR",
+                        "clip": "a-maiasaura-adult-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -653,38 +653,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Walking_Biped",
+                "name": "bs-maiasaura-adult-walking-biped",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_WalkF",
+                        "clip": "a-maiasaura-adult-biped-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_WalkF",
+                        "clip": "a-maiasaura-adult-biped-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_TrotF",
+                        "clip": "a-maiasaura-adult-biped-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_RunF",
+                        "clip": "a-maiasaura-adult-biped-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -701,102 +701,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Walking_Biped_Injured_Body",
+                "name": "bs-maiasaura-adult-walking-biped-injured-body",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_WalkF",
+                        "clip": "a-maiasaura-adult-injured-biped-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_WalkF",
+                        "clip": "a-maiasaura-adult-injured-biped-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_TrotF",
+                        "clip": "a-maiasaura-adult-injured-biped-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_RunF",
+                        "clip": "a-maiasaura-adult-injured-biped-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_RunL",
+                        "clip": "a-maiasaura-adult-injured-biped-body-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_TrotL",
+                        "clip": "a-maiasaura-adult-injured-biped-body-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_TrotR",
+                        "clip": "a-maiasaura-adult-injured-biped-body-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_RunR",
+                        "clip": "a-maiasaura-adult-injured-biped-body-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_WalkL",
+                        "clip": "a-maiasaura-adult-injured-biped-body-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_WalkR",
+                        "clip": "a-maiasaura-adult-injured-biped-body-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_WalkL",
+                        "clip": "a-maiasaura-adult-injured-biped-body-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_WalkR",
+                        "clip": "a-maiasaura-adult-injured-biped-body-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -813,102 +813,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Walking_Biped_Injured_Leg",
+                "name": "bs-maiasaura-adult-walking-biped-injured-leg",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_WalkF",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_WalkF",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_TrotF",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_RunF",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_RunL",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_TrotL",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_TrotR",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_RunR",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_WalkL",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_WalkR",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_WalkL",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_WalkR",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -925,102 +925,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Walking_Biped_Injured_LegBody",
+                "name": "bs-maiasaura-adult-walking-biped-injured-legbody",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_WalkF",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_WalkF",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_TrotF",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_RunF",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_RunL",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_TrotL",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_TrotR",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_RunR",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_WalkL",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_WalkR",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_WalkL",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_WalkR",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1037,38 +1037,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Walking_Biped_Upright",
+                "name": "bs-maiasaura-adult-walking-biped-upright",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_WalkF_Upright",
+                        "clip": "a-maiasaura-adult-biped-walkF-upright",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_WalkF_Upright",
+                        "clip": "a-maiasaura-adult-biped-walkF-upright",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_TrotF_Upright",
+                        "clip": "a-maiasaura-adult-biped-trotF-upright",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_RunF_Upright",
+                        "clip": "a-maiasaura-adult-biped-runF-upright",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1085,102 +1085,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Walking_Injured_Body",
+                "name": "bs-maiasaura-adult-walking-injured-body",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_WalkF",
+                        "clip": "a-maiasaura-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_WalkF",
+                        "clip": "a-maiasaura-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_TrotF",
+                        "clip": "a-maiasaura-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_RunF",
+                        "clip": "a-maiasaura-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_RunL",
+                        "clip": "a-maiasaura-adult-injured-body-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_TrotL",
+                        "clip": "a-maiasaura-adult-injured-body-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_TrotR",
+                        "clip": "a-maiasaura-adult-injured-body-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_RunR",
+                        "clip": "a-maiasaura-adult-injured-body-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_WalkL",
+                        "clip": "a-maiasaura-adult-injured-body-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_WalkR",
+                        "clip": "a-maiasaura-adult-injured-body-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_WalkL",
+                        "clip": "a-maiasaura-adult-injured-body-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_WalkR",
+                        "clip": "a-maiasaura-adult-injured-body-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1197,102 +1197,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Walking_Injured_Leg",
+                "name": "bs-maiasaura-adult-walking-injured-leg",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_WalkF",
+                        "clip": "a-maiasaura-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_WalkF",
+                        "clip": "a-maiasaura-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_TrotF",
+                        "clip": "a-maiasaura-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_TrotF",
+                        "clip": "a-maiasaura-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_TrotL",
+                        "clip": "a-maiasaura-adult-injured-leg-trotL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_TrotL",
+                        "clip": "a-maiasaura-adult-injured-leg-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_TrotR",
+                        "clip": "a-maiasaura-adult-injured-leg-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_TrotR",
+                        "clip": "a-maiasaura-adult-injured-leg-trotR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_WalkL",
+                        "clip": "a-maiasaura-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_WalkR",
+                        "clip": "a-maiasaura-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_WalkL",
+                        "clip": "a-maiasaura-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_WalkR",
+                        "clip": "a-maiasaura-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1309,360 +1309,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Adult_Walking_Injured_LegBody",
+                "name": "bs-maiasaura-adult-walking-injured-legbody",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-maiasaura-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-maiasaura-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-maiasaura-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-maiasaura-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_TrotL",
+                        "clip": "a-maiasaura-adult-injured-legBody-trotL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_TrotL",
+                        "clip": "a-maiasaura-adult-injured-legBody-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_TrotR",
+                        "clip": "a-maiasaura-adult-injured-legBody-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_RunR",
+                        "clip": "a-maiasaura-adult-injured-legBody-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_WalkL",
+                        "clip": "a-maiasaura-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_WalkR",
+                        "clip": "a-maiasaura-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_WalkL",
+                        "clip": "a-maiasaura-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_WalkR",
+                        "clip": "a-maiasaura-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {},
-                    {},
-                    {}
-                ],
-                "name": "BS_Maiasaura_Juvenile_Biped_Sliding",
-                "samples": [
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_SlideB",
-                        "position": [
-                            -180,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_SlideB",
-                        "position": [
-                            180,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_SlideF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_SlideL",
-                        "position": [
-                            -90,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_SlideR",
-                        "position": [
-                            90,
-                            0,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.45,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.45,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Maiasaura_Juvenile_Biped_Walking_AdditiveLean",
-                "samples": [
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_WalkF_Lean_L",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_WalkF_Lean_L",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_WalkF_Lean_R",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_WalkF_Lean_R",
-                        "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_TrotF_Lean_R",
-                        "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_TrotF_Lean_L",
-                        "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_RunF_Lean_L",
-                        "position": [
-                            -1,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_RunF_Lean_R",
-                        "position": [
-                            1,
-                            3,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.45,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.45,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Maiasaura_Juvenile_Grazing",
-                "samples": [
-                    {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveL",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveR",
-                        "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveR",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Graze_MoveF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.45,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.45,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Maiasaura_Juvenile_Grazing_Biped",
-                "samples": [
-                    {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveL",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveR",
-                        "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveR",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Biped_Graze_MoveF",
-                        "position": [
-                            0,
-                            1,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1673,46 +1415,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Maiasaura_Juvenile_Sliding",
+                "name": "bs-maiasaura-juvenile-biped-sliding",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Juvenile_SlideB",
+                        "clip": "a-maiasaura-juvenile-biped-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_SlideB",
+                        "clip": "a-maiasaura-juvenile-biped-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_SlideF",
+                        "clip": "a-maiasaura-juvenile-biped-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_SlideL",
+                        "clip": "a-maiasaura-juvenile-biped-slideL",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_SlideR",
+                        "clip": "a-maiasaura-juvenile-biped-slideR",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1729,102 +1471,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Juvenile_Walking",
+                "name": "bs-maiasaura-juvenile-biped-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Juvenile_WalkF",
+                        "clip": "a-maiasaura-juvenile-biped-walkF-lean-l",
                         "position": [
-                            0,
-                            1,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_WalkF",
+                        "clip": "a-maiasaura-juvenile-biped-walkF-lean-l",
                         "position": [
-                            0,
-                            0,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_TrotF",
+                        "clip": "a-maiasaura-juvenile-biped-walkF-lean-r",
                         "position": [
-                            0,
-                            2,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_RunF",
+                        "clip": "a-maiasaura-juvenile-biped-walkF-lean-r",
                         "position": [
-                            0,
-                            3,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_RunL",
+                        "clip": "a-maiasaura-juvenile-biped-trotF-lean-r",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_TrotL",
+                        "clip": "a-maiasaura-juvenile-biped-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_TrotR",
+                        "clip": "a-maiasaura-juvenile-runF-lean-l",
                         "position": [
-                            1,
-                            2,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_RunR",
+                        "clip": "a-maiasaura-juvenile-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_WalkL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_WalkR",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_WalkL",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_WalkR",
-                        "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1841,102 +1551,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Juvenile_Walking_Biped",
+                "name": "bs-maiasaura-juvenile-grazing",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Juvenile_Biped_WalkF",
+                        "clip": "a-maiasaura-adult-graze-moveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Biped_WalkF",
+                        "clip": "a-maiasaura-adult-graze-moveL",
                         "position": [
-                            0,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_TrotF",
+                        "clip": "a-maiasaura-adult-graze-moveR",
                         "position": [
-                            0,
-                            2,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_RunF",
+                        "clip": "a-maiasaura-adult-graze-moveR",
                         "position": [
-                            0,
-                            3,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_RunL",
+                        "clip": "a-maiasaura-adult-graze-moveL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_TrotL",
+                        "clip": "a-maiasaura-adult-graze-moveF",
                         "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Biped_TrotR",
-                        "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Adult_Biped_RunR",
-                        "position": [
-                            1,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_WalkL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_WalkR",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_WalkL",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Biped_WalkR",
-                        "position": [
-                            1,
-                            0,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1953,102 +1615,104 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Juvenile_Walking_Biped_Injured_Body",
+                "name": "bs-maiasaura-juvenile-grazing-biped",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Body_WalkF",
+                        "clip": "a-maiasaura-adult-biped-graze-moveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Body_WalkF",
+                        "clip": "a-maiasaura-adult-biped-graze-moveL",
                         "position": [
-                            0,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_TrotF",
+                        "clip": "a-maiasaura-adult-biped-graze-moveR",
                         "position": [
-                            0,
-                            2,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_RunF",
+                        "clip": "a-maiasaura-adult-biped-graze-moveR",
                         "position": [
-                            0,
-                            3,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_RunL",
+                        "clip": "a-maiasaura-adult-biped-graze-moveL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_TrotL",
+                        "clip": "a-maiasaura-adult-biped-graze-moveF",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {},
+                    {},
+                    {}
+                ],
+                "name": "bs-maiasaura-juvenile-sliding",
+                "samples": [
+                    {
+                        "clip": "a-maiasaura-juvenile-slideB",
+                        "position": [
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_TrotR",
+                        "clip": "a-maiasaura-juvenile-slideB",
                         "position": [
-                            1,
-                            2,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Body_RunR",
+                        "clip": "a-maiasaura-juvenile-slideF",
                         "position": [
-                            1,
-                            3,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Body_WalkL",
+                        "clip": "a-maiasaura-juvenile-slideL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Body_WalkR",
+                        "clip": "a-maiasaura-juvenile-slideR",
                         "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Body_WalkL",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Body_WalkR",
-                        "position": [
-                            1,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2065,102 +1729,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Juvenile_Walking_Biped_Injured_Leg",
+                "name": "bs-maiasaura-juvenile-walking",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Leg_WalkF",
+                        "clip": "a-maiasaura-juvenile-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Leg_WalkF",
+                        "clip": "a-maiasaura-juvenile-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_TrotF",
+                        "clip": "a-maiasaura-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_RunF",
+                        "clip": "a-maiasaura-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_RunL",
+                        "clip": "a-maiasaura-adult-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_TrotL",
+                        "clip": "a-maiasaura-adult-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_TrotR",
+                        "clip": "a-maiasaura-adult-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_Leg_RunR",
+                        "clip": "a-maiasaura-adult-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Leg_WalkL",
+                        "clip": "a-maiasaura-juvenile-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Leg_WalkR",
+                        "clip": "a-maiasaura-juvenile-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Leg_WalkL",
+                        "clip": "a-maiasaura-juvenile-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_Leg_WalkR",
+                        "clip": "a-maiasaura-juvenile-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2177,102 +1841,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Juvenile_Walking_Biped_Injured_LegBody",
+                "name": "bs-maiasaura-juvenile-walking-biped",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_LegBody_WalkF",
+                        "clip": "a-maiasaura-juvenile-biped-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_LegBody_WalkF",
+                        "clip": "a-maiasaura-juvenile-biped-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_TrotF",
+                        "clip": "a-maiasaura-adult-biped-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_RunF",
+                        "clip": "a-maiasaura-adult-biped-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_RunL",
+                        "clip": "a-maiasaura-adult-biped-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_TrotL",
+                        "clip": "a-maiasaura-adult-biped-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_TrotR",
+                        "clip": "a-maiasaura-adult-biped-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Biped_LegBody_RunR",
+                        "clip": "a-maiasaura-adult-biped-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_LegBody_WalkL",
+                        "clip": "a-maiasaura-juvenile-biped-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_LegBody_WalkR",
+                        "clip": "a-maiasaura-juvenile-biped-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_LegBody_WalkL",
+                        "clip": "a-maiasaura-juvenile-biped-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Biped_LegBody_WalkR",
+                        "clip": "a-maiasaura-juvenile-biped-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2289,70 +1953,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Juvenile_Walking_Biped_Upright",
+                "name": "bs-maiasaura-juvenile-walking-biped-injured-body",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Juvenile_WalkF_Upright",
+                        "clip": "a-maiasaura-juvenile-injured-biped-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_WalkF_Upright",
+                        "clip": "a-maiasaura-juvenile-injured-biped-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_TrotF_Upright",
+                        "clip": "a-maiasaura-adult-injured-biped-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Biped_RunF_Upright",
+                        "clip": "a-maiasaura-adult-injured-biped-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_WalkL_Upright",
+                        "clip": "a-maiasaura-adult-injured-biped-body-runL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_WalkL_Upright",
+                        "clip": "a-maiasaura-adult-injured-biped-body-trotL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_WalkR_Upright",
+                        "clip": "a-maiasaura-adult-injured-biped-body-trotR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_WalkR_Upright",
+                        "clip": "a-maiasaura-adult-injured-biped-body-runR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-biped-body-walkL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-biped-body-walkR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-biped-body-walkL",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-biped-body-walkR",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2369,102 +2065,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Juvenile_Walking_Injured_Body",
+                "name": "bs-maiasaura-juvenile-walking-biped-injured-leg",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Body_WalkF",
+                        "clip": "a-maiasaura-juvenile-injured-biped-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Body_WalkF",
+                        "clip": "a-maiasaura-juvenile-injured-biped-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_TrotF",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_RunF",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_RunL",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_TrotL",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_TrotR",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Body_RunR",
+                        "clip": "a-maiasaura-adult-injured-biped-leg-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Body_WalkL",
+                        "clip": "a-maiasaura-juvenile-injured-biped-leg-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Body_WalkR",
+                        "clip": "a-maiasaura-juvenile-injured-biped-leg-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Body_WalkL",
+                        "clip": "a-maiasaura-juvenile-injured-biped-leg-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Body_WalkR",
+                        "clip": "a-maiasaura-juvenile-injured-biped-leg-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2481,102 +2177,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Juvenile_Walking_Injured_Leg",
+                "name": "bs-maiasaura-juvenile-walking-biped-injured-legbody",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-maiasaura-juvenile-injured-biped-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-maiasaura-juvenile-injured-biped-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_TrotF",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_RunF",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_RunL",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_TrotL",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_TrotR",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_Leg_RunR",
+                        "clip": "a-maiasaura-adult-injured-biped-legBody-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Leg_WalkL",
+                        "clip": "a-maiasaura-juvenile-injured-biped-legBody-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Leg_WalkR",
+                        "clip": "a-maiasaura-juvenile-injured-biped-legBody-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Leg_WalkL",
+                        "clip": "a-maiasaura-juvenile-injured-biped-legBody-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_Leg_WalkR",
+                        "clip": "a-maiasaura-juvenile-injured-biped-legBody-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2593,102 +2289,406 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Maiasaura_Juvenile_Walking_Injured_LegBody",
+                "name": "bs-maiasaura-juvenile-walking-biped-upright",
                 "samples": [
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-maiasaura-juvenile-walkF-upright",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-maiasaura-juvenile-walkF-upright",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-maiasaura-adult-biped-trotF-upright",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_RunF",
+                        "clip": "a-maiasaura-adult-biped-runF-upright",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_RunL",
+                        "clip": "a-maiasaura-juvenile-walkL-upright",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_TrotL",
+                        "clip": "a-maiasaura-juvenile-walkL-upright",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_TrotR",
+                        "clip": "a-maiasaura-juvenile-walkR-upright",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Adult_Injured_LegBody_RunR",
+                        "clip": "a-maiasaura-juvenile-walkR-upright",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.45,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.45,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-maiasaura-juvenile-walking-injured-body",
+                "samples": [
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-body-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_LegBody_WalkL",
+                        "clip": "a-maiasaura-juvenile-injured-body-walkF",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_LegBody_WalkR",
+                        "clip": "a-maiasaura-adult-injured-body-trotF",
                         "position": [
-                            1,
-                            1,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_LegBody_WalkL",
+                        "clip": "a-maiasaura-adult-injured-body-runF",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Maiasaura_Juvenile_Injured_LegBody_WalkR",
+                        "clip": "a-maiasaura-adult-injured-body-runL",
                         "position": [
-                            1,
-                            0,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-body-trotL",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-body-trotR",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-body-runR",
+                        "position": [
+                            1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-body-walkL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-body-walkR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-body-walkL",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-body-walkR",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.45,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.45,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-maiasaura-juvenile-walking-injured-leg",
+                "samples": [
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-leg-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-leg-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-leg-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-leg-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-leg-runL",
+                        "position": [
+                            -1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-leg-trotL",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-leg-trotR",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-leg-runR",
+                        "position": [
+                            1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-leg-walkL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-leg-walkR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-leg-walkL",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-leg-walkR",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.45,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.45,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-maiasaura-juvenile-walking-injured-legbody",
+                "samples": [
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-legBody-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-legBody-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-legBody-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-legBody-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-legBody-runL",
+                        "position": [
+                            -1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-legBody-trotL",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-legBody-trotR",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-adult-injured-legBody-runR",
+                        "position": [
+                            1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-legBody-walkL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-legBody-walkR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-legBody-walkL",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-maiasaura-juvenile-injured-legBody-walkR",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2696,134 +2696,134 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 419512,
+    "bytes": 419552,
     "displayName": "Maiasaura",
     "eyeColors": {
-        "Color_Iris_Primary": {
-            "r": 2,
+        "colorIrisPrimary": {
+            "r": 2.0,
             "g": 0.583332,
             "b": 0.083333,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
+        "colorIrisSecondary": {
             "r": 0.828125,
             "g": 0.191466,
             "b": 0.073324,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.015,
             "g": 0.005511,
             "b": 0.00375,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 15,
-        "Iris_Outline_Scale": 0.78,
-        "Iris_Scale": 0.5,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.35,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 15.0,
+        "irisOutlineScale": 0.78,
+        "irisScale": 0.5,
+        "isCarcass": 0.0,
+        "pupilScale": 0.35,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_2.webp",
-        "T_AnimalEyes_Iris_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "T_AnimalEyes_Pupil_2": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_2.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-2.webp",
+        "tAnimalEyesIris1": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "tAnimalEyesPupil2": "characters/shared/textures/character/eye/animaleyes-pupil-2.webp"
     },
     "id": "maiasaura",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_maiasaura_body": "body",
-        "mi_maiasaura_body_runtimegore": "body",
-        "mi_maiasaura_eye": "eyes",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-maiasaura-body": "body",
+        "mi-maiasaura-body-runtimegore": "body",
+        "mi-maiasaura-eye": "eyes",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/maiasaura/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "LegGore",
-        "Maiasaura_Elder_Master",
-        "Maiasaura_Juvenile_Morph",
-        "NeckGore"
+        "body-gore",
+        "leg-gore",
+        "maiasaura-elder-master",
+        "maiasaura-juvenile-morph",
+        "neck-gore"
     ],
     "name": "Maiasaura",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
                 "arriveTangent": 1.427023,
-                "arriveTangentWeight": 0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
                 "leaveTangent": 1.427023,
-                "leaveTangentWeight": 0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_User",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.587
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.69
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             }
         ],
         "flags": {},
@@ -2833,268 +2833,268 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.64
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.91
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.64
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.91
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.1
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/maiasaura/textures/T_Maiasaura_Pattern_Adult_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/maiasaura/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/maiasaura/textures/T_Maiasaura_M.webp"
+        "baseMask": {
+            "path": "characters/maiasaura/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/maiasaura/textures/T_Maiasaura_N.webp"
+        "baseNormalMap": {
+            "path": "characters/maiasaura/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/maiasaura/textures/T_Maiasaura_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/maiasaura/textures/maiasaura-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/maiasaura/textures/T_Maiasaura_VFX.webp"
+        "baseVfxMask": {
+            "path": "characters/maiasaura/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/T_DinoDetail4_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/dinodetail4-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/maiasaura/textures/T_Maiasaura_Pattern_Hatchling.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/maiasaura/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/maiasaura/textures/T_Maiasaura_Pattern_Juvie.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/maiasaura/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/maiasaura/textures/T_Maiasaura_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/maiasaura/textures/maiasaura-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/T_DinoDetail4_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/dinodetail4-n.webp"
         },
-        "T_Maiasaura_M": {
-            "path": "characters/maiasaura/textures/T_Maiasaura_M.webp"
+        "tMaiasauraM": {
+            "path": "characters/maiasaura/textures/base-mask.webp"
         },
-        "T_Maiasaura_VFX": {
-            "path": "characters/maiasaura/textures/T_Maiasaura_VFX.webp"
+        "tMaiasauraVfx": {
+            "path": "characters/maiasaura/textures/base-vfx-mask.webp"
         },
-        "T_RexAdult_Base_M": {
-            "path": "characters/shared/textures/T_RexAdult_Base_M.webp"
+        "tRexAdultBaseM": {
+            "path": "characters/shared/textures/t-rex-adult-base-m.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.1,
             "g": 0.089582,
             "b": 0.065104,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.291771,
             "g": 0.212231,
             "b": 0.132868,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.715694,
             "g": 0.462077,
             "b": 0.250158,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.095486,
             "g": 0.050465,
             "b": 0.033652,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.238398,
             "g": 0.102242,
             "b": 0.039546,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.039546,
             "g": 0.029557,
             "b": 0.031896,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.4,
             "g": 0.2230473,
             "b": 0.17946799,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -3103,9 +3103,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/maiasaura/textures/T_Maiasaura_Pattern_Adult_1.webp",
-                "hatchling": "characters/maiasaura/textures/T_Maiasaura_Pattern_Hatchling.webp",
-                "juvenile": "characters/maiasaura/textures/T_Maiasaura_Pattern_Juvie.webp"
+                "adult": "characters/maiasaura/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/maiasaura/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/maiasaura/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -3114,23 +3114,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_RedLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_MagentaLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_BlueLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_CyanLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_GreenLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -3141,23 +3141,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_RedLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_MagentaLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_BlueLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_CyanLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_GreenLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -3168,23 +3168,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_RedLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_MagentaLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_BlueLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_CyanLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_GreenLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -3195,9 +3195,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/maiasaura/textures/T_Maiasaura_Pattern_Adult_2.webp",
-                "hatchling": "characters/maiasaura/textures/T_Maiasaura_Pattern_Hatchling.webp",
-                "juvenile": "characters/maiasaura/textures/T_Maiasaura_Pattern_Juvie.webp"
+                "adult": "characters/maiasaura/textures/maiasaura-pattern-adult-2.webp",
+                "hatchling": "characters/maiasaura/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/maiasaura/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -3206,23 +3206,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_RedLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_MagentaLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_BlueLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_CyanLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_GreenLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -3233,23 +3233,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_RedLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_MagentaLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_BlueLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_CyanLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_GreenLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -3260,23 +3260,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_RedLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_MagentaLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_BlueLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_CyanLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_GreenLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -3287,9 +3287,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/maiasaura/textures/T_Maiasaura_Pattern_Adult_3.webp",
-                "hatchling": "characters/maiasaura/textures/T_Maiasaura_Pattern_Hatchling.webp",
-                "juvenile": "characters/maiasaura/textures/T_Maiasaura_Pattern_Juvie.webp"
+                "adult": "characters/maiasaura/textures/maiasaura-pattern-adult-3.webp",
+                "hatchling": "characters/maiasaura/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/maiasaura/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -3298,23 +3298,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_RedLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_MagentaLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_BlueLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_CyanLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_GreenLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -3325,23 +3325,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_RedLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_MagentaLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_BlueLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_CyanLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_GreenLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -3352,23 +3352,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_RedLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_MagentaLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_BlueLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_CyanLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_GreenLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -3379,9 +3379,9 @@ export const model: CharacterModel = {
             "name": "Pattern4",
             "nativeIndex": 3,
             "textures": {
-                "adult": "characters/maiasaura/textures/T_Maiasaurua_Pattern_Simple.webp",
-                "hatchling": "characters/maiasaura/textures/T_Maiasaurua_Pattern_Simple.webp",
-                "juvenile": "characters/maiasaura/textures/T_Maiasaurua_Pattern_Simple.webp"
+                "adult": "characters/maiasaura/textures/maiasaurua-pattern-simple.webp",
+                "hatchling": "characters/maiasaura/textures/maiasaurua-pattern-simple.webp",
+                "juvenile": "characters/maiasaura/textures/maiasaurua-pattern-simple.webp"
             },
             "themes": [
                 {
@@ -3390,11 +3390,11 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Body",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette4simple/T_Maiasaura_palette4_CyanLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette4simple/maiasaura-palette4-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/maiasaura/textures/Gradients/Palette4simple/T_Maiasaura_palette4_GreenLayer.webp"
+                                "texture": "characters/maiasaura/textures/gradients/palette4simple/maiasaura-palette4-greenlayer.webp"
                             }
                         ]
                     }
@@ -3403,149 +3403,149 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 10,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 10.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "T_Maiasaura_Palette1_BlueLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_BlueLayer.webp"
+            "name": "maiasaura-palette1-bluelayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Maiasaura_Palette1_CyanLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_CyanLayer.webp"
+            "name": "maiasaura-palette1-cyanlayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Maiasaura_Palette1_GreenLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_GreenLayer.webp"
+            "name": "maiasaura-palette1-greenlayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Maiasaura_Palette1_MagentaLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_MagentaLayer.webp"
+            "name": "maiasaura-palette1-magentalayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Maiasaura_Palette1_RedLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette1/T_Maiasaura_Palette1_RedLayer.webp"
+            "name": "maiasaura-palette1-redlayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette1/maiasaura-palette1-redlayer.webp"
         },
         {
-            "name": "T_Maiasaura_palette2_BlueLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_BlueLayer.webp"
+            "name": "maiasaura-palette2-bluelayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Maiasaura_palette2_CyanLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_CyanLayer.webp"
+            "name": "maiasaura-palette2-cyanlayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Maiasaura_palette2_GreenLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_GreenLayer.webp"
+            "name": "maiasaura-palette2-greenlayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Maiasaura_palette2_MagentaLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette2/T_Maiasaura_palette2_MagentaLayer.webp"
+            "name": "maiasaura-palette2-magentalayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette2/maiasaura-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Maiasaura_palette3_BlueLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_BlueLayer.webp"
+            "name": "maiasaura-palette3-bluelayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Maiasaura_palette3_CyanLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_CyanLayer.webp"
+            "name": "maiasaura-palette3-cyanlayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Maiasaura_palette3_GreenLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_GreenLayer.webp"
+            "name": "maiasaura-palette3-greenlayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Maiasaura_palette3_MagentaLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_MagentaLayer.webp"
+            "name": "maiasaura-palette3-magentalayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Maiasaura_palette3_RedLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette3/T_Maiasaura_palette3_RedLayer.webp"
+            "name": "maiasaura-palette3-redlayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette3/maiasaura-palette3-redlayer.webp"
         },
         {
-            "name": "T_Maiasaura_palette4_CyanLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette4simple/T_Maiasaura_palette4_CyanLayer.webp"
+            "name": "maiasaura-palette4-cyanlayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette4simple/maiasaura-palette4-cyanlayer.webp"
         },
         {
-            "name": "T_Maiasaura_palette4_GreenLayer.webp",
-            "path": "characters/maiasaura/textures/Gradients/Palette4simple/T_Maiasaura_palette4_GreenLayer.webp"
+            "name": "maiasaura-palette4-greenlayer.webp",
+            "path": "characters/maiasaura/textures/gradients/palette4simple/maiasaura-palette4-greenlayer.webp"
         },
         {
-            "name": "T_Maiasaura_M.webp",
-            "path": "characters/maiasaura/textures/T_Maiasaura_M.webp"
+            "name": "base-mask.webp",
+            "path": "characters/maiasaura/textures/base-mask.webp"
         },
         {
-            "name": "T_Maiasaura_N.webp",
-            "path": "characters/maiasaura/textures/T_Maiasaura_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/maiasaura/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Maiasaura_Pattern_Adult_1.webp",
-            "path": "characters/maiasaura/textures/T_Maiasaura_Pattern_Adult_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/maiasaura/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Maiasaura_Pattern_Adult_2.webp",
-            "path": "characters/maiasaura/textures/T_Maiasaura_Pattern_Adult_2.webp"
+            "name": "maiasaura-pattern-adult-2.webp",
+            "path": "characters/maiasaura/textures/maiasaura-pattern-adult-2.webp"
         },
         {
-            "name": "T_Maiasaura_Pattern_Adult_3.webp",
-            "path": "characters/maiasaura/textures/T_Maiasaura_Pattern_Adult_3.webp"
+            "name": "maiasaura-pattern-adult-3.webp",
+            "path": "characters/maiasaura/textures/maiasaura-pattern-adult-3.webp"
         },
         {
-            "name": "T_Maiasaura_Pattern_Hatchling.webp",
-            "path": "characters/maiasaura/textures/T_Maiasaura_Pattern_Hatchling.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/maiasaura/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Maiasaura_Pattern_Juvie.webp",
-            "path": "characters/maiasaura/textures/T_Maiasaura_Pattern_Juvie.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/maiasaura/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Maiasaura_RAC.webp",
-            "path": "characters/maiasaura/textures/T_Maiasaura_RAC.webp"
+            "name": "maiasaura-rac.webp",
+            "path": "characters/maiasaura/textures/maiasaura-rac.webp"
         },
         {
-            "name": "T_Maiasaura_VFX.webp",
-            "path": "characters/maiasaura/textures/T_Maiasaura_VFX.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/maiasaura/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Maiasaurua_Pattern_Simple.webp",
-            "path": "characters/maiasaura/textures/T_Maiasaurua_Pattern_Simple.webp"
+            "name": "maiasaurua-pattern-simple.webp",
+            "path": "characters/maiasaura/textures/maiasaurua-pattern-simple.webp"
         }
     ],
     "animations": animations

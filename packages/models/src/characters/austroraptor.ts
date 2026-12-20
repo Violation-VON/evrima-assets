@@ -19,70 +19,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_AdditiveLean",
+                "name": "bs-austroraptor-adult-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Lean_L",
+                        "clip": "a-austroraptor-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Lean_L",
+                        "clip": "a-austroraptor-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Lean_R",
+                        "clip": "a-austroraptor-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Lean_R",
+                        "clip": "a-austroraptor-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Trot_Lean_L",
+                        "clip": "a-austroraptor-adult-trot-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Trot_Lean_R",
+                        "clip": "a-austroraptor-adult-trot-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Run_Lean_L",
+                        "clip": "a-austroraptor-adult-run-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Run_Lean_R",
+                        "clip": "a-austroraptor-adult-run-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -98,30 +98,30 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_Crouch_Walk",
+                "name": "bs-austroraptor-adult-crouch-walk",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_Crouch_MoveF",
+                        "clip": "a-austroraptor-adult-crouch-moveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Crouch_MoveF",
+                        "clip": "a-austroraptor-adult-crouch-moveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Crouch_MoveF",
+                        "clip": "a-austroraptor-adult-crouch-moveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -134,30 +134,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_HillSlide",
+                "name": "bs-austroraptor-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_HillSlideF",
+                        "clip": "a-austroraptor-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_HillSlideL",
+                        "clip": "a-austroraptor-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_HillSlideR",
+                        "clip": "a-austroraptor-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -173,38 +173,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_Injured_Body_Walk",
+                "name": "bs-austroraptor-adult-injured-body-walk",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_Body_TrotF",
+                        "clip": "a-austroraptor-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_Body_WalkF",
+                        "clip": "a-austroraptor-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_Body_WalkF",
+                        "clip": "a-austroraptor-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_Body_RunF",
+                        "clip": "a-austroraptor-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -220,38 +220,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_Injured_leg_Walk",
+                "name": "bs-austroraptor-adult-injured-leg-walk",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_Leg_TrotF",
+                        "clip": "a-austroraptor-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_Leg_WalkF",
+                        "clip": "a-austroraptor-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_Leg_WalkF",
+                        "clip": "a-austroraptor-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_Leg_RunF",
+                        "clip": "a-austroraptor-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -267,38 +267,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_Injured_LegBody_Walk",
+                "name": "bs-austroraptor-adult-injured-legbody-walk",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-austroraptor-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-austroraptor-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-austroraptor-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Injured_LegBody_RunF",
+                        "clip": "a-austroraptor-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -315,54 +315,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_Jumping",
+                "name": "bs-austroraptor-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_JumpVert",
+                        "clip": "a-austroraptor-adult-jumpVert",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_JumpVertAscend",
+                        "clip": "a-austroraptor-adult-jumpVertAscend",
                         "position": [
-                            0,
-                            400,
-                            0
+                            0.0,
+                            400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_JumpVertDescend",
+                        "clip": "a-austroraptor-adult-jumpVertDescend",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_JumpHorizDescend",
+                        "clip": "a-austroraptor-adult-jumpHorizDescend",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_JumpHorizAscend",
+                        "clip": "a-austroraptor-adult-jumpHorizAscend",
                         "position": [
-                            2,
-                            400,
-                            0
+                            2.0,
+                            400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_JumpHoriz",
+                        "clip": "a-austroraptor-adult-jumpHoriz",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -376,30 +376,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_JumpingDive",
+                "name": "bs-austroraptor-adult-jumpingdive",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_JumpVertAscend",
+                        "clip": "a-austroraptor-adult-jumpVertAscend",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Jump_Dive_Horiz",
+                        "clip": "a-austroraptor-adult-jump-dive-horiz",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Jump_Dive_Vert",
+                        "clip": "a-austroraptor-adult-jump-dive-vert",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -413,30 +413,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_JumpingDiveWater",
+                "name": "bs-austroraptor-adult-jumpingdivewater",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_JumpHorizAscend",
+                        "clip": "a-austroraptor-adult-jumpHorizAscend",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Jump_Dive_Horiz",
+                        "clip": "a-austroraptor-adult-jump-dive-horiz",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Jump_Dive_Vert",
+                        "clip": "a-austroraptor-adult-jump-dive-vert",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -447,46 +447,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_Slide",
+                "name": "bs-austroraptor-adult-slide",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_SlideB",
+                        "clip": "a-austroraptor-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_SlideB",
+                        "clip": "a-austroraptor-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_SlideF",
+                        "clip": "a-austroraptor-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_SlideR",
+                        "clip": "a-austroraptor-adult-slideR",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_SlideL",
+                        "clip": "a-austroraptor-adult-slideL",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -503,38 +503,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_Swimming",
+                "name": "bs-austroraptor-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_Underwater_SwimF",
+                        "clip": "a-austroraptor-adult-underwater-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Underwater_FastSwimF",
+                        "clip": "a-austroraptor-adult-underwater-fastSwimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Underwater_TurnL90",
+                        "clip": "a-austroraptor-adult-underwater-turnL90",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Underwater_TurnR90",
+                        "clip": "a-austroraptor-adult-underwater-turnR90",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -551,22 +551,22 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_Swimming_Down",
+                "name": "bs-austroraptor-adult-swimming-down",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_Underwater_SwimD",
+                        "clip": "a-austroraptor-adult-underwater-swimD",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Underwater_FastSwimD",
+                        "clip": "a-austroraptor-adult-underwater-fastSwimD",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -583,62 +583,62 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_Swimming_Surface",
+                "name": "bs-austroraptor-adult-swimming-surface",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_Surface_SwimF",
+                        "clip": "a-austroraptor-adult-surface-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Surface_FastSwimF",
+                        "clip": "a-austroraptor-adult-surface-fastSwimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Surface_SwimF",
+                        "clip": "a-austroraptor-adult-surface-swimF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Surface_SwimL",
+                        "clip": "a-austroraptor-adult-surface-swimL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Surface_SwimR",
+                        "clip": "a-austroraptor-adult-surface-swimR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Surface_SwimL",
+                        "clip": "a-austroraptor-adult-surface-swimL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Surface_SwimR",
+                        "clip": "a-austroraptor-adult-surface-swimR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -655,30 +655,30 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_Swimming_Up",
+                "name": "bs-austroraptor-adult-swimming-up",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_Underwater_SwimU",
+                        "clip": "a-austroraptor-adult-underwater-swimU",
                         "position": [
-                            0,
+                            0.0,
                             1.4,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Underwater_FastSwimU",
+                        "clip": "a-austroraptor-adult-underwater-fastSwimU",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_Underwater_Idle",
+                        "clip": "a-austroraptor-adult-underwater-idle",
                         "position": [
-                            0,
+                            0.0,
                             0.4,
-                            0
+                            0.0
                         ]
                     }
                 ]
@@ -694,38 +694,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Austroraptor_Adult_Walk",
+                "name": "bs-austroraptor-adult-walk",
                 "samples": [
                     {
-                        "clip": "A_Austroraptor_Adult_TrotF",
+                        "clip": "a-austroraptor-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_WalkF",
+                        "clip": "a-austroraptor-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_WalkF",
+                        "clip": "a-austroraptor-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Austroraptor_Adult_RunF",
+                        "clip": "a-austroraptor-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -733,446 +733,446 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 1299872,
+    "bytes": 1299976,
     "displayName": "Austroraptor",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.158961,
             "g": 0.064803,
             "b": 0.162029,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
+        "colorIrisSecondary": {
             "r": 0.138432,
             "g": 0.258183,
             "b": 0.48515,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.015,
             "g": 0.005511,
             "b": 0.00375,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 5,
-        "Iris_Outline_Scale": 0.7,
-        "Iris_Scale": 0.7,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.4,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 5.0,
+        "irisOutlineScale": 0.7,
+        "irisScale": 0.7,
+        "isCarcass": 0.0,
+        "pupilScale": 0.4,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp",
-        "T_AnimalEyes_Iris_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "T_AnimalEyes_Pupil_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp",
+        "tAnimalEyesIris1": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "tAnimalEyesPupil1": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp"
     },
     "id": "austroraptor",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_austroraptor_body": "body",
-        "mi_austroraptor_body_runtimegore": "body",
-        "mi_austroraptor_eye": "eyes",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-austroraptor-body": "body",
+        "mi-austroraptor-body-runtimegore": "body",
+        "mi-austroraptor-eye": "eyes",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/austroraptor/model.glb",
     "morphTargets": [
-        "Austroraptor_Elder_Master",
-        "Austroraptor_Hatchling_Master",
-        "Austroraptor_Juvenile_Master",
-        "BodyGore",
-        "LegGore",
-        "NeckGore"
+        "austroraptor-elder-master",
+        "austroraptor-hatchling-master",
+        "austroraptor-juvenile-master",
+        "body-gore",
+        "leg-gore",
+        "neck-gore"
     ],
     "name": "Austroraptor",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.37,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.65
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.75000006
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.875,
-                "value": 1
+                "value": 1.0
             }
         ],
         "flags": {},
         "morphs": {
-            "elder": "Austroraptor_Elder_Master",
-            "hatchling": "Austroraptor_Hatchling_Master",
-            "juvenile": "Austroraptor_Juvenile_Master"
+            "elder": "austroraptor-elder-master",
+            "hatchling": "austroraptor-hatchling-master",
+            "juvenile": "austroraptor-juvenile-master"
         }
     },
     "opacityMaskClipValue": 0.33,
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.09
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.26
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.535
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.675
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.772
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.95
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 0.95
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.09
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.26
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.535
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.675
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.772
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.95
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.05
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/austroraptor/textures/T_Austroraptor_Adult_Pattern_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/austroraptor/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/austroraptor/textures/T_Austroraptor_M.webp"
+        "baseMask": {
+            "path": "characters/austroraptor/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/austroraptor/textures/T_Austroraptor_Adult_N.webp"
+        "baseNormalMap": {
+            "path": "characters/austroraptor/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/austroraptor/textures/T_Austroraptor_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/austroraptor/textures/austroraptor-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/austroraptor/textures/T_Austroraptor_VFX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/austroraptor/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/austroraptor/textures/T_Austroraptor_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/austroraptor/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/austroraptor/textures/T_Austroraptor_Juvenile_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/austroraptor/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/austroraptor/textures/T_Austroraptor_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/austroraptor/textures/austroraptor-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "T_Austroraptor_M": {
-            "path": "characters/austroraptor/textures/T_Austroraptor_M.webp"
+        "tAustroraptorM": {
+            "path": "characters/austroraptor/textures/base-mask.webp"
         },
-        "T_Austroraptor_VFX_M": {
-            "path": "characters/austroraptor/textures/T_Austroraptor_VFX_M.webp"
+        "tAustroraptorVfxM": {
+            "path": "characters/austroraptor/textures/base-vfx-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.1,
             "g": 0.089582,
             "b": 0.065104,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.038204,
             "g": 0.205079,
             "b": 0.162029,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.025187,
             "g": 0.033105,
             "b": 0.03434,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.254152,
             "g": 0.144128,
             "b": 0.08022,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.462077,
             "g": 0.42869,
             "b": 0.386429,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.078187,
             "g": 0.039546,
             "b": 0.038204,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
+        "color6YellowLayer": {
             "r": 0.036458,
             "g": 0.036458,
             "b": 0.036458,
-            "a": 1
+            "a": 1.0
         },
-        "Detail_Normal_Intensity": {
-            "r": 2,
-            "g": 2,
-            "b": 1,
-            "a": 1
+        "detailNormalIntensity": {
+            "r": 2.0,
+            "g": 2.0,
+            "b": 1.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.4,
             "g": 0.2230473,
             "b": 0.17946799,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": true,
@@ -1181,9 +1181,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/austroraptor/textures/T_Austroraptor_Adult_Pattern_1.webp",
-                "hatchling": "characters/austroraptor/textures/T_Austroraptor_Hatchling_Pattern.webp",
-                "juvenile": "characters/austroraptor/textures/T_Austroraptor_Juvenile_Pattern.webp"
+                "adult": "characters/austroraptor/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/austroraptor/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/austroraptor/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1192,23 +1192,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1219,23 +1219,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1246,23 +1246,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1273,27 +1273,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_ClawsColor.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-clawscolor.webp"
                             }
                         ]
                     }
@@ -1304,27 +1304,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_ClawsColor.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-clawscolor.webp"
                             }
                         ]
                     }
@@ -1335,9 +1335,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/austroraptor/textures/T_Austroraptor_Adult_Pattern_2.webp",
-                "hatchling": "characters/austroraptor/textures/T_Austroraptor_Hatchling_Pattern.webp",
-                "juvenile": "characters/austroraptor/textures/T_Austroraptor_Juvenile_Pattern.webp"
+                "adult": "characters/austroraptor/textures/austroraptor-adult-pattern-2.webp",
+                "hatchling": "characters/austroraptor/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/austroraptor/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1346,23 +1346,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1373,23 +1373,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1400,23 +1400,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1427,27 +1427,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_ClawsColor.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-clawscolor.webp"
                             }
                         ]
                     }
@@ -1458,27 +1458,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_ClawsColor.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-clawscolor.webp"
                             }
                         ]
                     }
@@ -1489,9 +1489,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/austroraptor/textures/T_Austroraptor_Adult_Pattern_3.webp",
-                "hatchling": "characters/austroraptor/textures/T_Austroraptor_Hatchling_Pattern.webp",
-                "juvenile": "characters/austroraptor/textures/T_Austroraptor_Juvenile_Pattern.webp"
+                "adult": "characters/austroraptor/textures/austroraptor-adult-pattern-3.webp",
+                "hatchling": "characters/austroraptor/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/austroraptor/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1500,23 +1500,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1527,23 +1527,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1554,23 +1554,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1581,27 +1581,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_ClawsColor.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-clawscolor.webp"
                             }
                         ]
                     }
@@ -1612,27 +1612,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_ClawsColor.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-clawscolor.webp"
                             }
                         ]
                     }
@@ -1643,9 +1643,9 @@ export const model: CharacterModel = {
             "name": "Pattern4",
             "nativeIndex": 3,
             "textures": {
-                "adult": "characters/austroraptor/textures/T_Austroraptor_Adult_Pattern_Heron_M.webp",
-                "hatchling": "characters/austroraptor/textures/T_Austroraptor_Hatchling_Pattern.webp",
-                "juvenile": "characters/austroraptor/textures/T_Austroraptor_Hatchling_Pattern.webp"
+                "adult": "characters/austroraptor/textures/austroraptor-adult-pattern-heron-m.webp",
+                "hatchling": "characters/austroraptor/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/austroraptor/textures/hatchling-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1654,31 +1654,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_RedLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_MagentaLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_ClawColor.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-clawcolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_MouthColor.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1687,221 +1687,221 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 12,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 12.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "T_Austroraptor_palette1_BlueLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_BlueLayer.webp"
+            "name": "austroraptor-palette1-bluelayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette1_CyanLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_CyanLayer.webp"
+            "name": "austroraptor-palette1-cyanlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette1_GreenLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_GreenLayer.webp"
+            "name": "austroraptor-palette1-greenlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette1_MagentaLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_MagentaLayer.webp"
+            "name": "austroraptor-palette1-magentalayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette1_RedLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette1/T_Austroraptor_palette1_RedLayer.webp"
+            "name": "austroraptor-palette1-redlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette1/austroraptor-palette1-redlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette2_BlueLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_BlueLayer.webp"
+            "name": "austroraptor-palette2-bluelayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette2_CyanLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_CyanLayer.webp"
+            "name": "austroraptor-palette2-cyanlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette2_GreenLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_GreenLayer.webp"
+            "name": "austroraptor-palette2-greenlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette2_MagentaLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_MagentaLayer.webp"
+            "name": "austroraptor-palette2-magentalayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette2_RedLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette2/T_Austroraptor_palette2_RedLayer.webp"
+            "name": "austroraptor-palette2-redlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette2/austroraptor-palette2-redlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette3_BlueLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_BlueLayer.webp"
+            "name": "austroraptor-palette3-bluelayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette3_CyanLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_CyanLayer.webp"
+            "name": "austroraptor-palette3-cyanlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette3_GreenLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_GreenLayer.webp"
+            "name": "austroraptor-palette3-greenlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette3_MagentaLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_MagentaLayer.webp"
+            "name": "austroraptor-palette3-magentalayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette3_RedLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette3/T_Austroraptor_palette3_RedLayer.webp"
+            "name": "austroraptor-palette3-redlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette3/austroraptor-palette3-redlayer.webp"
         },
         {
-            "name": "T_Austroraptor_paletteHeron_BlueLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_BlueLayer.webp"
+            "name": "austroraptor-paletteheron-bluelayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-bluelayer.webp"
         },
         {
-            "name": "T_Austroraptor_paletteHeron_ClawColor.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_ClawColor.webp"
+            "name": "austroraptor-paletteheron-clawcolor.webp",
+            "path": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-clawcolor.webp"
         },
         {
-            "name": "T_Austroraptor_paletteHeron_CyanLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_CyanLayer.webp"
+            "name": "austroraptor-paletteheron-cyanlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-cyanlayer.webp"
         },
         {
-            "name": "T_Austroraptor_paletteHeron_GreenLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_GreenLayer.webp"
+            "name": "austroraptor-paletteheron-greenlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-greenlayer.webp"
         },
         {
-            "name": "T_Austroraptor_paletteHeron_MagentaLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_MagentaLayer.webp"
+            "name": "austroraptor-paletteheron-magentalayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-magentalayer.webp"
         },
         {
-            "name": "T_Austroraptor_paletteHeron_MouthColor.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_MouthColor.webp"
+            "name": "austroraptor-paletteheron-mouthcolor.webp",
+            "path": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-mouthcolor.webp"
         },
         {
-            "name": "T_Austroraptor_paletteHeron_RedLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette4Heron/T_Austroraptor_paletteHeron_RedLayer.webp"
+            "name": "austroraptor-paletteheron-redlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette4heron/austroraptor-paletteheron-redlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette5_BlueLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_BlueLayer.webp"
+            "name": "austroraptor-palette5-bluelayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-bluelayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette5_ClawsColor.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_ClawsColor.webp"
+            "name": "austroraptor-palette5-clawscolor.webp",
+            "path": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-clawscolor.webp"
         },
         {
-            "name": "T_Austroraptor_palette5_CyanLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_CyanLayer.webp"
+            "name": "austroraptor-palette5-cyanlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-cyanlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette5_GreenLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_GreenLayer.webp"
+            "name": "austroraptor-palette5-greenlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-greenlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette5_MagentaLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_MagentaLayer.webp"
+            "name": "austroraptor-palette5-magentalayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-magentalayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette5_RedLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_RedLayer.webp"
+            "name": "austroraptor-palette5-redlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-redlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette6_BlueLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_BlueLayer.webp"
+            "name": "austroraptor-palette6-bluelayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-bluelayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette6_ClawsColor.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_ClawsColor.webp"
+            "name": "austroraptor-palette6-clawscolor.webp",
+            "path": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-clawscolor.webp"
         },
         {
-            "name": "T_Austroraptor_palette6_CyanLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_CyanLayer.webp"
+            "name": "austroraptor-palette6-cyanlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-cyanlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette6_GreenLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_GreenLayer.webp"
+            "name": "austroraptor-palette6-greenlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-greenlayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette6_MagentaLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_MagentaLayer.webp"
+            "name": "austroraptor-palette6-magentalayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-magentalayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette6_RedLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette6/T_Austroraptor_palette6_RedLayer.webp"
+            "name": "austroraptor-palette6-redlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette6/austroraptor-palette6-redlayer.webp"
         },
         {
-            "name": "T_Austroraptor_Adult_N.webp",
-            "path": "characters/austroraptor/textures/T_Austroraptor_Adult_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/austroraptor/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Austroraptor_Adult_Pattern_1.webp",
-            "path": "characters/austroraptor/textures/T_Austroraptor_Adult_Pattern_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/austroraptor/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Austroraptor_Adult_Pattern_2.webp",
-            "path": "characters/austroraptor/textures/T_Austroraptor_Adult_Pattern_2.webp"
+            "name": "austroraptor-adult-pattern-2.webp",
+            "path": "characters/austroraptor/textures/austroraptor-adult-pattern-2.webp"
         },
         {
-            "name": "T_Austroraptor_Adult_Pattern_3.webp",
-            "path": "characters/austroraptor/textures/T_Austroraptor_Adult_Pattern_3.webp"
+            "name": "austroraptor-adult-pattern-3.webp",
+            "path": "characters/austroraptor/textures/austroraptor-adult-pattern-3.webp"
         },
         {
-            "name": "T_Austroraptor_Adult_Pattern_Heron_M.webp",
-            "path": "characters/austroraptor/textures/T_Austroraptor_Adult_Pattern_Heron_M.webp"
+            "name": "austroraptor-adult-pattern-heron-m.webp",
+            "path": "characters/austroraptor/textures/austroraptor-adult-pattern-heron-m.webp"
         },
         {
-            "name": "T_Austroraptor_Hatchling_Pattern.webp",
-            "path": "characters/austroraptor/textures/T_Austroraptor_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/austroraptor/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Austroraptor_Juvenile_Pattern.webp",
-            "path": "characters/austroraptor/textures/T_Austroraptor_Juvenile_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/austroraptor/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Austroraptor_M.webp",
-            "path": "characters/austroraptor/textures/T_Austroraptor_M.webp"
+            "name": "base-mask.webp",
+            "path": "characters/austroraptor/textures/base-mask.webp"
         },
         {
-            "name": "T_Austroraptor_RAC.webp",
-            "path": "characters/austroraptor/textures/T_Austroraptor_RAC.webp"
+            "name": "austroraptor-rac.webp",
+            "path": "characters/austroraptor/textures/austroraptor-rac.webp"
         },
         {
-            "name": "T_Austroraptor_VFX_M.webp",
-            "path": "characters/austroraptor/textures/T_Austroraptor_VFX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/austroraptor/textures/base-vfx-mask.webp"
         }
     ],
     "animations": animations

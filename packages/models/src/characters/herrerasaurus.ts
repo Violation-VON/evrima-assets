@@ -19,78 +19,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Crouched",
+                "name": "bs-herrerasaurus-adult-crouched",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_CrouchMoveF",
+                        "clip": "a-herrerasaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_CrouchMoveF",
+                        "clip": "a-herrerasaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_CrouchMoveL",
+                        "clip": "a-herrerasaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_CrouchMoveL",
+                        "clip": "a-herrerasaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_CrouchMoveR",
+                        "clip": "a-herrerasaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_CrouchMoveR",
+                        "clip": "a-herrerasaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_CrouchMoveF",
+                        "clip": "a-herrerasaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_CrouchMoveL",
+                        "clip": "a-herrerasaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_CrouchMoveR",
+                        "clip": "a-herrerasaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -103,30 +103,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_HillSlide",
+                "name": "bs-herrerasaurus-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_HillSlideF",
+                        "clip": "a-herrerasaurus-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_HillSlideL",
+                        "clip": "a-herrerasaurus-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_HillSlideR",
+                        "clip": "a-herrerasaurus-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -143,38 +143,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Injured_Body_Walking",
+                "name": "bs-herrerasaurus-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-herrerasaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-herrerasaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Body_TrotF",
+                        "clip": "a-herrerasaurus-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Body_RunF",
+                        "clip": "a-herrerasaurus-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -191,38 +191,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Injured_Leg_Walking",
+                "name": "bs-herrerasaurus-adult-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-herrerasaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-herrerasaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Leg_TrotF",
+                        "clip": "a-herrerasaurus-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Leg_RunF",
+                        "clip": "a-herrerasaurus-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -239,38 +239,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Injured_LegBody_Walking",
+                "name": "bs-herrerasaurus-adult-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-herrerasaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-herrerasaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-herrerasaurus-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Injured_LegBody_RunF",
+                        "clip": "a-herrerasaurus-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -287,102 +287,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Jumping",
+                "name": "bs-herrerasaurus-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_JumpHoriz",
+                        "clip": "a-herrerasaurus-adult-jumpHoriz",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_JumpVert",
+                        "clip": "a-herrerasaurus-adult-jumpVert",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_JumpHorizAscend",
+                        "clip": "a-herrerasaurus-adult-jumpHorizAscend",
                         "position": [
-                            2,
-                            600,
-                            0
+                            2.0,
+                            600.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_JumpVertAscend",
+                        "clip": "a-herrerasaurus-adult-jumpVertAscend",
                         "position": [
-                            0,
-                            600,
-                            0
+                            0.0,
+                            600.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_JumpvertDescend",
+                        "clip": "a-herrerasaurus-adult-jumpvertDescend",
                         "position": [
-                            0,
-                            -600,
-                            0
+                            0.0,
+                            -600.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_JumpHorizDescend",
+                        "clip": "a-herrerasaurus-adult-jumpHorizDescend",
                         "position": [
-                            2,
-                            -600,
-                            0
+                            2.0,
+                            -600.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Jump_Ascend",
+                        "clip": "a-herrerasaurus-adult-latch-jump-ascend",
                         "position": [
-                            4,
-                            600,
-                            0
+                            4.0,
+                            600.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Jump_Idle_Horiz",
+                        "clip": "a-herrerasaurus-adult-latch-jump-idle-horiz",
                         "position": [
-                            4,
-                            0,
-                            0
+                            4.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Jump_Descend_Horiz",
+                        "clip": "a-herrerasaurus-adult-latch-jump-descend-horiz",
                         "position": [
-                            4,
-                            -1200,
-                            0
+                            4.0,
+                            -1200.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_JumpHorizAscend",
+                        "clip": "a-herrerasaurus-adult-jumpHorizAscend",
                         "position": [
-                            3,
-                            600,
-                            0
+                            3.0,
+                            600.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_JumpHorizDescend",
+                        "clip": "a-herrerasaurus-adult-jumpHorizDescend",
                         "position": [
-                            3,
-                            -600,
-                            0
+                            3.0,
+                            -600.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_JumpHoriz",
+                        "clip": "a-herrerasaurus-adult-jumpHoriz",
                         "position": [
-                            3,
-                            0,
-                            0
+                            3.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -396,30 +396,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_JumpingDive",
+                "name": "bs-herrerasaurus-adult-jumpingdive",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Jump_Dive_Horiz",
+                        "clip": "a-herrerasaurus-adult-jump-dive-horiz",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Jump_Dive_Vert",
+                        "clip": "a-herrerasaurus-adult-jump-dive-vert",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_JumpVertAscend",
+                        "clip": "a-herrerasaurus-adult-jumpVertAscend",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -436,30 +436,30 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Latch_Idle",
+                "name": "bs-herrerasaurus-adult-latch-idle",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Idle",
+                        "clip": "a-herrerasaurus-adult-latch-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_IdleL",
+                        "clip": "a-herrerasaurus-adult-latch-idleL",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_IdleR",
+                        "clip": "a-herrerasaurus-adult-latch-idleR",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -476,14 +476,14 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Latch_Idle_Left",
+                "name": "bs-herrerasaurus-adult-latch-idle-left",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_HorizR_Idle",
+                        "clip": "a-herrerasaurus-adult-latch-horizR-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -500,14 +500,14 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Latch_Idle_Right",
+                "name": "bs-herrerasaurus-adult-latch-idle-right",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_HorizL_Idle",
+                        "clip": "a-herrerasaurus-adult-latch-horizL-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -524,118 +524,118 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Latch_Move",
+                "name": "bs-herrerasaurus-adult-latch-move",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbU_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbU-slow",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbD_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbD-slow",
                         "position": [
-                            0,
-                            -1,
-                            0
+                            0.0,
+                            -1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbD_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbD-slow",
                         "position": [
-                            0,
-                            -2,
-                            0
+                            0.0,
+                            -2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbL_Fast",
+                        "clip": "a-herrerasaurus-adult-latch-climbL-fast",
                         "position": [
-                            -3,
-                            0,
-                            0
+                            -3.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbL_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbL-slow",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbR_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbR-slow",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbR_Fast",
+                        "clip": "a-herrerasaurus-adult-latch-climbR-fast",
                         "position": [
-                            3,
-                            0,
-                            0
+                            3.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbU_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbU-slow",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbL_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbL-slow",
                         "position": [
-                            -2,
-                            0,
-                            0
+                            -2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbU_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbU-slow",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbR_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbR-slow",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbUL_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbUL-slow",
                         "position": [
-                            -2,
-                            2,
-                            0
+                            -2.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbUR_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbUR-slow",
                         "position": [
-                            2,
-                            2,
-                            0
+                            2.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbU_Fast",
+                        "clip": "a-herrerasaurus-adult-latch-climbU-fast",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -652,102 +652,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Latch_Move_Horiz_Left",
+                "name": "bs-herrerasaurus-adult-latch-move-horiz-left",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Climb_SideR",
+                        "clip": "a-herrerasaurus-adult-latch-climb-sideR",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbD_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbD-slow",
                         "position": [
-                            0,
-                            -1,
-                            0
+                            0.0,
+                            -1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbD_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbD-slow",
                         "position": [
-                            0,
-                            -2,
-                            0
+                            0.0,
+                            -2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbUL_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbUL-slow",
                         "position": [
-                            -2,
-                            2,
-                            0
+                            -2.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbUR_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbUR-slow",
                         "position": [
-                            2,
-                            2,
-                            0
+                            2.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbU_Fast",
+                        "clip": "a-herrerasaurus-adult-latch-climbU-fast",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Climb_SideR",
+                        "clip": "a-herrerasaurus-adult-latch-climb-sideR",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbU_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbU-slow",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Climb_SideR",
+                        "clip": "a-herrerasaurus-adult-latch-climb-sideR",
                         "position": [
-                            -2,
-                            0,
-                            0
+                            -2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbU_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbU-slow",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Climb_SideR",
+                        "clip": "a-herrerasaurus-adult-latch-climb-sideR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Climb_SideR",
+                        "clip": "a-herrerasaurus-adult-latch-climb-sideR",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -764,102 +764,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Latch_Move_Horiz_Right",
+                "name": "bs-herrerasaurus-adult-latch-move-horiz-right",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Climb_SideL",
+                        "clip": "a-herrerasaurus-adult-latch-climb-sideL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbD_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbD-slow",
                         "position": [
-                            0,
-                            -1,
-                            0
+                            0.0,
+                            -1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbD_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbD-slow",
                         "position": [
-                            0,
-                            -2,
-                            0
+                            0.0,
+                            -2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbUL_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbUL-slow",
                         "position": [
-                            -2,
-                            2,
-                            0
+                            -2.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbUR_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbUR-slow",
                         "position": [
-                            2,
-                            2,
-                            0
+                            2.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbU_Fast",
+                        "clip": "a-herrerasaurus-adult-latch-climbU-fast",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Climb_SideL",
+                        "clip": "a-herrerasaurus-adult-latch-climb-sideL",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbU_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbU-slow",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Climb_SideL",
+                        "clip": "a-herrerasaurus-adult-latch-climb-sideL",
                         "position": [
-                            -2,
-                            0,
-                            0
+                            -2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_ClimbU_Slow",
+                        "clip": "a-herrerasaurus-adult-latch-climbU-slow",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Climb_SideL",
+                        "clip": "a-herrerasaurus-adult-latch-climb-sideL",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Latch_Climb_SideL",
+                        "clip": "a-herrerasaurus-adult-latch-climb-sideL",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -873,46 +873,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Sliding",
+                "name": "bs-herrerasaurus-adult-sliding",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_SlideB",
+                        "clip": "a-herrerasaurus-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_SlideB",
+                        "clip": "a-herrerasaurus-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_SlideF",
+                        "clip": "a-herrerasaurus-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_SlideRight",
+                        "clip": "a-herrerasaurus-adult-slideRight",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_SlideLeft",
+                        "clip": "a-herrerasaurus-adult-slideLeft",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -929,70 +929,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Surface_Swimming",
+                "name": "bs-herrerasaurus-adult-surface-swimming",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Surface_SwimR",
+                        "clip": "a-herrerasaurus-adult-surface-swimR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Surface_SwimF",
+                        "clip": "a-herrerasaurus-adult-surface-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Surface_SwimF",
+                        "clip": "a-herrerasaurus-adult-surface-swimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Surface_SwimL",
+                        "clip": "a-herrerasaurus-adult-surface-swimL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Surface_SwimL",
+                        "clip": "a-herrerasaurus-adult-surface-swimL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Surface_SwimR",
+                        "clip": "a-herrerasaurus-adult-surface-swimR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Surface_SwimL",
+                        "clip": "a-herrerasaurus-adult-surface-swimL",
                         "position": [
                             -0.99769366,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Surface_SwimR",
+                        "clip": "a-herrerasaurus-adult-surface-swimR",
                         "position": [
                             0.992692,
                             0.05730459,
-                            0
+                            0.0
                         ]
                     }
                 ]
@@ -1009,54 +1009,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Swimming",
+                "name": "bs-herrerasaurus-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveR",
+                        "clip": "a-herrerasaurus-adult-swim-moveR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveF",
+                        "clip": "a-herrerasaurus-adult-swim-moveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveF",
+                        "clip": "a-herrerasaurus-adult-swim-moveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveL",
+                        "clip": "a-herrerasaurus-adult-swim-moveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveL",
+                        "clip": "a-herrerasaurus-adult-swim-moveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveR",
+                        "clip": "a-herrerasaurus-adult-swim-moveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1073,22 +1073,22 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Swimming_Down",
+                "name": "bs-herrerasaurus-adult-swimming-down",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveD",
+                        "clip": "a-herrerasaurus-adult-swim-moveD",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveD",
+                        "clip": "a-herrerasaurus-adult-swim-moveD",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1105,38 +1105,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Swimming_MiddleUp",
+                "name": "bs-herrerasaurus-adult-swimming-middleup",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveF",
+                        "clip": "a-herrerasaurus-adult-swim-moveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveF",
+                        "clip": "a-herrerasaurus-adult-swim-moveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveL",
+                        "clip": "a-herrerasaurus-adult-swim-moveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveR",
+                        "clip": "a-herrerasaurus-adult-swim-moveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1153,22 +1153,22 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Swimming_Up",
+                "name": "bs-herrerasaurus-adult-swimming-up",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveU",
+                        "clip": "a-herrerasaurus-adult-swim-moveU",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_Swim_MoveU",
+                        "clip": "a-herrerasaurus-adult-swim-moveU",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1185,38 +1185,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Walking",
+                "name": "bs-herrerasaurus-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_WalkF",
+                        "clip": "a-herrerasaurus-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_WalkF",
+                        "clip": "a-herrerasaurus-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_TrotF",
+                        "clip": "a-herrerasaurus-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_RunF",
+                        "clip": "a-herrerasaurus-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1233,70 +1233,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Adult_Walking_AdditiveLean",
+                "name": "bs-herrerasaurus-adult-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Adult_WalkF_Lean_L",
+                        "clip": "a-herrerasaurus-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_WalkF_Lean_R",
+                        "clip": "a-herrerasaurus-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_WalkF_Lean_R",
+                        "clip": "a-herrerasaurus-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_WalkF_Lean_L",
+                        "clip": "a-herrerasaurus-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_TrotF_Lean_L",
+                        "clip": "a-herrerasaurus-adult-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_TrotF_Lean_R",
+                        "clip": "a-herrerasaurus-adult-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_RunF_Lean_L",
+                        "clip": "a-herrerasaurus-adult-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Adult_RunF_Lean_R",
+                        "clip": "a-herrerasaurus-adult-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1313,120 +1313,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Juvenile_Crouched",
+                "name": "bs-herrerasaurus-juvenile-crouched",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_CrouchMoveF",
+                        "clip": "a-herrerasaurus-juvenile-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_CrouchMoveF",
+                        "clip": "a-herrerasaurus-juvenile-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_CrouchMoveL",
+                        "clip": "a-herrerasaurus-juvenile-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_CrouchMoveL",
+                        "clip": "a-herrerasaurus-juvenile-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_CrouchMoveR",
+                        "clip": "a-herrerasaurus-juvenile-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_CrouchMoveR",
+                        "clip": "a-herrerasaurus-juvenile-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_CrouchMoveF",
+                        "clip": "a-herrerasaurus-juvenile-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_CrouchMoveL",
+                        "clip": "a-herrerasaurus-juvenile-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_CrouchMoveR",
+                        "clip": "a-herrerasaurus-juvenile-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {},
-                    {},
-                    {}
-                ],
-                "name": "BS_Herrerasaurus_Juvenile_Injured_Body_Walking",
-                "samples": [
-                    {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Body_WalkF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Body_WalkF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Body_TrotF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Herrerasaurus_Adult_Injured_Body_RunF",
-                        "position": [
-                            0,
-                            3,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1437,38 +1395,38 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Juvenile_Injured_Leg_Walking",
+                "name": "bs-herrerasaurus-juvenile-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-herrerasaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-herrerasaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_Injured_Leg_TrotF",
+                        "clip": "a-herrerasaurus-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_Injured_Leg_RunF",
+                        "clip": "a-herrerasaurus-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1479,38 +1437,80 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Juvenile_Injured_LegBody_Walking",
+                "name": "bs-herrerasaurus-juvenile-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-herrerasaurus-juvenile-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-herrerasaurus-juvenile-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_Injured_LegBody_TrotF",
+                        "clip": "a-herrerasaurus-juvenile-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_Injured_LegBody_RunF",
+                        "clip": "a-herrerasaurus-juvenile-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {},
+                    {},
+                    {}
+                ],
+                "name": "bs-herrerasaurus-juvenile-injured-legbody-walking",
+                "samples": [
+                    {
+                        "clip": "a-herrerasaurus-juvenile-injured-legBody-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-herrerasaurus-juvenile-injured-legBody-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-herrerasaurus-juvenile-injured-legBody-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-herrerasaurus-juvenile-injured-legBody-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1527,38 +1527,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Juvenile_Walking",
+                "name": "bs-herrerasaurus-juvenile-walking",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_WalkF",
+                        "clip": "a-herrerasaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_WalkF",
+                        "clip": "a-herrerasaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_TrotF",
+                        "clip": "a-herrerasaurus-juvenile-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_RunF",
+                        "clip": "a-herrerasaurus-juvenile-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1575,70 +1575,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Herrerasaurus_Juvenile_Walking_AdditiveLean",
+                "name": "bs-herrerasaurus-juvenile-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_WalkF_Lean_L",
+                        "clip": "a-herrerasaurus-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_WalkF_Lean_L",
+                        "clip": "a-herrerasaurus-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_TrotF_Lean_L",
+                        "clip": "a-herrerasaurus-juvenile-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_RunF_Lean_R",
+                        "clip": "a-herrerasaurus-juvenile-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_RunF_Lean_L",
+                        "clip": "a-herrerasaurus-juvenile-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_WalkF_Lean_R",
+                        "clip": "a-herrerasaurus-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_WalkF_Lean_R",
+                        "clip": "a-herrerasaurus-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Herrerasaurus_Juvenile_TrotF_Lean_R",
+                        "clip": "a-herrerasaurus-juvenile-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1646,156 +1646,156 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 782872,
+    "bytes": 782988,
     "displayName": "Herrerasaurus",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 2.421875,
             "g": 0.121094,
-            "b": 0,
-            "a": 1
+            "b": 0.0,
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
-            "r": 5,
+        "colorIrisSecondary": {
+            "r": 5.0,
             "g": 0.833333,
-            "b": 0,
-            "a": 1
+            "b": 0.0,
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.05,
             "g": 0.030563,
             "b": 0.026956,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 3,
-        "Iris_Outline_Scale": 0.75,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.5,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 3.0,
+        "irisOutlineScale": 0.75,
+        "irisScale": 0.6,
+        "isCarcass": 0.0,
+        "pupilScale": 0.5,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp",
-        "T_AnimalEyes_Iris_2": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "T_AnimalEyes_Pupil_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp",
+        "tAnimalEyesIris2": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "tAnimalEyesPupil1": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp"
     },
     "id": "herrerasaurus",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_herrerasaurus_body": "body",
-        "mi_herrerasaurus_body_runtimegore": "body",
-        "mi_herrerasaurus_eye": "eyes",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-herrerasaurus-body": "body",
+        "mi-herrerasaurus-body-runtimegore": "body",
+        "mi-herrerasaurus-eye": "eyes",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/herrerasaurus/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "Herrerasaurus_Elder_Master",
-        "Herrerasaurus_Juvenile_Morph",
-        "LegGore",
-        "NeckGore"
+        "body-gore",
+        "herrerasaurus-elder-master",
+        "herrerasaurus-juvenile-morph",
+        "leg-gore",
+        "neck-gore"
     ],
     "name": "Herrerasaurus",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.37,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.65
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.75000006
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.875,
-                "value": 1
+                "value": 1.0
             }
         ],
         "flags": {},
@@ -1805,238 +1805,238 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.45
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
-                "value": 1
+                "time": 1.0,
+                "value": 1.0
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.45
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.05
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/herrerasaurus/textures/Herrera_Adult_Pattern.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/herrerasaurus/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_M.webp"
+        "baseMask": {
+            "path": "characters/herrerasaurus/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_N.webp"
+        "baseNormalMap": {
+            "path": "characters/herrerasaurus/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/herrerasaurus/textures/herrerasaurus-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_FX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/herrerasaurus/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_1_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-1-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/herrerasaurus/textures/Herrera_Hatch_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/herrerasaurus/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/herrerasaurus/textures/Herrera_Juvie_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/herrerasaurus/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/herrerasaurus/textures/herrerasaurus-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_1_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-1-n.webp"
         },
-        "T_Herrerasaurus_FX_M": {
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_FX_M.webp"
+        "tHerrerasaurusFxM": {
+            "path": "characters/herrerasaurus/textures/base-vfx-mask.webp"
         },
-        "T_Herrerasaurus_M": {
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_M.webp"
+        "tHerrerasaurusM": {
+            "path": "characters/herrerasaurus/textures/base-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.35,
             "g": 0.252261,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.298039,
             "g": 0.090196,
             "b": 0.094118,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.4,
             "g": 0.364706,
             "b": 0.223529,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.168627,
             "g": 0.211765,
             "b": 0.07451,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.431373,
             "g": 0.545098,
             "b": 0.113725,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.070588,
             "g": 0.098039,
             "b": 0.066667,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "Detail_Normal_Intensity": {
-            "r": 2,
-            "g": 2,
-            "b": 1,
-            "a": 1
+        "detailNormalIntensity": {
+            "r": 2.0,
+            "g": 2.0,
+            "b": 1.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.4,
             "g": 0.2230473,
             "b": 0.17946799,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -2045,9 +2045,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/herrerasaurus/textures/Herrera_Adult_Pattern.webp",
-                "hatchling": "characters/herrerasaurus/textures/Herrera_Hatch_Pattern.webp",
-                "juvenile": "characters/herrerasaurus/textures/Herrera_Juvie_Pattern.webp"
+                "adult": "characters/herrerasaurus/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/herrerasaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/herrerasaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -2056,23 +2056,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -2083,23 +2083,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2110,31 +2110,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_cyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-mouthcolor.webp"
                             }
                         ]
                     }
@@ -2145,31 +2145,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-mouthcolor.webp"
                             }
                         ]
                     }
@@ -2180,9 +2180,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/herrerasaurus/textures/Herrera_Adult_Pattern_2.webp",
-                "hatchling": "characters/herrerasaurus/textures/Herrera_Hatch_Pattern.webp",
-                "juvenile": "characters/herrerasaurus/textures/Herrera_Juvie_Pattern.webp"
+                "adult": "characters/herrerasaurus/textures/herrera-adult-pattern-2.webp",
+                "hatchling": "characters/herrerasaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/herrerasaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -2191,23 +2191,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -2218,23 +2218,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2245,31 +2245,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_cyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-mouthcolor.webp"
                             }
                         ]
                     }
@@ -2280,31 +2280,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-mouthcolor.webp"
                             }
                         ]
                     }
@@ -2315,9 +2315,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_3.webp",
-                "hatchling": "characters/herrerasaurus/textures/Herrera_Hatch_Pattern.webp",
-                "juvenile": "characters/herrerasaurus/textures/Herrera_Juvie_Pattern.webp"
+                "adult": "characters/herrerasaurus/textures/herrerasaurus-adult-pattern-3.webp",
+                "hatchling": "characters/herrerasaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/herrerasaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -2326,23 +2326,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -2353,23 +2353,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2380,31 +2380,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_cyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-mouthcolor.webp"
                             }
                         ]
                     }
@@ -2415,31 +2415,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-mouthcolor.webp"
                             }
                         ]
                     }
@@ -2450,31 +2450,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette7/herrerasaurus-palette7-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette7/herrerasaurus-palette7-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette7/herrerasaurus-palette7-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette7/herrerasaurus-palette7-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette7/herrerasaurus-palette7-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-mouthcolor.webp"
                             }
                         ]
                     }
@@ -2485,9 +2485,9 @@ export const model: CharacterModel = {
             "name": "Pattern4",
             "nativeIndex": 3,
             "textures": {
-                "adult": "characters/herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_4.webp",
-                "hatchling": "characters/herrerasaurus/textures/Herrera_Hatch_Pattern.webp",
-                "juvenile": "characters/herrerasaurus/textures/Herrera_Juvie_Pattern.webp"
+                "adult": "characters/herrerasaurus/textures/herrerasaurus-adult-pattern-4.webp",
+                "hatchling": "characters/herrerasaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/herrerasaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -2496,31 +2496,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MouthColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-mouthcolor.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
                             }
                         ]
                     }
@@ -2531,27 +2531,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_GreenLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-greenlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/beipiaosaurus/textures/gradients/palette3/beipiaosaurus-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/beipiaosaurus/textures/gradients/palette3/beipiaosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/beipiaosaurus/textures/gradients/palette3/beipiaosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/beipiaosaurus/textures/gradients/palette3/beipiaosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
                             }
                         ]
                     }
@@ -2562,9 +2562,9 @@ export const model: CharacterModel = {
             "name": "Pattern5",
             "nativeIndex": 4,
             "textures": {
-                "adult": "characters/herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_5.webp",
-                "hatchling": "characters/herrerasaurus/textures/Herrera_Hatch_Pattern.webp",
-                "juvenile": "characters/herrerasaurus/textures/Herrera_Juvie_Pattern.webp"
+                "adult": "characters/herrerasaurus/textures/herrerasaurus-adult-pattern-5.webp",
+                "hatchling": "characters/herrerasaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/herrerasaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -2573,31 +2573,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_RedLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_MagentaLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_BlueLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_CyanLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_GreenLayer.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_ClawsColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_MouthColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-mouthcolor.webp"
                             }
                         ]
                     }
@@ -2608,31 +2608,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_ClawsColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-clawscolor.webp"
                             },
                             {
                                 "key": "mouth",
-                                "texture": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_MouthColor.webp"
+                                "texture": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-mouthcolor.webp"
                             }
                         ]
                     }
@@ -2641,294 +2641,294 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.2,
-        "Detail_Scale": 12,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0,
-        "Wet_Roughness": 0.28
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.2,
+        "detailScale": 12.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0,
+        "wetRoughness": 0.28
     },
     "textures": [
         {
-            "name": "T_Herrerasaurus_Palette1_BlueLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_BlueLayer.webp"
+            "name": "herrerasaurus-palette1-bluelayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_Palette1_CyanLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_CyanLayer.webp"
+            "name": "herrerasaurus-palette1-cyanlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_Palette1_GreenLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_GreenLayer.webp"
+            "name": "herrerasaurus-palette1-greenlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_Palette1_MagentaLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_MagentaLayer.webp"
+            "name": "herrerasaurus-palette1-magentalayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_Palette1_RedLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette1/T_Herrerasaurus_Palette1_RedLayer.webp"
+            "name": "herrerasaurus-palette1-redlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette1/herrerasaurus-palette1-redlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette2_BlueLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_BlueLayer.webp"
+            "name": "herrerasaurus-palette2-bluelayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette2_CyanLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_CyanLayer.webp"
+            "name": "herrerasaurus-palette2-cyanlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette2_GreenLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_GreenLayer.webp"
+            "name": "herrerasaurus-palette2-greenlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette2_MagentaLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_MagentaLayer.webp"
+            "name": "herrerasaurus-palette2-magentalayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette2_RedLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette2/T_Herrerasaurus_palette2_RedLayer.webp"
+            "name": "herrerasaurus-palette2-redlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette2/herrerasaurus-palette2-redlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette3_BlueLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_BlueLayer.webp"
+            "name": "herrerasaurus-palette3-bluelayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette3_ClawsColor.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_ClawsColor.webp"
+            "name": "herrerasaurus-palette3-clawscolor.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-clawscolor.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette3_cyanLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_cyanLayer.webp"
+            "name": "herrerasaurus-palette3-cyanlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette3_GreenLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_GreenLayer.webp"
+            "name": "herrerasaurus-palette3-greenlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette3_MagentaLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_MagentaLayer.webp"
+            "name": "herrerasaurus-palette3-magentalayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette3_Mouthcolor.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_Mouthcolor.webp"
+            "name": "herrerasaurus-palette3-mouthcolor.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-mouthcolor.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette3_RedLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette3/T_Herrerasaurus_palette3_RedLayer.webp"
+            "name": "herrerasaurus-palette3-redlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette3/herrerasaurus-palette3-redlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_paletteOcelot_BlueLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_BlueLayer.webp"
+            "name": "herrerasaurus-paletteocelot-bluelayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-bluelayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_paletteOcelot_CyanLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_CyanLayer.webp"
+            "name": "herrerasaurus-paletteocelot-cyanlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-cyanlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_paletteOcelot_GreenLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_GreenLayer.webp"
+            "name": "herrerasaurus-paletteocelot-greenlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-greenlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_paletteOcelot_MagentaLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MagentaLayer.webp"
+            "name": "herrerasaurus-paletteocelot-magentalayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-magentalayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_paletteOcelot_MouthColor.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_MouthColor.webp"
+            "name": "herrerasaurus-paletteocelot-mouthcolor.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-mouthcolor.webp"
         },
         {
-            "name": "T_Herrerasaurus_paletteOcelot_RedLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette4Ocelot/T_Herrerasaurus_paletteOcelot_RedLayer.webp"
+            "name": "herrerasaurus-paletteocelot-redlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette4ocelot/herrerasaurus-paletteocelot-redlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette5_BlueLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_BlueLayer.webp"
+            "name": "herrerasaurus-palette5-bluelayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-bluelayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette5_ClawsColor.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_ClawsColor.webp"
+            "name": "herrerasaurus-palette5-clawscolor.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-clawscolor.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette5_CyanLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_CyanLayer.webp"
+            "name": "herrerasaurus-palette5-cyanlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-cyanlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette5_GreenLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_GreenLayer.webp"
+            "name": "herrerasaurus-palette5-greenlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-greenlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette5_MagentaLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_MagentaLayer.webp"
+            "name": "herrerasaurus-palette5-magentalayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-magentalayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette5_MouthColor.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_MouthColor.webp"
+            "name": "herrerasaurus-palette5-mouthcolor.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-mouthcolor.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette5_RedLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette5/T_Herrerasaurus_palette5_RedLayer.webp"
+            "name": "herrerasaurus-palette5-redlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette5/herrerasaurus-palette5-redlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette6_BlueLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_BlueLayer.webp"
+            "name": "herrerasaurus-palette6-bluelayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-bluelayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette6_CyanLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_CyanLayer.webp"
+            "name": "herrerasaurus-palette6-cyanlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-cyanlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette6_GreenLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_GreenLayer.webp"
+            "name": "herrerasaurus-palette6-greenlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-greenlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette6_MagentaLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_MagentaLayer.webp"
+            "name": "herrerasaurus-palette6-magentalayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-magentalayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette6_RedLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette6/T_Herrerasaurus_palette6_RedLayer.webp"
+            "name": "herrerasaurus-palette6-redlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette6/herrerasaurus-palette6-redlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette7_BlueLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_BlueLayer.webp"
+            "name": "herrerasaurus-palette7-bluelayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette7/herrerasaurus-palette7-bluelayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette7_CyanLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_CyanLayer.webp"
+            "name": "herrerasaurus-palette7-cyanlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette7/herrerasaurus-palette7-cyanlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette7_GreenLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_GreenLayer.webp"
+            "name": "herrerasaurus-palette7-greenlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette7/herrerasaurus-palette7-greenlayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette7_MagentaLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_MagentaLayer.webp"
+            "name": "herrerasaurus-palette7-magentalayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette7/herrerasaurus-palette7-magentalayer.webp"
         },
         {
-            "name": "T_Herrerasaurus_palette7_RedLayer.webp",
-            "path": "characters/herrerasaurus/textures/Gradients/Palette7/T_Herrerasaurus_palette7_RedLayer.webp"
+            "name": "herrerasaurus-palette7-redlayer.webp",
+            "path": "characters/herrerasaurus/textures/gradients/palette7/herrerasaurus-palette7-redlayer.webp"
         },
         {
-            "name": "Herrera_Adult_Pattern.webp",
-            "path": "characters/herrerasaurus/textures/Herrera_Adult_Pattern.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/herrerasaurus/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "Herrera_Adult_Pattern_2.webp",
-            "path": "characters/herrerasaurus/textures/Herrera_Adult_Pattern_2.webp"
+            "name": "herrera-adult-pattern-2.webp",
+            "path": "characters/herrerasaurus/textures/herrera-adult-pattern-2.webp"
         },
         {
-            "name": "Herrera_Hatch_Pattern.webp",
-            "path": "characters/herrerasaurus/textures/Herrera_Hatch_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/herrerasaurus/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "Herrera_Juvie_Pattern.webp",
-            "path": "characters/herrerasaurus/textures/Herrera_Juvie_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/herrerasaurus/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Herrerasaurus_Adult_Pattern_3.webp",
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_3.webp"
+            "name": "herrerasaurus-adult-pattern-3.webp",
+            "path": "characters/herrerasaurus/textures/herrerasaurus-adult-pattern-3.webp"
         },
         {
-            "name": "T_Herrerasaurus_Adult_Pattern_4.webp",
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_4.webp"
+            "name": "herrerasaurus-adult-pattern-4.webp",
+            "path": "characters/herrerasaurus/textures/herrerasaurus-adult-pattern-4.webp"
         },
         {
-            "name": "T_Herrerasaurus_Adult_Pattern_5.webp",
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_Adult_Pattern_5.webp"
+            "name": "herrerasaurus-adult-pattern-5.webp",
+            "path": "characters/herrerasaurus/textures/herrerasaurus-adult-pattern-5.webp"
         },
         {
-            "name": "T_Herrerasaurus_FX_M.webp",
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_FX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/herrerasaurus/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Herrerasaurus_M.webp",
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_M.webp"
+            "name": "base-mask.webp",
+            "path": "characters/herrerasaurus/textures/base-mask.webp"
         },
         {
-            "name": "T_Herrerasaurus_N.webp",
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/herrerasaurus/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Herrerasaurus_RAC.webp",
-            "path": "characters/herrerasaurus/textures/T_Herrerasaurus_RAC.webp"
+            "name": "herrerasaurus-rac.webp",
+            "path": "characters/herrerasaurus/textures/herrerasaurus-rac.webp"
         },
         {
-            "name": "T_Austroraptor_palette5_GreenLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_GreenLayer.webp"
+            "name": "austroraptor-palette5-greenlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-greenlayer.webp"
         },
         {
-            "name": "T_Beipiaosaurus_palette3_BlueLayer.webp",
-            "path": "characters/beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_BlueLayer.webp"
+            "name": "beipiaosaurus-palette3-bluelayer.webp",
+            "path": "characters/beipiaosaurus/textures/gradients/palette3/beipiaosaurus-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Beipiaosaurus_palette3_CyanLayer.webp",
-            "path": "characters/beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_CyanLayer.webp"
+            "name": "beipiaosaurus-palette3-cyanlayer.webp",
+            "path": "characters/beipiaosaurus/textures/gradients/palette3/beipiaosaurus-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Beipiaosaurus_palette3_GreenLayer.webp",
-            "path": "characters/beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_GreenLayer.webp"
+            "name": "beipiaosaurus-palette3-greenlayer.webp",
+            "path": "characters/beipiaosaurus/textures/gradients/palette3/beipiaosaurus-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Beipiaosaurus_palette3_MagentaLayer.webp",
-            "path": "characters/beipiaosaurus/textures/Gradients/Palette3/T_Beipiaosaurus_palette3_MagentaLayer.webp"
+            "name": "beipiaosaurus-palette3-magentalayer.webp",
+            "path": "characters/beipiaosaurus/textures/gradients/palette3/beipiaosaurus-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Omniraptor_palettePython_ClawColor.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+            "name": "omniraptor-palettepython-clawcolor.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
         },
         {
-            "name": "T_Triceratops_palette2_BlueLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.webp"
+            "name": "triceratops-palette2-bluelayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_CyanLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.webp"
+            "name": "triceratops-palette2-cyanlayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_GreenLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.webp"
+            "name": "triceratops-palette2-greenlayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_MagentaLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.webp"
+            "name": "triceratops-palette2-magentalayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_RedLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.webp"
+            "name": "triceratops-palette2-redlayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-redlayer.webp"
         }
     ],
     "animations": animations

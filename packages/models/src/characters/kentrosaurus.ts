@@ -16,54 +16,54 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Kentrosaurus_Adult_DefensideStance_Idle",
+                "name": "bs-kentrosaurus-adult-defensidestance-idle",
                 "samples": [
                     {
-                        "clip": "A_Kentrosaurus_Adult_Defensive_Idle",
+                        "clip": "a-kentrosaurus-adult-defensive-idle",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Defensive_IdleR",
+                        "clip": "a-kentrosaurus-adult-defensive-idleR",
                         "position": [
                             88.29362,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Defensive_IdleR",
+                        "clip": "a-kentrosaurus-adult-defensive-idleR",
                         "position": [
                             2.1451924,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Defensive_Idle",
+                        "clip": "a-kentrosaurus-adult-defensive-idle",
                         "position": [
                             -181.26758,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Defensive_IdleL",
+                        "clip": "a-kentrosaurus-adult-defensive-idleL",
                         "position": [
                             -0.63378906,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Defensive_IdleL",
+                        "clip": "a-kentrosaurus-adult-defensive-idleL",
                         "position": [
                             -92.34017,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -80,22 +80,22 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Kentrosaurus_Adult_Grazing",
+                "name": "bs-kentrosaurus-adult-grazing",
                 "samples": [
                     {
-                        "clip": "A_Kentrosaurus_Adult_Graze_MoveF",
+                        "clip": "a-kentrosaurus-adult-graze-moveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Graze_MoveF",
+                        "clip": "a-kentrosaurus-adult-graze-moveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -108,30 +108,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Kentrosaurus_Adult_HillSlide",
+                "name": "bs-kentrosaurus-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Kentrosaurus_Adult_HillSlideF",
+                        "clip": "a-kentrosaurus-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_HillSlideL",
+                        "clip": "a-kentrosaurus-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_HillSlideR",
+                        "clip": "a-kentrosaurus-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -148,38 +148,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Kentrosaurus_Adult_Injured_Body_Walking",
+                "name": "bs-kentrosaurus-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-kentrosaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-kentrosaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_Body_TrotF",
+                        "clip": "a-kentrosaurus-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_Body_RunF",
+                        "clip": "a-kentrosaurus-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -196,38 +196,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Kentrosaurus_Adult_Injured_Leg_Walking",
+                "name": "bs-kentrosaurus-adult-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_Leg_TrotF",
+                        "clip": "a-kentrosaurus-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_Leg_RunF",
+                        "clip": "a-kentrosaurus-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-kentrosaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-kentrosaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -244,38 +244,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Kentrosaurus_Adult_Injured_LegBody_Walking",
+                "name": "bs-kentrosaurus-adult-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-kentrosaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-kentrosaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-kentrosaurus-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_Injured_LegBody_RunF",
+                        "clip": "a-kentrosaurus-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -292,54 +292,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Kentrosaurus_Adult_Jumping",
+                "name": "bs-kentrosaurus-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Kentrosaurus_Adult_JumpHorizAscend",
+                        "clip": "a-kentrosaurus-adult-jumpHorizAscend",
                         "position": [
-                            2,
-                            400,
-                            0
+                            2.0,
+                            400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_JumpHorizAscend",
+                        "clip": "a-kentrosaurus-adult-jumpHorizAscend",
                         "position": [
-                            0,
-                            400,
-                            0
+                            0.0,
+                            400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_JumpHoriz",
+                        "clip": "a-kentrosaurus-adult-jumpHoriz",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_JumpHoriz",
+                        "clip": "a-kentrosaurus-adult-jumpHoriz",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_JumpHorizDescend",
+                        "clip": "a-kentrosaurus-adult-jumpHorizDescend",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_JumpHorizDescend",
+                        "clip": "a-kentrosaurus-adult-jumpHorizDescend",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     }
                 ]
@@ -350,46 +350,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Kentrosaurus_Adult_Sliding",
+                "name": "bs-kentrosaurus-adult-sliding",
                 "samples": [
                     {
-                        "clip": "A_Kentrosaurus_Adult_SlideF",
+                        "clip": "a-kentrosaurus-adult-slideF",
                         "position": [
-                            -40,
-                            0,
-                            0
+                            -40.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_SlideR",
+                        "clip": "a-kentrosaurus-adult-slideR",
                         "position": [
-                            -110,
-                            0,
-                            0
+                            -110.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_SlideL",
+                        "clip": "a-kentrosaurus-adult-slideL",
                         "position": [
-                            30,
-                            0,
-                            0
+                            30.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_SlideB",
+                        "clip": "a-kentrosaurus-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_SlideB",
+                        "clip": "a-kentrosaurus-adult-slideB",
                         "position": [
-                            100,
-                            0,
-                            0
+                            100.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -406,22 +406,22 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Kentrosaurus_Adult_Swim",
+                "name": "bs-kentrosaurus-adult-swim",
                 "samples": [
                     {
-                        "clip": "A_Kentrosaurus_Adult_SwimF",
+                        "clip": "a-kentrosaurus-adult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_SwimF",
+                        "clip": "a-kentrosaurus-adult-swimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -438,102 +438,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Kentrosaurus_Adult_Walking",
+                "name": "bs-kentrosaurus-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Kentrosaurus_Adult_WalkF",
+                        "clip": "a-kentrosaurus-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_WalkF",
+                        "clip": "a-kentrosaurus-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_TrotF",
+                        "clip": "a-kentrosaurus-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_RunF",
+                        "clip": "a-kentrosaurus-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_WalkL",
+                        "clip": "a-kentrosaurus-adult-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_WalkL",
+                        "clip": "a-kentrosaurus-adult-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_WalkR",
+                        "clip": "a-kentrosaurus-adult-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_WalkR",
+                        "clip": "a-kentrosaurus-adult-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_TrotL",
+                        "clip": "a-kentrosaurus-adult-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_TrotR",
+                        "clip": "a-kentrosaurus-adult-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_RunL",
+                        "clip": "a-kentrosaurus-adult-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_RunR",
+                        "clip": "a-kentrosaurus-adult-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -550,78 +550,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Kentrosaurus_Adult_Walking_DefensiveStance",
+                "name": "bs-kentrosaurus-adult-walking-defensivestance",
                 "samples": [
                     {
-                        "clip": "A_Kentrosaurus_Adult_DefensiveStance_WalkF",
+                        "clip": "a-kentrosaurus-adult-defensiveStance-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_DefensiveStance_WalkF",
+                        "clip": "a-kentrosaurus-adult-defensiveStance-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_DefensiveStance_TrotF",
+                        "clip": "a-kentrosaurus-adult-defensiveStance-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_DefensiveStance_TrotR",
+                        "clip": "a-kentrosaurus-adult-defensiveStance-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_DefensiveStance_WalkL",
+                        "clip": "a-kentrosaurus-adult-defensiveStance-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_DefensiveStance_WalkL",
+                        "clip": "a-kentrosaurus-adult-defensiveStance-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_DefensiveStance_WalkR",
+                        "clip": "a-kentrosaurus-adult-defensiveStance-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_DefensiveStance_WalkR",
+                        "clip": "a-kentrosaurus-adult-defensiveStance-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Kentrosaurus_Adult_DefensiveStance_TrotL",
+                        "clip": "a-kentrosaurus-adult-defensiveStance-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -629,108 +629,108 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 618768,
+    "bytes": 618880,
     "displayName": "Kentrosaurus",
     "eyeColors": {
-        "Color_Iris_Primary": {
-            "r": 1,
+        "colorIrisPrimary": {
+            "r": 1.0,
             "g": 0.854815,
             "b": 0.400351,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
+        "colorIrisSecondary": {
             "r": 0.307292,
             "g": 0.262677,
             "b": 0.123025,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.05,
             "g": 0.005208,
             "b": 0.005208,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 5,
-        "Iris_Outline_Scale": 0.6,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.4,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 5.0,
+        "irisOutlineScale": 0.6,
+        "irisScale": 0.6,
+        "isCarcass": 0.0,
+        "pupilScale": 0.4,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp",
-        "T_AnimalEyes_Iris_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "T_AnimalEyes_Pupil_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp",
+        "tAnimalEyesIris1": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "tAnimalEyesPupil1": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp"
     },
     "id": "kentrosaurus",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_kentrosaurus_eye": "eyes",
-        "mi_kentrosaurusbody": "body",
-        "mi_kentrosaurusbody_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-kentrosaurus-eye": "eyes",
+        "mi-kentrosaurusbody": "body",
+        "mi-kentrosaurusbody-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/kentrosaurus/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "KentrosaurusElderMaster",
-        "KentrosaurusJuvenileMorph",
-        "LegGore",
-        "NeckGore"
+        "body-gore",
+        "kentrosaurus-elder-master",
+        "kentrosaurus-juvenile-morph",
+        "leg-gore",
+        "neck-gore"
     ],
     "name": "Kentrosaurus",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
                 "leaveTangent": 0.0078402255,
-                "leaveTangentWeight": 0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
@@ -738,64 +738,64 @@ export const model: CharacterModel = {
             },
             {
                 "arriveTangent": 3.8397982,
-                "arriveTangentWeight": 0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
                 "leaveTangent": 0.94599575,
-                "leaveTangentWeight": 0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.6
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.75000006
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.875,
-                "value": 1
+                "value": 1.0
             }
         ],
         "flags": {},
         "morphs": {
-            "elder": "KentrosaurusElderMaster",
-            "juvenile": "KentrosaurusJuvenileMorph"
+            "elder": "kentrosaurus-elder-master",
+            "juvenile": "kentrosaurus-juvenile-morph"
         }
     },
     "opacityMaskClipValue": 0.33,
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
@@ -803,21 +803,21 @@ export const model: CharacterModel = {
             },
             {
                 "arriveTangent": 8.526567,
-                "arriveTangentWeight": 0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
                 "leaveTangent": 2.8451076,
-                "leaveTangentWeight": 0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 1.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
@@ -826,22 +826,22 @@ export const model: CharacterModel = {
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
@@ -849,158 +849,158 @@ export const model: CharacterModel = {
             },
             {
                 "arriveTangent": 8.526567,
-                "arriveTangentWeight": 0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
                 "leaveTangent": 2.8451076,
-                "leaveTangentWeight": 0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 1.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 1.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.6
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Adult_Pattern_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/kentrosaurus/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Adult_Mask_TMC.webp"
+        "baseMask": {
+            "path": "characters/kentrosaurus/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Normal.webp"
+        "baseNormalMap": {
+            "path": "characters/kentrosaurus/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Mask_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/kentrosaurus/textures/kentrosaurus-mask-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_VFX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/kentrosaurus/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/kentrosaurus/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Juvie_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/kentrosaurus/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Mask_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/kentrosaurus/textures/kentrosaurus-mask-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "T_Kentrosaurus_Adult_Mask_TMC": {
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Adult_Mask_TMC.webp"
+        "tKentrosaurusAdultMaskTmc": {
+            "path": "characters/kentrosaurus/textures/base-mask.webp"
         },
-        "T_Kentrosaurus_VFX_M": {
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_VFX_M.webp"
+        "tKentrosaurusVfxM": {
+            "path": "characters/kentrosaurus/textures/base-vfx-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.1,
             "g": 0.089582,
             "b": 0.065104,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.571125,
             "g": 0.107023,
             "b": 0.027321,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.496933,
             "g": 0.412543,
             "b": 0.309469,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.109462,
             "g": 0.0865,
             "b": 0.068478,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.462077,
             "g": 0.300544,
             "b": 0.109462,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.027321,
             "g": 0.023153,
             "b": 0.016807,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "Detail_Normal_Intensity": {
-            "r": 2,
-            "g": 2,
-            "b": 1,
-            "a": 1
+        "detailNormalIntensity": {
+            "r": 2.0,
+            "g": 2.0,
+            "b": 1.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.376262,
             "g": 0.114435,
             "b": 0.068478,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -1009,9 +1009,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/kentrosaurus/textures/T_Kentrosaurus_Adult_Pattern_1.webp",
-                "hatchling": "characters/kentrosaurus/textures/T_Kentrosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/kentrosaurus/textures/T_Kentrosaurus_Juvie_Pattern.webp"
+                "adult": "characters/kentrosaurus/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/kentrosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/kentrosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1020,23 +1020,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_palette1_RedLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1047,23 +1047,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1074,23 +1074,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1101,9 +1101,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/kentrosaurus/textures/T_Kentrosaurus_Adult_Pattern_2.webp",
-                "hatchling": "characters/kentrosaurus/textures/T_Kentrosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/kentrosaurus/textures/T_Kentrosaurus_Juvie_Pattern.webp"
+                "adult": "characters/kentrosaurus/textures/kentrosaurus-adult-pattern-2.webp",
+                "hatchling": "characters/kentrosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/kentrosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1112,23 +1112,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_palette1_RedLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1139,23 +1139,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1166,23 +1166,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1193,9 +1193,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/kentrosaurus/textures/T_Kentrosaurus_Adult_Pattern_3.webp",
-                "hatchling": "characters/kentrosaurus/textures/T_Kentrosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/kentrosaurus/textures/T_Kentrosaurus_Juvie_Pattern.webp"
+                "adult": "characters/kentrosaurus/textures/kentrosaurus-adult-pattern-3.webp",
+                "hatchling": "characters/kentrosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/kentrosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1204,23 +1204,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_palette1_RedLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1231,23 +1231,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1258,23 +1258,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1283,141 +1283,141 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 12,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 12.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "T_Kentrosaurus_Palette1_BlueLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_BlueLayer.webp"
+            "name": "kentrosaurus-palette1-bluelayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_Palette1_CyanLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_CyanLayer.webp"
+            "name": "kentrosaurus-palette1-cyanlayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_Palette1_GreenLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_GreenLayer.webp"
+            "name": "kentrosaurus-palette1-greenlayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_Palette1_MagentaLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_Palette1_MagentaLayer.webp"
+            "name": "kentrosaurus-palette1-magentalayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_palette1_RedLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette1/T_Kentrosaurus_palette1_RedLayer.webp"
+            "name": "kentrosaurus-palette1-redlayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette1/kentrosaurus-palette1-redlayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_palette2_BlueLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_BlueLayer.webp"
+            "name": "kentrosaurus-palette2-bluelayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_palette2_CyanLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_CyanLayer.webp"
+            "name": "kentrosaurus-palette2-cyanlayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_palette2_GreenLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_GreenLayer.webp"
+            "name": "kentrosaurus-palette2-greenlayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_palette2_MagentaLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_MagentaLayer.webp"
+            "name": "kentrosaurus-palette2-magentalayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_palette2_RedLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette2/T_Kentrosaurus_palette2_RedLayer.webp"
+            "name": "kentrosaurus-palette2-redlayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette2/kentrosaurus-palette2-redlayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_palette3_BlueLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_BlueLayer.webp"
+            "name": "kentrosaurus-palette3-bluelayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_palette3_CyanLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_CyanLayer.webp"
+            "name": "kentrosaurus-palette3-cyanlayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_palette3_GreenLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_GreenLayer.webp"
+            "name": "kentrosaurus-palette3-greenlayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_palette3_MagentaLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_MagentaLayer.webp"
+            "name": "kentrosaurus-palette3-magentalayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_palette3_RedLayer.webp",
-            "path": "characters/kentrosaurus/textures/Gradients/Palette3/T_Kentrosaurus_palette3_RedLayer.webp"
+            "name": "kentrosaurus-palette3-redlayer.webp",
+            "path": "characters/kentrosaurus/textures/gradients/palette3/kentrosaurus-palette3-redlayer.webp"
         },
         {
-            "name": "T_Kentrosaurus_Adult_Mask_TMC.webp",
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Adult_Mask_TMC.webp"
+            "name": "base-mask.webp",
+            "path": "characters/kentrosaurus/textures/base-mask.webp"
         },
         {
-            "name": "T_Kentrosaurus_Adult_Pattern_1.webp",
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Adult_Pattern_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/kentrosaurus/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Kentrosaurus_Adult_Pattern_2.webp",
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Adult_Pattern_2.webp"
+            "name": "kentrosaurus-adult-pattern-2.webp",
+            "path": "characters/kentrosaurus/textures/kentrosaurus-adult-pattern-2.webp"
         },
         {
-            "name": "T_Kentrosaurus_Adult_Pattern_3.webp",
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Adult_Pattern_3.webp"
+            "name": "kentrosaurus-adult-pattern-3.webp",
+            "path": "characters/kentrosaurus/textures/kentrosaurus-adult-pattern-3.webp"
         },
         {
-            "name": "T_Kentrosaurus_Hatchling_Pattern.webp",
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/kentrosaurus/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Kentrosaurus_Juvie_Pattern.webp",
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Juvie_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/kentrosaurus/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Kentrosaurus_Mask_RAC.webp",
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Mask_RAC.webp"
+            "name": "kentrosaurus-mask-rac.webp",
+            "path": "characters/kentrosaurus/textures/kentrosaurus-mask-rac.webp"
         },
         {
-            "name": "T_Kentrosaurus_Normal.webp",
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_Normal.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/kentrosaurus/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Kentrosaurus_VFX_M.webp",
-            "path": "characters/kentrosaurus/textures/T_Kentrosaurus_VFX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/kentrosaurus/textures/base-vfx-mask.webp"
         }
     ],
     "animations": animations

@@ -19,78 +19,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Adult_Crouched",
+                "name": "bs-ceratosaurus-adult-crouched",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Adult_CrouchMoveF",
+                        "clip": "a-ceratosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_CrouchMoveL",
+                        "clip": "a-ceratosaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_CrouchMoveR",
+                        "clip": "a-ceratosaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_CrouchMoveF",
+                        "clip": "a-ceratosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_CrouchMoveL",
+                        "clip": "a-ceratosaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_CrouchMoveR",
+                        "clip": "a-ceratosaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_CrouchMoveF",
+                        "clip": "a-ceratosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_CrouchMoveL",
+                        "clip": "a-ceratosaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_CrouchMoveR",
+                        "clip": "a-ceratosaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -103,30 +103,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Adult_HillSlide",
+                "name": "bs-ceratosaurus-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Adult_HillSlideF",
+                        "clip": "a-ceratosaurus-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_HillSlideL",
+                        "clip": "a-ceratosaurus-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_HillSlideR",
+                        "clip": "a-ceratosaurus-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -143,38 +143,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Adult_Injured_Body_Walking",
+                "name": "bs-ceratosaurus-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-ceratosaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-ceratosaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_Body_RunF",
+                        "clip": "a-ceratosaurus-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_Body_TrotF",
+                        "clip": "a-ceratosaurus-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -191,38 +191,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Adult_Injured_Leg_Walking",
+                "name": "bs-ceratosaurus-adult-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-ceratosaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_Leg_TrotF",
+                        "clip": "a-ceratosaurus-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-ceratosaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_Leg_RunF",
+                        "clip": "a-ceratosaurus-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -239,38 +239,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Adult_Injured_LegBody_Walking",
+                "name": "bs-ceratosaurus-adult-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-ceratosaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-ceratosaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_LegBody_RunF",
+                        "clip": "a-ceratosaurus-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-ceratosaurus-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -287,38 +287,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Adult_Jumping",
+                "name": "bs-ceratosaurus-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Adult_JumpHorizLoop",
+                        "clip": "a-ceratosaurus-adult-jumpHorizLoop",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_JumpVertLoop",
+                        "clip": "a-ceratosaurus-adult-jumpVertLoop",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_JumpHorizDescend",
+                        "clip": "a-ceratosaurus-adult-jumpHorizDescend",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_JumpHorizDescend",
+                        "clip": "a-ceratosaurus-adult-jumpHorizDescend",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     }
                 ]
@@ -329,46 +329,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Adult_Sliding",
+                "name": "bs-ceratosaurus-adult-sliding",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Adult_SlideL",
+                        "clip": "a-ceratosaurus-adult-slideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_SlideF",
+                        "clip": "a-ceratosaurus-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_SlideB",
+                        "clip": "a-ceratosaurus-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_SlideB",
+                        "clip": "a-ceratosaurus-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_SlideR",
+                        "clip": "a-ceratosaurus-adult-slideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -385,54 +385,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Adult_Swimming",
+                "name": "bs-ceratosaurus-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Adult_SwimF",
+                        "clip": "a-ceratosaurus-adult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_SwimF",
+                        "clip": "a-ceratosaurus-adult-swimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_SwimL",
+                        "clip": "a-ceratosaurus-adult-swimL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_SwimR",
+                        "clip": "a-ceratosaurus-adult-swimR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_SwimR",
+                        "clip": "a-ceratosaurus-adult-swimR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_SwimL",
+                        "clip": "a-ceratosaurus-adult-swimL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -449,38 +449,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Adult_Walking",
+                "name": "bs-ceratosaurus-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Adult_WalkF",
+                        "clip": "a-ceratosaurus-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_WalkF",
+                        "clip": "a-ceratosaurus-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_RunF",
+                        "clip": "a-ceratosaurus-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_TrotF",
+                        "clip": "a-ceratosaurus-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -497,70 +497,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Adult_Walking_AdditiveLean",
+                "name": "bs-ceratosaurus-adult-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Adult_WalkF_Lean_L",
+                        "clip": "a-ceratosaurus-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_WalkF_Lean_L",
+                        "clip": "a-ceratosaurus-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_WalkF_Lean_R",
+                        "clip": "a-ceratosaurus-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_WalkF_Lean_R",
+                        "clip": "a-ceratosaurus-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_TrotF_Lean_L",
+                        "clip": "a-ceratosaurus-adult-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_TrotF_Lean_R",
+                        "clip": "a-ceratosaurus-adult-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_RunF_Lean_L",
+                        "clip": "a-ceratosaurus-adult-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Adult_RunF_Lean_R",
+                        "clip": "a-ceratosaurus-adult-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -577,38 +577,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Juvenile_Injured_Body_Walking",
+                "name": "bs-ceratosaurus-juvenile-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_Body_RunF",
+                        "clip": "a-ceratosaurus-juvenile-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_Body_TrotF",
+                        "clip": "a-ceratosaurus-juvenile-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_Body_WalkF",
+                        "clip": "a-ceratosaurus-juvenile-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_Body_WalkF",
+                        "clip": "a-ceratosaurus-juvenile-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -625,38 +625,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Juvenile_Injured_Leg_Walking",
+                "name": "bs-ceratosaurus-juvenile-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_Leg_RunF",
+                        "clip": "a-ceratosaurus-juvenile-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_Leg_TrotF",
+                        "clip": "a-ceratosaurus-juvenile-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-ceratosaurus-juvenile-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-ceratosaurus-juvenile-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -673,38 +673,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Juvenile_Injured_LegBody_Walking",
+                "name": "bs-ceratosaurus-juvenile-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-ceratosaurus-juvenile-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_LegBody_TrotF",
+                        "clip": "a-ceratosaurus-juvenile-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-ceratosaurus-juvenile-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_Injured_LegBody_RunF",
+                        "clip": "a-ceratosaurus-juvenile-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -721,38 +721,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Juvenile_Walking",
+                "name": "bs-ceratosaurus-juvenile-walking",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_RunF",
+                        "clip": "a-ceratosaurus-juvenile-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_TrotF",
+                        "clip": "a-ceratosaurus-juvenile-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_WalkF",
+                        "clip": "a-ceratosaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_WalkF",
+                        "clip": "a-ceratosaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -769,70 +769,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Ceratosaurus_Juvenile_Walking_AdditiveLean",
+                "name": "bs-ceratosaurus-juvenile-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_WalkF_Lean_L",
+                        "clip": "a-ceratosaurus-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_WalkF_Lean_R",
+                        "clip": "a-ceratosaurus-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_WalkF_Lean_L",
+                        "clip": "a-ceratosaurus-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_WalkF_Lean_R",
+                        "clip": "a-ceratosaurus-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_TrotF_Lean_L",
+                        "clip": "a-ceratosaurus-juvenile-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_RunF_Lean_R",
+                        "clip": "a-ceratosaurus-juvenile-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_RunF_Lean_L",
+                        "clip": "a-ceratosaurus-juvenile-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Ceratosaurus_Juvenile_TrotF_Lean_R",
+                        "clip": "a-ceratosaurus-juvenile-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -840,145 +840,145 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 957444,
+    "bytes": 957592,
     "displayName": "Ceratosaurus",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.880208,
             "g": 0.07335,
-            "b": 0,
-            "a": 1
+            "b": 0.0,
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
+        "colorIrisSecondary": {
             "r": 0.880208,
             "g": 0.404599,
-            "b": 0,
-            "a": 1
+            "b": 0.0,
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.05,
             "g": 0.005208,
             "b": 0.005208,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 5,
-        "Iris_Outline_Scale": 0.5,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.35,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 5.0,
+        "irisOutlineScale": 0.5,
+        "irisScale": 0.6,
+        "isCarcass": 0.0,
+        "pupilScale": 0.35,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp",
-        "T_AnimalEyes_Iris_2": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "T_AnimalEyes_Pupil_3": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp",
+        "tAnimalEyesIris2": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "tAnimalEyesPupil3": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp"
     },
     "id": "ceratosaurus",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_cerato_adult_male": "body",
-        "mi_cerato_adult_male_runtimegore": "body",
-        "mi_cerato_default_eye": "eyes",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-cerato-adult-male": "body",
+        "mi-cerato-adult-male-runtimegore": "body",
+        "mi-cerato-default-eye": "eyes",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/ceratosaurus/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "Ceratosaurus_Elder_Master",
-        "Ceratosaurus_Juvenile_Morph",
-        "LegGore",
-        "NeckGore"
+        "body-gore",
+        "ceratosaurus-elder-master",
+        "ceratosaurus-juvenile-morph",
+        "leg-gore",
+        "neck-gore"
     ],
     "name": "Ceratosaurus",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.37,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.65
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             }
         ],
         "flags": {},
@@ -988,77 +988,77 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.27
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.57
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.71
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.82
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.9
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.875,
@@ -1067,197 +1067,197 @@ export const model: CharacterModel = {
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.27
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.57
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.71
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.82
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.9
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 0.95
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/ceratosaurus/textures/T_Ceratosaurus_Adult_Pattern_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/ceratosaurus/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/ceratosaurus/textures/T_Cerato_Adult_Mouth-Teeth-Claws.webp"
+        "baseMask": {
+            "path": "characters/ceratosaurus/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/ceratosaurus/textures/T_Cerato_Adult_N.webp"
+        "baseNormalMap": {
+            "path": "characters/ceratosaurus/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/ceratosaurus/textures/T_Cerato_Adult_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/ceratosaurus/textures/cerato-adult-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/ceratosaurus/textures/T_Cerato_VFX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/ceratosaurus/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/T_DinoDetail4A_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/dinodetail4a-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/ceratosaurus/textures/T_Ceratosaurus_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/ceratosaurus/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/ceratosaurus/textures/T_Ceratosaurus_Juvenile_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/ceratosaurus/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/ceratosaurus/textures/T_Cerato_Adult_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/ceratosaurus/textures/cerato-adult-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/T_DinoDetail4A_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/dinodetail4a-n.webp"
         },
-        "T_Cerato_Adult_Mouth-Teeth-Claws": {
-            "path": "characters/ceratosaurus/textures/T_Cerato_Adult_Mouth-Teeth-Claws.webp"
+        "tCeratoAdultMouthTeethClaws": {
+            "path": "characters/ceratosaurus/textures/base-mask.webp"
         },
-        "T_Cerato_VFX_M": {
-            "path": "characters/ceratosaurus/textures/T_Cerato_VFX_M.webp"
+        "tCeratoVfxM": {
+            "path": "characters/ceratosaurus/textures/base-vfx-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.1,
             "g": 0.089582,
             "b": 0.065104,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.491021,
             "g": 0.114435,
             "b": 0.068478,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.814847,
             "g": 0.577581,
             "b": 0.428691,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.376262,
             "g": 0.23074,
             "b": 0.165132,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.768151,
             "g": 0.428691,
             "b": 0.219526,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.109462,
             "g": 0.076185,
             "b": 0.06301,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.4,
             "g": 0.2230473,
             "b": 0.17946799,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -1266,9 +1266,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/ceratosaurus/textures/T_Ceratosaurus_Adult_Pattern_1.webp",
-                "hatchling": "characters/ceratosaurus/textures/T_Ceratosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/ceratosaurus/textures/T_Ceratosaurus_Juvenile_Pattern.webp"
+                "adult": "characters/ceratosaurus/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/ceratosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/ceratosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1277,23 +1277,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1304,23 +1304,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1331,27 +1331,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_MouthColor.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1362,23 +1362,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1389,9 +1389,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/ceratosaurus/textures/T_Ceratosaurus_Adult_Pattern_2.webp",
-                "hatchling": "characters/ceratosaurus/textures/T_Ceratosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/ceratosaurus/textures/T_Ceratosaurus_Juvenile_Pattern.webp"
+                "adult": "characters/ceratosaurus/textures/ceratosaurus-adult-pattern-2.webp",
+                "hatchling": "characters/ceratosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/ceratosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1400,23 +1400,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1427,23 +1427,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1454,27 +1454,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_MouthColor.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1485,23 +1485,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1512,9 +1512,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/ceratosaurus/textures/T_Ceratosaurus_Adult_Pattern_3.webp",
-                "hatchling": "characters/ceratosaurus/textures/T_Ceratosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/ceratosaurus/textures/T_Ceratosaurus_Juvenile_Pattern.webp"
+                "adult": "characters/ceratosaurus/textures/ceratosaurus-adult-pattern-3.webp",
+                "hatchling": "characters/ceratosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/ceratosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1523,23 +1523,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1550,23 +1550,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1577,27 +1577,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_MouthColor.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1608,23 +1608,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1633,165 +1633,165 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 12,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 12.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "T_Ceratosaurus_Palette1_BlueLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_BlueLayer.webp"
+            "name": "ceratosaurus-palette1-bluelayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_Palette1_CyanLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_CyanLayer.webp"
+            "name": "ceratosaurus-palette1-cyanlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_Palette1_GreenLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_GreenLayer.webp"
+            "name": "ceratosaurus-palette1-greenlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_Palette1_MagentaLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_MagentaLayer.webp"
+            "name": "ceratosaurus-palette1-magentalayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_Palette1_RedLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette1/T_Ceratosaurus_Palette1_RedLayer.webp"
+            "name": "ceratosaurus-palette1-redlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette1/ceratosaurus-palette1-redlayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette2_BlueLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_BlueLayer.webp"
+            "name": "ceratosaurus-palette2-bluelayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette2_CyanLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_CyanLayer.webp"
+            "name": "ceratosaurus-palette2-cyanlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette2_GreenLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_GreenLayer.webp"
+            "name": "ceratosaurus-palette2-greenlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette2_MagentaLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_MagentaLayer.webp"
+            "name": "ceratosaurus-palette2-magentalayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette2_RedLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette2/T_Ceratosaurus_palette2_RedLayer.webp"
+            "name": "ceratosaurus-palette2-redlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette2/ceratosaurus-palette2-redlayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette3_BlueLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_BlueLayer.webp"
+            "name": "ceratosaurus-palette3-bluelayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette3_CyanLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_CyanLayer.webp"
+            "name": "ceratosaurus-palette3-cyanlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette3_GreenLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_GreenLayer.webp"
+            "name": "ceratosaurus-palette3-greenlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette3_MagentaLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_MagentaLayer.webp"
+            "name": "ceratosaurus-palette3-magentalayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette3_MouthColor.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_MouthColor.webp"
+            "name": "ceratosaurus-palette3-mouthcolor.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-mouthcolor.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette3_RedLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette3/T_Ceratosaurus_palette3_RedLayer.webp"
+            "name": "ceratosaurus-palette3-redlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette3/ceratosaurus-palette3-redlayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette2_BlueLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_BlueLayer.webp"
+            "name": "ceratosaurus-palette2-bluelayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette2_CyanLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_CyanLayer.webp"
+            "name": "ceratosaurus-palette2-cyanlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette2_GreenLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_GreenLayer.webp"
+            "name": "ceratosaurus-palette2-greenlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette2_MagentaLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_MagentaLayer.webp"
+            "name": "ceratosaurus-palette2-magentalayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Ceratosaurus_palette2_RedLayer.webp",
-            "path": "characters/ceratosaurus/textures/Gradients/Palette4/T_Ceratosaurus_palette2_RedLayer.webp"
+            "name": "ceratosaurus-palette2-redlayer.webp",
+            "path": "characters/ceratosaurus/textures/gradients/palette4/ceratosaurus-palette2-redlayer.webp"
         },
         {
-            "name": "T_Cerato_Adult_Mouth-Teeth-Claws.webp",
-            "path": "characters/ceratosaurus/textures/T_Cerato_Adult_Mouth-Teeth-Claws.webp"
+            "name": "base-mask.webp",
+            "path": "characters/ceratosaurus/textures/base-mask.webp"
         },
         {
-            "name": "T_Cerato_Adult_N.webp",
-            "path": "characters/ceratosaurus/textures/T_Cerato_Adult_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/ceratosaurus/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Cerato_Adult_RAC.webp",
-            "path": "characters/ceratosaurus/textures/T_Cerato_Adult_RAC.webp"
+            "name": "cerato-adult-rac.webp",
+            "path": "characters/ceratosaurus/textures/cerato-adult-rac.webp"
         },
         {
-            "name": "T_Cerato_VFX_M.webp",
-            "path": "characters/ceratosaurus/textures/T_Cerato_VFX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/ceratosaurus/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Ceratosaurus_Adult_Pattern_1.webp",
-            "path": "characters/ceratosaurus/textures/T_Ceratosaurus_Adult_Pattern_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/ceratosaurus/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Ceratosaurus_Adult_Pattern_2.webp",
-            "path": "characters/ceratosaurus/textures/T_Ceratosaurus_Adult_Pattern_2.webp"
+            "name": "ceratosaurus-adult-pattern-2.webp",
+            "path": "characters/ceratosaurus/textures/ceratosaurus-adult-pattern-2.webp"
         },
         {
-            "name": "T_Ceratosaurus_Adult_Pattern_3.webp",
-            "path": "characters/ceratosaurus/textures/T_Ceratosaurus_Adult_Pattern_3.webp"
+            "name": "ceratosaurus-adult-pattern-3.webp",
+            "path": "characters/ceratosaurus/textures/ceratosaurus-adult-pattern-3.webp"
         },
         {
-            "name": "T_Ceratosaurus_Hatchling_Pattern.webp",
-            "path": "characters/ceratosaurus/textures/T_Ceratosaurus_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/ceratosaurus/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Ceratosaurus_Juvenile_Pattern.webp",
-            "path": "characters/ceratosaurus/textures/T_Ceratosaurus_Juvenile_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/ceratosaurus/textures/juvenile-base-color-overlay.webp"
         }
     ],
     "animations": animations

@@ -19,78 +19,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Troodon_Adult_Crouched",
+                "name": "bs-troodon-adult-crouched",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Adult_CrouchMoveF",
+                        "clip": "a-troodon-adult-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_CrouchMoveL",
+                        "clip": "a-troodon-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_CrouchMoveR",
+                        "clip": "a-troodon-adult-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_CrouchMoveL",
+                        "clip": "a-troodon-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_CrouchMoveF",
+                        "clip": "a-troodon-adult-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_CrouchMoveR",
+                        "clip": "a-troodon-adult-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_CrouchMoveF",
+                        "clip": "a-troodon-adult-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_CrouchMoveL",
+                        "clip": "a-troodon-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_CrouchMoveR",
+                        "clip": "a-troodon-adult-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -103,30 +103,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Troodon_Adult_HillSlide",
+                "name": "bs-troodon-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Adult_HillSlideF",
+                        "clip": "a-troodon-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_HillSlideL",
+                        "clip": "a-troodon-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_HillSlideR",
+                        "clip": "a-troodon-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -143,102 +143,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Troodon_Adult_Injured_Body_Walking",
+                "name": "bs-troodon-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_WalkL",
+                        "clip": "a-troodon-adult-injured-body-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_WalkF",
+                        "clip": "a-troodon-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_WalkR",
+                        "clip": "a-troodon-adult-injured-body-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_WalkR",
+                        "clip": "a-troodon-adult-injured-body-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_WalkL",
+                        "clip": "a-troodon-adult-injured-body-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_WalkF",
+                        "clip": "a-troodon-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_TrotF",
+                        "clip": "a-troodon-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_TrotL",
+                        "clip": "a-troodon-adult-injured-body-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_TrotR",
+                        "clip": "a-troodon-adult-injured-body-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_RunF",
+                        "clip": "a-troodon-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_RunL",
+                        "clip": "a-troodon-adult-injured-body-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Body_RunR",
+                        "clip": "a-troodon-adult-injured-body-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -255,102 +255,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Troodon_Adult_Injured_Leg_Walking",
+                "name": "bs-troodon-adult-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_WalkL",
+                        "clip": "a-troodon-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_WalkF",
+                        "clip": "a-troodon-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_WalkR",
+                        "clip": "a-troodon-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_WalkR",
+                        "clip": "a-troodon-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_WalkL",
+                        "clip": "a-troodon-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_WalkF",
+                        "clip": "a-troodon-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_TrotF",
+                        "clip": "a-troodon-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_TrotL",
+                        "clip": "a-troodon-adult-injured-leg-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_TrotR",
+                        "clip": "a-troodon-adult-injured-leg-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_RunF",
+                        "clip": "a-troodon-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_RunL",
+                        "clip": "a-troodon-adult-injured-leg-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_Leg_RunR",
+                        "clip": "a-troodon-adult-injured-leg-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -367,102 +367,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Troodon_Adult_Injured_LegBody_Walking",
+                "name": "bs-troodon-adult-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_WalkL",
+                        "clip": "a-troodon-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-troodon-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_WalkR",
+                        "clip": "a-troodon-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_WalkR",
+                        "clip": "a-troodon-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_WalkL",
+                        "clip": "a-troodon-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-troodon-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-troodon-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_TrotL",
+                        "clip": "a-troodon-adult-injured-legBody-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_TrotR",
+                        "clip": "a-troodon-adult-injured-legBody-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_RunF",
+                        "clip": "a-troodon-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_RunL",
+                        "clip": "a-troodon-adult-injured-legBody-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_Injured_LegBody_RunR",
+                        "clip": "a-troodon-adult-injured-legBody-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -479,54 +479,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Troodon_Adult_Jumping",
+                "name": "bs-troodon-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Adult_JumpHoriz",
+                        "clip": "a-troodon-adult-jumpHoriz",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_JumpVert",
+                        "clip": "a-troodon-adult-jumpVert",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_JumpHorizAscend",
+                        "clip": "a-troodon-adult-jumpHorizAscend",
                         "position": [
-                            2,
-                            400,
-                            0
+                            2.0,
+                            400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_JumpHorizDescend",
+                        "clip": "a-troodon-adult-jumpHorizDescend",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_JumpVertDescend",
+                        "clip": "a-troodon-adult-jumpVertDescend",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_JumpVertAscend",
+                        "clip": "a-troodon-adult-jumpVertAscend",
                         "position": [
-                            0,
-                            400,
-                            0
+                            0.0,
+                            400.0,
+                            0.0
                         ]
                     }
                 ]
@@ -537,46 +537,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Troodon_Adult_Sliding",
+                "name": "bs-troodon-adult-sliding",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Adult_SlideB",
+                        "clip": "a-troodon-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_SlideR",
+                        "clip": "a-troodon-adult-slideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_SlideF",
+                        "clip": "a-troodon-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_SlideL",
+                        "clip": "a-troodon-adult-slideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_SlideB",
+                        "clip": "a-troodon-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -593,54 +593,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Troodon_Adult_Swimming",
+                "name": "bs-troodon-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Adult_SwimL",
+                        "clip": "a-troodon-adult-swimL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_SwimF",
+                        "clip": "a-troodon-adult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_SwimR",
+                        "clip": "a-troodon-adult-swimR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_SwimL",
+                        "clip": "a-troodon-adult-swimL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_SwimF",
+                        "clip": "a-troodon-adult-swimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_SwimR",
+                        "clip": "a-troodon-adult-swimR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -657,38 +657,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Troodon_Adult_Walking",
+                "name": "bs-troodon-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Adult_WalkF_V3",
+                        "clip": "a-troodon-adult-walkF-v3",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_WalkF_V3",
+                        "clip": "a-troodon-adult-walkF-v3",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_RunF_Sneaky",
+                        "clip": "a-troodon-adult-runF-sneaky",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_TrotF_V1",
+                        "clip": "a-troodon-adult-trotF-v1",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -705,70 +705,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Troodon_Adult_Walking_AdditiveLean",
+                "name": "bs-troodon-adult-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Adult_WalkF_Lean_R",
+                        "clip": "a-troodon-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_WalkF_Lean_R",
+                        "clip": "a-troodon-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_TrotF_Lean_R",
+                        "clip": "a-troodon-adult-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_WalkF_Lean_L",
+                        "clip": "a-troodon-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_WalkF_Lean_L",
+                        "clip": "a-troodon-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_TrotF_Lean_L",
+                        "clip": "a-troodon-adult-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_RunF_Sneaky_Lean_L",
+                        "clip": "a-troodon-adult-runF-sneaky-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_RunF_Sneaky_Lean_R",
+                        "clip": "a-troodon-adult-runF-sneaky-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -785,102 +785,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Troodon_Adult_Walking_Aggressive",
+                "name": "bs-troodon-adult-walking-aggressive",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Adult_WalkL_V3",
+                        "clip": "a-troodon-adult-walkL-v3",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_WalkF_V3",
+                        "clip": "a-troodon-adult-walkF-v3",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_WalkR_V3",
+                        "clip": "a-troodon-adult-walkR-v3",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_WalkR_V3",
+                        "clip": "a-troodon-adult-walkR-v3",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_WalkL_V3",
+                        "clip": "a-troodon-adult-walkL-v3",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_WalkF_V3",
+                        "clip": "a-troodon-adult-walkF-v3",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_TrotF_V1",
+                        "clip": "a-troodon-adult-trotF-v1",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_TrotL_V1",
+                        "clip": "a-troodon-adult-trotL-v1",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_TrotR_V1",
+                        "clip": "a-troodon-adult-trotR-v1",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_RunF_Aggressive",
+                        "clip": "a-troodon-adult-runF-aggressive",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_RunL_Aggressive",
+                        "clip": "a-troodon-adult-runL-aggressive",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Adult_RunR_Aggressive",
+                        "clip": "a-troodon-adult-runR-aggressive",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -897,70 +897,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Troodon_Juvenile_Walking_AdditiveLean",
+                "name": "bs-troodon-juvenile-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Troodon_Juvenile_WalkF_Lean_L",
+                        "clip": "a-troodon-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Juvenile_WalkF_Lean_L",
+                        "clip": "a-troodon-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Juvenile_WalkF_Lean_R",
+                        "clip": "a-troodon-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Juvenile_WalkF_Lean_R",
+                        "clip": "a-troodon-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Juvenile_TrotF_Lean_L",
+                        "clip": "a-troodon-juvenile-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Juvenile_TrotF_Lean_R",
+                        "clip": "a-troodon-juvenile-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Juvenile_RunF_Lean_L",
+                        "clip": "a-troodon-juvenile-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Troodon_Juvenile_RunF_Lean_R",
+                        "clip": "a-troodon-juvenile-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -968,108 +968,108 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 482860,
+    "bytes": 482984,
     "displayName": "Troodon",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.572881,
             "g": 0.661458,
             "b": 0.529167,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
+        "colorIrisSecondary": {
             "r": 2.598264,
-            "g": 3,
+            "g": 3.0,
             "b": 2.4,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.05,
             "g": 0.005208,
             "b": 0.005208,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 3,
-        "Iris_Outline_Scale": 0.9,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.5,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 3.0,
+        "irisOutlineScale": 0.9,
+        "irisScale": 0.6,
+        "isCarcass": 0.0,
+        "pupilScale": 0.5,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp",
-        "T_AnimalEyes_Iris_2": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "T_AnimalEyes_Pupil_3": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp",
+        "tAnimalEyesIris2": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "tAnimalEyesPupil3": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp"
     },
     "id": "troodon",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body",
-        "mi_troodon_body": "body",
-        "mi_troodon_body_runtimegore": "body",
-        "mi_troodon_eye": "eyes"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body",
+        "mi-troodon-body": "body",
+        "mi-troodon-body-runtimegore": "body",
+        "mi-troodon-eye": "eyes"
     },
     "model": "characters/troodon/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "LegGore",
-        "NeckGore",
-        "Troodon_Elder_Master",
-        "Troodon_Juvenile_Morph"
+        "body-gore",
+        "leg-gore",
+        "neck-gore",
+        "troodon-elder-master",
+        "troodon-juvenile-morph"
     ],
     "name": "Troodon",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
                 "leaveTangent": 0.0078402255,
-                "leaveTangentWeight": 0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
@@ -1077,36 +1077,36 @@ export const model: CharacterModel = {
             },
             {
                 "arriveTangent": 1.6799779,
-                "arriveTangentWeight": 0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Cubic",
                 "leaveTangent": 0.27986276,
-                "leaveTangentWeight": 0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Break",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.7
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.75000006
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
-                "value": 1
+                "time": 1.0,
+                "value": 1.0
             }
         ],
         "flags": {},
@@ -1116,271 +1116,271 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.45
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.63
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.91
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.45
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.63
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.91
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.1
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/troodon/textures/T_Troodon_Adult_Pattern_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/troodon/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/troodon/textures/T_Troodon_Detail_M.webp"
+        "baseMask": {
+            "path": "characters/troodon/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/troodon/textures/T_Troodon_N.webp"
+        "baseNormalMap": {
+            "path": "characters/troodon/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/troodon/textures/T_Troodon_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/troodon/textures/troodon-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/troodon/textures/T_Troodon_VFX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/troodon/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/troodon/textures/T_Troodon_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/troodon/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/troodon/textures/T_Troodon_Juvenile_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/troodon/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/troodon/textures/T_Troodon_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/troodon/textures/troodon-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "T_Troodon_Detail_M": {
-            "path": "characters/troodon/textures/T_Troodon_Detail_M.webp"
+        "tTroodonDetailM": {
+            "path": "characters/troodon/textures/base-mask.webp"
         },
-        "T_Troodon_VFX_M": {
-            "path": "characters/troodon/textures/T_Troodon_VFX_M.webp"
+        "tTroodonVfxM": {
+            "path": "characters/troodon/textures/base-vfx-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.1,
             "g": 0.089582,
             "b": 0.065104,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.0481,
             "g": 0.241542,
             "b": 0.5,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.55,
             "g": 0.394337,
             "b": 0.248998,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.15,
             "g": 0.118085,
             "b": 0.077429,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.3,
             "g": 0.199267,
             "b": 0.106174,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.028426,
             "g": 0.0185,
             "b": 0.0185,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "Detail_Normal_Intensity": {
-            "r": 2,
-            "g": 2,
-            "b": 1,
-            "a": 1
+        "detailNormalIntensity": {
+            "r": 2.0,
+            "g": 2.0,
+            "b": 1.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.068478,
             "g": 0.119538,
             "b": 0.201556,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -1389,9 +1389,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/troodon/textures/T_Troodon_Adult_Pattern_1.webp",
-                "hatchling": "characters/troodon/textures/T_Troodon_Hatchling_Pattern.webp",
-                "juvenile": "characters/troodon/textures/T_Troodon_Juvenile_Pattern.webp"
+                "adult": "characters/troodon/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/troodon/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/troodon/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1400,23 +1400,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1427,27 +1427,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_MouthColor.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1458,27 +1458,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_ClawsColor.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-clawscolor.webp"
                             }
                         ]
                     }
@@ -1489,23 +1489,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1516,9 +1516,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/troodon/textures/T_Troodon_Adult_Pattern_2.webp",
-                "hatchling": "characters/troodon/textures/T_Troodon_Hatchling_Pattern.webp",
-                "juvenile": "characters/troodon/textures/T_Troodon_Juvenile_Pattern.webp"
+                "adult": "characters/troodon/textures/troodon-adult-pattern-2.webp",
+                "hatchling": "characters/troodon/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/troodon/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1527,23 +1527,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1554,27 +1554,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_MouthColor.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1585,27 +1585,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_ClawsColor.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-clawscolor.webp"
                             }
                         ]
                     }
@@ -1616,23 +1616,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1643,9 +1643,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/troodon/textures/T_Troodon_Adult_Pattern_3.webp",
-                "hatchling": "characters/troodon/textures/T_Troodon_Hatchling_Pattern.webp",
-                "juvenile": "characters/troodon/textures/T_Troodon_Juvenile_Pattern.webp"
+                "adult": "characters/troodon/textures/troodon-adult-pattern-3.webp",
+                "hatchling": "characters/troodon/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/troodon/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1654,23 +1654,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette1/troodon-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1681,27 +1681,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_MouthColor.webp"
+                                "texture": "characters/troodon/textures/gradients/palette2/troodon-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1712,27 +1712,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_ClawsColor.webp"
+                                "texture": "characters/troodon/textures/gradients/palette3/troodon-palette3-clawscolor.webp"
                             }
                         ]
                     }
@@ -1743,23 +1743,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_RedLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_BlueLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_CyanLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_GreenLayer.webp"
+                                "texture": "characters/troodon/textures/gradients/palette4/troodon-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1768,169 +1768,169 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 12,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 12.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "T_Troodon_Palette1_BlueLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_BlueLayer.webp"
+            "name": "troodon-palette1-bluelayer.webp",
+            "path": "characters/troodon/textures/gradients/palette1/troodon-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Troodon_Palette1_CyanLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_CyanLayer.webp"
+            "name": "troodon-palette1-cyanlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette1/troodon-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Troodon_Palette1_GreenLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_GreenLayer.webp"
+            "name": "troodon-palette1-greenlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette1/troodon-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Troodon_Palette1_MagentaLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_MagentaLayer.webp"
+            "name": "troodon-palette1-magentalayer.webp",
+            "path": "characters/troodon/textures/gradients/palette1/troodon-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Troodon_Palette1_RedLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette1/T_Troodon_Palette1_RedLayer.webp"
+            "name": "troodon-palette1-redlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette1/troodon-palette1-redlayer.webp"
         },
         {
-            "name": "T_Troodon_palette2_BlueLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_BlueLayer.webp"
+            "name": "troodon-palette2-bluelayer.webp",
+            "path": "characters/troodon/textures/gradients/palette2/troodon-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Troodon_palette2_CyanLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_CyanLayer.webp"
+            "name": "troodon-palette2-cyanlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette2/troodon-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Troodon_palette2_GreenLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_GreenLayer.webp"
+            "name": "troodon-palette2-greenlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette2/troodon-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Troodon_palette2_MagentaLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_MagentaLayer.webp"
+            "name": "troodon-palette2-magentalayer.webp",
+            "path": "characters/troodon/textures/gradients/palette2/troodon-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Troodon_palette2_MouthColor.webp",
-            "path": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_MouthColor.webp"
+            "name": "troodon-palette2-mouthcolor.webp",
+            "path": "characters/troodon/textures/gradients/palette2/troodon-palette2-mouthcolor.webp"
         },
         {
-            "name": "T_Troodon_palette2_RedLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette2/T_Troodon_palette2_RedLayer.webp"
+            "name": "troodon-palette2-redlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette2/troodon-palette2-redlayer.webp"
         },
         {
-            "name": "T_Troodon_palette3_BlueLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_BlueLayer.webp"
+            "name": "troodon-palette3-bluelayer.webp",
+            "path": "characters/troodon/textures/gradients/palette3/troodon-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Troodon_palette3_ClawsColor.webp",
-            "path": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_ClawsColor.webp"
+            "name": "troodon-palette3-clawscolor.webp",
+            "path": "characters/troodon/textures/gradients/palette3/troodon-palette3-clawscolor.webp"
         },
         {
-            "name": "T_Troodon_palette3_CyanLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_CyanLayer.webp"
+            "name": "troodon-palette3-cyanlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette3/troodon-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Troodon_palette3_GreenLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_GreenLayer.webp"
+            "name": "troodon-palette3-greenlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette3/troodon-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Troodon_palette3_MagentaLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_MagentaLayer.webp"
+            "name": "troodon-palette3-magentalayer.webp",
+            "path": "characters/troodon/textures/gradients/palette3/troodon-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Troodon_palette3_RedLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette3/T_Troodon_palette3_RedLayer.webp"
+            "name": "troodon-palette3-redlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette3/troodon-palette3-redlayer.webp"
         },
         {
-            "name": "T_Troodon_palette3_BlueLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_BlueLayer.webp"
+            "name": "troodon-palette3-bluelayer.webp",
+            "path": "characters/troodon/textures/gradients/palette4/troodon-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Troodon_palette3_CyanLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_CyanLayer.webp"
+            "name": "troodon-palette3-cyanlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette4/troodon-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Troodon_palette3_GreenLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_GreenLayer.webp"
+            "name": "troodon-palette3-greenlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette4/troodon-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Troodon_palette3_MagentaLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_MagentaLayer.webp"
+            "name": "troodon-palette3-magentalayer.webp",
+            "path": "characters/troodon/textures/gradients/palette4/troodon-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Troodon_palette3_RedLayer.webp",
-            "path": "characters/troodon/textures/Gradients/Palette4/T_Troodon_palette3_RedLayer.webp"
+            "name": "troodon-palette3-redlayer.webp",
+            "path": "characters/troodon/textures/gradients/palette4/troodon-palette3-redlayer.webp"
         },
         {
-            "name": "T_Troodon_Adult_Pattern_1.webp",
-            "path": "characters/troodon/textures/T_Troodon_Adult_Pattern_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/troodon/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Troodon_Adult_Pattern_2.webp",
-            "path": "characters/troodon/textures/T_Troodon_Adult_Pattern_2.webp"
+            "name": "troodon-adult-pattern-2.webp",
+            "path": "characters/troodon/textures/troodon-adult-pattern-2.webp"
         },
         {
-            "name": "T_Troodon_Adult_Pattern_3.webp",
-            "path": "characters/troodon/textures/T_Troodon_Adult_Pattern_3.webp"
+            "name": "troodon-adult-pattern-3.webp",
+            "path": "characters/troodon/textures/troodon-adult-pattern-3.webp"
         },
         {
-            "name": "T_Troodon_Detail_M.webp",
-            "path": "characters/troodon/textures/T_Troodon_Detail_M.webp"
+            "name": "base-mask.webp",
+            "path": "characters/troodon/textures/base-mask.webp"
         },
         {
-            "name": "T_Troodon_Hatchling_Pattern.webp",
-            "path": "characters/troodon/textures/T_Troodon_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/troodon/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Troodon_Juvenile_Pattern.webp",
-            "path": "characters/troodon/textures/T_Troodon_Juvenile_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/troodon/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Troodon_N.webp",
-            "path": "characters/troodon/textures/T_Troodon_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/troodon/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Troodon_RAC.webp",
-            "path": "characters/troodon/textures/T_Troodon_RAC.webp"
+            "name": "troodon-rac.webp",
+            "path": "characters/troodon/textures/troodon-rac.webp"
         },
         {
-            "name": "T_Troodon_VFX_M.webp",
-            "path": "characters/troodon/textures/T_Troodon_VFX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/troodon/textures/base-vfx-mask.webp"
         }
     ],
     "animations": animations

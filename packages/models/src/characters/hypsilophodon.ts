@@ -19,78 +19,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Crouched",
+                "name": "bs-hypsilophodon-adult-crouched",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_CrouchMoveF",
+                        "clip": "a-hypsilophodon-adult-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_CrouchMoveL",
+                        "clip": "a-hypsilophodon-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_CrouchMoveR",
+                        "clip": "a-hypsilophodon-adult-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_CrouchMoveF",
+                        "clip": "a-hypsilophodon-adult-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_CrouchMoveL",
+                        "clip": "a-hypsilophodon-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_CrouchMoveR",
+                        "clip": "a-hypsilophodon-adult-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_CrouchMoveF",
+                        "clip": "a-hypsilophodon-adult-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_CrouchMoveR",
+                        "clip": "a-hypsilophodon-adult-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_CrouchMoveL",
+                        "clip": "a-hypsilophodon-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -107,22 +107,22 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Grazing",
+                "name": "bs-hypsilophodon-adult-grazing",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_Graze_Move",
+                        "clip": "a-hypsilophodon-adult-graze-move",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Graze_Move",
+                        "clip": "a-hypsilophodon-adult-graze-move",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -135,30 +135,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_HillSlide",
+                "name": "bs-hypsilophodon-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_HillSlideF",
+                        "clip": "a-hypsilophodon-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_HillSlideL",
+                        "clip": "a-hypsilophodon-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_HillSlideR",
+                        "clip": "a-hypsilophodon-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -175,38 +175,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Injured_Body_Walking",
+                "name": "bs-hypsilophodon-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_Body_WalkF",
+                        "clip": "a-hypsilophodon-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_Body_WalkF",
+                        "clip": "a-hypsilophodon-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_Body_RunF",
+                        "clip": "a-hypsilophodon-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_Body_TrotF",
+                        "clip": "a-hypsilophodon-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -223,38 +223,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Injured_LegBody_Walking",
+                "name": "bs-hypsilophodon-adult-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-hypsilophodon-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-hypsilophodon-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_LegBody_RunF",
+                        "clip": "a-hypsilophodon-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-hypsilophodon-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -271,38 +271,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Injured_Legs_Walking",
+                "name": "bs-hypsilophodon-adult-injured-legs-walking",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_Leg_WalkF",
+                        "clip": "a-hypsilophodon-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_Leg_WalkF",
+                        "clip": "a-hypsilophodon-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_Leg_TrotF",
+                        "clip": "a-hypsilophodon-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Injured_Leg_RunF",
+                        "clip": "a-hypsilophodon-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -319,62 +319,62 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Jumping",
+                "name": "bs-hypsilophodon-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_JumpHoriz",
+                        "clip": "a-hypsilophodon-adult-jumpHoriz",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_JumpVert",
+                        "clip": "a-hypsilophodon-adult-jumpVert",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_JumpVertAscend",
+                        "clip": "a-hypsilophodon-adult-jumpVertAscend",
                         "position": [
-                            0,
-                            400,
-                            0
+                            0.0,
+                            400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_JumpVertDescend",
+                        "clip": "a-hypsilophodon-adult-jumpVertDescend",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_JumpHorizAscend",
+                        "clip": "a-hypsilophodon-adult-jumpHorizAscend",
                         "position": [
-                            2,
-                            400,
-                            0
+                            2.0,
+                            400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_JumpHorizDescend",
+                        "clip": "a-hypsilophodon-adult-jumpHorizDescend",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_JumpVertAscendFast",
+                        "clip": "a-hypsilophodon-adult-jumpVertAscendFast",
                         "position": [
-                            0,
-                            800,
-                            0
+                            0.0,
+                            800.0,
+                            0.0
                         ]
                     }
                 ]
@@ -391,30 +391,30 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Latch",
+                "name": "bs-hypsilophodon-adult-latch",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_Latch_Idle",
+                        "clip": "a-hypsilophodon-adult-latch-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Latch_IdleL",
+                        "clip": "a-hypsilophodon-adult-latch-idleL",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_Latch_IdleR",
+                        "clip": "a-hypsilophodon-adult-latch-idleR",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -431,38 +431,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Latch_Move",
+                "name": "bs-hypsilophodon-adult-latch-move",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_Latch_Idle",
+                        "clip": "a-hypsilophodon-adult-latch-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_ClimbL",
+                        "clip": "a-hypsilophodon-adult-climbL",
                         "position": [
-                            -1,
+                            -1.0,
                             0.6666667,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_ClimbR",
+                        "clip": "a-hypsilophodon-adult-climbR",
                         "position": [
-                            1,
+                            1.0,
                             0.6666667,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_ClimbF",
+                        "clip": "a-hypsilophodon-adult-climbF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -473,46 +473,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Sliding",
+                "name": "bs-hypsilophodon-adult-sliding",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_SlideR",
+                        "clip": "a-hypsilophodon-adult-slideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_SlideL",
+                        "clip": "a-hypsilophodon-adult-slideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_SlideF",
+                        "clip": "a-hypsilophodon-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_SlideB",
+                        "clip": "a-hypsilophodon-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_SlideB",
+                        "clip": "a-hypsilophodon-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -529,22 +529,22 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Swimming",
+                "name": "bs-hypsilophodon-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_SwimF",
+                        "clip": "a-hypsilophodon-adult-swimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_SwimF",
+                        "clip": "a-hypsilophodon-adult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -561,38 +561,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Walking",
+                "name": "bs-hypsilophodon-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_RunF",
+                        "clip": "a-hypsilophodon-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_TrotF",
+                        "clip": "a-hypsilophodon-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_WalkF",
+                        "clip": "a-hypsilophodon-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_WalkF",
+                        "clip": "a-hypsilophodon-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -609,70 +609,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Adult_Walking_AdditiveLean",
+                "name": "bs-hypsilophodon-adult-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Adult_WalkF_Lean_L",
+                        "clip": "a-hypsilophodon-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_WalkF_Lean_L",
+                        "clip": "a-hypsilophodon-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_TrotF_Lean_L",
+                        "clip": "a-hypsilophodon-adult-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_RunF_Lean_L",
+                        "clip": "a-hypsilophodon-adult-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_WalkF_Lean_R",
+                        "clip": "a-hypsilophodon-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_WalkF_Lean_R",
+                        "clip": "a-hypsilophodon-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_TrotF_Lean_R",
+                        "clip": "a-hypsilophodon-adult-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Adult_RunF_Lean_R",
+                        "clip": "a-hypsilophodon-adult-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -689,70 +689,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Hypsilophodon_Juvenile_Walking_AdditiveLean",
+                "name": "bs-hypsilophodon-juvenile-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Hypsilophodon_Juvenile_WalkF_Lean_L",
+                        "clip": "a-hypsilophodon-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Juvenile_TrotF_Lean_L",
+                        "clip": "a-hypsilophodon-juvenile-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Juvenile_WalkF_Lean_L",
+                        "clip": "a-hypsilophodon-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Juvenile_RunF_Lean_L",
+                        "clip": "a-hypsilophodon-juvenile-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Juvenile_WalkF_Lean_R",
+                        "clip": "a-hypsilophodon-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Juvenile_WalkF_Lean_R",
+                        "clip": "a-hypsilophodon-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Juvenile_RunF_Lean_R",
+                        "clip": "a-hypsilophodon-juvenile-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Hypsilophodon_Juvenile_TrotF_Lean_R",
+                        "clip": "a-hypsilophodon-juvenile-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -760,88 +760,88 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 448364,
+    "bytes": 448412,
     "displayName": "Hypsilophodon",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.35,
             "g": 0.176673,
             "b": 0.0525,
-            "a": 0
+            "a": 0.0
         },
-        "Color_Iris_Secondary": {
-            "r": 1,
+        "colorIrisSecondary": {
+            "r": 1.0,
             "g": 0.50478,
             "b": 0.15,
-            "a": 0
+            "a": 0.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.015,
             "g": 0.005511,
             "b": 0.00375,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 5,
-        "Iris_Outline_Scale": 0.628,
-        "Iris_Scale": 0.75,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.5,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 5.0,
+        "irisOutlineScale": 0.628,
+        "irisScale": 0.75,
+        "isCarcass": 0.0,
+        "pupilScale": 0.5,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp",
-        "T_AnimalEyes_Iris_2": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "T_AnimalEyes_Pupil_3": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp",
+        "tAnimalEyesIris2": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "tAnimalEyesPupil3": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp"
     },
     "id": "hypsilophodon",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_hypsilophodon_body": "body",
-        "mi_hypsilophodon_body_runtimegore": "body",
-        "mi_hypsilophodon_eye": "eyes",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-hypsilophodon-body": "body",
+        "mi-hypsilophodon-body-runtimegore": "body",
+        "mi-hypsilophodon-eye": "eyes",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/hypsilophodon/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "Hypsilophodon_Elder_Master",
-        "Hypsilophodon_Female_Morph",
-        "Hypsilophodon_Juvenile_Morph",
-        "LegGore",
-        "NeckGore"
+        "body-gore",
+        "hypsilophodon-elder-master",
+        "hypsilophodon-female-morph",
+        "hypsilophodon-juvenile-morph",
+        "leg-gore",
+        "neck-gore"
     ],
     "name": "Hypsilophodon",
     "nativeGrowth": null,
@@ -849,282 +849,282 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.63
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.91
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
-                "value": 1
+                "time": 1.0,
+                "value": 1.0
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.63
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.91
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.05
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_Adult_Pattern_1_Male.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/hypsilophodon/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_M.webp"
+        "baseMask": {
+            "path": "characters/hypsilophodon/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_N.webp"
+        "baseNormalMap": {
+            "path": "characters/hypsilophodon/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/hypsilophodon/textures/hypsilophodon-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_FX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/hypsilophodon/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/hypsilophodon/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_Juvenile_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/hypsilophodon/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/hypsilophodon/textures/hypsilophodon-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "T_Hypsilophodon_FX_M": {
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_FX_M.webp"
+        "tHypsilophodonFxM": {
+            "path": "characters/hypsilophodon/textures/base-vfx-mask.webp"
         },
-        "T_Hypsilophodon_M": {
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_M.webp"
+        "tHypsilophodonM": {
+            "path": "characters/hypsilophodon/textures/base-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.1,
             "g": 0.089582,
             "b": 0.065104,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.035601,
             "g": 0.056128,
             "b": 0.162029,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.076185,
             "g": 0.076185,
             "b": 0.078187,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.533333,
             "g": 0.164706,
             "b": 0.019608,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.639216,
             "g": 0.427451,
             "b": 0.058824,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.025187,
             "g": 0.0185,
             "b": 0.011612,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
+        "color6YellowLayer": {
             "r": 0.637597,
             "g": 0.584079,
             "b": 0.412543,
-            "a": 1
+            "a": 1.0
         },
-        "Detail_Normal_Intensity": {
-            "r": 2,
-            "g": 2,
-            "b": 1,
-            "a": 1
+        "detailNormalIntensity": {
+            "r": 2.0,
+            "g": 2.0,
+            "b": 1.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.4,
             "g": 0.2230473,
             "b": 0.17946799,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": true,
@@ -1133,9 +1133,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/hypsilophodon/textures/T_Hypsilophodon_Adult_Pattern_1_Male.webp",
-                "hatchling": "characters/hypsilophodon/textures/T_Hypsilophodon_Hatchling_Pattern.webp",
-                "juvenile": "characters/hypsilophodon/textures/T_Hypsilophodon_Juvenile_Pattern.webp"
+                "adult": "characters/hypsilophodon/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/hypsilophodon/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/hypsilophodon/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1144,23 +1144,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1171,23 +1171,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1198,27 +1198,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_ClawColor.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-clawcolor.webp"
                             }
                         ]
                     }
@@ -1229,23 +1229,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-greenlayer.webp"
                             }
                         ]
                     }
@@ -1256,9 +1256,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/hypsilophodon/textures/T_Hypsilophodon_Adult_Pattern_2_Male.webp",
-                "hatchling": "characters/hypsilophodon/textures/T_Hypsilophodon_Hatchling_Pattern.webp",
-                "juvenile": "characters/hypsilophodon/textures/T_Hypsilophodon_Juvenile_Pattern.webp"
+                "adult": "characters/hypsilophodon/textures/hypsilophodon-adult-pattern-2-male.webp",
+                "hatchling": "characters/hypsilophodon/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/hypsilophodon/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1267,23 +1267,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1294,23 +1294,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1321,27 +1321,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_ClawColor.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-clawcolor.webp"
                             }
                         ]
                     }
@@ -1352,23 +1352,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-greenlayer.webp"
                             }
                         ]
                     }
@@ -1379,9 +1379,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/hypsilophodon/textures/T_Hypsilophodon_Adult_Pattern_3_Male.webp",
-                "hatchling": "characters/hypsilophodon/textures/T_Hypsilophodon_Hatchling_Pattern.webp",
-                "juvenile": "characters/hypsilophodon/textures/T_Hypsilophodon_Juvenile_Pattern.webp"
+                "adult": "characters/hypsilophodon/textures/hypsilophodon-adult-pattern-3-male.webp",
+                "hatchling": "characters/hypsilophodon/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/hypsilophodon/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1390,23 +1390,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1417,23 +1417,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1444,27 +1444,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_ClawColor.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-clawcolor.webp"
                             }
                         ]
                     }
@@ -1475,23 +1475,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_RedLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_MagentaLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_BlueLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_CyanLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_GreenLayer.webp"
+                                "texture": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-greenlayer.webp"
                             }
                         ]
                     }
@@ -1500,166 +1500,166 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.2,
-        "Detail_Scale": 12,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0,
-        "Wet_Roughness": 0.28
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.2,
+        "detailScale": 12.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0,
+        "wetRoughness": 0.28
     },
     "textures": [
         {
-            "name": "T_Hypsilophodon_palette1_BlueLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_BlueLayer.webp"
+            "name": "hypsilophodon-palette1-bluelayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette1_CyanLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_CyanLayer.webp"
+            "name": "hypsilophodon-palette1-cyanlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette1_GreenLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_GreenLayer.webp"
+            "name": "hypsilophodon-palette1-greenlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette1_MagentaLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_MagentaLayer.webp"
+            "name": "hypsilophodon-palette1-magentalayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette1_RedLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette1/T_Hypsilophodon_palette1_RedLayer.webp"
+            "name": "hypsilophodon-palette1-redlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette1/hypsilophodon-palette1-redlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette2_BlueLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_BlueLayer.webp"
+            "name": "hypsilophodon-palette2-bluelayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette2_CyanLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_CyanLayer.webp"
+            "name": "hypsilophodon-palette2-cyanlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette2_GreenLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_GreenLayer.webp"
+            "name": "hypsilophodon-palette2-greenlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette2_MagentaLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_MagentaLayer.webp"
+            "name": "hypsilophodon-palette2-magentalayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette2_RedLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette2/T_Hypsilophodon_palette2_RedLayer.webp"
+            "name": "hypsilophodon-palette2-redlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette2/hypsilophodon-palette2-redlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette3_BlueLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_BlueLayer.webp"
+            "name": "hypsilophodon-palette3-bluelayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette3_ClawColor.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_ClawColor.webp"
+            "name": "hypsilophodon-palette3-clawcolor.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-clawcolor.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette3_CyanLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_CyanLayer.webp"
+            "name": "hypsilophodon-palette3-cyanlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette3_GreenLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_GreenLayer.webp"
+            "name": "hypsilophodon-palette3-greenlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette3_MagentaLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_MagentaLayer.webp"
+            "name": "hypsilophodon-palette3-magentalayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette3_RedLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette3/T_Hypsilophodon_palette3_RedLayer.webp"
+            "name": "hypsilophodon-palette3-redlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette3/hypsilophodon-palette3-redlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette4_BlueLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_BlueLayer.webp"
+            "name": "hypsilophodon-palette4-bluelayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-bluelayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette4_CyanLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_CyanLayer.webp"
+            "name": "hypsilophodon-palette4-cyanlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-cyanlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette4_GreenLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_GreenLayer.webp"
+            "name": "hypsilophodon-palette4-greenlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-greenlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette4_MagentaLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_MagentaLayer.webp"
+            "name": "hypsilophodon-palette4-magentalayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-magentalayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_palette4_RedLayer.webp",
-            "path": "characters/hypsilophodon/textures/Gradients/Palette4/T_Hypsilophodon_palette4_RedLayer.webp"
+            "name": "hypsilophodon-palette4-redlayer.webp",
+            "path": "characters/hypsilophodon/textures/gradients/palette4/hypsilophodon-palette4-redlayer.webp"
         },
         {
-            "name": "T_Hypsilophodon_Adult_Pattern_1_Male.webp",
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_Adult_Pattern_1_Male.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/hypsilophodon/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Hypsilophodon_Adult_Pattern_2_Male.webp",
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_Adult_Pattern_2_Male.webp"
+            "name": "hypsilophodon-adult-pattern-2-male.webp",
+            "path": "characters/hypsilophodon/textures/hypsilophodon-adult-pattern-2-male.webp"
         },
         {
-            "name": "T_Hypsilophodon_Adult_Pattern_3_Male.webp",
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_Adult_Pattern_3_Male.webp"
+            "name": "hypsilophodon-adult-pattern-3-male.webp",
+            "path": "characters/hypsilophodon/textures/hypsilophodon-adult-pattern-3-male.webp"
         },
         {
-            "name": "T_Hypsilophodon_FX_M.webp",
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_FX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/hypsilophodon/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Hypsilophodon_Hatchling_Pattern.webp",
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/hypsilophodon/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Hypsilophodon_Juvenile_Pattern.webp",
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_Juvenile_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/hypsilophodon/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Hypsilophodon_M.webp",
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_M.webp"
+            "name": "base-mask.webp",
+            "path": "characters/hypsilophodon/textures/base-mask.webp"
         },
         {
-            "name": "T_Hypsilophodon_N.webp",
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/hypsilophodon/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Hypsilophodon_RAC.webp",
-            "path": "characters/hypsilophodon/textures/T_Hypsilophodon_RAC.webp"
+            "name": "hypsilophodon-rac.webp",
+            "path": "characters/hypsilophodon/textures/hypsilophodon-rac.webp"
         }
     ],
     "animations": animations

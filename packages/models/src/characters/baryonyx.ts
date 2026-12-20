@@ -16,30 +16,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BP_Baryonyx_Adult_JumpingHoriz",
+                "name": "bp-baryonyx-adult-jumpinghoriz",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_JumpHorizDescend",
+                        "clip": "a-baryonyx-adult-jumpHorizDescend",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_JumpHorizDescend",
+                        "clip": "a-baryonyx-adult-jumpHorizDescend",
                         "position": [
-                            400,
-                            0,
-                            0
+                            400.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_JumpHorizDescend",
+                        "clip": "a-baryonyx-adult-jumpHorizDescend",
                         "position": [
-                            -400,
-                            0,
-                            0
+                            -400.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -56,86 +56,86 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_Additive_Leaning",
+                "name": "bs-baryonyx-adult-additive-leaning",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_WalkF_Lean_L",
+                        "clip": "a-baryonyx-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_WalkF_Lean_L",
+                        "clip": "a-baryonyx-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_WalkF_Lean_R",
+                        "clip": "a-baryonyx-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_WalkF_Lean_R",
+                        "clip": "a-baryonyx-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_TrotF_Lean_L",
+                        "clip": "a-baryonyx-adult-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_TrotF_Lean_R",
+                        "clip": "a-baryonyx-adult-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_RunF_Lean_L",
+                        "clip": "a-baryonyx-adult-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_RunF_Lean_L",
+                        "clip": "a-baryonyx-adult-runF-lean-l",
                         "position": [
-                            -1,
-                            4,
-                            0
+                            -1.0,
+                            4.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_RunF_Lean_R",
+                        "clip": "a-baryonyx-adult-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_RunF_Lean_R",
+                        "clip": "a-baryonyx-adult-runF-lean-r",
                         "position": [
-                            1,
-                            4,
-                            0
+                            1.0,
+                            4.0,
+                            0.0
                         ]
                     }
                 ]
@@ -152,30 +152,30 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_Crouch",
+                "name": "bs-baryonyx-adult-crouch",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_Crouch_Idle",
+                        "clip": "a-baryonyx-adult-crouch-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Crouch_MoveF",
+                        "clip": "a-baryonyx-adult-crouch-moveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Crouch_MoveF",
+                        "clip": "a-baryonyx-adult-crouch-moveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -188,30 +188,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_HillSlide",
+                "name": "bs-baryonyx-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_HillSlideF",
+                        "clip": "a-baryonyx-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_HillSlideL",
+                        "clip": "a-baryonyx-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_HillSlideR",
+                        "clip": "a-baryonyx-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -228,38 +228,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_Injured_Body_Walking",
+                "name": "bs-baryonyx-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Body_WalkF",
+                        "clip": "a-baryonyx-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Body_WalkF",
+                        "clip": "a-baryonyx-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Body_TrotF",
+                        "clip": "a-baryonyx-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Body_RunF",
+                        "clip": "a-baryonyx-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -276,102 +276,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_Injured_Legs_Walking",
+                "name": "bs-baryonyx-adult-injured-legs-walking",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_RunF",
+                        "clip": "a-baryonyx-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_TrotF",
+                        "clip": "a-baryonyx-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_WalkF",
+                        "clip": "a-baryonyx-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_WalkF",
+                        "clip": "a-baryonyx-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_WalkL",
+                        "clip": "a-baryonyx-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_WalkL",
+                        "clip": "a-baryonyx-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_WalkR",
+                        "clip": "a-baryonyx-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_WalkR",
+                        "clip": "a-baryonyx-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_TrotL",
+                        "clip": "a-baryonyx-adult-injured-leg-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_TrotR",
+                        "clip": "a-baryonyx-adult-injured-leg-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_RunL",
+                        "clip": "a-baryonyx-adult-injured-leg-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_Leg_RunR",
+                        "clip": "a-baryonyx-adult-injured-leg-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -388,38 +388,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_Injured_LegsBody_Walking",
+                "name": "bs-baryonyx-adult-injured-legsbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-baryonyx-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-baryonyx-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-baryonyx-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Injured_LegBody_RunF",
+                        "clip": "a-baryonyx-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -430,46 +430,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_Slide",
+                "name": "bs-baryonyx-adult-slide",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_SlideB",
+                        "clip": "a-baryonyx-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SlideB",
+                        "clip": "a-baryonyx-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SlideF",
+                        "clip": "a-baryonyx-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SlideL",
+                        "clip": "a-baryonyx-adult-slideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SlideR",
+                        "clip": "a-baryonyx-adult-slideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -486,54 +486,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_Swim",
+                "name": "bs-baryonyx-adult-swim",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_SwimUnderwater_Sprint",
+                        "clip": "a-baryonyx-adult-swimUnderwater-sprint",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimUnderwater_F",
+                        "clip": "a-baryonyx-adult-swimUnderwater-f",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimUnderwater_Sprint",
+                        "clip": "a-baryonyx-adult-swimUnderwater-sprint",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimUnderwater_Sprint",
+                        "clip": "a-baryonyx-adult-swimUnderwater-sprint",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimUnderwater_F",
+                        "clip": "a-baryonyx-adult-swimUnderwater-f",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimUnderwater_F",
+                        "clip": "a-baryonyx-adult-swimUnderwater-f",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -550,70 +550,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_Swim_Surface",
+                "name": "bs-baryonyx-adult-swim-surface",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_SwimSurface_F_Sprint",
+                        "clip": "a-baryonyx-adult-swimSurface-f-sprint",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimSurface_F",
+                        "clip": "a-baryonyx-adult-swimSurface-f",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimSurface_F_Sprint",
+                        "clip": "a-baryonyx-adult-swimSurface-f-sprint",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimSurface_F_Sprint",
+                        "clip": "a-baryonyx-adult-swimSurface-f-sprint",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimSurface_F",
+                        "clip": "a-baryonyx-adult-swimSurface-f",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimSurface_F",
+                        "clip": "a-baryonyx-adult-swimSurface-f",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimSurface_F",
+                        "clip": "a-baryonyx-adult-swimSurface-f",
                         "position": [
                             -0.99769366,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_SwimSurface_F",
+                        "clip": "a-baryonyx-adult-swimSurface-f",
                         "position": [
                             0.99499834,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -630,22 +630,22 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_SwimDown",
+                "name": "bs-baryonyx-adult-swimdown",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_JumpHorizDescend",
+                        "clip": "a-baryonyx-adult-jumpHorizDescend",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_JumpHorizDescend",
+                        "clip": "a-baryonyx-adult-jumpHorizDescend",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -662,22 +662,22 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_SwimUp",
+                "name": "bs-baryonyx-adult-swimup",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_Underwater_JumpVertAscend",
+                        "clip": "a-baryonyx-adult-underwater-jumpVertAscend",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Underwater_JumpVertAscend",
+                        "clip": "a-baryonyx-adult-underwater-jumpVertAscend",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -694,102 +694,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_Walk",
+                "name": "bs-baryonyx-adult-walk",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_TrotF",
+                        "clip": "a-baryonyx-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_WalkF",
+                        "clip": "a-baryonyx-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_WalkF",
+                        "clip": "a-baryonyx-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_RunF",
+                        "clip": "a-baryonyx-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_WalkL",
+                        "clip": "a-baryonyx-adult-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_WalkL",
+                        "clip": "a-baryonyx-adult-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_WalkR",
+                        "clip": "a-baryonyx-adult-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_WalkR",
+                        "clip": "a-baryonyx-adult-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_TrotL",
+                        "clip": "a-baryonyx-adult-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_TrotR",
+                        "clip": "a-baryonyx-adult-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_RunL",
+                        "clip": "a-baryonyx-adult-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_RunR",
+                        "clip": "a-baryonyx-adult-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -806,38 +806,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_WaterLatch",
+                "name": "bs-baryonyx-adult-waterlatch",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_Underwater_RunF",
+                        "clip": "a-baryonyx-adult-underwater-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Underwater_TrotF",
+                        "clip": "a-baryonyx-adult-underwater-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Underwater_WalkF",
+                        "clip": "a-baryonyx-adult-underwater-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_Underwater_WalkF",
+                        "clip": "a-baryonyx-adult-underwater-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -851,30 +851,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Baryonyx_Adult_WaterWalk",
+                "name": "bs-baryonyx-adult-waterwalk",
                 "samples": [
                     {
-                        "clip": "A_Baryonyx_Adult_WalkF",
+                        "clip": "a-baryonyx-adult-walkF",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_WalkF",
+                        "clip": "a-baryonyx-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Baryonyx_Adult_TrotF",
+                        "clip": "a-baryonyx-adult-trotF",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -882,157 +882,157 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 1451200,
+    "bytes": 1451292,
     "displayName": "Baryonyx",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.098958,
             "g": 0.057769,
             "b": 0.028347,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
+        "colorIrisSecondary": {
             "r": 0.609375,
             "g": 0.355737,
             "b": 0.174558,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.015,
             "g": 0.005511,
             "b": 0.00375,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 1,
-        "Iris_Outline_Scale": 0.452,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.35,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 1.0,
+        "irisOutlineScale": 0.452,
+        "irisScale": 0.6,
+        "isCarcass": 0.0,
+        "pupilScale": 0.35,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_2.webp",
-        "T_AnimalEyes_Iris_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "T_AnimalEyes_Pupil_2": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_2.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-2.webp",
+        "tAnimalEyesIris1": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "tAnimalEyesPupil2": "characters/shared/textures/character/eye/animaleyes-pupil-2.webp"
     },
     "id": "baryonyx",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_baryonyx_body": "body",
-        "mi_baryonyx_body_runtimegore": "body",
-        "mi_baryonyx_eye": "eyes",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-baryonyx-body": "body",
+        "mi-baryonyx-body-runtimegore": "body",
+        "mi-baryonyx-eye": "eyes",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/baryonyx/model.glb",
     "morphTargets": [
-        "Baryonyx_Adult_Master",
-        "Baryonyx_Elder_Master",
-        "Baryonyx_Juvenile_Morph",
-        "BodyGore",
-        "LegGore",
-        "NeckGore"
+        "baryonyx-adult-master",
+        "baryonyx-elder-master",
+        "baryonyx-juvenile-morph",
+        "body-gore",
+        "leg-gore",
+        "neck-gore"
     ],
     "name": "Baryonyx",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.37,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.65
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.75000006
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.875,
-                "value": 1
+                "value": 1.0
             }
         ],
         "flags": {},
@@ -1042,227 +1042,227 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.115
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.75
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.115
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.75
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.05
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/baryonyx/textures/T_Baryonyx_Adult_Pattern_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/baryonyx/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/baryonyx/textures/T_Baryonyx_Mask_TMC.webp"
+        "baseMask": {
+            "path": "characters/baryonyx/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/baryonyx/textures/T_Baryonyx_N.webp"
+        "baseNormalMap": {
+            "path": "characters/baryonyx/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/baryonyx/textures/T_Baryonyx_Mask_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/baryonyx/textures/baryonyx-mask-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/baryonyx/textures/T_Baryonix_VFX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/baryonyx/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/baryonyx/textures/T_Baryonyx_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/baryonyx/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/baryonyx/textures/T_Baryonyx_Juvenile_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/baryonyx/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/baryonyx/textures/T_Baryonyx_Mask_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/baryonyx/textures/baryonyx-mask-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "T_Baryonix_VFX_M": {
-            "path": "characters/baryonyx/textures/T_Baryonix_VFX_M.webp"
+        "tBaryonixVfxM": {
+            "path": "characters/baryonyx/textures/base-vfx-mask.webp"
         },
-        "T_Baryonyx_Mask_TMC": {
-            "path": "characters/baryonyx/textures/T_Baryonyx_Mask_TMC.webp"
+        "tBaryonyxMaskTmc": {
+            "path": "characters/baryonyx/textures/base-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.1,
             "g": 0.089582,
             "b": 0.065104,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.072272,
             "g": 0.132868,
             "b": 0.152926,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.346704,
             "g": 0.266356,
             "b": 0.191202,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.152926,
             "g": 0.06301,
             "b": 0.042311,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.287441,
             "g": 0.152926,
             "b": 0.08022,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.013702,
             "g": 0.013702,
             "b": 0.013702,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "Detail_Normal_Intensity": {
-            "r": 2,
-            "g": 2,
-            "b": 1,
-            "a": 1
+        "detailNormalIntensity": {
+            "r": 2.0,
+            "g": 2.0,
+            "b": 1.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.4,
             "g": 0.2230473,
             "b": 0.17946799,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -1271,9 +1271,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/baryonyx/textures/T_Baryonyx_Adult_Pattern_1.webp",
-                "hatchling": "characters/baryonyx/textures/T_Baryonyx_Hatchling_Pattern.webp",
-                "juvenile": "characters/baryonyx/textures/T_Baryonyx_Juvenile_Pattern.webp"
+                "adult": "characters/baryonyx/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/baryonyx/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/baryonyx/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1282,23 +1282,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_RedLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_MagentaLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_BlueLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_CyanLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_GreenLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1309,9 +1309,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/baryonyx/textures/T_Baryonyx_Adult_Pattern_2.webp",
-                "hatchling": "characters/baryonyx/textures/T_Baryonyx_Hatchling_Pattern.webp",
-                "juvenile": "characters/baryonyx/textures/T_Baryonyx_Juvenile_Pattern.webp"
+                "adult": "characters/baryonyx/textures/baryonyx-adult-pattern-2.webp",
+                "hatchling": "characters/baryonyx/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/baryonyx/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1320,23 +1320,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_RedLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_MagentaLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_BlueLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_CyanLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_GreenLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1347,27 +1347,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_RedLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_MagentaLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_BlueLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_CyanLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_GreenLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_MouthColor.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1378,9 +1378,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/baryonyx/textures/T_Baryonyx_Adult_Pattern_3.webp",
-                "hatchling": "characters/baryonyx/textures/T_Baryonyx_Hatchling_Pattern.webp",
-                "juvenile": "characters/baryonyx/textures/T_Baryonyx_Juvenile_Pattern.webp"
+                "adult": "characters/baryonyx/textures/baryonyx-adult-pattern-3.webp",
+                "hatchling": "characters/baryonyx/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/baryonyx/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1389,23 +1389,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_RedLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_MagentaLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_BlueLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_CyanLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_GreenLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1416,27 +1416,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_RedLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_MagentaLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_BlueLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_CyanLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_GreenLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_MouthColor.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1447,9 +1447,9 @@ export const model: CharacterModel = {
             "name": "Pattern4",
             "nativeIndex": 3,
             "textures": {
-                "adult": "characters/baryonyx/textures/T_Baryonyx_Adult_Pattern_4_Royal.webp",
-                "hatchling": "characters/baryonyx/textures/T_Baryonyx_Hatchling_Pattern.webp",
-                "juvenile": "characters/baryonyx/textures/T_Baryonyx_Juvenile_Pattern.webp"
+                "adult": "characters/baryonyx/textures/baryonyx-adult-pattern-4-royal.webp",
+                "hatchling": "characters/baryonyx/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/baryonyx/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1458,27 +1458,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_RedLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_MagentaLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_BlueLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_CyanLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_GreenLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_MouthColor.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1489,9 +1489,9 @@ export const model: CharacterModel = {
             "name": "Pattern5",
             "nativeIndex": 4,
             "textures": {
-                "adult": "characters/baryonyx/textures/T_Baryonyx_Adult_Pattern_5_Brindle.webp",
-                "hatchling": "characters/baryonyx/textures/T_Baryonyx_Juvenile_Pattern_5.webp",
-                "juvenile": "characters/baryonyx/textures/T_Baryonyx_Juvenile_Pattern_5.webp"
+                "adult": "characters/baryonyx/textures/baryonyx-adult-pattern-5-brindle.webp",
+                "hatchling": "characters/baryonyx/textures/baryonyx-juvenile-pattern-5.webp",
+                "juvenile": "characters/baryonyx/textures/baryonyx-juvenile-pattern-5.webp"
             },
             "themes": [
                 {
@@ -1500,27 +1500,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_RedLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_MagentaLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_BlueLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_CyanLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_GreenLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_MouthColor.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1531,9 +1531,9 @@ export const model: CharacterModel = {
             "name": "Pattern6",
             "nativeIndex": 5,
             "textures": {
-                "adult": "characters/baryonyx/textures/T_Baryonyx_Simple_Skin_Test.webp",
-                "hatchling": "characters/baryonyx/textures/T_Baryonyx_Simple_Skin_Test.webp",
-                "juvenile": "characters/baryonyx/textures/T_Baryonyx_Simple_Skin_Test.webp"
+                "adult": "characters/baryonyx/textures/baryonyx-simple-skin-test.webp",
+                "hatchling": "characters/baryonyx/textures/baryonyx-simple-skin-test.webp",
+                "juvenile": "characters/baryonyx/textures/baryonyx-simple-skin-test.webp"
             },
             "themes": [
                 {
@@ -1542,19 +1542,19 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Flank",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette6Simple/T_Baryonyx_palette6_Simple_BlueLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette6simple/baryonyx-palette6-simple-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette6Simple/T_Baryonyx_palette6_Simple_CyanLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette6simple/baryonyx-palette6-simple-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette6Simple/T_Baryonyx_palette6_Simple_GreenLayer.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette6simple/baryonyx-palette6-simple-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/baryonyx/textures/Gradients/Palette6Simple/T_Baryonyx_palette6_Simple_Mouthcolour.webp"
+                                "texture": "characters/baryonyx/textures/gradients/palette6simple/baryonyx-palette6-simple-mouthcolour.webp"
                             }
                         ]
                     }
@@ -1563,205 +1563,205 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 12,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 12.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "T_Baryonyx_palette1_BlueLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_BlueLayer.webp"
+            "name": "baryonyx-palette1-bluelayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette1_CyanLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_CyanLayer.webp"
+            "name": "baryonyx-palette1-cyanlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette1_GreenLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_GreenLayer.webp"
+            "name": "baryonyx-palette1-greenlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette1_MagentaLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_MagentaLayer.webp"
+            "name": "baryonyx-palette1-magentalayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette1_RedLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette1/T_Baryonyx_palette1_RedLayer.webp"
+            "name": "baryonyx-palette1-redlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette1/baryonyx-palette1-redlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette2_BlueLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_BlueLayer.webp"
+            "name": "baryonyx-palette2-bluelayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette2_CyanLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_CyanLayer.webp"
+            "name": "baryonyx-palette2-cyanlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette2_GreenLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_GreenLayer.webp"
+            "name": "baryonyx-palette2-greenlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette2_MagentaLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_MagentaLayer.webp"
+            "name": "baryonyx-palette2-magentalayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette2_MouthColor.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_MouthColor.webp"
+            "name": "baryonyx-palette2-mouthcolor.webp",
+            "path": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-mouthcolor.webp"
         },
         {
-            "name": "T_Baryonyx_palette2_RedLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette2/T_Baryonyx_palette2_RedLayer.webp"
+            "name": "baryonyx-palette2-redlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette2/baryonyx-palette2-redlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette4_Royal_BlueLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_BlueLayer.webp"
+            "name": "baryonyx-palette4-royal-bluelayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-bluelayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette4_Royal_CyanLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_CyanLayer.webp"
+            "name": "baryonyx-palette4-royal-cyanlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-cyanlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette4_Royal_GreenLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_GreenLayer.webp"
+            "name": "baryonyx-palette4-royal-greenlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-greenlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette4_Royal_MagentaLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_MagentaLayer.webp"
+            "name": "baryonyx-palette4-royal-magentalayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-magentalayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette4_Royal_MouthColor.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_MouthColor.webp"
+            "name": "baryonyx-palette4-royal-mouthcolor.webp",
+            "path": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-mouthcolor.webp"
         },
         {
-            "name": "T_Baryonyx_palette4_Royal_RedLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette4Royal/T_Baryonyx_palette4_Royal_RedLayer.webp"
+            "name": "baryonyx-palette4-royal-redlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette4royal/baryonyx-palette4-royal-redlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette5_Brindle_BlueLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_BlueLayer.webp"
+            "name": "baryonyx-palette5-brindle-bluelayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-bluelayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette5_Brindle_CyanLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_CyanLayer.webp"
+            "name": "baryonyx-palette5-brindle-cyanlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-cyanlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette5_Brindle_GreenLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_GreenLayer.webp"
+            "name": "baryonyx-palette5-brindle-greenlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-greenlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette5_Brindle_MagentaLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_MagentaLayer.webp"
+            "name": "baryonyx-palette5-brindle-magentalayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-magentalayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette5_Brindle_MouthColor.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_MouthColor.webp"
+            "name": "baryonyx-palette5-brindle-mouthcolor.webp",
+            "path": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-mouthcolor.webp"
         },
         {
-            "name": "T_Baryonyx_palette5_Brindle_RedLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette5Brindle/T_Baryonyx_palette5_Brindle_RedLayer.webp"
+            "name": "baryonyx-palette5-brindle-redlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette5brindle/baryonyx-palette5-brindle-redlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette6_Simple_BlueLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette6Simple/T_Baryonyx_palette6_Simple_BlueLayer.webp"
+            "name": "baryonyx-palette6-simple-bluelayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette6simple/baryonyx-palette6-simple-bluelayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette6_Simple_CyanLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette6Simple/T_Baryonyx_palette6_Simple_CyanLayer.webp"
+            "name": "baryonyx-palette6-simple-cyanlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette6simple/baryonyx-palette6-simple-cyanlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette6_Simple_GreenLayer.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette6Simple/T_Baryonyx_palette6_Simple_GreenLayer.webp"
+            "name": "baryonyx-palette6-simple-greenlayer.webp",
+            "path": "characters/baryonyx/textures/gradients/palette6simple/baryonyx-palette6-simple-greenlayer.webp"
         },
         {
-            "name": "T_Baryonyx_palette6_Simple_Mouthcolour.webp",
-            "path": "characters/baryonyx/textures/Gradients/Palette6Simple/T_Baryonyx_palette6_Simple_Mouthcolour.webp"
+            "name": "baryonyx-palette6-simple-mouthcolour.webp",
+            "path": "characters/baryonyx/textures/gradients/palette6simple/baryonyx-palette6-simple-mouthcolour.webp"
         },
         {
-            "name": "T_Baryonix_VFX_M.webp",
-            "path": "characters/baryonyx/textures/T_Baryonix_VFX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/baryonyx/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Baryonyx_Adult_Pattern_1.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_Adult_Pattern_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/baryonyx/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Baryonyx_Adult_Pattern_2.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_Adult_Pattern_2.webp"
+            "name": "baryonyx-adult-pattern-2.webp",
+            "path": "characters/baryonyx/textures/baryonyx-adult-pattern-2.webp"
         },
         {
-            "name": "T_Baryonyx_Adult_Pattern_3.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_Adult_Pattern_3.webp"
+            "name": "baryonyx-adult-pattern-3.webp",
+            "path": "characters/baryonyx/textures/baryonyx-adult-pattern-3.webp"
         },
         {
-            "name": "T_Baryonyx_Adult_Pattern_4_Royal.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_Adult_Pattern_4_Royal.webp"
+            "name": "baryonyx-adult-pattern-4-royal.webp",
+            "path": "characters/baryonyx/textures/baryonyx-adult-pattern-4-royal.webp"
         },
         {
-            "name": "T_Baryonyx_Adult_Pattern_5_Brindle.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_Adult_Pattern_5_Brindle.webp"
+            "name": "baryonyx-adult-pattern-5-brindle.webp",
+            "path": "characters/baryonyx/textures/baryonyx-adult-pattern-5-brindle.webp"
         },
         {
-            "name": "T_Baryonyx_Hatchling_Pattern.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/baryonyx/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Baryonyx_Juvenile_Pattern.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_Juvenile_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/baryonyx/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Baryonyx_Juvenile_Pattern_5.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_Juvenile_Pattern_5.webp"
+            "name": "baryonyx-juvenile-pattern-5.webp",
+            "path": "characters/baryonyx/textures/baryonyx-juvenile-pattern-5.webp"
         },
         {
-            "name": "T_Baryonyx_Mask_RAC.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_Mask_RAC.webp"
+            "name": "baryonyx-mask-rac.webp",
+            "path": "characters/baryonyx/textures/baryonyx-mask-rac.webp"
         },
         {
-            "name": "T_Baryonyx_Mask_TMC.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_Mask_TMC.webp"
+            "name": "base-mask.webp",
+            "path": "characters/baryonyx/textures/base-mask.webp"
         },
         {
-            "name": "T_Baryonyx_N.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/baryonyx/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Baryonyx_Simple_Skin_Test.webp",
-            "path": "characters/baryonyx/textures/T_Baryonyx_Simple_Skin_Test.webp"
+            "name": "baryonyx-simple-skin-test.webp",
+            "path": "characters/baryonyx/textures/baryonyx-simple-skin-test.webp"
         }
     ],
     "animations": animations

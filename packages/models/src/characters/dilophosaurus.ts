@@ -19,78 +19,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_Crouched",
+                "name": "bs-dilophosaurus-adult-crouched",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_CrouchMoveR",
+                        "clip": "a-dilophosaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_CrouchMoveL",
+                        "clip": "a-dilophosaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_CrouchMoveF",
+                        "clip": "a-dilophosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_CrouchMoveF",
+                        "clip": "a-dilophosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_CrouchMoveL",
+                        "clip": "a-dilophosaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_CrouchMoveR",
+                        "clip": "a-dilophosaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_CrouchMoveF",
+                        "clip": "a-dilophosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_CrouchMoveL",
+                        "clip": "a-dilophosaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_CrouchMoveR",
+                        "clip": "a-dilophosaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -103,30 +103,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_HillSlide",
+                "name": "bs-dilophosaurus-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_HillSlideF",
+                        "clip": "a-dilophosaurus-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_HillSlideL",
+                        "clip": "a-dilophosaurus-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_HillSlideR",
+                        "clip": "a-dilophosaurus-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -143,38 +143,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_Injured_Body_Walking",
+                "name": "bs-dilophosaurus-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_Body_RunF",
+                        "clip": "a-dilophosaurus-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_Body_TrotF",
+                        "clip": "a-dilophosaurus-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-dilophosaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-dilophosaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -191,38 +191,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_Injured_Leg_Body_Walking",
+                "name": "bs-dilophosaurus-adult-injured-leg-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_LegBody_RunF",
+                        "clip": "a-dilophosaurus-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-dilophosaurus-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-dilophosaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-dilophosaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -239,38 +239,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_Injured_Leg_Walking",
+                "name": "bs-dilophosaurus-adult-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_Leg_TrotF",
+                        "clip": "a-dilophosaurus-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_Leg_RunF",
+                        "clip": "a-dilophosaurus-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-dilophosaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-dilophosaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -287,38 +287,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_Jumping",
+                "name": "bs-dilophosaurus-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_JumpHorizDescend",
+                        "clip": "a-dilophosaurus-adult-jumpHorizDescend",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_JumpHorizDescend",
+                        "clip": "a-dilophosaurus-adult-jumpHorizDescend",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_JumpHorizDescend",
+                        "clip": "a-dilophosaurus-adult-jumpHorizDescend",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_JumpHorizDescend",
+                        "clip": "a-dilophosaurus-adult-jumpHorizDescend",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     }
                 ]
@@ -332,14 +332,14 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_JumpingHoriz",
+                "name": "bs-dilophosaurus-adult-jumpinghoriz",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_JumpHorizDescend",
+                        "clip": "a-dilophosaurus-adult-jumpHorizDescend",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -354,46 +354,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_Sliding",
+                "name": "bs-dilophosaurus-adult-sliding",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_SlideB",
+                        "clip": "a-dilophosaurus-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_SlideB",
+                        "clip": "a-dilophosaurus-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_SlideR",
+                        "clip": "a-dilophosaurus-adult-slideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_SlideL",
+                        "clip": "a-dilophosaurus-adult-slideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_SlideF",
+                        "clip": "a-dilophosaurus-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -410,54 +410,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_Swiming",
+                "name": "bs-dilophosaurus-adult-swiming",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_SwimF",
+                        "clip": "a-dilophosaurus-adult-swimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_SwimF",
+                        "clip": "a-dilophosaurus-adult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_SwimR",
+                        "clip": "a-dilophosaurus-adult-swimR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_SwimR",
+                        "clip": "a-dilophosaurus-adult-swimR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_SwimL",
+                        "clip": "a-dilophosaurus-adult-swimL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_SwimL",
+                        "clip": "a-dilophosaurus-adult-swimL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -474,38 +474,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_Walking",
+                "name": "bs-dilophosaurus-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_TrotF",
+                        "clip": "a-dilophosaurus-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_RunF",
+                        "clip": "a-dilophosaurus-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_WalkF",
+                        "clip": "a-dilophosaurus-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_WalkF",
+                        "clip": "a-dilophosaurus-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -522,70 +522,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_Walking_AdditiveLean",
+                "name": "bs-dilophosaurus-adult-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_WalkF_Lean_L",
+                        "clip": "a-dilophosaurus-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_WalkF_Lean_L",
+                        "clip": "a-dilophosaurus-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_TrotF_Lean_L",
+                        "clip": "a-dilophosaurus-adult-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_RunF_Lean_L",
+                        "clip": "a-dilophosaurus-adult-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_WalkF_Lean_R",
+                        "clip": "a-dilophosaurus-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_WalkF_Lean_R",
+                        "clip": "a-dilophosaurus-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_TrotF_Lean_R",
+                        "clip": "a-dilophosaurus-adult-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_RunF_Lean_R",
+                        "clip": "a-dilophosaurus-adult-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -602,38 +602,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_Walking_Aggressive",
+                "name": "bs-dilophosaurus-adult-walking-aggressive",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_RunF_Terror",
+                        "clip": "a-dilophosaurus-adult-runF-terror",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_TrotF",
+                        "clip": "a-dilophosaurus-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_WalkF",
+                        "clip": "a-dilophosaurus-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_WalkF",
+                        "clip": "a-dilophosaurus-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -650,38 +650,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Adult_WalkingHallucination",
+                "name": "bs-dilophosaurus-adult-walkinghallucination",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Adult_RunF_Terror",
+                        "clip": "a-dilophosaurus-adult-runF-terror",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_TrotF",
+                        "clip": "a-dilophosaurus-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_WalkF",
+                        "clip": "a-dilophosaurus-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Adult_WalkF",
+                        "clip": "a-dilophosaurus-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -698,78 +698,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Juvenile_Crouched",
+                "name": "bs-dilophosaurus-juvenile-crouched",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_CrouchMoveR",
+                        "clip": "a-dilophosaurus-juvenile-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_CrouchMoveL",
+                        "clip": "a-dilophosaurus-juvenile-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_CrouchMoveF",
+                        "clip": "a-dilophosaurus-juvenile-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_CrouchMoveF",
+                        "clip": "a-dilophosaurus-juvenile-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_CrouchMoveL",
+                        "clip": "a-dilophosaurus-juvenile-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_CrouchMoveR",
+                        "clip": "a-dilophosaurus-juvenile-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_CrouchMoveF",
+                        "clip": "a-dilophosaurus-juvenile-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_CrouchMoveL",
+                        "clip": "a-dilophosaurus-juvenile-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_CrouchMoveR",
+                        "clip": "a-dilophosaurus-juvenile-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -786,38 +786,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Juvenile_Injured_Body_Walking",
+                "name": "bs-dilophosaurus-juvenile-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_Body_TrotF",
+                        "clip": "a-dilophosaurus-juvenile-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_Body_RunF",
+                        "clip": "a-dilophosaurus-juvenile-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_Body_WalkF",
+                        "clip": "a-dilophosaurus-juvenile-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_Body_WalkF",
+                        "clip": "a-dilophosaurus-juvenile-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -834,38 +834,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Juvenile_Injured_Leg_Body_Walking",
+                "name": "bs-dilophosaurus-juvenile-injured-leg-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_LegBody_RunF",
+                        "clip": "a-dilophosaurus-juvenile-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_LegBody_TrotF",
+                        "clip": "a-dilophosaurus-juvenile-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-dilophosaurus-juvenile-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-dilophosaurus-juvenile-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -882,38 +882,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Juvenile_Injured_Leg_Walking",
+                "name": "bs-dilophosaurus-juvenile-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_Leg_RunF",
+                        "clip": "a-dilophosaurus-juvenile-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_Leg_TrotF",
+                        "clip": "a-dilophosaurus-juvenile-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-dilophosaurus-juvenile-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-dilophosaurus-juvenile-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -930,38 +930,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Juvenile_Walking",
+                "name": "bs-dilophosaurus-juvenile-walking",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_TrotF",
+                        "clip": "a-dilophosaurus-juvenile-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_RunF",
+                        "clip": "a-dilophosaurus-juvenile-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_WalkF",
+                        "clip": "a-dilophosaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_WalkF",
+                        "clip": "a-dilophosaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -978,70 +978,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Juvenile_Walking_AdditiveLean",
+                "name": "bs-dilophosaurus-juvenile-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_RunF_Lean_L",
+                        "clip": "a-dilophosaurus-juvenile-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_TrotF_Lean_L",
+                        "clip": "a-dilophosaurus-juvenile-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_WalkF_Lean_L",
+                        "clip": "a-dilophosaurus-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_WalkF_Lean_L",
+                        "clip": "a-dilophosaurus-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_RunF_Lean_R",
+                        "clip": "a-dilophosaurus-juvenile-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_TrotF_Lean_R",
+                        "clip": "a-dilophosaurus-juvenile-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_WalkF_Lean_R",
+                        "clip": "a-dilophosaurus-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_WalkF_Lean_R",
+                        "clip": "a-dilophosaurus-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1058,38 +1058,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Dilophosaurus_Juvenile_Walking_Aggressive",
+                "name": "bs-dilophosaurus-juvenile-walking-aggressive",
                 "samples": [
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_TrotF",
+                        "clip": "a-dilophosaurus-juvenile-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_RunF_TerrorNEW",
+                        "clip": "a-dilophosaurus-juvenile-runF-terrorNEW",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_WalkF",
+                        "clip": "a-dilophosaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Dilophosaurus_Juvenile_WalkF",
+                        "clip": "a-dilophosaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1097,87 +1097,87 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 1075132,
+    "bytes": 1075260,
     "displayName": "Dilophosaurus",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.416667,
             "g": 0.133584,
             "b": 0.020293,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
+        "colorIrisSecondary": {
             "r": 0.416667,
             "g": 0.413219,
             "b": 0.020293,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.05,
             "g": 0.005208,
             "b": 0.005208,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 1,
-        "Iris_Outline_Scale": 0.5,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.4,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 1.0,
+        "irisOutlineScale": 0.5,
+        "irisScale": 0.6,
+        "isCarcass": 0.0,
+        "pupilScale": 0.4,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp",
-        "T_AnimalEyes_Iris_2": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "T_AnimalEyes_Pupil_3": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp",
+        "tAnimalEyesIris2": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "tAnimalEyesPupil3": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp"
     },
     "id": "dilophosaurus",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dilophosaurus_body": "body",
-        "mi_dilophosaurus_body_runtimegore": "body",
-        "mi_dilophosaurus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dilophosaurus-body": "body",
+        "mi-dilophosaurus-body-runtimegore": "body",
+        "mi-dilophosaurus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/dilophosaurus/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "Dilophosaurus_Elder_Morph",
-        "Dilophosaurus_Juvenile_Morph",
-        "LegGore",
-        "NeckGore"
+        "body-gore",
+        "dilophosaurus-elder-morph",
+        "dilophosaurus-juvenile-morph",
+        "leg-gore",
+        "neck-gore"
     ],
     "name": "Dilophosaurus",
     "nativeGrowth": null,
@@ -1185,276 +1185,276 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.26
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.54
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.67
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.77
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.85
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 0.85
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.26
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.54
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.67
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.77
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.85
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
-                "value": 1
+                "time": 1.0,
+                "value": 1.0
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_Adult_Pattern_Default.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/dilophosaurus/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_M.webp"
+        "baseMask": {
+            "path": "characters/dilophosaurus/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/dilophosaurus/textures/T_Dilo_Base_N.webp"
+        "baseNormalMap": {
+            "path": "characters/dilophosaurus/textures/dilo-base-n.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/dilophosaurus/textures/T_Dilo_Base_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/dilophosaurus/textures/dilo-base-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_FX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/dilophosaurus/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/dilophosaurus/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_Juvenile_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/dilophosaurus/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/dilophosaurus/textures/T_Dilo_Base_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/dilophosaurus/textures/dilo-base-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/dilophosaurus/textures/T_Dilo_Base_N.webp"
+        "pmNormals": {
+            "path": "characters/dilophosaurus/textures/dilo-base-n.webp"
         },
-        "T_Dilophosaurus_FX_M": {
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_FX_M.webp"
+        "tDilophosaurusFxM": {
+            "path": "characters/dilophosaurus/textures/base-vfx-mask.webp"
         },
-        "T_Dilophosaurus_M": {
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_M.webp"
+        "tDilophosaurusM": {
+            "path": "characters/dilophosaurus/textures/base-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.033105,
             "g": 0.029557,
             "b": 0.025187,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.168269,
             "g": 0.06301,
             "b": 0.009134,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.250158,
             "g": 0.130136,
             "b": 0.095307,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.093059,
             "g": 0.027321,
             "b": 0.033105,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.130136,
             "g": 0.059511,
             "b": 0.033105,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.026241,
             "g": 0.014444,
             "b": 0.023153,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.025187,
             "g": 0.029557,
             "b": 0.049707,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": true,
@@ -1463,9 +1463,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/dilophosaurus/textures/T_Dilophosaurus_Adult_Pattern_Default.webp",
-                "hatchling": "characters/dilophosaurus/textures/T_Dilophosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/dilophosaurus/textures/T_Dilophosaurus_Juvenile_Pattern.webp"
+                "adult": "characters/dilophosaurus/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/dilophosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/dilophosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1474,23 +1474,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1501,23 +1501,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1528,31 +1528,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_ClawsColor.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_MouthColor.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1563,9 +1563,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/dilophosaurus/textures/T_Dilophosaurus_Adult_Pattern_2.webp",
-                "hatchling": "characters/dilophosaurus/textures/T_Dilophosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/dilophosaurus/textures/T_Dilophosaurus_Juvenile_Pattern.webp"
+                "adult": "characters/dilophosaurus/textures/dilophosaurus-adult-pattern-2.webp",
+                "hatchling": "characters/dilophosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/dilophosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1574,23 +1574,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1601,23 +1601,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1628,31 +1628,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_ClawsColor.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_MouthColor.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1663,9 +1663,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/dilophosaurus/textures/T_Dilophosaurus_Adult_Pattern_3.webp",
-                "hatchling": "characters/dilophosaurus/textures/T_Dilophosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/dilophosaurus/textures/T_Dilophosaurus_Juvenile_Pattern.webp"
+                "adult": "characters/dilophosaurus/textures/dilophosaurus-adult-pattern-3.webp",
+                "hatchling": "characters/dilophosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/dilophosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1674,23 +1674,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1701,23 +1701,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1728,31 +1728,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_ClawsColor.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_MouthColor.webp"
+                                "texture": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1761,149 +1761,149 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 16,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 16.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "T_Dilophosaurus_Palette1_BlueLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_BlueLayer.webp"
+            "name": "dilophosaurus-palette1-bluelayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_Palette1_CyanLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_CyanLayer.webp"
+            "name": "dilophosaurus-palette1-cyanlayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_Palette1_GreenLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_GreenLayer.webp"
+            "name": "dilophosaurus-palette1-greenlayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_Palette1_MagentaLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_MagentaLayer.webp"
+            "name": "dilophosaurus-palette1-magentalayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_Palette1_RedLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette1/T_Dilophosaurus_Palette1_RedLayer.webp"
+            "name": "dilophosaurus-palette1-redlayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette1/dilophosaurus-palette1-redlayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_BlueLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_BlueLayer.webp"
+            "name": "dilophosaurus-palette2-bluelayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_CyanLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_CyanLayer.webp"
+            "name": "dilophosaurus-palette2-cyanlayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_GreenLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_GreenLayer.webp"
+            "name": "dilophosaurus-palette2-greenlayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_MagentaLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_MagentaLayer.webp"
+            "name": "dilophosaurus-palette2-magentalayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_RedLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette2/T_Dilophosaurus_palette2_RedLayer.webp"
+            "name": "dilophosaurus-palette2-redlayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette2/dilophosaurus-palette2-redlayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_BlueLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_BlueLayer.webp"
+            "name": "dilophosaurus-palette2-bluelayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_ClawsColor.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_ClawsColor.webp"
+            "name": "dilophosaurus-palette2-clawscolor.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-clawscolor.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_CyanLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_CyanLayer.webp"
+            "name": "dilophosaurus-palette2-cyanlayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_GreenLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_GreenLayer.webp"
+            "name": "dilophosaurus-palette2-greenlayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_MagentaLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_MagentaLayer.webp"
+            "name": "dilophosaurus-palette2-magentalayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_MouthColor.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_MouthColor.webp"
+            "name": "dilophosaurus-palette2-mouthcolor.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-mouthcolor.webp"
         },
         {
-            "name": "T_Dilophosaurus_palette2_RedLayer.webp",
-            "path": "characters/dilophosaurus/textures/Gradients/Palette3/T_Dilophosaurus_palette2_RedLayer.webp"
+            "name": "dilophosaurus-palette2-redlayer.webp",
+            "path": "characters/dilophosaurus/textures/gradients/palette3/dilophosaurus-palette2-redlayer.webp"
         },
         {
-            "name": "T_Dilo_Base_N.webp",
-            "path": "characters/dilophosaurus/textures/T_Dilo_Base_N.webp"
+            "name": "dilo-base-n.webp",
+            "path": "characters/dilophosaurus/textures/dilo-base-n.webp"
         },
         {
-            "name": "T_Dilo_Base_RAC.webp",
-            "path": "characters/dilophosaurus/textures/T_Dilo_Base_RAC.webp"
+            "name": "dilo-base-rac.webp",
+            "path": "characters/dilophosaurus/textures/dilo-base-rac.webp"
         },
         {
-            "name": "T_Dilophosaurus_Adult_Pattern_2.webp",
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_Adult_Pattern_2.webp"
+            "name": "dilophosaurus-adult-pattern-2.webp",
+            "path": "characters/dilophosaurus/textures/dilophosaurus-adult-pattern-2.webp"
         },
         {
-            "name": "T_Dilophosaurus_Adult_Pattern_3.webp",
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_Adult_Pattern_3.webp"
+            "name": "dilophosaurus-adult-pattern-3.webp",
+            "path": "characters/dilophosaurus/textures/dilophosaurus-adult-pattern-3.webp"
         },
         {
-            "name": "T_Dilophosaurus_Adult_Pattern_Default.webp",
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_Adult_Pattern_Default.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/dilophosaurus/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Dilophosaurus_FX_M.webp",
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_FX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/dilophosaurus/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Dilophosaurus_Hatchling_Pattern.webp",
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/dilophosaurus/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Dilophosaurus_Juvenile_Pattern.webp",
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_Juvenile_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/dilophosaurus/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Dilophosaurus_M.webp",
-            "path": "characters/dilophosaurus/textures/T_Dilophosaurus_M.webp"
+            "name": "base-mask.webp",
+            "path": "characters/dilophosaurus/textures/base-mask.webp"
         }
     ],
     "animations": animations

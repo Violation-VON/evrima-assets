@@ -19,70 +19,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_AdditiveLean",
+                "name": "bs-carnotaurus-adult-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_WalkF_Lean_L",
+                        "clip": "a-carnotaurus-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_Trot_Lean_L",
+                        "clip": "a-carnotaurus-adult-trot-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_RunF_Lean_L",
+                        "clip": "a-carnotaurus-adult-runF-lean-l",
                         "position": [
-                            -1,
-                            4,
-                            0
+                            -1.0,
+                            4.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_WalkF_Lean_L",
+                        "clip": "a-carnotaurus-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_RunF_Lean_R",
+                        "clip": "a-carnotaurus-adult-runF-lean-r",
                         "position": [
-                            1,
-                            4,
-                            0
+                            1.0,
+                            4.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_Trot_Lean_R",
+                        "clip": "a-carnotaurus-adult-trot-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_WalkF_Lean_R",
+                        "clip": "a-carnotaurus-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_WalkF_Lean_R",
+                        "clip": "a-carnotaurus-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -99,78 +99,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_Crouched",
+                "name": "bs-carnotaurus-adult-crouched",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_CrouchMoveR",
+                        "clip": "a-carnotaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_CrouchMoveF",
+                        "clip": "a-carnotaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_CrouchMoveL",
+                        "clip": "a-carnotaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_CrouchMoveL",
+                        "clip": "a-carnotaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_CrouchMoveF",
+                        "clip": "a-carnotaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_CrouchMoveR",
+                        "clip": "a-carnotaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_CrouchMoveF",
+                        "clip": "a-carnotaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_CrouchMoveL",
+                        "clip": "a-carnotaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_CrouchMoveR",
+                        "clip": "a-carnotaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -183,30 +183,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_HillSlide",
+                "name": "bs-carnotaurus-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_HillSlideF",
+                        "clip": "a-carnotaurus-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_HillSlideL",
+                        "clip": "a-carnotaurus-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_HillSlideR",
+                        "clip": "a-carnotaurus-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -223,38 +223,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_Injured_Body_Walking",
+                "name": "bs-carnotaurus-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-carnotaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-carnotaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_Body_TrotF",
+                        "clip": "a-carnotaurus-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_Body_RunF",
+                        "clip": "a-carnotaurus-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -271,38 +271,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_Injured_Leg_Walking",
+                "name": "bs-carnotaurus-adult-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-carnotaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-carnotaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_Leg_RunF",
+                        "clip": "a-carnotaurus-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_Leg_TrotF",
+                        "clip": "a-carnotaurus-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -319,38 +319,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_Injured_LegBody_Walking",
+                "name": "bs-carnotaurus-adult-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-carnotaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-carnotaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_LegBody_RunF",
+                        "clip": "a-carnotaurus-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-carnotaurus-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -367,38 +367,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_Jumping",
+                "name": "bs-carnotaurus-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_JumpHorizLoop",
+                        "clip": "a-carnotaurus-adult-jumpHorizLoop",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_JumpVertLoop",
+                        "clip": "a-carnotaurus-adult-jumpVertLoop",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_JumpHorizDescendLoop",
+                        "clip": "a-carnotaurus-adult-jumpHorizDescendLoop",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_JumpVertDescendLoop",
+                        "clip": "a-carnotaurus-adult-jumpVertDescendLoop",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     }
                 ]
@@ -409,46 +409,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_Sliding",
+                "name": "bs-carnotaurus-adult-sliding",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_SlideF",
+                        "clip": "a-carnotaurus-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_SlideL",
+                        "clip": "a-carnotaurus-adult-slideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_SlideR",
+                        "clip": "a-carnotaurus-adult-slideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_SlideB",
+                        "clip": "a-carnotaurus-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_SlideB",
+                        "clip": "a-carnotaurus-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -465,54 +465,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_Swimming",
+                "name": "bs-carnotaurus-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_SwimF",
+                        "clip": "a-carnotaurus-adult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_SwimF",
+                        "clip": "a-carnotaurus-adult-swimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_SwimR",
+                        "clip": "a-carnotaurus-adult-swimR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_SwimR",
+                        "clip": "a-carnotaurus-adult-swimR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_SwimL",
+                        "clip": "a-carnotaurus-adult-swimL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_SwimL",
+                        "clip": "a-carnotaurus-adult-swimL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -529,46 +529,46 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_Walking",
+                "name": "bs-carnotaurus-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_WalkF",
+                        "clip": "a-carnotaurus-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_WalkF",
+                        "clip": "a-carnotaurus-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_RunF",
+                        "clip": "a-carnotaurus-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_ChargeF",
+                        "clip": "a-carnotaurus-adult-chargeF",
                         "position": [
-                            0,
-                            4,
-                            0
+                            0.0,
+                            4.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_TrotF",
+                        "clip": "a-carnotaurus-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -585,38 +585,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_Walking_Charge",
+                "name": "bs-carnotaurus-adult-walking-charge",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_WalkF",
+                        "clip": "a-carnotaurus-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_WalkF",
+                        "clip": "a-carnotaurus-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_TrotF",
+                        "clip": "a-carnotaurus-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_ChargeF",
+                        "clip": "a-carnotaurus-adult-chargeF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -633,38 +633,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Adult_Walking_Downward",
+                "name": "bs-carnotaurus-adult-walking-downward",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Adult_WalkF_Downward",
+                        "clip": "a-carnotaurus-adult-walkF-downward",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_WalkF_Downward",
+                        "clip": "a-carnotaurus-adult-walkF-downward",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_RunF_Downward",
+                        "clip": "a-carnotaurus-adult-runF-downward",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Adult_TrotF_Downward",
+                        "clip": "a-carnotaurus-adult-trotF-downward",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -681,118 +681,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Juvenile_AdditiveLean",
+                "name": "bs-carnotaurus-juvenile-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Juvenile_WalkF_Lean_L",
+                        "clip": "a-carnotaurus-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_WalkF_Lean_L",
+                        "clip": "a-carnotaurus-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_WalkF_Lean_R",
+                        "clip": "a-carnotaurus-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_WalkF_Lean_R",
+                        "clip": "a-carnotaurus-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_TrotF_Lean_L",
+                        "clip": "a-carnotaurus-juvenile-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_TrotF_Lean_R",
+                        "clip": "a-carnotaurus-juvenile-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_RunF_Lean_L",
+                        "clip": "a-carnotaurus-juvenile-runF-lean-l",
                         "position": [
-                            -1,
-                            4,
-                            0
+                            -1.0,
+                            4.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_RunF_Lean_R",
+                        "clip": "a-carnotaurus-juvenile-runF-lean-r",
                         "position": [
-                            1,
-                            4,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.45,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Carnotaurus_Juvenile_Injured_Body_Walking",
-                "samples": [
-                    {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_Body_WalkF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_Body_WalkF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_Body_TrotF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_Body_RunF",
-                        "position": [
-                            0,
-                            3,
-                            0
+                            1.0,
+                            4.0,
+                            0.0
                         ]
                     }
                 ]
@@ -809,38 +761,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Juvenile_Injured_LegBody_Walking",
+                "name": "bs-carnotaurus-juvenile-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-carnotaurus-juvenile-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-carnotaurus-juvenile-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_LegBody_TrotF",
+                        "clip": "a-carnotaurus-juvenile-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_LegBody_RunF",
+                        "clip": "a-carnotaurus-juvenile-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -857,38 +809,86 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Juvenile_Injured_Legs_Walking",
+                "name": "bs-carnotaurus-juvenile-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-carnotaurus-juvenile-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-carnotaurus-juvenile-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_Leg_RunF",
+                        "clip": "a-carnotaurus-juvenile-injured-legBody-trotF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_Injured_Leg_TrotF",
+                        "clip": "a-carnotaurus-juvenile-injured-legBody-runF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.45,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-carnotaurus-juvenile-injured-legs-walking",
+                "samples": [
+                    {
+                        "clip": "a-carnotaurus-juvenile-injured-leg-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-carnotaurus-juvenile-injured-leg-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-carnotaurus-juvenile-injured-leg-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-carnotaurus-juvenile-injured-leg-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -905,38 +905,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Juvenile_Walking",
+                "name": "bs-carnotaurus-juvenile-walking",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Juvenile_WalkF",
+                        "clip": "a-carnotaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_WalkF",
+                        "clip": "a-carnotaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_RunF",
+                        "clip": "a-carnotaurus-juvenile-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_TrotF",
+                        "clip": "a-carnotaurus-juvenile-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -953,38 +953,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Juvenile_Walking_Charge",
+                "name": "bs-carnotaurus-juvenile-walking-charge",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Juvenile_WalkF",
+                        "clip": "a-carnotaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_WalkF",
+                        "clip": "a-carnotaurus-juvenile-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_TrotF",
+                        "clip": "a-carnotaurus-juvenile-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_ChargeF",
+                        "clip": "a-carnotaurus-juvenile-chargeF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1001,38 +1001,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Carnotaurus_Juvenile_Walking_Downward",
+                "name": "bs-carnotaurus-juvenile-walking-downward",
                 "samples": [
                     {
-                        "clip": "A_Carnotaurus_Juvenile_WalkF_Downward",
+                        "clip": "a-carnotaurus-juvenile-walkF-downward",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_WalkF_Downward",
+                        "clip": "a-carnotaurus-juvenile-walkF-downward",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_RunF_Downward",
+                        "clip": "a-carnotaurus-juvenile-runF-downward",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Carnotaurus_Juvenile_TrotF_Downward",
+                        "clip": "a-carnotaurus-juvenile-trotF-downward",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1040,157 +1040,157 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 1060088,
+    "bytes": 1060116,
     "displayName": "Carnotaurus",
     "eyeColors": {
-        "Color_Iris_Primary": {
-            "r": 1,
+        "colorIrisPrimary": {
+            "r": 1.0,
             "g": 0.836094,
             "b": 0.391965,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
-            "r": 1,
+        "colorIrisSecondary": {
+            "r": 1.0,
             "g": 0.539323,
             "b": 0.046875,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.015,
             "g": 0.005511,
             "b": 0.00375,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 5,
-        "Iris_Outline_Scale": 0.548,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.5,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 5.0,
+        "irisOutlineScale": 0.548,
+        "irisScale": 0.6,
+        "isCarcass": 0.0,
+        "pupilScale": 0.5,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp",
-        "T_AnimalEyes_Iris_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "T_AnimalEyes_Pupil_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp",
+        "tAnimalEyesIris1": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "tAnimalEyesPupil1": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp"
     },
     "id": "carnotaurus",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_carnotaurus_body": "body",
-        "mi_carnotaurus_body_runtimegore": "body",
-        "mi_carnotaurus_eye": "eyes",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-carnotaurus-body": "body",
+        "mi-carnotaurus-body-runtimegore": "body",
+        "mi-carnotaurus-eye": "eyes",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/carnotaurus/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "Carnotaurus_Adult_Master",
-        "Carnotaurus_Elder_Master",
-        "Carnotaurus_Juvenile_Morph",
-        "LegGore",
-        "NeckGore"
+        "body-gore",
+        "carnotaurus-adult-master",
+        "carnotaurus-elder-master",
+        "carnotaurus-juvenile-morph",
+        "leg-gore",
+        "neck-gore"
     ],
     "name": "Carnotaurus",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.37,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.65
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.75000006
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.875,
-                "value": 1
+                "value": 1.0
             }
         ],
         "flags": {},
@@ -1200,276 +1200,276 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.115
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.27
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.6
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.77
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.8
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 0.8
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.115
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.27
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.6
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.77
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.8
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 0.9
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/carnotaurus/textures/T_Carno_Adult_Male_Pattern_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/carnotaurus/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/carnotaurus/textures/T_Carno_Adult_Mouth-Claws-Teeth.webp"
+        "baseMask": {
+            "path": "characters/carnotaurus/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/carnotaurus/textures/T_Carno_Default_New_N.webp"
+        "baseNormalMap": {
+            "path": "characters/carnotaurus/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/carnotaurus/textures/T_Carno_Default_New_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/carnotaurus/textures/carno-default-new-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/carnotaurus/textures/T_Carnotaurus_FX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/carnotaurus/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/T_DinoDetail4_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/dinodetail4-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/carnotaurus/textures/T_Carno_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/carnotaurus/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/carnotaurus/textures/T_Carno_Juvie_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/carnotaurus/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/carnotaurus/textures/T_Carno_Default_New_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/carnotaurus/textures/carno-default-new-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/T_DinoDetail4_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/dinodetail4-n.webp"
         },
-        "T_Carno_Adult_Mouth-Claws-Teeth": {
-            "path": "characters/carnotaurus/textures/T_Carno_Adult_Mouth-Claws-Teeth.webp"
+        "tCarnoAdultMouthClawsTeeth": {
+            "path": "characters/carnotaurus/textures/base-mask.webp"
         },
-        "T_Carnotaurus_FX_M": {
-            "path": "characters/carnotaurus/textures/T_Carnotaurus_FX_M.webp"
+        "tCarnotaurusFxM": {
+            "path": "characters/carnotaurus/textures/base-vfx-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.05,
             "g": 0.041276,
             "b": 0.032552,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.434154,
             "g": 0.0865,
             "b": 0.039546,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.417885,
             "g": 0.309469,
             "b": 0.246201,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.223228,
             "g": 0.102242,
             "b": 0.08022,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.38643,
             "g": 0.212231,
             "b": 0.130136,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.059511,
             "g": 0.043735,
             "b": 0.033105,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.4,
             "g": 0.2230473,
             "b": 0.17946799,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -1478,9 +1478,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/carnotaurus/textures/T_Carno_Adult_Male_Pattern_1.webp",
-                "hatchling": "characters/carnotaurus/textures/T_Carno_Hatchling_Pattern.webp",
-                "juvenile": "characters/carnotaurus/textures/T_Carno_Juvie_Pattern.webp"
+                "adult": "characters/carnotaurus/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/carnotaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/carnotaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1489,23 +1489,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1516,23 +1516,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_RedLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1543,23 +1543,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_RedLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1570,23 +1570,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1597,23 +1597,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1624,9 +1624,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/carnotaurus/textures/T_Carno_Adult_Pattern_2.webp",
-                "hatchling": "characters/carnotaurus/textures/T_Carno_Hatchling_Pattern.webp",
-                "juvenile": "characters/carnotaurus/textures/T_Carno_Juvie_Pattern.webp"
+                "adult": "characters/carnotaurus/textures/carno-adult-pattern-2.webp",
+                "hatchling": "characters/carnotaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/carnotaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1635,23 +1635,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1662,23 +1662,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_RedLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1689,23 +1689,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_RedLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1716,23 +1716,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1743,23 +1743,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1770,9 +1770,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/carnotaurus/textures/T_Carnotaurus_Adult_Pattern_3.webp",
-                "hatchling": "characters/carnotaurus/textures/T_Carno_Hatchling_Pattern.webp",
-                "juvenile": "characters/carnotaurus/textures/T_Carno_Juvie_Pattern.webp"
+                "adult": "characters/carnotaurus/textures/carnotaurus-adult-pattern-3.webp",
+                "hatchling": "characters/carnotaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/carnotaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1781,23 +1781,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1808,23 +1808,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_RedLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1835,23 +1835,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_RedLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1862,23 +1862,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1889,23 +1889,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1916,9 +1916,9 @@ export const model: CharacterModel = {
             "name": "Pattern4",
             "nativeIndex": 3,
             "textures": {
-                "adult": "characters/carnotaurus/textures/T_Carnotaurus_Adult_Pattern4.webp",
-                "hatchling": "characters/carnotaurus/textures/T_Carno_Hatchling_Pattern.webp",
-                "juvenile": "characters/carnotaurus/textures/T_Carno_Juvie_Pattern.webp"
+                "adult": "characters/carnotaurus/textures/carnotaurus-adult-pattern4.webp",
+                "hatchling": "characters/carnotaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/carnotaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1927,27 +1927,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_RedLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_MagentaLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_BlueLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_CyanLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_GreenLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-greenlayer.webp"
                             },
                             {
                                 "key": "Teeth",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_TeethColor.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-teethcolor.webp"
                             }
                         ]
                     }
@@ -1958,9 +1958,9 @@ export const model: CharacterModel = {
             "name": "Pattern5",
             "nativeIndex": 4,
             "textures": {
-                "adult": "characters/carnotaurus/textures/Carnotaurus_SimpleSkin_Test.webp",
-                "hatchling": "characters/carnotaurus/textures/Carnotaurus_SimpleSkin_Test.webp",
-                "juvenile": "characters/carnotaurus/textures/Carnotaurus_SimpleSkin_Test.webp"
+                "adult": "characters/carnotaurus/textures/carnotaurus-simpleskin-test.webp",
+                "hatchling": "characters/carnotaurus/textures/carnotaurus-simpleskin-test.webp",
+                "juvenile": "characters/carnotaurus/textures/carnotaurus-simpleskin-test.webp"
             },
             "themes": [
                 {
@@ -1969,23 +1969,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Flank",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_BlueLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette5/carnotaurus-palette5-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_CyanLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette5/carnotaurus-palette5-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_GreenLayer.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette5/carnotaurus-palette5-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_ClawColor.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette5/carnotaurus-palette5-clawcolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_MouthColor.webp"
+                                "texture": "characters/carnotaurus/textures/gradients/palette5/carnotaurus-palette5-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1994,233 +1994,233 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 8,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 8.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "Carnotaurus_SimpleSkin_Test.webp",
-            "path": "characters/carnotaurus/textures/Carnotaurus_SimpleSkin_Test.webp"
+            "name": "carnotaurus-simpleskin-test.webp",
+            "path": "characters/carnotaurus/textures/carnotaurus-simpleskin-test.webp"
         },
         {
-            "name": "T_Carnotaurus_Palette1_BlueLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_BlueLayer.webp"
+            "name": "carnotaurus-palette1-bluelayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Carnotaurus_Palette1_CyanLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_CyanLayer.webp"
+            "name": "carnotaurus-palette1-cyanlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_Palette1_GreenLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_GreenLayer.webp"
+            "name": "carnotaurus-palette1-greenlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_Palette1_MagentaLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_MagentaLayer.webp"
+            "name": "carnotaurus-palette1-magentalayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Carnotaurus_Palette1_RedLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette1/T_Carnotaurus_Palette1_RedLayer.webp"
+            "name": "carnotaurus-palette1-redlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette1/carnotaurus-palette1-redlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette2_BlueLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_BlueLayer.webp"
+            "name": "carnotaurus-palette2-bluelayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette2_CyanLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_CyanLayer.webp"
+            "name": "carnotaurus-palette2-cyanlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette2_GreenLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_GreenLayer.webp"
+            "name": "carnotaurus-palette2-greenlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette2_MagentaLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_MagentaLayer.webp"
+            "name": "carnotaurus-palette2-magentalayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette2_RedLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette2/T_Carnotaurus_palette2_RedLayer.webp"
+            "name": "carnotaurus-palette2-redlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette2/carnotaurus-palette2-redlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette3_BlueLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_BlueLayer.webp"
+            "name": "carnotaurus-palette3-bluelayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette3_CyanLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_CyanLayer.webp"
+            "name": "carnotaurus-palette3-cyanlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette3_GreenLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_GreenLayer.webp"
+            "name": "carnotaurus-palette3-greenlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette3_MagentaLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_MagentaLayer.webp"
+            "name": "carnotaurus-palette3-magentalayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette3_RedLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette3/T_Carnotaurus_palette3_RedLayer.webp"
+            "name": "carnotaurus-palette3-redlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette3/carnotaurus-palette3-redlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette4_BlueLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_BlueLayer.webp"
+            "name": "carnotaurus-palette4-bluelayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-bluelayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette4_CyanLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_CyanLayer.webp"
+            "name": "carnotaurus-palette4-cyanlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-cyanlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette4_GreenLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_GreenLayer.webp"
+            "name": "carnotaurus-palette4-greenlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-greenlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette4_MagentaLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_MagentaLayer.webp"
+            "name": "carnotaurus-palette4-magentalayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-magentalayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette4_RedLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_RedLayer.webp"
+            "name": "carnotaurus-palette4-redlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-redlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette4_TeethColor.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette4/T_Carnotaurus_palette4_TeethColor.webp"
+            "name": "carnotaurus-palette4-teethcolor.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette4/carnotaurus-palette4-teethcolor.webp"
         },
         {
-            "name": "T_Carnotaurus_palette5_BlueLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_BlueLayer.webp"
+            "name": "carnotaurus-palette5-bluelayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette5/carnotaurus-palette5-bluelayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette5_ClawColor.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_ClawColor.webp"
+            "name": "carnotaurus-palette5-clawcolor.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette5/carnotaurus-palette5-clawcolor.webp"
         },
         {
-            "name": "T_Carnotaurus_palette5_CyanLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_CyanLayer.webp"
+            "name": "carnotaurus-palette5-cyanlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette5/carnotaurus-palette5-cyanlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette5_GreenLayer.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_GreenLayer.webp"
+            "name": "carnotaurus-palette5-greenlayer.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette5/carnotaurus-palette5-greenlayer.webp"
         },
         {
-            "name": "T_Carnotaurus_palette5_MouthColor.webp",
-            "path": "characters/carnotaurus/textures/Gradients/Palette5/T_Carnotaurus_palette5_MouthColor.webp"
+            "name": "carnotaurus-palette5-mouthcolor.webp",
+            "path": "characters/carnotaurus/textures/gradients/palette5/carnotaurus-palette5-mouthcolor.webp"
         },
         {
-            "name": "T_Carno_Adult_Male_Pattern_1.webp",
-            "path": "characters/carnotaurus/textures/T_Carno_Adult_Male_Pattern_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/carnotaurus/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Carno_Adult_Mouth-Claws-Teeth.webp",
-            "path": "characters/carnotaurus/textures/T_Carno_Adult_Mouth-Claws-Teeth.webp"
+            "name": "base-mask.webp",
+            "path": "characters/carnotaurus/textures/base-mask.webp"
         },
         {
-            "name": "T_Carno_Adult_Pattern_2.webp",
-            "path": "characters/carnotaurus/textures/T_Carno_Adult_Pattern_2.webp"
+            "name": "carno-adult-pattern-2.webp",
+            "path": "characters/carnotaurus/textures/carno-adult-pattern-2.webp"
         },
         {
-            "name": "T_Carno_Default_New_N.webp",
-            "path": "characters/carnotaurus/textures/T_Carno_Default_New_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/carnotaurus/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Carno_Default_New_RAC.webp",
-            "path": "characters/carnotaurus/textures/T_Carno_Default_New_RAC.webp"
+            "name": "carno-default-new-rac.webp",
+            "path": "characters/carnotaurus/textures/carno-default-new-rac.webp"
         },
         {
-            "name": "T_Carno_Hatchling_Pattern.webp",
-            "path": "characters/carnotaurus/textures/T_Carno_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/carnotaurus/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Carno_Juvie_Pattern.webp",
-            "path": "characters/carnotaurus/textures/T_Carno_Juvie_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/carnotaurus/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Carnotaurus_Adult_Pattern4.webp",
-            "path": "characters/carnotaurus/textures/T_Carnotaurus_Adult_Pattern4.webp"
+            "name": "carnotaurus-adult-pattern4.webp",
+            "path": "characters/carnotaurus/textures/carnotaurus-adult-pattern4.webp"
         },
         {
-            "name": "T_Carnotaurus_Adult_Pattern_3.webp",
-            "path": "characters/carnotaurus/textures/T_Carnotaurus_Adult_Pattern_3.webp"
+            "name": "carnotaurus-adult-pattern-3.webp",
+            "path": "characters/carnotaurus/textures/carnotaurus-adult-pattern-3.webp"
         },
         {
-            "name": "T_Carnotaurus_FX_M.webp",
-            "path": "characters/carnotaurus/textures/T_Carnotaurus_FX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/carnotaurus/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Diabloceratops_palette3_BlueLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_BlueLayer.webp"
+            "name": "diabloceratops-palette3-bluelayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette3_CyanLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_CyanLayer.webp"
+            "name": "diabloceratops-palette3-cyanlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette3_GreenLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_GreenLayer.webp"
+            "name": "diabloceratops-palette3-greenlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette3_MagentaLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_MagentaLayer.webp"
+            "name": "diabloceratops-palette3-magentalayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette3_RedLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_RedLayer.webp"
+            "name": "diabloceratops-palette3-redlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-redlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette2_BlueLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_BlueLayer.webp"
+            "name": "dryosaurus-palette2-bluelayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette2_CyanLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_CyanLayer.webp"
+            "name": "dryosaurus-palette2-cyanlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette2_GreenLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_GreenLayer.webp"
+            "name": "dryosaurus-palette2-greenlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette2_MagentaLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_MagentaLayer.webp"
+            "name": "dryosaurus-palette2-magentalayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette2_RedLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette2/T_Dryosaurus_palette2_RedLayer.webp"
+            "name": "dryosaurus-palette2-redlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette2/dryosaurus-palette2-redlayer.webp"
         }
     ],
     "animations": animations

@@ -19,54 +19,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Adult_AdditiveLean",
+                "name": "bs-omniraptor-adult-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Adult_Run_F_Lean_L",
+                        "clip": "a-omniraptor-adult-run-f-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Run_F_Lean_R",
+                        "clip": "a-omniraptor-adult-run-f-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Trot_Lean_L",
+                        "clip": "a-omniraptor-adult-trot-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Trot_Lean_R",
+                        "clip": "a-omniraptor-adult-trot-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Walk_Lean_L",
+                        "clip": "a-omniraptor-adult-walk-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Walk_Lean_R",
+                        "clip": "a-omniraptor-adult-walk-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -83,78 +83,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Adult_Crouched",
+                "name": "bs-omniraptor-adult-crouched",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Adult_CrouchMoveR",
+                        "clip": "a-omniraptor-adult-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_CrouchMoveL",
+                        "clip": "a-omniraptor-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_CrouchMoveF",
+                        "clip": "a-omniraptor-adult-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_CrouchMoveF",
+                        "clip": "a-omniraptor-adult-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_CrouchMoveL",
+                        "clip": "a-omniraptor-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_CrouchMoveR",
+                        "clip": "a-omniraptor-adult-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_CrouchMoveF",
+                        "clip": "a-omniraptor-adult-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_CrouchMoveL",
+                        "clip": "a-omniraptor-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_CrouchMoveR",
+                        "clip": "a-omniraptor-adult-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -167,46 +167,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Omniraptor_Adult_HillSlide",
+                "name": "bs-omniraptor-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Adult_HillslideF",
+                        "clip": "a-omniraptor-adult-hillslideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_HillslideR",
+                        "clip": "a-omniraptor-adult-hillslideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_HillslideL",
+                        "clip": "a-omniraptor-adult-hillslideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_HillslideB",
+                        "clip": "a-omniraptor-adult-hillslideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_HillslideB",
+                        "clip": "a-omniraptor-adult-hillslideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -223,38 +223,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Adult_Injured_Body_Walking",
+                "name": "bs-omniraptor-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_Body_RunF",
+                        "clip": "a-omniraptor-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_Body_TrotF",
+                        "clip": "a-omniraptor-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_Body_WalkF",
+                        "clip": "a-omniraptor-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_Body_WalkF",
+                        "clip": "a-omniraptor-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -271,38 +271,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Adult_Injured_Leg_Walking",
+                "name": "bs-omniraptor-adult-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_Leg_RunF",
+                        "clip": "a-omniraptor-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_Leg_TrotF",
+                        "clip": "a-omniraptor-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_Leg_WalkF",
+                        "clip": "a-omniraptor-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_Leg_WalkF",
+                        "clip": "a-omniraptor-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -319,102 +319,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Adult_Injured_LegBody_Walking",
+                "name": "bs-omniraptor-adult-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_WalkL",
+                        "clip": "a-omniraptor-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_WalkR",
+                        "clip": "a-omniraptor-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-omniraptor-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-omniraptor-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_WalkR",
+                        "clip": "a-omniraptor-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_WalkL",
+                        "clip": "a-omniraptor-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_RunF",
+                        "clip": "a-omniraptor-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_RunL",
+                        "clip": "a-omniraptor-adult-injured-legBody-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_RunR",
+                        "clip": "a-omniraptor-adult-injured-legBody-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_TrotL",
+                        "clip": "a-omniraptor-adult-injured-legBody-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-omniraptor-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_Injured_LegBody_TrotR",
+                        "clip": "a-omniraptor-adult-injured-legBody-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -431,54 +431,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Adult_Jumping",
+                "name": "bs-omniraptor-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Adult_JumpHorizDescendLoop",
+                        "clip": "a-omniraptor-adult-jumpHorizDescendLoop",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_JumpHorizLoop",
+                        "clip": "a-omniraptor-adult-jumpHorizLoop",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_JumpHorizAscendLoop",
+                        "clip": "a-omniraptor-adult-jumpHorizAscendLoop",
                         "position": [
-                            2,
-                            400,
-                            0
+                            2.0,
+                            400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_JumpVertDescendLoop",
+                        "clip": "a-omniraptor-adult-jumpVertDescendLoop",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_JumpVertLoop",
+                        "clip": "a-omniraptor-adult-jumpVertLoop",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_JumpVertAscendLoop",
+                        "clip": "a-omniraptor-adult-jumpVertAscendLoop",
                         "position": [
-                            0,
-                            400,
-                            0
+                            0.0,
+                            400.0,
+                            0.0
                         ]
                     }
                 ]
@@ -489,46 +489,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Omniraptor_Adult_Sliding",
+                "name": "bs-omniraptor-adult-sliding",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Adult_SlideF",
+                        "clip": "a-omniraptor-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_SlideB",
+                        "clip": "a-omniraptor-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_SlideB",
+                        "clip": "a-omniraptor-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_SlideR",
+                        "clip": "a-omniraptor-adult-slideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_SlideL",
+                        "clip": "a-omniraptor-adult-slideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -545,22 +545,22 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Adult_Swimming",
+                "name": "bs-omniraptor-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Adult_SwimF",
+                        "clip": "a-omniraptor-adult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_SwimF",
+                        "clip": "a-omniraptor-adult-swimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -577,102 +577,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Adult_Walking",
+                "name": "bs-omniraptor-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Adult_WalkL",
+                        "clip": "a-omniraptor-adult-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_WalkF",
+                        "clip": "a-omniraptor-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_WalkR",
+                        "clip": "a-omniraptor-adult-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_TrotF",
+                        "clip": "a-omniraptor-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_TrotL",
+                        "clip": "a-omniraptor-adult-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_TrotR",
+                        "clip": "a-omniraptor-adult-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_RunF",
+                        "clip": "a-omniraptor-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_RunL",
+                        "clip": "a-omniraptor-adult-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_RunR",
+                        "clip": "a-omniraptor-adult-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_WalkF",
+                        "clip": "a-omniraptor-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_WalkL",
+                        "clip": "a-omniraptor-adult-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Adult_WalkR",
+                        "clip": "a-omniraptor-adult-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -689,54 +689,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Juvenile_AdditiveLean",
+                "name": "bs-omniraptor-juvenile-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Juvenile_TrotF_Lean_L",
+                        "clip": "a-omniraptor-juvenile-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_TrotF_Lean_R",
+                        "clip": "a-omniraptor-juvenile-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_RunF_Lean_R",
+                        "clip": "a-omniraptor-juvenile-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_RunF_Lean_L",
+                        "clip": "a-omniraptor-juvenile-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_WalkF_Lean_L",
+                        "clip": "a-omniraptor-juvenile-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_WalkF_Lean_R",
+                        "clip": "a-omniraptor-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -753,190 +753,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Juvenile_Crouched",
+                "name": "bs-omniraptor-juvenile-crouched",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Juvenile_CrouchMoveR",
+                        "clip": "a-omniraptor-juvenile-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_CrouchMoveL",
+                        "clip": "a-omniraptor-juvenile-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_CrouchMoveF",
+                        "clip": "a-omniraptor-juvenile-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_CrouchMoveF",
+                        "clip": "a-omniraptor-juvenile-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_CrouchMoveL",
+                        "clip": "a-omniraptor-juvenile-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_CrouchMoveR",
+                        "clip": "a-omniraptor-juvenile-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_CrouchMoveF",
+                        "clip": "a-omniraptor-juvenile-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_CrouchMoveL",
+                        "clip": "a-omniraptor-juvenile-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_CrouchMoveR",
+                        "clip": "a-omniraptor-juvenile-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.45,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Omniraptor_Juvenile_Injured_Body_Walking",
-                "samples": [
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_WalkL",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_WalkR",
-                        "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_WalkF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_WalkF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_WalkR",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_WalkL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_RunF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_RunL",
-                        "position": [
-                            -1,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_RunR",
-                        "position": [
-                            1,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_TrotF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_TrotL",
-                        "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Body_TrotR",
-                        "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -953,102 +841,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Juvenile_Injured_Leg_Walking",
+                "name": "bs-omniraptor-juvenile-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_WalkL",
+                        "clip": "a-omniraptor-juvenile-injured-body-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_WalkR",
+                        "clip": "a-omniraptor-juvenile-injured-body-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-omniraptor-juvenile-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-omniraptor-juvenile-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_WalkR",
+                        "clip": "a-omniraptor-juvenile-injured-body-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_WalkL",
+                        "clip": "a-omniraptor-juvenile-injured-body-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_RunF",
+                        "clip": "a-omniraptor-juvenile-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_RunL",
+                        "clip": "a-omniraptor-juvenile-injured-body-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_RunR",
+                        "clip": "a-omniraptor-juvenile-injured-body-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_TrotF",
+                        "clip": "a-omniraptor-juvenile-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_TrotL",
+                        "clip": "a-omniraptor-juvenile-injured-body-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_Leg_TrotR",
+                        "clip": "a-omniraptor-juvenile-injured-body-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1065,102 +953,214 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Juvenile_Injured_LegBody_Walking",
+                "name": "bs-omniraptor-juvenile-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_WalkL",
+                        "clip": "a-omniraptor-juvenile-injured-leg-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_WalkR",
+                        "clip": "a-omniraptor-juvenile-injured-leg-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-omniraptor-juvenile-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-omniraptor-juvenile-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_WalkR",
+                        "clip": "a-omniraptor-juvenile-injured-leg-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_WalkL",
+                        "clip": "a-omniraptor-juvenile-injured-leg-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_RunF",
+                        "clip": "a-omniraptor-juvenile-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_RunL",
+                        "clip": "a-omniraptor-juvenile-injured-leg-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_RunR",
+                        "clip": "a-omniraptor-juvenile-injured-leg-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_TrotL",
+                        "clip": "a-omniraptor-juvenile-injured-leg-trotF",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_TrotF",
+                        "clip": "a-omniraptor-juvenile-injured-leg-trotL",
                         "position": [
-                            0,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_Injured_LegBody_TrotR",
+                        "clip": "a-omniraptor-juvenile-injured-leg-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.45,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-omniraptor-juvenile-injured-legbody-walking",
+                "samples": [
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-walkL",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-walkR",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-walkR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-walkL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-runL",
+                        "position": [
+                            -1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-runR",
+                        "position": [
+                            1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-trotL",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-omniraptor-juvenile-injured-legBody-trotR",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1177,38 +1177,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Omniraptor_Juvenile_Walking",
+                "name": "bs-omniraptor-juvenile-walking",
                 "samples": [
                     {
-                        "clip": "A_Omniraptor_Juvenile_WalkF",
+                        "clip": "a-omniraptor-juvenile-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_WalkF",
+                        "clip": "a-omniraptor-juvenile-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_RunF",
+                        "clip": "a-omniraptor-juvenile-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Omniraptor_Juvenile_TrotF",
+                        "clip": "a-omniraptor-juvenile-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1216,157 +1216,157 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 886932,
+    "bytes": 887024,
     "displayName": "Omniraptor",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.40625,
             "g": 0.082189,
             "b": 0.044434,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
-            "r": 1,
+        "colorIrisSecondary": {
+            "r": 1.0,
             "g": 0.455649,
             "b": 0.05,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.05,
             "g": 0.005208,
             "b": 0.005208,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 1,
-        "Iris_Outline_Scale": 0.9,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.35,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 1.0,
+        "irisOutlineScale": 0.9,
+        "irisScale": 0.6,
+        "isCarcass": 0.0,
+        "pupilScale": 0.35,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp",
-        "T_AnimalEyes_Iris_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "T_AnimalEyes_Pupil_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp",
+        "tAnimalEyesIris1": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "tAnimalEyesPupil1": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp"
     },
     "id": "omniraptor",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_omniraptor_body": "body",
-        "mi_omniraptor_body_runtimegore": "body",
-        "mi_omniraptor_eye": "eyes",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-omniraptor-body": "body",
+        "mi-omniraptor-body-runtimegore": "body",
+        "mi-omniraptor-eye": "eyes",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/omniraptor/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "LegGore",
-        "NeckGore",
-        "Utahraptor_Adult_Morph",
-        "Utahraptor_Elder_Morph",
-        "Utahraptor_Juv_Morph"
+        "body-gore",
+        "leg-gore",
+        "neck-gore",
+        "utahraptor-adult-morph",
+        "utahraptor-elder-morph",
+        "utahraptor-juv-morph"
     ],
     "name": "Omniraptor",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.37,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.65
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.75000006
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.875,
-                "value": 1
+                "value": 1.0
             }
         ],
         "flags": {},
@@ -1376,276 +1376,276 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.09
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.26
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.535
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.675
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.772
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.85
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 0.84999996
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.09
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.26
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.535
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.675
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.772
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.85
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
-                "value": 1
+                "time": 1.0,
+                "value": 1.0
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/omniraptor/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/omniraptor/textures/T_Omniraptor_Detail_M.webp"
+        "baseMask": {
+            "path": "characters/omniraptor/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/omniraptor/textures/T_Omniraptor_N.webp"
+        "baseNormalMap": {
+            "path": "characters/omniraptor/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/omniraptor/textures/T_Omniraptor_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/omniraptor/textures/omniraptor-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/omniraptor/textures/T_Omniraptor_FX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/omniraptor/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/omniraptor/textures/T_Omniraptor_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/omniraptor/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/omniraptor/textures/T_Omniraptor_Juvenile_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/omniraptor/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/omniraptor/textures/T_Omniraptor_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/omniraptor/textures/omniraptor-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "T_Omniraptor_Detail_M": {
-            "path": "characters/omniraptor/textures/T_Omniraptor_Detail_M.webp"
+        "tOmniraptorDetailM": {
+            "path": "characters/omniraptor/textures/base-mask.webp"
         },
-        "T_Omniraptor_FX_M": {
-            "path": "characters/omniraptor/textures/T_Omniraptor_FX_M.webp"
+        "tOmniraptorFxM": {
+            "path": "characters/omniraptor/textures/base-vfx-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.1,
             "g": 0.089582,
             "b": 0.065104,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.3,
             "g": 0.155972,
             "b": 0.045,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.4,
             "g": 0.313846,
             "b": 0.212307,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.15,
             "g": 0.07525,
             "b": 0.0525,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.25,
             "g": 0.142857,
             "b": 0.069328,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.04,
             "g": 0.03125,
             "b": 0.026,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.4,
             "g": 0.2230473,
             "b": 0.17946799,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -1654,9 +1654,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_1.webp",
-                "hatchling": "characters/omniraptor/textures/T_Omniraptor_Hatchling_Pattern.webp",
-                "juvenile": "characters/omniraptor/textures/T_Omniraptor_Juvenile_Pattern.webp"
+                "adult": "characters/omniraptor/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/omniraptor/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/omniraptor/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1665,23 +1665,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1692,27 +1692,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_cyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MouthColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1723,31 +1723,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MouthColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1758,31 +1758,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MouthColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1793,9 +1793,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_2.webp",
-                "hatchling": "characters/omniraptor/textures/T_Omniraptor_Hatchling_Pattern.webp",
-                "juvenile": "characters/omniraptor/textures/T_Omniraptor_Juvenile_Pattern.webp"
+                "adult": "characters/omniraptor/textures/omniraptor-adult-pattern-2.webp",
+                "hatchling": "characters/omniraptor/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/omniraptor/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1804,23 +1804,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_cyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1831,23 +1831,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1858,31 +1858,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MouthColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1893,31 +1893,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MouthColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1928,9 +1928,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_3.webp",
-                "hatchling": "characters/omniraptor/textures/T_Omniraptor_Hatchling_Pattern.webp",
-                "juvenile": "characters/omniraptor/textures/T_Omniraptor_Juvenile_Pattern.webp"
+                "adult": "characters/omniraptor/textures/omniraptor-adult-pattern-3.webp",
+                "hatchling": "characters/omniraptor/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/omniraptor/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1939,23 +1939,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1966,27 +1966,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_cyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MouthColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -1997,31 +1997,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MouthColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -2032,31 +2032,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MouthColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-mouthcolor.webp"
                             }
                         ]
                     }
@@ -2067,9 +2067,9 @@ export const model: CharacterModel = {
             "name": "Pattern4",
             "nativeIndex": 3,
             "textures": {
-                "adult": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_4.webp",
-                "hatchling": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_4.webp",
-                "juvenile": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_4.webp"
+                "adult": "characters/omniraptor/textures/omniraptor-adult-pattern-4.webp",
+                "hatchling": "characters/omniraptor/textures/omniraptor-adult-pattern-4.webp",
+                "juvenile": "characters/omniraptor/textures/omniraptor-adult-pattern-4.webp"
             },
             "themes": [
                 {
@@ -2078,11 +2078,11 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette4simple/omniraptor-palettesimple-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette4simple/omniraptor-palettesimple-greenlayer.webp"
                             }
                         ]
                     }
@@ -2093,11 +2093,11 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Body",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-redlayer.webp"
                             }
                         ]
                     }
@@ -2108,11 +2108,11 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Body",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_cyanLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette4/dryosaurus-palette4-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_GreenLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette4/dryosaurus-palette4-greenlayer.webp"
                             }
                         ]
                     }
@@ -2123,11 +2123,11 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette5_SimpleGrey/T_Allosaurus_palette5_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette5-simplegrey/allosaurus-palette5-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette5_SimpleGrey/T_Allosaurus_palette5_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette5-simplegrey/allosaurus-palette5-greenlayer.webp"
                             }
                         ]
                     }
@@ -2138,9 +2138,9 @@ export const model: CharacterModel = {
             "name": "Pattern5",
             "nativeIndex": 4,
             "textures": {
-                "adult": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_Python.webp",
-                "hatchling": "characters/omniraptor/textures/T_Omniraptor_Hatchling_Pattern.webp",
-                "juvenile": "characters/omniraptor/textures/T_Omniraptor_Juvenile_Pattern.webp"
+                "adult": "characters/omniraptor/textures/omniraptor-adult-pattern-python.webp",
+                "hatchling": "characters/omniraptor/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/omniraptor/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -2149,31 +2149,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_MouthColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-mouthcolor.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
                             }
                         ]
                     }
@@ -2184,31 +2184,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_RedLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette1/dryosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_MagentaLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette1/dryosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_BlueLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette1/dryosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_CyanLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette1/dryosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_GreenLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette1/dryosaurus-palette1-greenlayer.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_MouthColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-mouthcolor.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
                             }
                         ]
                     }
@@ -2219,9 +2219,9 @@ export const model: CharacterModel = {
             "name": "Pattern6",
             "nativeIndex": 5,
             "textures": {
-                "adult": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_Desert.webp",
-                "hatchling": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_4.webp",
-                "juvenile": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_4.webp"
+                "adult": "characters/omniraptor/textures/omniraptor-adult-pattern-desert.webp",
+                "hatchling": "characters/omniraptor/textures/omniraptor-adult-pattern-4.webp",
+                "juvenile": "characters/omniraptor/textures/omniraptor-adult-pattern-4.webp"
             },
             "themes": [
                 {
@@ -2230,27 +2230,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_RedLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_MagentaLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_BlueLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_CyanLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_GreenLayer.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-clawcolor.webp"
                             }
                         ]
                     }
@@ -2261,27 +2261,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_ClawColor.webp"
+                                "texture": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-clawcolor.webp"
                             }
                         ]
                     }
@@ -2290,301 +2290,301 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 12,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 12.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "T_Omniraptor_Palette1_BlueLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_BlueLayer.webp"
+            "name": "omniraptor-palette1-bluelayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Omniraptor_Palette1_CyanLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_CyanLayer.webp"
+            "name": "omniraptor-palette1-cyanlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Omniraptor_Palette1_GreenLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_GreenLayer.webp"
+            "name": "omniraptor-palette1-greenlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Omniraptor_Palette1_MagentaLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_MagentaLayer.webp"
+            "name": "omniraptor-palette1-magentalayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Omniraptor_Palette1_RedLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette1/T_Omniraptor_Palette1_RedLayer.webp"
+            "name": "omniraptor-palette1-redlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette1/omniraptor-palette1-redlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette2_BlueLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_BlueLayer.webp"
+            "name": "omniraptor-palette2-bluelayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette2_cyanLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_cyanLayer.webp"
+            "name": "omniraptor-palette2-cyanlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette2_GreenLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_GreenLayer.webp"
+            "name": "omniraptor-palette2-greenlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette2_MagentaLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MagentaLayer.webp"
+            "name": "omniraptor-palette2-magentalayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette2_MouthColor.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_MouthColor.webp"
+            "name": "omniraptor-palette2-mouthcolor.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-mouthcolor.webp"
         },
         {
-            "name": "T_Omniraptor_palette2_RedLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette2/T_Omniraptor_palette2_RedLayer.webp"
+            "name": "omniraptor-palette2-redlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette2/omniraptor-palette2-redlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette3_BlueLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_BlueLayer.webp"
+            "name": "omniraptor-palette3-bluelayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette3_CyanLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_CyanLayer.webp"
+            "name": "omniraptor-palette3-cyanlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette3_GreenLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_GreenLayer.webp"
+            "name": "omniraptor-palette3-greenlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette3_MagentaLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_MagentaLayer.webp"
+            "name": "omniraptor-palette3-magentalayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette3_RedLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette3/T_Omniraptor_palette3_RedLayer.webp"
+            "name": "omniraptor-palette3-redlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette3/omniraptor-palette3-redlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palettesimple_CyanLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_CyanLayer.webp"
+            "name": "omniraptor-palettesimple-cyanlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette4simple/omniraptor-palettesimple-cyanlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palettesimple_GreenLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette4Simple/T_Omniraptor_palettesimple_GreenLayer.webp"
+            "name": "omniraptor-palettesimple-greenlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette4simple/omniraptor-palettesimple-greenlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palettePython_BlueLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_BlueLayer.webp"
+            "name": "omniraptor-palettepython-bluelayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-bluelayer.webp"
         },
         {
-            "name": "T_Omniraptor_palettePython_ClawColor.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_ClawColor.webp"
+            "name": "omniraptor-palettepython-clawcolor.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-clawcolor.webp"
         },
         {
-            "name": "T_Omniraptor_palettePython_CyanLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_CyanLayer.webp"
+            "name": "omniraptor-palettepython-cyanlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-cyanlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palettePython_GreenLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_GreenLayer.webp"
+            "name": "omniraptor-palettepython-greenlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-greenlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palettePython_MagentaLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_MagentaLayer.webp"
+            "name": "omniraptor-palettepython-magentalayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-magentalayer.webp"
         },
         {
-            "name": "T_Omniraptor_palettePython_MouthColor.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_MouthColor.webp"
+            "name": "omniraptor-palettepython-mouthcolor.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-mouthcolor.webp"
         },
         {
-            "name": "T_Omniraptor_palettePython_RedLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette5Python/T_Omniraptor_palettePython_RedLayer.webp"
+            "name": "omniraptor-palettepython-redlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette5python/omniraptor-palettepython-redlayer.webp"
         },
         {
-            "name": "T_Omniraptor_paletteDesert_BlueLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_BlueLayer.webp"
+            "name": "omniraptor-palettedesert-bluelayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-bluelayer.webp"
         },
         {
-            "name": "T_Omniraptor_paletteDesert_ClawColor.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_ClawColor.webp"
+            "name": "omniraptor-palettedesert-clawcolor.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-clawcolor.webp"
         },
         {
-            "name": "T_Omniraptor_paletteDesert_CyanLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_CyanLayer.webp"
+            "name": "omniraptor-palettedesert-cyanlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-cyanlayer.webp"
         },
         {
-            "name": "T_Omniraptor_paletteDesert_GreenLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_GreenLayer.webp"
+            "name": "omniraptor-palettedesert-greenlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-greenlayer.webp"
         },
         {
-            "name": "T_Omniraptor_paletteDesert_MagentaLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_MagentaLayer.webp"
+            "name": "omniraptor-palettedesert-magentalayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-magentalayer.webp"
         },
         {
-            "name": "T_Omniraptor_paletteDesert_RedLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette6Desert/T_Omniraptor_paletteDesert_RedLayer.webp"
+            "name": "omniraptor-palettedesert-redlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette6desert/omniraptor-palettedesert-redlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette7_BlueLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_BlueLayer.webp"
+            "name": "omniraptor-palette7-bluelayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-bluelayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette7_CyanLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_CyanLayer.webp"
+            "name": "omniraptor-palette7-cyanlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-cyanlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette7_GreenLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_GreenLayer.webp"
+            "name": "omniraptor-palette7-greenlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-greenlayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette7_MagentaLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_MagentaLayer.webp"
+            "name": "omniraptor-palette7-magentalayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-magentalayer.webp"
         },
         {
-            "name": "T_Omniraptor_palette7_RedLayer.webp",
-            "path": "characters/omniraptor/textures/PaletteGradients/Palette7/T_Omniraptor_palette7_RedLayer.webp"
+            "name": "omniraptor-palette7-redlayer.webp",
+            "path": "characters/omniraptor/textures/palettegradients/palette7/omniraptor-palette7-redlayer.webp"
         },
         {
-            "name": "T_Omniraptor_Adult_Pattern_1.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/omniraptor/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Omniraptor_Adult_Pattern_2.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_2.webp"
+            "name": "omniraptor-adult-pattern-2.webp",
+            "path": "characters/omniraptor/textures/omniraptor-adult-pattern-2.webp"
         },
         {
-            "name": "T_Omniraptor_Adult_Pattern_3.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_3.webp"
+            "name": "omniraptor-adult-pattern-3.webp",
+            "path": "characters/omniraptor/textures/omniraptor-adult-pattern-3.webp"
         },
         {
-            "name": "T_Omniraptor_Adult_Pattern_4.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_4.webp"
+            "name": "omniraptor-adult-pattern-4.webp",
+            "path": "characters/omniraptor/textures/omniraptor-adult-pattern-4.webp"
         },
         {
-            "name": "T_Omniraptor_Adult_Pattern_Desert.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_Desert.webp"
+            "name": "omniraptor-adult-pattern-desert.webp",
+            "path": "characters/omniraptor/textures/omniraptor-adult-pattern-desert.webp"
         },
         {
-            "name": "T_Omniraptor_Adult_Pattern_Python.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_Adult_Pattern_Python.webp"
+            "name": "omniraptor-adult-pattern-python.webp",
+            "path": "characters/omniraptor/textures/omniraptor-adult-pattern-python.webp"
         },
         {
-            "name": "T_Omniraptor_Detail_M.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_Detail_M.webp"
+            "name": "base-mask.webp",
+            "path": "characters/omniraptor/textures/base-mask.webp"
         },
         {
-            "name": "T_Omniraptor_FX_M.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_FX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/omniraptor/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Omniraptor_Hatchling_Pattern.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/omniraptor/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Omniraptor_Juvenile_Pattern.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_Juvenile_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/omniraptor/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Omniraptor_N.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/omniraptor/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Omniraptor_RAC.webp",
-            "path": "characters/omniraptor/textures/T_Omniraptor_RAC.webp"
+            "name": "omniraptor-rac.webp",
+            "path": "characters/omniraptor/textures/omniraptor-rac.webp"
         },
         {
-            "name": "T_Allosaurus_palette5_CyanLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette5_SimpleGrey/T_Allosaurus_palette5_CyanLayer.webp"
+            "name": "allosaurus-palette5-cyanlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette5-simplegrey/allosaurus-palette5-cyanlayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette5_GreenLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette5_SimpleGrey/T_Allosaurus_palette5_GreenLayer.webp"
+            "name": "allosaurus-palette5-greenlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette5-simplegrey/allosaurus-palette5-greenlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette1_BlueLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_BlueLayer.webp"
+            "name": "dryosaurus-palette1-bluelayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette1/dryosaurus-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette1_CyanLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_CyanLayer.webp"
+            "name": "dryosaurus-palette1-cyanlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette1/dryosaurus-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette1_GreenLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_GreenLayer.webp"
+            "name": "dryosaurus-palette1-greenlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette1/dryosaurus-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette1_MagentaLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_MagentaLayer.webp"
+            "name": "dryosaurus-palette1-magentalayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette1/dryosaurus-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette1_RedLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette1/T_Dryosaurus_palette1_RedLayer.webp"
+            "name": "dryosaurus-palette1-redlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette1/dryosaurus-palette1-redlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette3_BlueLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_BlueLayer.webp"
+            "name": "dryosaurus-palette3-bluelayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette3_RedLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_RedLayer.webp"
+            "name": "dryosaurus-palette3-redlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-redlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette4_GreenLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_GreenLayer.webp"
+            "name": "dryosaurus-palette4-greenlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette4/dryosaurus-palette4-greenlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette4_cyanLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette4/T_Dryosaurus_palette4_cyanLayer.webp"
+            "name": "dryosaurus-palette4-cyanlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette4/dryosaurus-palette4-cyanlayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_BlueLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.webp"
+            "name": "triceratops-palette2-bluelayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_CyanLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.webp"
+            "name": "triceratops-palette2-cyanlayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_GreenLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.webp"
+            "name": "triceratops-palette2-greenlayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_MagentaLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.webp"
+            "name": "triceratops-palette2-magentalayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_RedLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.webp"
+            "name": "triceratops-palette2-redlayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-redlayer.webp"
         }
     ],
     "animations": animations

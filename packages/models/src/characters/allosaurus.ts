@@ -16,30 +16,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BP_Allosaurus_Adult_JumpingHoriz",
+                "name": "bp-allosaurus-adult-jumpinghoriz",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Adult_JumpHorizDescend_Legacy",
+                        "clip": "a-allosaurus-adult-jumpHorizDescend-legacy",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_JumpHorizDescend_Legacy",
+                        "clip": "a-allosaurus-adult-jumpHorizDescend-legacy",
                         "position": [
-                            400,
-                            0,
-                            0
+                            400.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_JumpHorizDescend_Legacy",
+                        "clip": "a-allosaurus-adult-jumpHorizDescend-legacy",
                         "position": [
-                            -400,
-                            0,
-                            0
+                            -400.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -55,70 +55,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Allosaurus_Adult_AdditiveLean",
+                "name": "bs-allosaurus-adult-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_WalkFLeanL",
+                        "clip": "a-allosaurus-walkFLeanL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_WalkFLeanR",
+                        "clip": "a-allosaurus-walkFLeanR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_WalkFLeanL",
+                        "clip": "a-allosaurus-walkFLeanL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_WalkFLeanR",
+                        "clip": "a-allosaurus-walkFLeanR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_TrotLeanL",
+                        "clip": "a-allosaurus-trotLeanL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_TrotLeanR",
+                        "clip": "a-allosaurus-trotLeanR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_SprintLeanL",
+                        "clip": "a-allosaurus-sprintLeanL",
                         "position": [
-                            -1,
-                            4,
-                            0
+                            -1.0,
+                            4.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_SprintLeanR",
+                        "clip": "a-allosaurus-sprintLeanR",
                         "position": [
-                            1,
-                            4,
-                            0
+                            1.0,
+                            4.0,
+                            0.0
                         ]
                     }
                 ]
@@ -135,30 +135,30 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Allosaurus_Adult_Crouch",
+                "name": "bs-allosaurus-adult-crouch",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Adult_CrouchMoveF",
+                        "clip": "a-allosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_CrouchMoveF",
+                        "clip": "a-allosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_CrouchMoveF",
+                        "clip": "a-allosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -171,30 +171,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Allosaurus_Adult_HillSlide",
+                "name": "bs-allosaurus-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Adult_HillSlideR",
+                        "clip": "a-allosaurus-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_HillSlideF",
+                        "clip": "a-allosaurus-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_HillSlideL",
+                        "clip": "a-allosaurus-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -211,38 +211,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Allosaurus_Adult_Injured_Body_Walking",
+                "name": "bs-allosaurus-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-allosaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_Body_WalkF",
+                        "clip": "a-allosaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_Body_TrotF",
+                        "clip": "a-allosaurus-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_Body_RunF",
+                        "clip": "a-allosaurus-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -259,38 +259,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Allosaurus_Adult_Injured_Legs_Walking",
+                "name": "bs-allosaurus-adult-injured-legs-walking",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_Leg_RunF",
+                        "clip": "a-allosaurus-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_Leg_TrotF",
+                        "clip": "a-allosaurus-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-allosaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_Leg_WalkF",
+                        "clip": "a-allosaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -307,38 +307,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Allosaurus_Adult_Injured_LegsBody_Walking",
+                "name": "bs-allosaurus-adult-injured-legsbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_LegBody_RunF",
+                        "clip": "a-allosaurus-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-allosaurus-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-allosaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-allosaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -349,46 +349,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Allosaurus_Adult_Slide",
+                "name": "bs-allosaurus-adult-slide",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Adult_SlideF",
+                        "clip": "a-allosaurus-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_SlideR",
+                        "clip": "a-allosaurus-adult-slideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_SlideB",
+                        "clip": "a-allosaurus-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_SlideL",
+                        "clip": "a-allosaurus-adult-slideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_SlideB",
+                        "clip": "a-allosaurus-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -405,62 +405,62 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Allosaurus_Adult_Swim",
+                "name": "bs-allosaurus-adult-swim",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Swim",
+                        "clip": "a-allosaurus-swim",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Swim",
+                        "clip": "a-allosaurus-swim",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_SwimTurnLeft",
+                        "clip": "a-allosaurus-swimTurnLeft",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_SwimTurnLeft",
+                        "clip": "a-allosaurus-swimTurnLeft",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_SwimTurnRight",
+                        "clip": "a-allosaurus-swimTurnRight",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_SwimTurnRight",
+                        "clip": "a-allosaurus-swimTurnRight",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Swim",
+                        "clip": "a-allosaurus-swim",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -477,38 +477,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Allosaurus_Adult_Walk",
+                "name": "bs-allosaurus-adult-walk",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Adult_TrotF",
+                        "clip": "a-allosaurus-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_WalkF",
+                        "clip": "a-allosaurus-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_WalkF",
+                        "clip": "a-allosaurus-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_RunF",
+                        "clip": "a-allosaurus-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -525,38 +525,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Allosaurus_Adult_Walk_Aggressive",
+                "name": "bs-allosaurus-adult-walk-aggressive",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Adult_Ambush_TrotF",
+                        "clip": "a-allosaurus-adult-ambush-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Ambush_WalkF",
+                        "clip": "a-allosaurus-adult-ambush-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Ambush_Idle",
+                        "clip": "a-allosaurus-adult-ambush-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Ambush_RunF",
+                        "clip": "a-allosaurus-adult-ambush-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -573,38 +573,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Allosaurus_Juvenile_Walk",
+                "name": "bs-allosaurus-juvenile-walk",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Adult_TrotF",
+                        "clip": "a-allosaurus-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_WalkF",
+                        "clip": "a-allosaurus-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_WalkF",
+                        "clip": "a-allosaurus-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Juvenile_RunF",
+                        "clip": "a-allosaurus-juvenile-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -621,38 +621,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Allosaurus_Juvenile_Walk_Aggressive",
+                "name": "bs-allosaurus-juvenile-walk-aggressive",
                 "samples": [
                     {
-                        "clip": "A_Allosaurus_Adult_Ambush_TrotF",
+                        "clip": "a-allosaurus-adult-ambush-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Ambush_WalkF",
+                        "clip": "a-allosaurus-adult-ambush-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Adult_Ambush_Idle",
+                        "clip": "a-allosaurus-adult-ambush-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Allosaurus_Juvenile_Ambush_RunF",
+                        "clip": "a-allosaurus-juvenile-ambush-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -660,156 +660,156 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 1157980,
+    "bytes": 1158032,
     "displayName": "Allosaurus",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.8125,
             "g": 0.333824,
             "b": 0.076172,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
+        "colorIrisSecondary": {
             "r": 2.5,
             "g": 0.6125,
             "b": 0.235,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.015,
             "g": 0.005511,
             "b": 0.00375,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 5,
-        "Iris_Outline_Scale": 0.75,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.25,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 5.0,
+        "irisOutlineScale": 0.75,
+        "irisScale": 0.6,
+        "isCarcass": 0.0,
+        "pupilScale": 0.25,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp",
-        "T_AnimalEyes_Pupil_3": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp",
+        "tAnimalEyesPupil3": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp"
     },
     "id": "allosaurus",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_allosaurus_body": "body",
-        "mi_allosaurus_body_runtimegore": "body",
-        "mi_allosaurus_eye": "eyes",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-allosaurus-body": "body",
+        "mi-allosaurus-body-runtimegore": "body",
+        "mi-allosaurus-eye": "eyes",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/allosaurus/model.glb",
     "morphTargets": [
-        "Allosaurus_Adult_Master",
-        "Allosaurus_Elder_Master",
-        "Allosaurus_Juvenile_Morph",
-        "BodyGore",
-        "LegGore",
-        "NeckGore"
+        "allosaurus-adult-master",
+        "allosaurus-elder-master",
+        "allosaurus-juvenile-morph",
+        "body-gore",
+        "leg-gore",
+        "neck-gore"
     ],
     "name": "Allosaurus",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.37,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.65
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.75000006
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.875,
-                "value": 1
+                "value": 1.0
             }
         ],
         "flags": {},
@@ -819,18 +819,18 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.115
             },
             {
-                "arriveTangent": 0,
+                "arriveTangent": 0.0,
                 "arriveTangentWeight": 0.083333336,
                 "interpMode": "RCIM_Linear",
                 "leaveTangent": 0.06437794,
@@ -841,11 +841,11 @@ export const model: CharacterModel = {
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
@@ -853,41 +853,41 @@ export const model: CharacterModel = {
             },
             {
                 "arriveTangent": 1.4,
-                "arriveTangentWeight": 0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
                 "leaveTangent": 1.4,
-                "leaveTangentWeight": 0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.115
             },
             {
-                "arriveTangent": 0,
+                "arriveTangent": 0.0,
                 "arriveTangentWeight": 0.083333336,
                 "interpMode": "RCIM_Linear",
                 "leaveTangent": 0.06437794,
@@ -898,11 +898,11 @@ export const model: CharacterModel = {
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
@@ -910,155 +910,155 @@ export const model: CharacterModel = {
             },
             {
                 "arriveTangent": 1.4,
-                "arriveTangentWeight": 0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
                 "leaveTangent": 1.4,
-                "leaveTangentWeight": 0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.1
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/allosaurus/textures/T_Allosaurus_Adult_Pattern_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/allosaurus/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/allosaurus/textures/T_Allosaurus_M.webp"
+        "baseMask": {
+            "path": "characters/allosaurus/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/allosaurus/textures/T_Allosaurus_N.webp"
+        "baseNormalMap": {
+            "path": "characters/allosaurus/textures/allosaurus-n.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/allosaurus/textures/T_Allosaurus_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/allosaurus/textures/allosaurus-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/allosaurus/textures/T_Allosaurus_Mask_VFX.webp"
+        "baseVfxMask": {
+            "path": "characters/allosaurus/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/T_DinoDetail4A_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/dinodetail4a-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/allosaurus/textures/T_Allosaurus_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/allosaurus/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/allosaurus/textures/T_Allosaurus_Juvenile_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/allosaurus/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/allosaurus/textures/T_Allosaurus_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/allosaurus/textures/allosaurus-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/allosaurus/textures/T_Allosaurus_N.webp"
+        "pmNormals": {
+            "path": "characters/allosaurus/textures/allosaurus-n.webp"
         },
-        "T_Allosaurus_M": {
-            "path": "characters/allosaurus/textures/T_Allosaurus_M.webp"
+        "tAllosaurusM": {
+            "path": "characters/allosaurus/textures/base-mask.webp"
         },
-        "T_Allosaurus_Mask_VFX": {
-            "path": "characters/allosaurus/textures/T_Allosaurus_Mask_VFX.webp"
+        "tAllosaurusMaskVfx": {
+            "path": "characters/allosaurus/textures/base-vfx-mask.webp"
         },
-        "T_RexAdult_Base_M": {
-            "path": "characters/shared/textures/T_RexAdult_Base_M.webp"
+        "tRexAdultBaseM": {
+            "path": "characters/shared/textures/t-rex-adult-base-m.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.03125,
             "g": 0.027994,
             "b": 0.020345,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.111932,
             "g": 0.040915,
             "b": 0.048172,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.226966,
             "g": 0.181164,
             "b": 0.155926,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.068478,
             "g": 0.057805,
             "b": 0.052861,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.177888,
             "g": 0.114435,
             "b": 0.057805,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.0185,
             "g": 0.0185,
             "b": 0.019382,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 1,
+        "color6YellowLayer": {
+            "r": 1.0,
             "g": 0.804129,
             "b": 0.552083,
-            "a": 1
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.119792,
             "g": 0.058436,
             "b": 0.049121,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -1067,9 +1067,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/allosaurus/textures/T_Allosaurus_Adult_Pattern_1.webp",
-                "hatchling": "characters/allosaurus/textures/T_Allosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/allosaurus/textures/T_Allosaurus_Juvenile_Pattern.webp"
+                "adult": "characters/allosaurus/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/allosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/allosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1078,23 +1078,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1105,23 +1105,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1132,23 +1132,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1159,9 +1159,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/allosaurus/textures/T_Allosaurus_Adult_Pattern_2.webp",
-                "hatchling": "characters/allosaurus/textures/T_Allosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/allosaurus/textures/T_Allosaurus_Juvenile_Pattern.webp"
+                "adult": "characters/allosaurus/textures/allosaurus-adult-pattern-2.webp",
+                "hatchling": "characters/allosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/allosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1170,23 +1170,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1197,23 +1197,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1224,23 +1224,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1251,9 +1251,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/allosaurus/textures/T_Allosaurus_Adult_Pattern_3.webp",
-                "hatchling": "characters/allosaurus/textures/T_Allosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/allosaurus/textures/T_Allosaurus_Juvenile_Pattern.webp"
+                "adult": "characters/allosaurus/textures/allosaurus-adult-pattern-3.webp",
+                "hatchling": "characters/allosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/allosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1262,23 +1262,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1289,23 +1289,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1316,23 +1316,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1343,9 +1343,9 @@ export const model: CharacterModel = {
             "name": "Pattern4",
             "nativeIndex": 3,
             "textures": {
-                "adult": "characters/allosaurus/textures/T_Allosaurus_Simple_Skin_Test.webp",
-                "hatchling": "characters/allosaurus/textures/T_Allosaurus_Simple_Skin_Test.webp",
-                "juvenile": "characters/allosaurus/textures/T_Allosaurus_Simple_Skin_Test.webp"
+                "adult": "characters/allosaurus/textures/allosaurus-simple-skin-test.webp",
+                "hatchling": "characters/allosaurus/textures/allosaurus-simple-skin-test.webp",
+                "juvenile": "characters/allosaurus/textures/allosaurus-simple-skin-test.webp"
             },
             "themes": [
                 {
@@ -1354,11 +1354,11 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette4_SimpleBrown/T_Allosaurus_palette4_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette4-simplebrown/allosaurus-palette4-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette4_SimpleBrown/T_Allosaurus_palette4_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette4-simplebrown/allosaurus-palette4-greenlayer.webp"
                             }
                         ]
                     }
@@ -1369,11 +1369,11 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette5_SimpleGrey/T_Allosaurus_palette5_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette5-simplegrey/allosaurus-palette5-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette5_SimpleGrey/T_Allosaurus_palette5_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette5-simplegrey/allosaurus-palette5-greenlayer.webp"
                             }
                         ]
                     }
@@ -1384,9 +1384,9 @@ export const model: CharacterModel = {
             "name": "Pattern5",
             "nativeIndex": 4,
             "textures": {
-                "adult": "characters/allosaurus/textures/Allosaurus_Spotted_Test1.webp",
-                "hatchling": "characters/allosaurus/textures/Allosaurus_Spotted_Test1.webp",
-                "juvenile": "characters/allosaurus/textures/Allosaurus_Spotted_Test1.webp"
+                "adult": "characters/allosaurus/textures/allosaurus-spotted-test1.webp",
+                "hatchling": "characters/allosaurus/textures/allosaurus-spotted-test1.webp",
+                "juvenile": "characters/allosaurus/textures/allosaurus-spotted-test1.webp"
             },
             "themes": [
                 {
@@ -1395,11 +1395,11 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1410,11 +1410,11 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Body",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_BlueLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-bluelayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_CyanLayer.webp"
+                                "texture": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-cyanlayer.webp"
                             }
                         ]
                     }
@@ -1425,11 +1425,11 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Body",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1438,173 +1438,173 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 12,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 12.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "Allosaurus_Spotted_Test1.webp",
-            "path": "characters/allosaurus/textures/Allosaurus_Spotted_Test1.webp"
+            "name": "allosaurus-spotted-test1.webp",
+            "path": "characters/allosaurus/textures/allosaurus-spotted-test1.webp"
         },
         {
-            "name": "T_Allosaurus_Palette1_BlueLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_BlueLayer.webp"
+            "name": "allosaurus-palette1-bluelayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Allosaurus_Palette1_CyanLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_CyanLayer.webp"
+            "name": "allosaurus-palette1-cyanlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Allosaurus_Palette1_GreenLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_GreenLayer.webp"
+            "name": "allosaurus-palette1-greenlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Allosaurus_Palette1_MagentaLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_MagentaLayer.webp"
+            "name": "allosaurus-palette1-magentalayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Allosaurus_Palette1_RedLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette1/T_Allosaurus_Palette1_RedLayer.webp"
+            "name": "allosaurus-palette1-redlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette1/allosaurus-palette1-redlayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette2_BlueLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_BlueLayer.webp"
+            "name": "allosaurus-palette2-bluelayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette2_CyanLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_CyanLayer.webp"
+            "name": "allosaurus-palette2-cyanlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette2_GreenLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_GreenLayer.webp"
+            "name": "allosaurus-palette2-greenlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette2_MagentaLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_MagentaLayer.webp"
+            "name": "allosaurus-palette2-magentalayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette2_RedLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette2/T_Allosaurus_palette2_RedLayer.webp"
+            "name": "allosaurus-palette2-redlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette2/allosaurus-palette2-redlayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette3_BlueLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_BlueLayer.webp"
+            "name": "allosaurus-palette3-bluelayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette3_CyanLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_CyanLayer.webp"
+            "name": "allosaurus-palette3-cyanlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette3_GreenLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_GreenLayer.webp"
+            "name": "allosaurus-palette3-greenlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette3_MagentaLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_MagentaLayer.webp"
+            "name": "allosaurus-palette3-magentalayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette3_RedLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette3/T_Allosaurus_palette3_RedLayer.webp"
+            "name": "allosaurus-palette3-redlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette3/allosaurus-palette3-redlayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette4_CyanLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette4_SimpleBrown/T_Allosaurus_palette4_CyanLayer.webp"
+            "name": "allosaurus-palette4-cyanlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette4-simplebrown/allosaurus-palette4-cyanlayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette4_GreenLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette4_SimpleBrown/T_Allosaurus_palette4_GreenLayer.webp"
+            "name": "allosaurus-palette4-greenlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette4-simplebrown/allosaurus-palette4-greenlayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette5_CyanLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette5_SimpleGrey/T_Allosaurus_palette5_CyanLayer.webp"
+            "name": "allosaurus-palette5-cyanlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette5-simplegrey/allosaurus-palette5-cyanlayer.webp"
         },
         {
-            "name": "T_Allosaurus_palette5_GreenLayer.webp",
-            "path": "characters/allosaurus/textures/Gradients/Palette5_SimpleGrey/T_Allosaurus_palette5_GreenLayer.webp"
+            "name": "allosaurus-palette5-greenlayer.webp",
+            "path": "characters/allosaurus/textures/gradients/palette5-simplegrey/allosaurus-palette5-greenlayer.webp"
         },
         {
-            "name": "T_Allosaurus_Adult_Pattern_1.webp",
-            "path": "characters/allosaurus/textures/T_Allosaurus_Adult_Pattern_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/allosaurus/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Allosaurus_Adult_Pattern_2.webp",
-            "path": "characters/allosaurus/textures/T_Allosaurus_Adult_Pattern_2.webp"
+            "name": "allosaurus-adult-pattern-2.webp",
+            "path": "characters/allosaurus/textures/allosaurus-adult-pattern-2.webp"
         },
         {
-            "name": "T_Allosaurus_Adult_Pattern_3.webp",
-            "path": "characters/allosaurus/textures/T_Allosaurus_Adult_Pattern_3.webp"
+            "name": "allosaurus-adult-pattern-3.webp",
+            "path": "characters/allosaurus/textures/allosaurus-adult-pattern-3.webp"
         },
         {
-            "name": "T_Allosaurus_Hatchling_Pattern.webp",
-            "path": "characters/allosaurus/textures/T_Allosaurus_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/allosaurus/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Allosaurus_Juvenile_Pattern.webp",
-            "path": "characters/allosaurus/textures/T_Allosaurus_Juvenile_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/allosaurus/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Allosaurus_M.webp",
-            "path": "characters/allosaurus/textures/T_Allosaurus_M.webp"
+            "name": "base-mask.webp",
+            "path": "characters/allosaurus/textures/base-mask.webp"
         },
         {
-            "name": "T_Allosaurus_Mask_VFX.webp",
-            "path": "characters/allosaurus/textures/T_Allosaurus_Mask_VFX.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/allosaurus/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Allosaurus_N.webp",
-            "path": "characters/allosaurus/textures/T_Allosaurus_N.webp"
+            "name": "allosaurus-n.webp",
+            "path": "characters/allosaurus/textures/allosaurus-n.webp"
         },
         {
-            "name": "T_Allosaurus_RAC.webp",
-            "path": "characters/allosaurus/textures/T_Allosaurus_RAC.webp"
+            "name": "allosaurus-rac.webp",
+            "path": "characters/allosaurus/textures/allosaurus-rac.webp"
         },
         {
-            "name": "T_Allosaurus_Simple_Skin_Test.webp",
-            "path": "characters/allosaurus/textures/T_Allosaurus_Simple_Skin_Test.webp"
+            "name": "allosaurus-simple-skin-test.webp",
+            "path": "characters/allosaurus/textures/allosaurus-simple-skin-test.webp"
         },
         {
-            "name": "T_Austroraptor_palette5_BlueLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_BlueLayer.webp"
+            "name": "austroraptor-palette5-bluelayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-bluelayer.webp"
         },
         {
-            "name": "T_Austroraptor_palette5_CyanLayer.webp",
-            "path": "characters/austroraptor/textures/Gradients/Palette5/T_Austroraptor_palette5_CyanLayer.webp"
+            "name": "austroraptor-palette5-cyanlayer.webp",
+            "path": "characters/austroraptor/textures/gradients/palette5/austroraptor-palette5-cyanlayer.webp"
         }
     ],
     "animations": animations

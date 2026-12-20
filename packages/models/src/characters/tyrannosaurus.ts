@@ -13,70 +13,70 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Adult_AdditiveLean",
+                "name": "bs-tyrannosaurus-adult-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Adult_WalkF_Lean_L",
+                        "clip": "a-tyrannosaurus-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_WalkF_Lean_R",
+                        "clip": "a-tyrannosaurus-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_WalkF_Lean_L",
+                        "clip": "a-tyrannosaurus-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_WalkF_Lean_R",
+                        "clip": "a-tyrannosaurus-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_TrotF_Lean_R",
+                        "clip": "a-tyrannosaurus-adult-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_TrotF_Lean_L",
+                        "clip": "a-tyrannosaurus-adult-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_RunF_Lean_L",
+                        "clip": "a-tyrannosaurus-adult-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_RunF_Lean_R",
+                        "clip": "a-tyrannosaurus-adult-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -93,1272 +93,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Adult_Crouched",
+                "name": "bs-tyrannosaurus-adult-crouched",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Adult_CrouchMoveF",
+                        "clip": "a-tyrannosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_CrouchMoveL",
+                        "clip": "a-tyrannosaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_CrouchMoveR",
+                        "clip": "a-tyrannosaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_CrouchMoveF",
+                        "clip": "a-tyrannosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_CrouchMoveL",
+                        "clip": "a-tyrannosaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_CrouchMoveR",
+                        "clip": "a-tyrannosaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_CrouchMoveF",
+                        "clip": "a-tyrannosaurus-adult-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_CrouchMoveL",
+                        "clip": "a-tyrannosaurus-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Adult_CrouchMoveR",
+                        "clip": "a-tyrannosaurus-adult-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.5
-                    },
-                    {},
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_HillSlide",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_HillSlideF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_HillSlideL",
-                        "position": [
-                            90,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_HillSlideR",
-                        "position": [
-                            -90,
-                            0,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_Injured_Body_Walking",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_WalkF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_WalkL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_WalkR",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_WalkF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_WalkL",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_WalkR",
-                        "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_TrotF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_TrotL",
-                        "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_TrotR",
-                        "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_RunF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_RunL",
-                        "position": [
-                            -1,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Body_RunR",
-                        "position": [
-                            1,
-                            3,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_Injured_Leg_Walking",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_WalkF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_WalkL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_WalkR",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_WalkF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_WalkL",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_WalkR",
-                        "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_TrotF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_TrotL",
-                        "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_TrotR",
-                        "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_RunF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_RunL",
-                        "position": [
-                            -1,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_Leg_RunR",
-                        "position": [
-                            1,
-                            3,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_Injured_LegBody_Walking",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_WalkF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_WalkL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_WalkR",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_WalkF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_WalkL",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_WalkR",
-                        "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_TrotF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_TrotL",
-                        "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_TrotR",
-                        "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_RunF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_RunL",
-                        "position": [
-                            -1,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Injured_LegBody_RunR",
-                        "position": [
-                            1,
-                            3,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_Jumping",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Fall_IdleNew",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Fall_IdleNew",
-                        "position": [
-                            2,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Fall_IdleNew",
-                        "position": [
-                            2,
-                            -400,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Fall_IdleNew",
-                        "position": [
-                            0,
-                            -400,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {},
-                    {},
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_Sliding",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_SlideF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_SlideR",
-                        "position": [
-                            -90,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_SlideB",
-                        "position": [
-                            180,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_SlideB",
-                        "position": [
-                            -180,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_SlideL",
-                        "position": [
-                            90,
-                            0,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_Spar_Walking",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_WalkR",
-                        "position": [
-                            1.12,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_WalkL",
-                        "position": [
-                            -1.12,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_WalkB",
-                        "position": [
-                            0,
-                            -1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_WalkF",
-                        "position": [
-                            0,
-                            1.12,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_TrotB",
-                        "position": [
-                            0,
-                            -2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_TrotF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_TrotL",
-                        "position": [
-                            -3,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_TrotR",
-                        "position": [
-                            3,
-                            0,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 1,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
-                    },
-                    {
-                        "interpolationTime": 1,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_Spar_Walking_Locked",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_TrotR",
-                        "position": [
-                            3,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_WalkL",
-                        "position": [
-                            -1.12,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_WalkF",
-                        "position": [
-                            0,
-                            1.12,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Stalemate",
-                        "position": [
-                            0,
-                            -1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_WalkR",
-                        "position": [
-                            1.12,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_TrotF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_TrotL",
-                        "position": [
-                            -3,
-                            0,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 1,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
-                    },
-                    {
-                        "interpolationTime": 1,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_Spar_Walking_LockedWalkBackwards",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_WalkB",
-                        "position": [
-                            0,
-                            -1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_WalkL",
-                        "position": [
-                            -1.12,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_WalkR",
-                        "position": [
-                            1.12,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_WalkF",
-                        "position": [
-                            0,
-                            1.12,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_TrotB",
-                        "position": [
-                            0,
-                            -2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_TrotF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_TrotL",
-                        "position": [
-                            -3,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Spar_Strafe_Locked_TrotR",
-                        "position": [
-                            3,
-                            0,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_Swimming",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_SwimF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_SwimL",
-                        "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_SwimR",
-                        "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_SwimF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_SwimL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_SwimR",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_Walking",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_WalkF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_RunF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_TrotF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_WalkF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Run_FastF",
-                        "position": [
-                            0,
-                            4,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Adult_Walking_Aggressive",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_WalkF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_Run_FastF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_TrotF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Adult_WalkF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Hatchling_Jumping",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_Fall_Idle",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_Fall_Idle",
-                        "position": [
-                            2,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_Fall_Idle",
-                        "position": [
-                            2,
-                            -400,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_Fall_Idle",
-                        "position": [
-                            0,
-                            -400,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {},
-                    {},
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Hatchling_Sliding",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_SlideF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_SlideR",
-                        "position": [
-                            -90,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_SlideB",
-                        "position": [
-                            180,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_SlideB",
-                        "position": [
-                            -180,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_SlideL",
-                        "position": [
-                            90,
-                            0,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Hatchling_Swimming",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_SwimF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_SwimL",
-                        "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_SwimR",
-                        "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_SwimF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_SwimL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Hatchling_SwimR",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {},
-                    {},
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_juvenile_AdditiveLean",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_WalkF_Lean_L",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_WalkF_Lean_L",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_WalkF_Lean_R",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_WalkF_Lean_R",
-                        "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_TrotF_Lean_L",
-                        "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_TrotF_Lean_R",
-                        "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_RunF_Lean_L",
-                        "position": [
-                            -1,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_RunF_Lean_R",
-                        "position": [
-                            1,
-                            3,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Juvenile_Crouched",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_CrouchMoveF",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_CrouchMoveL",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_CrouchMoveR",
-                        "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_CrouchMoveF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_CrouchMoveL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_CrouchMoveR",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_CrouchMoveL",
-                        "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_CrouchMoveF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_CrouchMoveR",
-                        "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1371,30 +177,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Juvenile_HillSlide",
+                "name": "bs-tyrannosaurus-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_HillSlideF",
+                        "clip": "a-tyrannosaurus-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_HillSlideL",
+                        "clip": "a-tyrannosaurus-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_HillSlideR",
+                        "clip": "a-tyrannosaurus-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1411,102 +217,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Juvenile_Injured_Body_Walking",
+                "name": "bs-tyrannosaurus-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_WalkF",
+                        "clip": "a-tyrannosaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_WalkL",
+                        "clip": "a-tyrannosaurus-adult-injured-body-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_WalkR",
+                        "clip": "a-tyrannosaurus-adult-injured-body-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_WalkF",
+                        "clip": "a-tyrannosaurus-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_WalkL",
+                        "clip": "a-tyrannosaurus-adult-injured-body-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_WalkR",
+                        "clip": "a-tyrannosaurus-adult-injured-body-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_TrotF",
+                        "clip": "a-tyrannosaurus-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_TrotL",
+                        "clip": "a-tyrannosaurus-adult-injured-body-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_TrotR",
+                        "clip": "a-tyrannosaurus-adult-injured-body-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_RunF",
+                        "clip": "a-tyrannosaurus-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_RunL",
+                        "clip": "a-tyrannosaurus-adult-injured-body-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Body_RunR",
+                        "clip": "a-tyrannosaurus-adult-injured-body-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1523,102 +329,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Juvenile_Injured_Leg_Walking",
+                "name": "bs-tyrannosaurus-adult-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_WalkL",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_WalkR",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_WalkF",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_WalkL",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_WalkR",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_TrotF",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_TrotL",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_TrotR",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_RunF",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_RunL",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_Leg_RunR",
+                        "clip": "a-tyrannosaurus-adult-injured-leg-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1635,102 +441,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Juvenile_Injured_LegBody_Walking",
+                "name": "bs-tyrannosaurus-adult-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_WalkL",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_WalkR",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_WalkF",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_WalkL",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_WalkR",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_TrotF",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_TrotL",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_TrotR",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_RunF",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_RunL",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Injured_LegBody_RunR",
+                        "clip": "a-tyrannosaurus-adult-injured-legBody-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1747,38 +553,88 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Juvenile_Jumping",
+                "name": "bs-tyrannosaurus-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Fall_Idle",
+                        "clip": "a-tyrannosaurus-adult-fall-idleNew",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Fall_Idle",
+                        "clip": "a-tyrannosaurus-adult-fall-idleNew",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Fall_Idle",
+                        "clip": "a-tyrannosaurus-adult-fall-idleNew",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Fall_Idle",
+                        "clip": "a-tyrannosaurus-adult-fall-idleNew",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {},
+                    {},
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-adult-sliding",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-adult-slideF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-slideR",
+                        "position": [
+                            -90.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-slideB",
+                        "position": [
+                            180.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-slideB",
+                        "position": [
+                            -180.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-slideL",
+                        "position": [
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1786,79 +642,79 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
                     },
                     {
-                        "interpolationTime": 1,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Juvenile_Spar_Walking",
+                "name": "bs-tyrannosaurus-adult-spar-walking",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_WalkB",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-walkR",
                         "position": [
-                            0,
-                            -1,
-                            0
+                            1.12,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_WalkL",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-walkL",
                         "position": [
                             -1.12,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_WalkR",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-walkB",
                         "position": [
+                            0.0,
+                            -1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-walkF",
+                        "position": [
+                            0.0,
                             1.12,
-                            0,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_WalkF",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-trotB",
                         "position": [
-                            0,
-                            1.12,
-                            0
+                            0.0,
+                            -2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_TrotB",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-trotF",
                         "position": [
-                            0,
-                            -2,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_TrotF",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-trotL",
                         "position": [
-                            0,
-                            3,
-                            0
+                            -3.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_TrotL",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-trotR",
                         "position": [
-                            -3,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_TrotR",
-                        "position": [
-                            3,
-                            0,
-                            0
+                            3.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1866,71 +722,71 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Juvenile_Spar_Walking_Locked",
+                "name": "bs-tyrannosaurus-adult-spar-walking-locked",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_WalkL",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-trotR",
+                        "position": [
+                            3.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-walkL",
                         "position": [
                             -1.12,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_WalkR",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-walkF",
+                        "position": [
+                            0.0,
+                            1.12,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-spar-stalemate",
+                        "position": [
+                            0.0,
+                            -1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-walkR",
                         "position": [
                             1.12,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_WalkF",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-trotF",
                         "position": [
-                            0,
-                            1.12,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Stalemate",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-trotL",
                         "position": [
-                            0,
-                            -1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_TrotF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_TrotL",
-                        "position": [
-                            -3,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_TrotR",
-                        "position": [
-                            3,
-                            0,
-                            0
+                            -3.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1938,143 +794,79 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Juvenile_Spar_Walking_LockedWalkBackwards",
+                "name": "bs-tyrannosaurus-adult-spar-walking-lockedwalkbackwards",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_WalkR",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-walkB",
                         "position": [
-                            1.12,
-                            0,
-                            0
+                            0.0,
+                            -1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_WalkF",
-                        "position": [
-                            0,
-                            1.12,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_WalkL",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-walkL",
                         "position": [
                             -1.12,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_TrotB",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-walkR",
                         "position": [
-                            0,
-                            -2,
-                            0
+                            1.12,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_TrotF",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-walkF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            1.12,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_TrotL",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-trotB",
                         "position": [
-                            -3,
-                            0,
-                            0
+                            0.0,
+                            -2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_TrotR",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-trotF",
                         "position": [
-                            3,
-                            0,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_Spar_Strafe_Locked_WalkB",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-trotL",
                         "position": [
-                            0,
-                            -1,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_Juvenile_Swimming",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_SwimF",
-                        "position": [
-                            0,
-                            2,
-                            0
+                            -3.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_SwimL",
+                        "clip": "a-tyrannosaurus-adult-spar-strafe-locked-trotR",
                         "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_SwimR",
-                        "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_SwimF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_SwimL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_Juvenile_SwimR",
-                        "position": [
-                            1,
-                            1,
-                            0
+                            3.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2091,38 +883,206 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Juvenile_Walking",
+                "name": "bs-tyrannosaurus-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_WalkF",
+                        "clip": "a-tyrannosaurus-adult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_RunF",
+                        "clip": "a-tyrannosaurus-adult-swimL",
                         "position": [
-                            0,
-                            3,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_TrotF",
+                        "clip": "a-tyrannosaurus-adult-swimR",
                         "position": [
-                            0,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_WalkF",
+                        "clip": "a-tyrannosaurus-adult-swimF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-swimL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-swimR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-adult-walking",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-adult-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-run-fastF",
+                        "position": [
+                            0.0,
+                            4.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-adult-walking-aggressive",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-adult-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-run-fastF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-adult-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-hatchling-jumping",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-hatchling-fall-idle",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-hatchling-fall-idle",
+                        "position": [
+                            2.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-hatchling-fall-idle",
+                        "position": [
+                            2.0,
+                            -400.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-hatchling-fall-idle",
+                        "position": [
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2133,120 +1093,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Juvenille_Sliding",
+                "name": "bs-tyrannosaurus-hatchling-sliding",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_SlideF",
+                        "clip": "a-tyrannosaurus-hatchling-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_SlideR",
+                        "clip": "a-tyrannosaurus-hatchling-slideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_SlideB",
+                        "clip": "a-tyrannosaurus-hatchling-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_SlideB",
+                        "clip": "a-tyrannosaurus-hatchling-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Juvenile_SlideL",
+                        "clip": "a-tyrannosaurus-hatchling-slideL",
                         "position": [
-                            90,
-                            0,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {},
-                    {},
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_SubAdult_AdditiveLean",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_WalkF_Lean_L",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_WalkF_Lean_L",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_WalkF_Lean_R",
-                        "position": [
-                            1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_WalkF_Lean_R",
-                        "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_TrotF_Lean_L",
-                        "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_TrotF_Lean_R",
-                        "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_Run_Lean_L",
-                        "position": [
-                            -1,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_Run_Lean_R",
-                        "position": [
-                            1,
-                            3,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2263,78 +1149,216 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_SubAdult_Crouched",
+                "name": "bs-tyrannosaurus-hatchling-swimming",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_CrouchMoveF",
+                        "clip": "a-tyrannosaurus-hatchling-swimF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_CrouchMoveL",
+                        "clip": "a-tyrannosaurus-hatchling-swimL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_CrouchMoveR",
+                        "clip": "a-tyrannosaurus-hatchling-swimR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_CrouchMoveF",
+                        "clip": "a-tyrannosaurus-hatchling-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_CrouchMoveL",
+                        "clip": "a-tyrannosaurus-hatchling-swimL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_CrouchMoveR",
+                        "clip": "a-tyrannosaurus-hatchling-swimR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {},
+                    {},
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-juvenile-additivelean",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-walkF-lean-l",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_CrouchMoveF",
+                        "clip": "a-tyrannosaurus-juvenile-walkF-lean-l",
                         "position": [
-                            0,
-                            2,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_CrouchMoveL",
+                        "clip": "a-tyrannosaurus-juvenile-walkF-lean-r",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_CrouchMoveR",
+                        "clip": "a-tyrannosaurus-juvenile-walkF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-trotF-lean-l",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-trotF-lean-r",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-runF-lean-l",
+                        "position": [
+                            -1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-runF-lean-r",
+                        "position": [
+                            1.0,
+                            3.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-juvenile-crouched",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-crouchMoveF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-crouchMoveL",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-crouchMoveR",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-crouchMoveF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-crouchMoveL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-crouchMoveR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-crouchMoveL",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-crouchMoveF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-crouchMoveR",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2347,30 +1371,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Subadult_HillSlide",
+                "name": "bs-tyrannosaurus-juvenile-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_HillSlideF",
+                        "clip": "a-tyrannosaurus-juvenile-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_HillSlideL",
+                        "clip": "a-tyrannosaurus-juvenile-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_HillSlideR",
+                        "clip": "a-tyrannosaurus-juvenile-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2387,102 +1411,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_SubAdult_Injured_Body_Walking",
+                "name": "bs-tyrannosaurus-juvenile-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_WalkF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_WalkL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_WalkR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_WalkF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_WalkL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_WalkR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_TrotF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_TrotL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_TrotR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_RunF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_RunL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Body_RunR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-body-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2499,102 +1523,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_SubAdult_Injured_Leg_Walking",
+                "name": "bs-tyrannosaurus-juvenile-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_WalkF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_WalkL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_WalkR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_WalkF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_WalkL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_WalkR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_TrotF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_TrotL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_TrotR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_RunF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_RunL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_Leg_RunR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-leg-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2611,102 +1635,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_SubAdult_Injured_LegBody_Walking",
+                "name": "bs-tyrannosaurus-juvenile-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_WalkF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_WalkL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_WalkR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_WalkF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_WalkL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_WalkR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_TrotF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_TrotL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_TrotR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_RunF",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_RunL",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Injured_LegBody_RunR",
+                        "clip": "a-tyrannosaurus-juvenile-injured-legBody-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2723,38 +1747,382 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_SubAdult_Jumping",
+                "name": "bs-tyrannosaurus-juvenile-jumping",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Fall_Idle",
+                        "clip": "a-tyrannosaurus-juvenile-fall-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Fall_Idle",
+                        "clip": "a-tyrannosaurus-juvenile-fall-idle",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Fall_Idle",
+                        "clip": "a-tyrannosaurus-juvenile-fall-idle",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Fall_Idle",
+                        "clip": "a-tyrannosaurus-juvenile-fall-idle",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 1.0,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
+                    },
+                    {
+                        "interpolationTime": 1.0,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-juvenile-spar-walking",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-walkB",
+                        "position": [
+                            0.0,
+                            -1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-walkL",
+                        "position": [
+                            -1.12,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-walkR",
+                        "position": [
+                            1.12,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-walkF",
+                        "position": [
+                            0.0,
+                            1.12,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-trotB",
+                        "position": [
+                            0.0,
+                            -2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-trotF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-trotL",
+                        "position": [
+                            -3.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-trotR",
+                        "position": [
+                            3.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 1.0,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
+                    },
+                    {
+                        "interpolationTime": 1.0,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-juvenile-spar-walking-locked",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-walkL",
+                        "position": [
+                            -1.12,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-walkR",
+                        "position": [
+                            1.12,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-walkF",
+                        "position": [
+                            0.0,
+                            1.12,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-stalemate",
+                        "position": [
+                            0.0,
+                            -1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-trotF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-trotL",
+                        "position": [
+                            -3.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-trotR",
+                        "position": [
+                            3.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 1.0,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
+                    },
+                    {
+                        "interpolationTime": 1.0,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-juvenile-spar-walking-lockedwalkbackwards",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-walkR",
+                        "position": [
+                            1.12,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-walkF",
+                        "position": [
+                            0.0,
+                            1.12,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-walkL",
+                        "position": [
+                            -1.12,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-trotB",
+                        "position": [
+                            0.0,
+                            -2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-trotF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-trotL",
+                        "position": [
+                            -3.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-trotR",
+                        "position": [
+                            3.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-spar-strafe-locked-walkB",
+                        "position": [
+                            0.0,
+                            -1.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-juvenile-swimming",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-swimF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-swimL",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-swimR",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-swimF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-swimL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-swimR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-juvenile-walking",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-juvenile-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2765,46 +2133,120 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_SubAdult_Sliding",
+                "name": "bs-tyrannosaurus-juvenille-sliding",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_SlideF",
+                        "clip": "a-tyrannosaurus-juvenile-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_SlideR",
+                        "clip": "a-tyrannosaurus-juvenile-slideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_SlideB",
+                        "clip": "a-tyrannosaurus-juvenile-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_SlideB",
+                        "clip": "a-tyrannosaurus-juvenile-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_SlideL",
+                        "clip": "a-tyrannosaurus-juvenile-slideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {},
+                    {},
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-subadult-additivelean",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-walkF-lean-l",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-walkF-lean-l",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-walkF-lean-r",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-walkF-lean-r",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-trotF-lean-l",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-trotF-lean-r",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-run-lean-l",
+                        "position": [
+                            -1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-run-lean-r",
+                        "position": [
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2812,79 +2254,637 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-subadult-crouched",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-crouchMoveF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-crouchMoveL",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-crouchMoveR",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-crouchMoveF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-crouchMoveL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-crouchMoveR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-crouchMoveF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-crouchMoveL",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-crouchMoveR",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.5
+                    },
+                    {},
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-subadult-hillslide",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-hillSlideF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-hillSlideL",
+                        "position": [
+                            90.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-hillSlideR",
+                        "position": [
+                            -90.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-subadult-injured-body-walking",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-walkL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-walkR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-walkL",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-walkR",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-trotL",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-trotR",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-runL",
+                        "position": [
+                            -1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-body-runR",
+                        "position": [
+                            1.0,
+                            3.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-subadult-injured-leg-walking",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-walkL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-walkR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-walkL",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-walkR",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-trotL",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-trotR",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-runL",
+                        "position": [
+                            -1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-leg-runR",
+                        "position": [
+                            1.0,
+                            3.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-subadult-injured-legbody-walking",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-walkL",
+                        "position": [
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-walkR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-walkL",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-walkR",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-trotL",
+                        "position": [
+                            -1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-trotR",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-runL",
+                        "position": [
+                            -1.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-injured-legBody-runR",
+                        "position": [
+                            1.0,
+                            3.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-subadult-jumping",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-fall-idle",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-fall-idle",
+                        "position": [
+                            2.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-fall-idle",
+                        "position": [
+                            2.0,
+                            -400.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-fall-idle",
+                        "position": [
+                            0.0,
+                            -400.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {},
+                    {},
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-subadult-sliding",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-subadult-slideF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subadult-slideR",
+                        "position": [
+                            -90.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subadult-slideB",
+                        "position": [
+                            180.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subadult-slideB",
+                        "position": [
+                            -180.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subadult-slideL",
+                        "position": [
+                            90.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Subadult_Spar_Walking",
+                "name": "bs-tyrannosaurus-subadult-spar-walking",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_TrotB",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-trotB",
                         "position": [
-                            0,
-                            -2,
-                            0
+                            0.0,
+                            -2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_WalkF",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-walkF",
                         "position": [
-                            0,
+                            0.0,
                             1.12,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_WalkL",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-walkL",
                         "position": [
                             -1.12,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_WalkR",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-walkR",
                         "position": [
                             1.12,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_WalkB",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-walkB",
                         "position": [
-                            0,
-                            -1,
-                            0
+                            0.0,
+                            -1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_TrotR",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-trotR",
                         "position": [
-                            3,
-                            0,
-                            0
+                            3.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_TrotL",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-trotL",
                         "position": [
-                            -3,
-                            0,
-                            0
+                            -3.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_TrotF",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-trotF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2892,71 +2892,71 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Subadult_Spar_Walking_Locked",
+                "name": "bs-tyrannosaurus-subadult-spar-walking-locked",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Stalemate",
+                        "clip": "a-tyrannosaurus-subadult-spar-stalemate",
                         "position": [
-                            0,
-                            -1,
-                            0
+                            0.0,
+                            -1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_WalkF",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-walkF",
                         "position": [
-                            0,
+                            0.0,
                             1.12,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_WalkL",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-walkL",
                         "position": [
                             -1.12,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_WalkR",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-walkR",
                         "position": [
                             1.12,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_TrotF",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-trotF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_TrotR",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-trotR",
                         "position": [
-                            3,
-                            0,
-                            0
+                            3.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_TrotL",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-trotL",
                         "position": [
-                            -3,
-                            0,
-                            0
+                            -3.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -2964,143 +2964,79 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Subadult_Spar_Walking_LockedWalkBackwards",
+                "name": "bs-tyrannosaurus-subadult-spar-walking-lockedwalkbackwards",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_TrotB",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-trotB",
                         "position": [
-                            0,
-                            -2,
-                            0
+                            0.0,
+                            -2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_WalkF",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-walkF",
                         "position": [
-                            0,
+                            0.0,
                             1.12,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_WalkL",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-walkL",
                         "position": [
                             -1.12,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_WalkR",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-walkR",
                         "position": [
                             1.12,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_WalkB",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-walkB",
                         "position": [
-                            0,
-                            -1,
-                            0
+                            0.0,
+                            -1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_TrotR",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-trotR",
                         "position": [
-                            3,
-                            0,
-                            0
+                            3.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_TrotL",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-trotL",
                         "position": [
-                            -3,
-                            0,
-                            0
+                            -3.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_Subadult_Spar_Strafe_Locked_TrotF",
+                        "clip": "a-tyrannosaurus-subadult-spar-strafe-locked-trotF",
                         "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {
-                        "interpolationTime": 0.3,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
-                    },
-                    {}
-                ],
-                "name": "BS_Tyrannosaurus_SubAdult_Swimming",
-                "samples": [
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_SwimF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_SwimF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_SwimL",
-                        "position": [
-                            -1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_SwimL",
-                        "position": [
-                            -1,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_SwimR",
-                        "position": [
-                            1,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Tyrannosaurus_SubAdult_SwimR",
-                        "position": [
-                            1,
-                            1,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -3117,38 +3053,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_Subadult_Walking",
+                "name": "bs-tyrannosaurus-subadult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_WalkF",
+                        "clip": "a-tyrannosaurus-subAdult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_RunF",
+                        "clip": "a-tyrannosaurus-subAdult-swimF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_TrotF",
+                        "clip": "a-tyrannosaurus-subAdult-swimL",
                         "position": [
-                            0,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_WalkF",
+                        "clip": "a-tyrannosaurus-subAdult-swimL",
                         "position": [
-                            0,
-                            0,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-swimR",
+                        "position": [
+                            1.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-swimR",
+                        "position": [
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -3165,38 +3117,86 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Tyrannosaurus_SubAdult_Walking_Aggressive",
+                "name": "bs-tyrannosaurus-subadult-walking",
                 "samples": [
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_WalkF",
+                        "clip": "a-tyrannosaurus-subAdult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_Run_FastF",
+                        "clip": "a-tyrannosaurus-subAdult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_TrotF",
+                        "clip": "a-tyrannosaurus-subAdult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Tyrannosaurus_SubAdult_WalkF",
+                        "clip": "a-tyrannosaurus-subAdult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {
+                        "interpolationTime": 0.3,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Average"
+                    },
+                    {}
+                ],
+                "name": "bs-tyrannosaurus-subadult-walking-aggressive",
+                "samples": [
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-run-fastF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-tyrannosaurus-subAdult-walkF",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -3204,169 +3204,169 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 1480668,
+    "bytes": 1480712,
     "displayName": "Tyrannosaurus",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.151042,
             "g": 0.019077,
             "b": 0.00708,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
+        "colorIrisSecondary": {
             "r": 0.567708,
             "g": 0.154878,
-            "b": 0,
-            "a": 1
+            "b": 0.0,
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.015,
             "g": 0.005511,
             "b": 0.00375,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 5,
-        "Iris_Outline_Scale": 0.75,
-        "Iris_Scale": 0.5,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.25,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 5.0,
+        "irisOutlineScale": 0.75,
+        "irisScale": 0.5,
+        "isCarcass": 0.0,
+        "pupilScale": 0.25,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp",
-        "T_AnimalEyes_Iris_2": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "T_AnimalEyes_Pupil_3": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_3.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp",
+        "tAnimalEyesIris2": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "tAnimalEyesPupil3": "characters/shared/textures/character/eye/animaleyes-pupil-3.webp"
     },
     "id": "tyrannosaurus",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body",
-        "mi_tyrannosaurus_body": "body",
-        "mi_tyrannosaurus_body_runtimegore": "body",
-        "mi_tyrannosaurus_eye": "eyes"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body",
+        "mi-tyrannosaurus-body": "body",
+        "mi-tyrannosaurus-body-runtimegore": "body",
+        "mi-tyrannosaurus-eye": "eyes"
     },
     "model": "characters/tyrannosaurus/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "LegGore",
-        "NeckGore",
-        "Tyrannosaurus_Elder_Master",
-        "Tyrannosaurus_Hatchling_Morph",
-        "Tyrannosaurus_Juvenile_Morph",
-        "Tyrannosaurus_SubAdult_Morph"
+        "body-gore",
+        "leg-gore",
+        "neck-gore",
+        "tyrannosaurus-elder-master",
+        "tyrannosaurus-hatchling-morph",
+        "tyrannosaurus-juvenile-morph",
+        "tyrannosaurus-sub-adult-morph"
     ],
     "name": "Tyrannosaurus",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 2.3841858e-08
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.3,
-                "value": 0
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.45,
                 "value": 0.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.75000006
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
-                "value": 1
+                "time": 1.0,
+                "value": 1.0
             }
         ],
         "flags": {},
@@ -3376,282 +3376,282 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.086
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.196
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.3,
                 "value": 0.22
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.45,
                 "value": 0.442
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.65
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.86
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 0.86
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.086
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.196
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.3,
                 "value": 0.22
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.45,
                 "value": 0.442
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.65
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.86
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
-                "value": 1
+                "time": 1.0,
+                "value": 1.0
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/tyrannosaurus/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Mask_TMC.webp"
+        "baseMask": {
+            "path": "characters/tyrannosaurus/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_N.webp"
+        "baseNormalMap": {
+            "path": "characters/tyrannosaurus/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/tyrannosaurus/textures/tyrannosaurus-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_VFX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/tyrannosaurus/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/tyrannosaurus/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Juvie_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/tyrannosaurus/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/tyrannosaurus/textures/tyrannosaurus-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "T_Tyrannosaurus_Mask_TMC": {
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Mask_TMC.webp"
+        "tTyrannosaurusMaskTmc": {
+            "path": "characters/tyrannosaurus/textures/base-mask.webp"
         },
-        "T_Tyrannosaurus_VFX_M": {
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_VFX_M.webp"
+        "tTyrannosaurusVfxM": {
+            "path": "characters/tyrannosaurus/textures/base-vfx-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.1,
             "g": 0.089582,
             "b": 0.065104,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.15,
             "g": 0.038438,
             "b": 0.0225,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.65,
             "g": 0.455,
             "b": 0.26,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.1,
             "g": 0.067793,
             "b": 0.035,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.25,
             "g": 0.17751,
             "b": 0.1,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.035,
             "g": 0.028448,
             "b": 0.02275,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "Detail_Normal_Intensity": {
-            "r": 2,
-            "g": 2,
-            "b": 1,
-            "a": 1
+        "detailNormalIntensity": {
+            "r": 2.0,
+            "g": 2.0,
+            "b": 1.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.2,
             "g": 0.097917,
             "b": 0.099721,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -3660,9 +3660,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_1.webp",
-                "hatchling": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Juvie_Pattern.webp"
+                "adult": "characters/tyrannosaurus/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/tyrannosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/tyrannosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -3671,23 +3671,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -3698,23 +3698,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -3725,31 +3725,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_ClawsColor.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_MouthColour.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-mouthcolour.webp"
                             }
                         ]
                     }
@@ -3760,9 +3760,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_2.webp",
-                "hatchling": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Juvie_Pattern.webp"
+                "adult": "characters/tyrannosaurus/textures/tyrannosaurus-adult-pattern-2.webp",
+                "hatchling": "characters/tyrannosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/tyrannosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -3771,23 +3771,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -3798,23 +3798,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -3825,31 +3825,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_ClawsColor.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_MouthColour.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-mouthcolour.webp"
                             }
                         ]
                     }
@@ -3860,9 +3860,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_3.webp",
-                "hatchling": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Hatchling_Pattern.webp",
-                "juvenile": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Juvie_Pattern.webp"
+                "adult": "characters/tyrannosaurus/textures/tyrannosaurus-adult-pattern-3.webp",
+                "hatchling": "characters/tyrannosaurus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/tyrannosaurus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -3871,23 +3871,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_RedLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -3898,23 +3898,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_RedLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_MagentaLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -3925,31 +3925,31 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_ClawsColor.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-clawscolor.webp"
                             },
                             {
                                 "key": "Mouth",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_MouthColour.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-mouthcolour.webp"
                             }
                         ]
                     }
@@ -3960,9 +3960,9 @@ export const model: CharacterModel = {
             "name": "Pattern4",
             "nativeIndex": 3,
             "textures": {
-                "adult": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_4__Grizzly_V1__3_.webp",
-                "hatchling": "characters/tyrannosaurus/textures/Tyrannosaurus_Grizzly_Juvenile_Test2.webp",
-                "juvenile": "characters/tyrannosaurus/textures/Tyrannosaurus_Grizzly_Juvenile_Test2.webp"
+                "adult": "characters/tyrannosaurus/textures/tyrannosaurus-adult-pattern-4-grizzly-v1-3.webp",
+                "hatchling": "characters/tyrannosaurus/textures/tyrannosaurus-grizzly-juvenile-test2.webp",
+                "juvenile": "characters/tyrannosaurus/textures/tyrannosaurus-grizzly-juvenile-test2.webp"
             },
             "themes": [
                 {
@@ -3971,27 +3971,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_RedLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_MagentaLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-greenlayer.webp"
                             },
                             {
                                 "key": "Accents",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_YellowLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-yellowlayer.webp"
                             }
                         ]
                     }
@@ -4002,27 +4002,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_RedLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_MagentaLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-greenlayer.webp"
                             },
                             {
                                 "key": "Accents",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_YellowLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-yellowlayer.webp"
                             }
                         ]
                     }
@@ -4033,9 +4033,9 @@ export const model: CharacterModel = {
             "name": "Pattern5",
             "nativeIndex": 4,
             "textures": {
-                "adult": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_Simple.webp",
-                "hatchling": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_Simple.webp",
-                "juvenile": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_Simple.webp"
+                "adult": "characters/tyrannosaurus/textures/tyrannosaurus-adult-pattern-simple.webp",
+                "hatchling": "characters/tyrannosaurus/textures/tyrannosaurus-adult-pattern-simple.webp",
+                "juvenile": "characters/tyrannosaurus/textures/tyrannosaurus-adult-pattern-simple.webp"
             },
             "themes": [
                 {
@@ -4044,15 +4044,15 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Flank",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_BlueLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette4-simple/tyrannosaurus-palettesimple-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_CyanLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette4-simple/tyrannosaurus-palettesimple-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/tyrannosaurus/textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_GreenLayer.webp"
+                                "texture": "characters/tyrannosaurus/textures/gradients/palette4-simple/tyrannosaurus-palettesimple-greenlayer.webp"
                             }
                         ]
                     }
@@ -4061,221 +4061,221 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 12,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 12.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "T_Tyrannosaurus_Palette1_BlueLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_BlueLayer.webp"
+            "name": "tyrannosaurus-palette1-bluelayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Palette1_CyanLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_CyanLayer.webp"
+            "name": "tyrannosaurus-palette1-cyanlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Palette1_GreenLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_GreenLayer.webp"
+            "name": "tyrannosaurus-palette1-greenlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Palette1_MagentaLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_MagentaLayer.webp"
+            "name": "tyrannosaurus-palette1-magentalayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Palette1_RedLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette1/T_Tyrannosaurus_Palette1_RedLayer.webp"
+            "name": "tyrannosaurus-palette1-redlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette1/tyrannosaurus-palette1-redlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette2_BlueLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_BlueLayer.webp"
+            "name": "tyrannosaurus-palette2-bluelayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette2_CyanLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_CyanLayer.webp"
+            "name": "tyrannosaurus-palette2-cyanlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette2_GreenLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_GreenLayer.webp"
+            "name": "tyrannosaurus-palette2-greenlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette2_MagentaLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_MagentaLayer.webp"
+            "name": "tyrannosaurus-palette2-magentalayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette2_RedLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette2/T_Tyrannosaurus_palette2_RedLayer.webp"
+            "name": "tyrannosaurus-palette2-redlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette2/tyrannosaurus-palette2-redlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteGrizzly_BlueLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_BlueLayer.webp"
+            "name": "tyrannosaurus-palettegrizzly-bluelayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-bluelayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteGrizzly_CyanLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_CyanLayer.webp"
+            "name": "tyrannosaurus-palettegrizzly-cyanlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-cyanlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteGrizzly_GreenLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_GreenLayer.webp"
+            "name": "tyrannosaurus-palettegrizzly-greenlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-greenlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteGrizzly_MagentaLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_MagentaLayer.webp"
+            "name": "tyrannosaurus-palettegrizzly-magentalayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-magentalayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteGrizzly_RedLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_RedLayer.webp"
+            "name": "tyrannosaurus-palettegrizzly-redlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-redlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteGrizzly_YellowLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette3-Grizzly/T_Tyrannosaurus_PaletteGrizzly_YellowLayer.webp"
+            "name": "tyrannosaurus-palettegrizzly-yellowlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette3-grizzly/tyrannosaurus-palettegrizzly-yellowlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_paletteSimple_BlueLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_BlueLayer.webp"
+            "name": "tyrannosaurus-palettesimple-bluelayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette4-simple/tyrannosaurus-palettesimple-bluelayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_paletteSimple_CyanLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_CyanLayer.webp"
+            "name": "tyrannosaurus-palettesimple-cyanlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette4-simple/tyrannosaurus-palettesimple-cyanlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_paletteSimple_GreenLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette4-Simple/T_Tyrannosaurus_paletteSimple_GreenLayer.webp"
+            "name": "tyrannosaurus-palettesimple-greenlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette4-simple/tyrannosaurus-palettesimple-greenlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteBlackbear_BlueLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_BlueLayer.webp"
+            "name": "tyrannosaurus-paletteblackbear-bluelayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-bluelayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteBlackbear_CyanLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_CyanLayer.webp"
+            "name": "tyrannosaurus-paletteblackbear-cyanlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-cyanlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteBlackbear_GreenLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_GreenLayer.webp"
+            "name": "tyrannosaurus-paletteblackbear-greenlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-greenlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteBlackbear_MagentaLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_MagentaLayer.webp"
+            "name": "tyrannosaurus-paletteblackbear-magentalayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-magentalayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteBlackbear_RedLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_RedLayer.webp"
+            "name": "tyrannosaurus-paletteblackbear-redlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-redlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_PaletteBlackbear_YellowLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/Palette5-blackbear/T_Tyrannosaurus_PaletteBlackbear_YellowLayer.webp"
+            "name": "tyrannosaurus-paletteblackbear-yellowlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette5-blackbear/tyrannosaurus-paletteblackbear-yellowlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette3_BlueLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_BlueLayer.webp"
+            "name": "tyrannosaurus-palette3-bluelayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette3_ClawsColor.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_ClawsColor.webp"
+            "name": "tyrannosaurus-palette3-clawscolor.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-clawscolor.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette3_CyanLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_CyanLayer.webp"
+            "name": "tyrannosaurus-palette3-cyanlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette3_GreenLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_GreenLayer.webp"
+            "name": "tyrannosaurus-palette3-greenlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette3_MagentaLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_MagentaLayer.webp"
+            "name": "tyrannosaurus-palette3-magentalayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette3_MouthColour.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_MouthColour.webp"
+            "name": "tyrannosaurus-palette3-mouthcolour.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-mouthcolour.webp"
         },
         {
-            "name": "T_Tyrannosaurus_palette3_RedLayer.webp",
-            "path": "characters/tyrannosaurus/textures/Gradients/palette6/T_Tyrannosaurus_palette3_RedLayer.webp"
+            "name": "tyrannosaurus-palette3-redlayer.webp",
+            "path": "characters/tyrannosaurus/textures/gradients/palette6/tyrannosaurus-palette3-redlayer.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Adult_Pattern_1.webp",
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/tyrannosaurus/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Adult_Pattern_2.webp",
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_2.webp"
+            "name": "tyrannosaurus-adult-pattern-2.webp",
+            "path": "characters/tyrannosaurus/textures/tyrannosaurus-adult-pattern-2.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Adult_Pattern_3.webp",
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_3.webp"
+            "name": "tyrannosaurus-adult-pattern-3.webp",
+            "path": "characters/tyrannosaurus/textures/tyrannosaurus-adult-pattern-3.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Adult_Pattern_4__Grizzly_V1__3_.webp",
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_4__Grizzly_V1__3_.webp"
+            "name": "tyrannosaurus-adult-pattern-4-grizzly-v1-3.webp",
+            "path": "characters/tyrannosaurus/textures/tyrannosaurus-adult-pattern-4-grizzly-v1-3.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Adult_Pattern_Simple.webp",
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Adult_Pattern_Simple.webp"
+            "name": "tyrannosaurus-adult-pattern-simple.webp",
+            "path": "characters/tyrannosaurus/textures/tyrannosaurus-adult-pattern-simple.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Hatchling_Pattern.webp",
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/tyrannosaurus/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Juvie_Pattern.webp",
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Juvie_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/tyrannosaurus/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Tyrannosaurus_Mask_TMC.webp",
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_Mask_TMC.webp"
+            "name": "base-mask.webp",
+            "path": "characters/tyrannosaurus/textures/base-mask.webp"
         },
         {
-            "name": "T_Tyrannosaurus_N.webp",
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/tyrannosaurus/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Tyrannosaurus_RAC.webp",
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_RAC.webp"
+            "name": "tyrannosaurus-rac.webp",
+            "path": "characters/tyrannosaurus/textures/tyrannosaurus-rac.webp"
         },
         {
-            "name": "T_Tyrannosaurus_VFX_M.webp",
-            "path": "characters/tyrannosaurus/textures/T_Tyrannosaurus_VFX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/tyrannosaurus/textures/base-vfx-mask.webp"
         },
         {
-            "name": "Tyrannosaurus_Grizzly_Juvenile_Test2.webp",
-            "path": "characters/tyrannosaurus/textures/Tyrannosaurus_Grizzly_Juvenile_Test2.webp"
+            "name": "tyrannosaurus-grizzly-juvenile-test2.webp",
+            "path": "characters/tyrannosaurus/textures/tyrannosaurus-grizzly-juvenile-test2.webp"
         }
     ],
     "animations": animations

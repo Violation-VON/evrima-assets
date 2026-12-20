@@ -19,54 +19,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Grazing",
+                "name": "bs-diabloceratops-adult-grazing",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_GrazeMoveF",
+                        "clip": "a-diabloceratops-adult-grazeMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_GrazeMoveF",
+                        "clip": "a-diabloceratops-adult-grazeMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_GrazeMoveL",
+                        "clip": "a-diabloceratops-adult-grazeMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_GrazeMoveR",
+                        "clip": "a-diabloceratops-adult-grazeMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_GrazeMoveR",
+                        "clip": "a-diabloceratops-adult-grazeMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_GrazeMoveL",
+                        "clip": "a-diabloceratops-adult-grazeMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -79,30 +79,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_HillSlide",
+                "name": "bs-diabloceratops-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_HillSlideF",
+                        "clip": "a-diabloceratops-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_HillSlideL",
+                        "clip": "a-diabloceratops-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_HillSlideR",
+                        "clip": "a-diabloceratops-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -119,102 +119,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Injured_Body_Walking",
+                "name": "bs-diabloceratops-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_WalkL",
+                        "clip": "a-diabloceratops-adult-injured-body-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_WalkR",
+                        "clip": "a-diabloceratops-adult-injured-body-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_WalkF",
+                        "clip": "a-diabloceratops-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_WalkF",
+                        "clip": "a-diabloceratops-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_WalkL",
+                        "clip": "a-diabloceratops-adult-injured-body-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_WalkR",
+                        "clip": "a-diabloceratops-adult-injured-body-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_TrotR",
+                        "clip": "a-diabloceratops-adult-injured-body-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_TrotL",
+                        "clip": "a-diabloceratops-adult-injured-body-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_TrotF",
+                        "clip": "a-diabloceratops-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_RunR",
+                        "clip": "a-diabloceratops-adult-injured-body-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_RunF",
+                        "clip": "a-diabloceratops-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Body_RunL",
+                        "clip": "a-diabloceratops-adult-injured-body-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -231,102 +231,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Injured_Leg_Walking",
+                "name": "bs-diabloceratops-adult-injured-leg-walking",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_WalkF",
+                        "clip": "a-diabloceratops-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_WalkL",
+                        "clip": "a-diabloceratops-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_WalkR",
+                        "clip": "a-diabloceratops-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_WalkR",
+                        "clip": "a-diabloceratops-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_WalkL",
+                        "clip": "a-diabloceratops-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_WalkF",
+                        "clip": "a-diabloceratops-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_TrotR",
+                        "clip": "a-diabloceratops-adult-injured-leg-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_TrotL",
+                        "clip": "a-diabloceratops-adult-injured-leg-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_TrotF",
+                        "clip": "a-diabloceratops-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_TrotF",
+                        "clip": "a-diabloceratops-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_TrotL",
+                        "clip": "a-diabloceratops-adult-injured-leg-trotL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_Leg_TrotR",
+                        "clip": "a-diabloceratops-adult-injured-leg-trotR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -343,102 +343,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Injured_LegBody_Walking",
+                "name": "bs-diabloceratops-adult-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_WalkR",
+                        "clip": "a-diabloceratops-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_WalkL",
+                        "clip": "a-diabloceratops-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-diabloceratops-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_WalkR",
+                        "clip": "a-diabloceratops-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_WalkL",
+                        "clip": "a-diabloceratops-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-diabloceratops-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_TrotR",
+                        "clip": "a-diabloceratops-adult-injured-legBody-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_TrotL",
+                        "clip": "a-diabloceratops-adult-injured-legBody-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-diabloceratops-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_TrotR",
+                        "clip": "a-diabloceratops-adult-injured-legBody-trotR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_TrotL",
+                        "clip": "a-diabloceratops-adult-injured-legBody-trotL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-diabloceratops-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -455,38 +455,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Jumping",
+                "name": "bs-diabloceratops-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_Jump_Horiz_Descend",
+                        "clip": "a-diabloceratops-adult-jump-horiz-descend",
                         "position": [
-                            2,
-                            -400,
-                            0
+                            2.0,
+                            -400.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Jump_Horiz_Descend",
+                        "clip": "a-diabloceratops-adult-jump-horiz-descend",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Jump_Horiz_Descend",
+                        "clip": "a-diabloceratops-adult-jump-horiz-descend",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Jump_Horiz_Descend",
+                        "clip": "a-diabloceratops-adult-jump-horiz-descend",
                         "position": [
-                            0,
-                            -400,
-                            0
+                            0.0,
+                            -400.0,
+                            0.0
                         ]
                     }
                 ]
@@ -497,46 +497,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Sliding",
+                "name": "bs-diabloceratops-adult-sliding",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_SlideR",
+                        "clip": "a-diabloceratops-adult-slideR",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_SlideF",
+                        "clip": "a-diabloceratops-adult-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_SlideB",
+                        "clip": "a-diabloceratops-adult-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_SlideB",
+                        "clip": "a-diabloceratops-adult-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_SlideL",
+                        "clip": "a-diabloceratops-adult-slideL",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -553,198 +553,198 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Spar_Pushed",
+                "name": "bs-diabloceratops-adult-spar-pushed",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_WalkB",
+                        "clip": "a-diabloceratops-adult-spar-pushed-walkB",
                         "position": [
-                            0,
-                            -1,
-                            0
+                            0.0,
+                            -1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_WalkL",
+                        "clip": "a-diabloceratops-adult-spar-pushed-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_WalkR",
+                        "clip": "a-diabloceratops-adult-spar-pushed-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_WalkF",
+                        "clip": "a-diabloceratops-adult-spar-pushed-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_RunRF",
+                        "clip": "a-diabloceratops-adult-spar-pushed-runRF",
                         "position": [
                             2.1,
                             2.1,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_WalkLB",
+                        "clip": "a-diabloceratops-adult-spar-pushed-walkLB",
                         "position": [
                             -0.71,
                             -0.71,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_WalkLF",
+                        "clip": "a-diabloceratops-adult-spar-pushed-walkLF",
                         "position": [
                             -0.71,
                             0.71,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_WalkRB",
+                        "clip": "a-diabloceratops-adult-spar-pushed-walkRB",
                         "position": [
                             0.71,
                             -0.71,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_WalkRF",
+                        "clip": "a-diabloceratops-adult-spar-pushed-walkRF",
                         "position": [
                             0.71,
                             0.71,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_TrotB",
+                        "clip": "a-diabloceratops-adult-spar-pushed-trotB",
                         "position": [
-                            0,
-                            -2,
-                            0
+                            0.0,
+                            -2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_TrotF",
+                        "clip": "a-diabloceratops-adult-spar-pushed-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_TrotL",
+                        "clip": "a-diabloceratops-adult-spar-pushed-trotL",
                         "position": [
-                            -2,
-                            0,
-                            0
+                            -2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_TrotLB",
+                        "clip": "a-diabloceratops-adult-spar-pushed-trotLB",
                         "position": [
                             -1.41,
                             -1.41,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_TrotLF",
+                        "clip": "a-diabloceratops-adult-spar-pushed-trotLF",
                         "position": [
                             -1.41,
                             1.41,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_TrotR",
+                        "clip": "a-diabloceratops-adult-spar-pushed-trotR",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_TrotRB",
+                        "clip": "a-diabloceratops-adult-spar-pushed-trotRB",
                         "position": [
                             1.41,
                             -1.41,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_TrotRF",
+                        "clip": "a-diabloceratops-adult-spar-pushed-trotRF",
                         "position": [
                             1.41,
                             1.41,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_RunB",
+                        "clip": "a-diabloceratops-adult-spar-pushed-runB",
                         "position": [
-                            0,
-                            -3,
-                            0
+                            0.0,
+                            -3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_RunF",
+                        "clip": "a-diabloceratops-adult-spar-pushed-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_RunL",
+                        "clip": "a-diabloceratops-adult-spar-pushed-runL",
                         "position": [
-                            -3,
-                            0,
-                            0
+                            -3.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_RunLB",
+                        "clip": "a-diabloceratops-adult-spar-pushed-runLB",
                         "position": [
                             -2.1,
                             -2.1,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_RunLF",
+                        "clip": "a-diabloceratops-adult-spar-pushed-runLF",
                         "position": [
                             -2.1,
                             2.1,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_RunR",
+                        "clip": "a-diabloceratops-adult-spar-pushed-runR",
                         "position": [
-                            3,
-                            0,
-                            0
+                            3.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Pushed_RunRB",
+                        "clip": "a-diabloceratops-adult-spar-pushed-runRB",
                         "position": [
                             2.1,
                             -2.1,
-                            0
+                            0.0
                         ]
                     }
                 ]
@@ -752,431 +752,215 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {
-                        "interpolationTime": 1,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
-                    },
-                    {}
-                ],
-                "name": "BS_Diabloceratops_Adult_Spar_Walking",
-                "samples": [
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_WalkB",
-                        "position": [
-                            0,
-                            -1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_WalkL",
-                        "position": [
-                            -1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_WalkR",
-                        "position": [
-                            1,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_WalkF",
-                        "position": [
-                            0,
-                            1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_RunRF",
-                        "position": [
-                            2.1,
-                            2.1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_WalkLB",
-                        "position": [
-                            -0.71,
-                            -0.71,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_WalkLF",
-                        "position": [
-                            -0.71,
-                            0.71,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_WalkRB",
-                        "position": [
-                            0.71,
-                            -0.71,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_WalkRF",
-                        "position": [
-                            0.71,
-                            0.71,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_TrotB",
-                        "position": [
-                            0,
-                            -2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_TrotF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_TrotL",
-                        "position": [
-                            -2,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_TrotLB",
-                        "position": [
-                            -1.41,
-                            -1.41,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_TrotLF",
-                        "position": [
-                            -1.41,
-                            1.41,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_TrotR",
-                        "position": [
-                            2,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_TrotRB",
-                        "position": [
-                            1.41,
-                            -1.41,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_TrotRF",
-                        "position": [
-                            1.41,
-                            1.41,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_RunB",
-                        "position": [
-                            0,
-                            -3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_RunF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_RunL",
-                        "position": [
-                            -3,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_RunLB",
-                        "position": [
-                            -2.1,
-                            -2.1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_RunLF",
-                        "position": [
-                            -2.1,
-                            2.1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_RunR",
-                        "position": [
-                            3,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_RunRB",
-                        "position": [
-                            2.1,
-                            -2.1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_IdleStrafe",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    }
-                ]
-            },
-            {
-                "interpolation": [
-                    {
-                        "interpolationTime": 0.2,
-                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
-                    },
-                    {
-                        "interpolationTime": 0.2,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Linear"
                     },
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Spar_Walking_Block",
+                "name": "bs-diabloceratops-adult-spar-walking",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_WalkB",
+                        "clip": "a-diabloceratops-adult-spar-strafe-walkB",
                         "position": [
-                            0,
-                            -1,
-                            0
+                            0.0,
+                            -1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_WalkL",
+                        "clip": "a-diabloceratops-adult-spar-strafe-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_WalkR",
+                        "clip": "a-diabloceratops-adult-spar-strafe-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_WalkF",
+                        "clip": "a-diabloceratops-adult-spar-strafe-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Idle",
-                        "position": [
-                            0,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_WalkLB",
-                        "position": [
-                            -0.71,
-                            -0.71,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_WalkLF",
-                        "position": [
-                            -0.71,
-                            0.71,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_WalkRB",
-                        "position": [
-                            0.71,
-                            -0.71,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_WalkRF",
-                        "position": [
-                            0.71,
-                            0.71,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_TrotB",
-                        "position": [
-                            0,
-                            -2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_TrotF",
-                        "position": [
-                            0,
-                            2,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_TrotL",
-                        "position": [
-                            -2,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_TrotLB",
-                        "position": [
-                            -1.41,
-                            -1.41,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_TrotLF",
-                        "position": [
-                            -1.41,
-                            1.41,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_TrotR",
-                        "position": [
-                            2,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_TrotRB",
-                        "position": [
-                            1.41,
-                            -1.41,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_TrotRF",
-                        "position": [
-                            1.41,
-                            1.41,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_RunB",
-                        "position": [
-                            0,
-                            -3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_RunBL",
-                        "position": [
-                            -2.1,
-                            -2.1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_RunBR",
-                        "position": [
-                            2.1,
-                            -2.1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_RunF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_RunL",
-                        "position": [
-                            -3,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_RunLF",
-                        "position": [
-                            -2.1,
-                            2.1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_RunR",
-                        "position": [
-                            3,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Block_RunRF",
+                        "clip": "a-diabloceratops-adult-spar-strafe-runRF",
                         "position": [
                             2.1,
                             2.1,
-                            0
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-walkLB",
+                        "position": [
+                            -0.71,
+                            -0.71,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-walkLF",
+                        "position": [
+                            -0.71,
+                            0.71,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-walkRB",
+                        "position": [
+                            0.71,
+                            -0.71,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-walkRF",
+                        "position": [
+                            0.71,
+                            0.71,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-trotB",
+                        "position": [
+                            0.0,
+                            -2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-trotL",
+                        "position": [
+                            -2.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-trotLB",
+                        "position": [
+                            -1.41,
+                            -1.41,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-trotLF",
+                        "position": [
+                            -1.41,
+                            1.41,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-trotR",
+                        "position": [
+                            2.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-trotRB",
+                        "position": [
+                            1.41,
+                            -1.41,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-trotRF",
+                        "position": [
+                            1.41,
+                            1.41,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-runB",
+                        "position": [
+                            0.0,
+                            -3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-runL",
+                        "position": [
+                            -3.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-runLB",
+                        "position": [
+                            -2.1,
+                            -2.1,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-runLF",
+                        "position": [
+                            -2.1,
+                            2.1,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-runR",
+                        "position": [
+                            3.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-runRB",
+                        "position": [
+                            2.1,
+                            -2.1,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-idleStrafe",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1193,206 +977,422 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Spar_Walking_Locked",
+                "name": "bs-diabloceratops-adult-spar-walking-block",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_WalkB",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-walkB",
                         "position": [
-                            0,
-                            -1,
-                            0
+                            0.0,
+                            -1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_WalkL",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_WalkR",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_WalkF",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Locked_Idle",
+                        "clip": "a-diabloceratops-adult-spar-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_WalkLB",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-walkLB",
                         "position": [
                             -0.71,
                             -0.71,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_WalkLF",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-walkLF",
                         "position": [
                             -0.71,
                             0.71,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_WalkRB",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-walkRB",
                         "position": [
                             0.71,
                             -0.71,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_WalkRF",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-walkRF",
                         "position": [
                             0.71,
                             0.71,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_TrotB",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-trotB",
                         "position": [
-                            0,
-                            -2,
-                            0
+                            0.0,
+                            -2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_TrotF",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_TrotL",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-trotL",
                         "position": [
-                            -2,
-                            0,
-                            0
+                            -2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_TrotLB",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-trotLB",
                         "position": [
                             -1.41,
                             -1.41,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_TrotLF",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-trotLF",
                         "position": [
                             -1.41,
                             1.41,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_TrotR",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-trotR",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_TrotRB",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-trotRB",
                         "position": [
                             1.41,
                             -1.41,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_TrotRF",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-trotRF",
                         "position": [
                             1.41,
                             1.41,
-                            0
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_RunB",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-runB",
                         "position": [
-                            0,
-                            -3,
-                            0
+                            0.0,
+                            -3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_RunBL",
-                        "position": [
-                            -2.1,
-                            -2.1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_RunF",
-                        "position": [
-                            0,
-                            3,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_RunL",
-                        "position": [
-                            -3,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_RunLF",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-runBL",
                         "position": [
                             -2.1,
-                            2.1,
-                            0
+                            -2.1,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_RunR",
-                        "position": [
-                            3,
-                            0,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_RunRF",
-                        "position": [
-                            2.1,
-                            2.1,
-                            0
-                        ]
-                    },
-                    {
-                        "clip": "A_Diabloceratops_Adult_Spar_Strafe_Locked_RunRB",
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-runBR",
                         "position": [
                             2.1,
                             -2.1,
-                            0
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-runL",
+                        "position": [
+                            -3.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-runLF",
+                        "position": [
+                            -2.1,
+                            2.1,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-runR",
+                        "position": [
+                            3.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-block-runRF",
+                        "position": [
+                            2.1,
+                            2.1,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                "interpolation": [
+                    {
+                        "interpolationTime": 0.2,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
+                    },
+                    {
+                        "interpolationTime": 0.2,
+                        "interpolationType": "EFilterInterpolationType::BSIT_Linear"
+                    },
+                    {}
+                ],
+                "name": "bs-diabloceratops-adult-spar-walking-locked",
+                "samples": [
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-walkB",
+                        "position": [
+                            0.0,
+                            -1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-walkL",
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-walkR",
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-walkF",
+                        "position": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-locked-idle",
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-walkLB",
+                        "position": [
+                            -0.71,
+                            -0.71,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-walkLF",
+                        "position": [
+                            -0.71,
+                            0.71,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-walkRB",
+                        "position": [
+                            0.71,
+                            -0.71,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-walkRF",
+                        "position": [
+                            0.71,
+                            0.71,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-trotB",
+                        "position": [
+                            0.0,
+                            -2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-trotF",
+                        "position": [
+                            0.0,
+                            2.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-trotL",
+                        "position": [
+                            -2.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-trotLB",
+                        "position": [
+                            -1.41,
+                            -1.41,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-trotLF",
+                        "position": [
+                            -1.41,
+                            1.41,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-trotR",
+                        "position": [
+                            2.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-trotRB",
+                        "position": [
+                            1.41,
+                            -1.41,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-trotRF",
+                        "position": [
+                            1.41,
+                            1.41,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-runB",
+                        "position": [
+                            0.0,
+                            -3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-runBL",
+                        "position": [
+                            -2.1,
+                            -2.1,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-runF",
+                        "position": [
+                            0.0,
+                            3.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-runL",
+                        "position": [
+                            -3.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-runLF",
+                        "position": [
+                            -2.1,
+                            2.1,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-runR",
+                        "position": [
+                            3.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-runRF",
+                        "position": [
+                            2.1,
+                            2.1,
+                            0.0
+                        ]
+                    },
+                    {
+                        "clip": "a-diabloceratops-adult-spar-strafe-locked-runRB",
+                        "position": [
+                            2.1,
+                            -2.1,
+                            0.0
                         ]
                     }
                 ]
@@ -1409,54 +1409,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Swimming",
+                "name": "bs-diabloceratops-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_SwimF",
+                        "clip": "a-diabloceratops-adult-swimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_SwimF",
+                        "clip": "a-diabloceratops-adult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_SwimL",
+                        "clip": "a-diabloceratops-adult-swimL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_SwimL",
+                        "clip": "a-diabloceratops-adult-swimL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_SwimR",
+                        "clip": "a-diabloceratops-adult-swimR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_SwimR",
+                        "clip": "a-diabloceratops-adult-swimR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1473,102 +1473,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Walking",
+                "name": "bs-diabloceratops-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_WalkF",
+                        "clip": "a-diabloceratops-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_WalkL",
+                        "clip": "a-diabloceratops-adult-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_WalkR",
+                        "clip": "a-diabloceratops-adult-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_TrotF",
+                        "clip": "a-diabloceratops-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_TrotL",
+                        "clip": "a-diabloceratops-adult-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_TrotR",
+                        "clip": "a-diabloceratops-adult-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_RunF",
+                        "clip": "a-diabloceratops-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_RunL",
+                        "clip": "a-diabloceratops-adult-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_RunR",
+                        "clip": "a-diabloceratops-adult-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_WalkF",
+                        "clip": "a-diabloceratops-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_WalkL",
+                        "clip": "a-diabloceratops-adult-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_WalkR",
+                        "clip": "a-diabloceratops-adult-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1585,70 +1585,70 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Diabloceratops_Adult_Walking_Additive_Lean",
+                "name": "bs-diabloceratops-adult-walking-additive-lean",
                 "samples": [
                     {
-                        "clip": "A_Diabloceratops_Adult_WalkF_Lean_L",
+                        "clip": "a-diabloceratops-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_WalkF_Lean_L",
+                        "clip": "a-diabloceratops-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_WalkF_Lean_R",
+                        "clip": "a-diabloceratops-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_WalkF_Lean_R",
+                        "clip": "a-diabloceratops-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_TrotF_Lean_R",
+                        "clip": "a-diabloceratops-adult-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_TrotF_Lean_L",
+                        "clip": "a-diabloceratops-adult-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_RunF_Lean_L",
+                        "clip": "a-diabloceratops-adult-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Diabloceratops_Adult_RunF_Lean_R",
+                        "clip": "a-diabloceratops-adult-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1656,133 +1656,133 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 967248,
+    "bytes": 967292,
     "displayName": "Diabloceratops",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.195152,
             "g": 0.355748,
             "b": 0.6,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
+        "colorIrisSecondary": {
             "r": 0.6,
             "g": 0.427499,
             "b": 0.195152,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.015,
             "g": 0.005511,
             "b": 0.00375,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 5,
-        "Iris_Outline_Scale": 0.65,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.4,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 5.0,
+        "irisOutlineScale": 0.65,
+        "irisScale": 0.6,
+        "isCarcass": 0.0,
+        "pupilScale": 0.4,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp",
-        "T_AnimalEyes_Pupil_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp",
+        "tAnimalEyesPupil1": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp"
     },
     "id": "diabloceratops",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_diablo_eye_default": "eyes",
-        "mi_diabloceratops_body": "body",
-        "mi_diabloceratops_body_runtimegore": "body",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-diablo-eye-default": "eyes",
+        "mi-diabloceratops-body": "body",
+        "mi-diabloceratops-body-runtimegore": "body",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/diabloceratops/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "Diabloceratops_Elder_Master",
-        "Diabloceratops_Juvenile_Morph",
-        "LegGore",
-        "NeckGore"
+        "body-gore",
+        "diabloceratops-elder-master",
+        "diabloceratops-juvenile-morph",
+        "leg-gore",
+        "neck-gore"
     ],
     "name": "Diabloceratops",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.65
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             }
         ],
         "flags": {},
@@ -1792,271 +1792,271 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.63
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.91
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.1
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.63
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.79
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.91
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
-                "value": 1
+                "value": 1.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.15
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/diabloceratops/textures/T_Diabloceratops_Adult_Pattern_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/diabloceratops/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/diabloceratops/textures/T_Diablo_Adult_Mouth-Claws.webp"
+        "baseMask": {
+            "path": "characters/diabloceratops/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/diabloceratops/textures/T_Diablo_Adult_N.webp"
+        "baseNormalMap": {
+            "path": "characters/diabloceratops/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/diabloceratops/textures/T_Diablo_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/diabloceratops/textures/diablo-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/diabloceratops/textures/T_Diablo_VFX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/diabloceratops/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/T_DinoDetail4_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/dinodetail4-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/diabloceratops/textures/T_Diabloceratops_Hatch_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/diabloceratops/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/diabloceratops/textures/T_Diabloceratops_Juvie_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/diabloceratops/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/diabloceratops/textures/T_Diablo_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/diabloceratops/textures/diablo-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/T_DinoDetail4_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/dinodetail4-n.webp"
         },
-        "T_Diablo_Adult_Mouth-Claws": {
-            "path": "characters/diabloceratops/textures/T_Diablo_Adult_Mouth-Claws.webp"
+        "tDiabloAdultMouthClaws": {
+            "path": "characters/diabloceratops/textures/base-mask.webp"
         },
-        "T_Diablo_VFX_M": {
-            "path": "characters/diabloceratops/textures/T_Diablo_VFX_M.webp"
+        "tDiabloVfxM": {
+            "path": "characters/diabloceratops/textures/base-vfx-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.1,
             "g": 0.089582,
             "b": 0.065104,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.415686,
             "g": 0.2,
             "b": 0.054902,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.556863,
             "g": 0.384314,
             "b": 0.270588,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.258824,
             "g": 0.192157,
             "b": 0.086275,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.415686,
             "g": 0.282353,
             "b": 0.090196,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.12549,
             "g": 0.094118,
             "b": 0.058824,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "Detail_Normal_Intensity": {
-            "r": 2,
-            "g": 2,
-            "b": 1,
-            "a": 1
+        "detailNormalIntensity": {
+            "r": 2.0,
+            "g": 2.0,
+            "b": 1.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.4,
             "g": 0.2230473,
             "b": 0.17946799,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -2065,9 +2065,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/diabloceratops/textures/T_Diabloceratops_Adult_Pattern_1.webp",
-                "hatchling": "characters/diabloceratops/textures/T_Diabloceratops_Hatch_Pattern.webp",
-                "juvenile": "characters/diabloceratops/textures/T_Diabloceratops_Juvie_Pattern.webp"
+                "adult": "characters/diabloceratops/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/diabloceratops/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/diabloceratops/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -2076,23 +2076,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -2103,23 +2103,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2130,27 +2130,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_ClawsColor.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-clawscolor.webp"
                             }
                         ]
                     }
@@ -2161,9 +2161,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/diabloceratops/textures/T_Diabloceratops_Adult_Pattern_2.webp",
-                "hatchling": "characters/diabloceratops/textures/T_Diabloceratops_Hatch_Pattern.webp",
-                "juvenile": "characters/diabloceratops/textures/T_Diabloceratops_Juvie_Pattern.webp"
+                "adult": "characters/diabloceratops/textures/diabloceratops-adult-pattern-2.webp",
+                "hatchling": "characters/diabloceratops/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/diabloceratops/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -2172,23 +2172,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -2199,23 +2199,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2226,27 +2226,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_ClawsColor.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-clawscolor.webp"
                             }
                         ]
                     }
@@ -2257,9 +2257,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/diabloceratops/textures/T_Diabloceratops_Adult_Pattern_3.webp",
-                "hatchling": "characters/diabloceratops/textures/T_Diabloceratops_Hatch_Pattern.webp",
-                "juvenile": "characters/diabloceratops/textures/T_Diabloceratops_Juvie_Pattern.webp"
+                "adult": "characters/diabloceratops/textures/diabloceratops-adult-pattern-3.webp",
+                "hatchling": "characters/diabloceratops/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/diabloceratops/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -2268,23 +2268,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -2295,23 +2295,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2322,27 +2322,27 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_RedLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_MagentaLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-greenlayer.webp"
                             },
                             {
                                 "key": "Claws",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_ClawsColor.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-clawscolor.webp"
                             }
                         ]
                     }
@@ -2353,9 +2353,9 @@ export const model: CharacterModel = {
             "name": "Pattern4",
             "nativeIndex": 3,
             "textures": {
-                "adult": "characters/diabloceratops/textures/T_Diabloceratops_Adult_Pattern_4.webp",
-                "hatchling": "characters/diabloceratops/textures/T_Diabloceratops_Adult_Pattern_4.webp",
-                "juvenile": "characters/diabloceratops/textures/T_Diabloceratops_Adult_Pattern_4.webp"
+                "adult": "characters/diabloceratops/textures/diabloceratops-adult-pattern-4.webp",
+                "hatchling": "characters/diabloceratops/textures/diabloceratops-adult-pattern-4.webp",
+                "juvenile": "characters/diabloceratops/textures/diabloceratops-adult-pattern-4.webp"
             },
             "themes": [
                 {
@@ -2364,15 +2364,15 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette4/T_Diabloceratops_palette4_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette4/diabloceratops-palette4-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette4/T_Diabloceratops_palette4_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette4/diabloceratops-palette4-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette4/T_Diabloceratops_palette4_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette4/diabloceratops-palette4-greenlayer.webp"
                             }
                         ]
                     }
@@ -2383,15 +2383,15 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Flank",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette5/T_Diabloceratops_palette5_BlueLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette5/diabloceratops-palette5-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette5/T_Diabloceratops_palette5_CyanLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette5/diabloceratops-palette5-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/diabloceratops/textures/Gradients/Palette5/T_Diabloceratops_palette5_GreenLayer.webp"
+                                "texture": "characters/diabloceratops/textures/gradients/palette5/diabloceratops-palette5-greenlayer.webp"
                             }
                         ]
                     }
@@ -2400,173 +2400,173 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 10,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 10.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "T_Diabloceratops_Palette1_BlueLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_BlueLayer.webp"
+            "name": "diabloceratops-palette1-bluelayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Diabloceratops_Palette1_CyanLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_CyanLayer.webp"
+            "name": "diabloceratops-palette1-cyanlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_Palette1_GreenLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_GreenLayer.webp"
+            "name": "diabloceratops-palette1-greenlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_Palette1_MagentaLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_MagentaLayer.webp"
+            "name": "diabloceratops-palette1-magentalayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Diabloceratops_Palette1_RedLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette1/T_Diabloceratops_Palette1_RedLayer.webp"
+            "name": "diabloceratops-palette1-redlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette1/diabloceratops-palette1-redlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette2_BlueLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_BlueLayer.webp"
+            "name": "diabloceratops-palette2-bluelayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette2_CyanLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_CyanLayer.webp"
+            "name": "diabloceratops-palette2-cyanlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette2_GreenLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_GreenLayer.webp"
+            "name": "diabloceratops-palette2-greenlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette2_MagentaLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_MagentaLayer.webp"
+            "name": "diabloceratops-palette2-magentalayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette2_RedLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette2/T_Diabloceratops_palette2_RedLayer.webp"
+            "name": "diabloceratops-palette2-redlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette2/diabloceratops-palette2-redlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette3_BlueLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_BlueLayer.webp"
+            "name": "diabloceratops-palette3-bluelayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette3_ClawsColor.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_ClawsColor.webp"
+            "name": "diabloceratops-palette3-clawscolor.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-clawscolor.webp"
         },
         {
-            "name": "T_Diabloceratops_palette3_CyanLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_CyanLayer.webp"
+            "name": "diabloceratops-palette3-cyanlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette3_GreenLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_GreenLayer.webp"
+            "name": "diabloceratops-palette3-greenlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette3_MagentaLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_MagentaLayer.webp"
+            "name": "diabloceratops-palette3-magentalayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette3_RedLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette3/T_Diabloceratops_palette3_RedLayer.webp"
+            "name": "diabloceratops-palette3-redlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette3/diabloceratops-palette3-redlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette4_BlueLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette4/T_Diabloceratops_palette4_BlueLayer.webp"
+            "name": "diabloceratops-palette4-bluelayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette4/diabloceratops-palette4-bluelayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette4_CyanLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette4/T_Diabloceratops_palette4_CyanLayer.webp"
+            "name": "diabloceratops-palette4-cyanlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette4/diabloceratops-palette4-cyanlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette4_GreenLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette4/T_Diabloceratops_palette4_GreenLayer.webp"
+            "name": "diabloceratops-palette4-greenlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette4/diabloceratops-palette4-greenlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette5_BlueLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette5/T_Diabloceratops_palette5_BlueLayer.webp"
+            "name": "diabloceratops-palette5-bluelayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette5/diabloceratops-palette5-bluelayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette5_CyanLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette5/T_Diabloceratops_palette5_CyanLayer.webp"
+            "name": "diabloceratops-palette5-cyanlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette5/diabloceratops-palette5-cyanlayer.webp"
         },
         {
-            "name": "T_Diabloceratops_palette5_GreenLayer.webp",
-            "path": "characters/diabloceratops/textures/Gradients/Palette5/T_Diabloceratops_palette5_GreenLayer.webp"
+            "name": "diabloceratops-palette5-greenlayer.webp",
+            "path": "characters/diabloceratops/textures/gradients/palette5/diabloceratops-palette5-greenlayer.webp"
         },
         {
-            "name": "T_Diablo_Adult_Mouth-Claws.webp",
-            "path": "characters/diabloceratops/textures/T_Diablo_Adult_Mouth-Claws.webp"
+            "name": "base-mask.webp",
+            "path": "characters/diabloceratops/textures/base-mask.webp"
         },
         {
-            "name": "T_Diablo_Adult_N.webp",
-            "path": "characters/diabloceratops/textures/T_Diablo_Adult_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/diabloceratops/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Diablo_RAC.webp",
-            "path": "characters/diabloceratops/textures/T_Diablo_RAC.webp"
+            "name": "diablo-rac.webp",
+            "path": "characters/diabloceratops/textures/diablo-rac.webp"
         },
         {
-            "name": "T_Diablo_VFX_M.webp",
-            "path": "characters/diabloceratops/textures/T_Diablo_VFX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/diabloceratops/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Diabloceratops_Adult_Pattern_1.webp",
-            "path": "characters/diabloceratops/textures/T_Diabloceratops_Adult_Pattern_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/diabloceratops/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Diabloceratops_Adult_Pattern_2.webp",
-            "path": "characters/diabloceratops/textures/T_Diabloceratops_Adult_Pattern_2.webp"
+            "name": "diabloceratops-adult-pattern-2.webp",
+            "path": "characters/diabloceratops/textures/diabloceratops-adult-pattern-2.webp"
         },
         {
-            "name": "T_Diabloceratops_Adult_Pattern_3.webp",
-            "path": "characters/diabloceratops/textures/T_Diabloceratops_Adult_Pattern_3.webp"
+            "name": "diabloceratops-adult-pattern-3.webp",
+            "path": "characters/diabloceratops/textures/diabloceratops-adult-pattern-3.webp"
         },
         {
-            "name": "T_Diabloceratops_Adult_Pattern_4.webp",
-            "path": "characters/diabloceratops/textures/T_Diabloceratops_Adult_Pattern_4.webp"
+            "name": "diabloceratops-adult-pattern-4.webp",
+            "path": "characters/diabloceratops/textures/diabloceratops-adult-pattern-4.webp"
         },
         {
-            "name": "T_Diabloceratops_Hatch_Pattern.webp",
-            "path": "characters/diabloceratops/textures/T_Diabloceratops_Hatch_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/diabloceratops/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Diabloceratops_Juvie_Pattern.webp",
-            "path": "characters/diabloceratops/textures/T_Diabloceratops_Juvie_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/diabloceratops/textures/juvenile-base-color-overlay.webp"
         }
     ],
     "animations": animations

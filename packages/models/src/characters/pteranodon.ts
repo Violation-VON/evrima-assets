@@ -19,30 +19,30 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteradonon_Adult_AirBraking",
+                "name": "bs-pteradonon-adult-airbraking",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_BrakeF",
+                        "clip": "a-pteranodon-adult-brakeF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_BrakeL",
+                        "clip": "a-pteranodon-adult-brakeL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_BrakeR",
+                        "clip": "a-pteranodon-adult-brakeR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -59,30 +59,30 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteradonon_Adult_AirBrakingFast",
+                "name": "bs-pteradonon-adult-airbrakingfast",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_HoverR",
+                        "clip": "a-pteranodon-adult-hoverR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Hover",
+                        "clip": "a-pteranodon-adult-hover",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_HoverL",
+                        "clip": "a-pteranodon-adult-hoverL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -98,126 +98,126 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteradonon_Adult_Injured_Body_Walking",
+                "name": "bs-pteradonon-adult-injured-body-walking",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_WalkF",
+                        "clip": "a-pteranodon-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_WalkF",
+                        "clip": "a-pteranodon-adult-injured-body-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_WalkR",
+                        "clip": "a-pteranodon-adult-injured-body-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_WalkR",
+                        "clip": "a-pteranodon-adult-injured-body-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_WalkL",
+                        "clip": "a-pteranodon-adult-injured-body-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_WalkL",
+                        "clip": "a-pteranodon-adult-injured-body-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_RunF",
+                        "clip": "a-pteranodon-adult-injured-body-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_RunL",
+                        "clip": "a-pteranodon-adult-injured-body-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_RunR",
+                        "clip": "a-pteranodon-adult-injured-body-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_TrotF",
+                        "clip": "a-pteranodon-adult-injured-body-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_TrotL",
+                        "clip": "a-pteranodon-adult-injured-body-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Body_TrotR",
+                        "clip": "a-pteranodon-adult-injured-body-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Run_Takeoff",
+                        "clip": "a-pteranodon-adult-run-takeoff",
                         "position": [
-                            1,
-                            4,
-                            0
+                            1.0,
+                            4.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Run_Takeoff",
+                        "clip": "a-pteranodon-adult-run-takeoff",
                         "position": [
-                            0,
-                            4,
-                            0
+                            0.0,
+                            4.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Run_Takeoff",
+                        "clip": "a-pteranodon-adult-run-takeoff",
                         "position": [
-                            -1,
-                            4,
-                            0
+                            -1.0,
+                            4.0,
+                            0.0
                         ]
                     }
                 ]
@@ -233,102 +233,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteradonon_Adult_Injured_LegBody_Walking",
+                "name": "bs-pteradonon-adult-injured-legbody-walking",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-pteranodon-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_WalkF",
+                        "clip": "a-pteranodon-adult-injured-legBody-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_WalkR",
+                        "clip": "a-pteranodon-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_WalkR",
+                        "clip": "a-pteranodon-adult-injured-legBody-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_WalkL",
+                        "clip": "a-pteranodon-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_WalkL",
+                        "clip": "a-pteranodon-adult-injured-legBody-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-pteranodon-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_TrotL",
+                        "clip": "a-pteranodon-adult-injured-legBody-trotL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_TrotR",
+                        "clip": "a-pteranodon-adult-injured-legBody-trotR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_TrotF",
+                        "clip": "a-pteranodon-adult-injured-legBody-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_TrotL",
+                        "clip": "a-pteranodon-adult-injured-legBody-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_LegBody_TrotR",
+                        "clip": "a-pteranodon-adult-injured-legBody-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -344,102 +344,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteradonon_Adult_Injured_Legs_Walking",
+                "name": "bs-pteradonon-adult-injured-legs-walking",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_WalkF",
+                        "clip": "a-pteranodon-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_WalkF",
+                        "clip": "a-pteranodon-adult-injured-leg-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_WalkR",
+                        "clip": "a-pteranodon-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_WalkR",
+                        "clip": "a-pteranodon-adult-injured-leg-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_WalkL",
+                        "clip": "a-pteranodon-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_WalkL",
+                        "clip": "a-pteranodon-adult-injured-leg-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_TrotF",
+                        "clip": "a-pteranodon-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_TrotL",
+                        "clip": "a-pteranodon-adult-injured-leg-trotL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_TrotR",
+                        "clip": "a-pteranodon-adult-injured-leg-trotR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_TrotF",
+                        "clip": "a-pteranodon-adult-injured-leg-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_TrotL",
+                        "clip": "a-pteranodon-adult-injured-leg-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Injured_Leg_TrotR",
+                        "clip": "a-pteranodon-adult-injured-leg-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -455,78 +455,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Crouched",
+                "name": "bs-pteranodon-adult-crouched",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_CrouchMoveF",
+                        "clip": "a-pteranodon-adult-crouchMoveF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_CrouchMoveL",
+                        "clip": "a-pteranodon-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_CrouchMoveR",
+                        "clip": "a-pteranodon-adult-crouchMoveR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_CrouchMoveF",
+                        "clip": "a-pteranodon-adult-crouchMoveF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_CrouchMoveL",
+                        "clip": "a-pteranodon-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_CrouchMoveR",
+                        "clip": "a-pteranodon-adult-crouchMoveR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_CrouchMoveF",
+                        "clip": "a-pteranodon-adult-crouchMoveF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_CrouchMoveL",
+                        "clip": "a-pteranodon-adult-crouchMoveL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_CrouchMoveR",
+                        "clip": "a-pteranodon-adult-crouchMoveR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -543,30 +543,30 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_DiveRollL",
+                "name": "bs-pteranodon-adult-diverolll",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_Dive_RollL",
+                        "clip": "a-pteranodon-adult-dive-rollL",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Dive_RollL_Down",
+                        "clip": "a-pteranodon-adult-dive-rollL-down",
                         "position": [
-                            0,
-                            -90,
-                            0
+                            0.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Dive_RollL_Up",
+                        "clip": "a-pteranodon-adult-dive-rollL-up",
                         "position": [
-                            0,
-                            90,
-                            0
+                            0.0,
+                            90.0,
+                            0.0
                         ]
                     }
                 ]
@@ -583,30 +583,30 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_DiveRollR",
+                "name": "bs-pteranodon-adult-diverollr",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_Dive_RollR",
+                        "clip": "a-pteranodon-adult-dive-rollR",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Dive_RollR_Down",
+                        "clip": "a-pteranodon-adult-dive-rollR-down",
                         "position": [
-                            0,
-                            -90,
-                            0
+                            0.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Dive_RollR_Up",
+                        "clip": "a-pteranodon-adult-dive-rollR-up",
                         "position": [
-                            0,
-                            90,
-                            0
+                            0.0,
+                            90.0,
+                            0.0
                         ]
                     }
                 ]
@@ -623,78 +623,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Flapping",
+                "name": "bs-pteranodon-adult-flapping",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_FlapD",
+                        "clip": "a-pteranodon-adult-flapD",
                         "position": [
-                            0,
-                            -90,
-                            0
+                            0.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapDL",
+                        "clip": "a-pteranodon-adult-flapDL",
                         "position": [
-                            -1,
-                            -90,
-                            0
+                            -1.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapDR",
+                        "clip": "a-pteranodon-adult-flapDR",
                         "position": [
-                            1,
-                            -90,
-                            0
+                            1.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapF",
+                        "clip": "a-pteranodon-adult-flapF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapL",
+                        "clip": "a-pteranodon-adult-flapL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapR",
+                        "clip": "a-pteranodon-adult-flapR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapFastUp",
+                        "clip": "a-pteranodon-adult-flapFastUp",
                         "position": [
-                            0,
-                            90,
-                            0
+                            0.0,
+                            90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapFastUpL",
+                        "clip": "a-pteranodon-adult-flapFastUpL",
                         "position": [
-                            -1,
-                            90,
-                            0
+                            -1.0,
+                            90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapFastUpR",
+                        "clip": "a-pteranodon-adult-flapFastUpR",
                         "position": [
-                            1,
-                            90,
-                            0
+                            1.0,
+                            90.0,
+                            0.0
                         ]
                     }
                 ]
@@ -711,78 +711,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_FlappingFast",
+                "name": "bs-pteranodon-adult-flappingfast",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_FlapD",
+                        "clip": "a-pteranodon-adult-flapD",
                         "position": [
-                            0,
-                            -90,
-                            0
+                            0.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapDL",
+                        "clip": "a-pteranodon-adult-flapDL",
                         "position": [
-                            -1,
-                            -90,
-                            0
+                            -1.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapDR",
+                        "clip": "a-pteranodon-adult-flapDR",
                         "position": [
-                            1,
-                            -90,
-                            0
+                            1.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapFastUpL",
+                        "clip": "a-pteranodon-adult-flapFastUpL",
                         "position": [
-                            -1,
-                            90,
-                            0
+                            -1.0,
+                            90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapFastUpR",
+                        "clip": "a-pteranodon-adult-flapFastUpR",
                         "position": [
-                            1,
-                            90,
-                            0
+                            1.0,
+                            90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapFastF",
+                        "clip": "a-pteranodon-adult-flapFastF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapFastUp",
+                        "clip": "a-pteranodon-adult-flapFastUp",
                         "position": [
-                            0,
-                            90,
-                            0
+                            0.0,
+                            90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapFastR",
+                        "clip": "a-pteranodon-adult-flapFastR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapFastL",
+                        "clip": "a-pteranodon-adult-flapFastL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -799,46 +799,46 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_FlappingTurbulance",
+                "name": "bs-pteranodon-adult-flappingturbulance",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_FlapD_Turbulence",
+                        "clip": "a-pteranodon-adult-flapD-turbulence",
                         "position": [
-                            0,
-                            -90,
-                            0
+                            0.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapR_Turbulence",
+                        "clip": "a-pteranodon-adult-flapR-turbulence",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapU_Turbulence",
+                        "clip": "a-pteranodon-adult-flapU-turbulence",
                         "position": [
-                            0,
-                            90,
-                            0
+                            0.0,
+                            90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapF_Turbulence",
+                        "clip": "a-pteranodon-adult-flapF-turbulence",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_FlapL_Turbulence",
+                        "clip": "a-pteranodon-adult-flapL-turbulence",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -855,22 +855,22 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Fly_Slide",
+                "name": "bs-pteranodon-adult-fly-slide",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_HoverR_Slide",
+                        "clip": "a-pteranodon-adult-hoverR-slide",
                         "position": [
                             0.5,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_HoverL_Slide",
+                        "clip": "a-pteranodon-adult-hoverL-slide",
                         "position": [
                             -0.5,
-                            0,
-                            0
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -887,86 +887,86 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Gliding",
+                "name": "bs-pteranodon-adult-gliding",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_GlideF",
+                        "clip": "a-pteranodon-adult-glideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_DiveF",
+                        "clip": "a-pteranodon-adult-diveF",
                         "position": [
-                            0,
-                            -90,
-                            0
+                            0.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Thermal",
+                        "clip": "a-pteranodon-adult-thermal",
                         "position": [
-                            0,
-                            30,
-                            0
+                            0.0,
+                            30.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_ThermalL",
+                        "clip": "a-pteranodon-adult-thermalL",
                         "position": [
-                            -1,
-                            30,
-                            0
+                            -1.0,
+                            30.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_ThermalR",
+                        "clip": "a-pteranodon-adult-thermalR",
                         "position": [
-                            1,
-                            30,
-                            0
+                            1.0,
+                            30.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_GlideL",
+                        "clip": "a-pteranodon-adult-glideL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_GlideR",
+                        "clip": "a-pteranodon-adult-glideR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_GlideDR",
+                        "clip": "a-pteranodon-adult-glideDR",
                         "position": [
-                            1,
-                            -90,
-                            0
+                            1.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_GlideDL",
+                        "clip": "a-pteranodon-adult-glideDL",
                         "position": [
-                            -1,
-                            -90,
-                            0
+                            -1.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_DiveF60",
+                        "clip": "a-pteranodon-adult-diveF60",
                         "position": [
-                            0,
-                            -60,
-                            0
+                            0.0,
+                            -60.0,
+                            0.0
                         ]
                     }
                 ]
@@ -983,86 +983,86 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_GlidingDip",
+                "name": "bs-pteranodon-adult-glidingdip",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_GlideF_Dip",
+                        "clip": "a-pteranodon-adult-glideF-dip",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_DiveF",
+                        "clip": "a-pteranodon-adult-diveF",
                         "position": [
-                            0,
-                            -90,
-                            0
+                            0.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Thermal",
+                        "clip": "a-pteranodon-adult-thermal",
                         "position": [
-                            0,
-                            30,
-                            0
+                            0.0,
+                            30.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_ThermalL",
+                        "clip": "a-pteranodon-adult-thermalL",
                         "position": [
-                            -1,
-                            30,
-                            0
+                            -1.0,
+                            30.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_ThermalR",
+                        "clip": "a-pteranodon-adult-thermalR",
                         "position": [
-                            1,
-                            30,
-                            0
+                            1.0,
+                            30.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_GlideL",
+                        "clip": "a-pteranodon-adult-glideL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_GlideR",
+                        "clip": "a-pteranodon-adult-glideR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_GlideDR",
+                        "clip": "a-pteranodon-adult-glideDR",
                         "position": [
-                            1,
-                            -90,
-                            0
+                            1.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_GlideDL",
+                        "clip": "a-pteranodon-adult-glideDL",
                         "position": [
-                            -1,
-                            -90,
-                            0
+                            -1.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_DiveF60",
+                        "clip": "a-pteranodon-adult-diveF60",
                         "position": [
-                            0,
-                            -60,
-                            0
+                            0.0,
+                            -60.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1075,30 +1075,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_HillSlide",
+                "name": "bs-pteranodon-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_HillSlideF",
+                        "clip": "a-pteranodon-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_HillSlideL",
+                        "clip": "a-pteranodon-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_HillSlideR",
+                        "clip": "a-pteranodon-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1114,54 +1114,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Jumping",
+                "name": "bs-pteranodon-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_JumpVert",
+                        "clip": "a-pteranodon-adult-jumpVert",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_JumpHoriz",
+                        "clip": "a-pteranodon-adult-jumpHoriz",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_JumpHorizAscend",
+                        "clip": "a-pteranodon-adult-jumpHorizAscend",
                         "position": [
-                            2,
-                            800,
-                            0
+                            2.0,
+                            800.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_JumpHorizDescend",
+                        "clip": "a-pteranodon-adult-jumpHorizDescend",
                         "position": [
-                            2,
-                            -800,
-                            0
+                            2.0,
+                            -800.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_JumpVertDescend",
+                        "clip": "a-pteranodon-adult-jumpVertDescend",
                         "position": [
-                            0,
-                            -800,
-                            0
+                            0.0,
+                            -800.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_JumpVertAscend",
+                        "clip": "a-pteranodon-adult-jumpVertAscend",
                         "position": [
-                            0,
-                            800,
-                            0
+                            0.0,
+                            800.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1178,14 +1178,14 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Latch_Idle",
+                "name": "bs-pteranodon-adult-latch-idle",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_Latch_Idle",
+                        "clip": "a-pteranodon-adult-latch-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1202,54 +1202,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Latch_Move",
+                "name": "bs-pteranodon-adult-latch-move",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_Latch_MoveDown",
+                        "clip": "a-pteranodon-adult-latch-moveDown",
                         "position": [
-                            0,
-                            -2,
-                            0
+                            0.0,
+                            -2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Latch_MoveLeft",
+                        "clip": "a-pteranodon-adult-latch-moveLeft",
                         "position": [
-                            -2,
-                            0,
-                            0
+                            -2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Latch_MoveRight",
+                        "clip": "a-pteranodon-adult-latch-moveRight",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Latch_MoveUp",
+                        "clip": "a-pteranodon-adult-latch-moveUp",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Latch_Idle",
+                        "clip": "a-pteranodon-adult-latch-idle",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Latch_MoveDown",
+                        "clip": "a-pteranodon-adult-latch-moveDown",
                         "position": [
-                            0,
-                            -3,
-                            0
+                            0.0,
+                            -3.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1262,46 +1262,46 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Sliding",
+                "name": "bs-pteranodon-adult-sliding",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_Quad_SlideB",
+                        "clip": "a-pteranodon-adult-quad-slideB",
                         "position": [
-                            180,
-                            0,
-                            0
+                            180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Quad_SlideB",
+                        "clip": "a-pteranodon-adult-quad-slideB",
                         "position": [
-                            -180,
-                            0,
-                            0
+                            -180.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Quad_SlideF",
+                        "clip": "a-pteranodon-adult-quad-slideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Quad_SlideR",
+                        "clip": "a-pteranodon-adult-quad-slideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Quad_SlideL",
+                        "clip": "a-pteranodon-adult-quad-slideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1318,46 +1318,46 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Slipstream",
+                "name": "bs-pteranodon-adult-slipstream",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_Slipstream",
+                        "clip": "a-pteranodon-adult-slipstream",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SlipstreamL",
+                        "clip": "a-pteranodon-adult-slipstreamL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SlipstreamR",
+                        "clip": "a-pteranodon-adult-slipstreamR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SlipstreamD",
+                        "clip": "a-pteranodon-adult-slipstreamD",
                         "position": [
-                            0,
-                            -90,
-                            0
+                            0.0,
+                            -90.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SlipstreamU",
+                        "clip": "a-pteranodon-adult-slipstreamU",
                         "position": [
-                            0,
-                            90,
-                            0
+                            0.0,
+                            90.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1374,78 +1374,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Swimming",
+                "name": "bs-pteranodon-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_SwimF",
+                        "clip": "a-pteranodon-adult-swimF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SwimL",
+                        "clip": "a-pteranodon-adult-swimL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SwimR",
+                        "clip": "a-pteranodon-adult-swimR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SwimL",
+                        "clip": "a-pteranodon-adult-swimL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SwimF",
+                        "clip": "a-pteranodon-adult-swimF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SwimR",
+                        "clip": "a-pteranodon-adult-swimR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SwimF",
+                        "clip": "a-pteranodon-adult-swimF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SwimL",
+                        "clip": "a-pteranodon-adult-swimL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_SwimR",
+                        "clip": "a-pteranodon-adult-swimR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1461,38 +1461,38 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Walking",
+                "name": "bs-pteranodon-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_Quad_TrotF",
+                        "clip": "a-pteranodon-adult-quad-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Quad_WalkF",
+                        "clip": "a-pteranodon-adult-quad-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Quad_RunF",
+                        "clip": "a-pteranodon-adult-quad-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Quad_WalkF",
+                        "clip": "a-pteranodon-adult-quad-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1509,86 +1509,86 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Pteranodon_Adult_Walking_AdditiveLean",
+                "name": "bs-pteranodon-adult-walking-additivelean",
                 "samples": [
                     {
-                        "clip": "A_Pteranodon_Adult_WalkF_Lean_L",
+                        "clip": "a-pteranodon-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_WalkF_Lean_L",
+                        "clip": "a-pteranodon-adult-walkF-lean-l",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_TrotF_Lean_L",
+                        "clip": "a-pteranodon-adult-trotF-lean-l",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Run_Takeoff_Lean_L",
+                        "clip": "a-pteranodon-adult-run-takeoff-lean-l",
                         "position": [
-                            -1,
-                            4,
-                            0
+                            -1.0,
+                            4.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_RunF_Lean_L",
+                        "clip": "a-pteranodon-adult-runF-lean-l",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_WalkF_Lean_R",
+                        "clip": "a-pteranodon-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_WalkF_Lean_R",
+                        "clip": "a-pteranodon-adult-walkF-lean-r",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_TrotF_Lean_R",
+                        "clip": "a-pteranodon-adult-trotF-lean-r",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_RunF_Lean_R",
+                        "clip": "a-pteranodon-adult-runF-lean-r",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Pteranodon_Adult_Run_Takeoff_Lean_R",
+                        "clip": "a-pteranodon-adult-run-takeoff-lean-r",
                         "position": [
-                            1,
-                            4,
-                            0
+                            1.0,
+                            4.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1596,86 +1596,86 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 615756,
+    "bytes": 615784,
     "displayName": "Pteranodon",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.539479,
             "g": 0.234493,
             "b": 0.015996,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
+        "colorIrisSecondary": {
             "r": 0.539479,
             "g": 0.093059,
             "b": 0.015996,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.05,
             "g": 0.030563,
             "b": 0.026956,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 10,
-        "Iris_Outline_Scale": 0.8,
-        "Iris_Scale": 0.8,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.5,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 10.0,
+        "irisOutlineScale": 0.8,
+        "irisScale": 0.8,
+        "isCarcass": 0.0,
+        "pupilScale": 0.5,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp",
-        "T_AnimalEyes_Iris_1": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_1.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-1.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp",
+        "tAnimalEyesIris1": "characters/shared/textures/character/eye/animaleyes-iris-1.webp"
     },
     "id": "pteranodon",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pteranodon_body": "body",
-        "mi_pteranodon_body_runtimegore": "body",
-        "mi_pteranodon_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pteranodon-body": "body",
+        "mi-pteranodon-body-runtimegore": "body",
+        "mi-pteranodon-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/pteranodon/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "NeckGore",
-        "Pteranodon_Adult_Female",
-        "Pteranodon_Elder_Master",
-        "Pteranodon_Juvenile_Morph"
+        "body-gore",
+        "neck-gore",
+        "pteranodon-adult-female",
+        "pteranodon-elder-master",
+        "pteranodon-juvenile-morph"
     ],
     "name": "Pteranodon",
     "nativeGrowth": null,
@@ -1683,55 +1683,55 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.125
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.63
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.90000004
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
@@ -1740,192 +1740,192 @@ export const model: CharacterModel = {
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.125
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.63
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.90000004
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 1.2
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.3
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/pteranodon/textures/T_Pteranodon_Adult_Pattern_1.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/pteranodon/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/pteranodon/textures/T_Pteranodon_Detail_M.webp"
+        "baseMask": {
+            "path": "characters/pteranodon/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/pteranodon/textures/T_Pteranodon_N.webp"
+        "baseNormalMap": {
+            "path": "characters/pteranodon/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/pteranodon/textures/T_Pteranodon_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/pteranodon/textures/pteranodon-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/pteranodon/textures/T_Pteranodon_FX_M.webp"
+        "baseVfxMask": {
+            "path": "characters/pteranodon/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_4_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-4-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/pteranodon/textures/T_Pteranodon_Hatcling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/pteranodon/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/pteranodon/textures/T_Pteranodon_Juvenile_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/pteranodon/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/pteranodon/textures/T_Pteranodon_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/pteranodon/textures/pteranodon-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_4_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-4-n.webp"
         },
-        "T_Pteranodon_Detail_M": {
-            "path": "characters/pteranodon/textures/T_Pteranodon_Detail_M.webp"
+        "tPteranodonDetailM": {
+            "path": "characters/pteranodon/textures/base-mask.webp"
         },
-        "T_Pteranodon_FX_M": {
-            "path": "characters/pteranodon/textures/T_Pteranodon_FX_M.webp"
+        "tPteranodonFxM": {
+            "path": "characters/pteranodon/textures/base-vfx-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.05,
             "g": 0.038419,
             "b": 0.033334,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.4,
             "g": 0.362264,
             "b": 0.245283,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.5,
             "g": 0.436633,
             "b": 0.341584,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.15,
             "g": 0.115278,
             "b": 0.054167,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.75,
             "g": 0.43125,
             "b": 0.1125,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.035,
             "g": 0.03,
             "b": 0.025,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "Detail_Normal_Intensity": {
-            "r": 2,
-            "g": 2,
-            "b": 1,
-            "a": 1
+        "detailNormalIntensity": {
+            "r": 2.0,
+            "g": 2.0,
+            "b": 1.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.05339,
             "g": 0.05435,
             "b": 0.05448,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.35,
             "g": 0.25226068,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -1934,9 +1934,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/pteranodon/textures/T_Pteranodon_Adult_Pattern_1.webp",
-                "hatchling": "characters/pteranodon/textures/T_Pteranodon_Hatcling_Pattern.webp",
-                "juvenile": "characters/pteranodon/textures/T_Pteranodon_Juvenile_Pattern.webp"
+                "adult": "characters/pteranodon/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/pteranodon/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/pteranodon/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1945,23 +1945,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_RedLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_MagentaLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_BlueLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_CyanLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_GreenLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1972,23 +1972,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_RedLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_MagentaLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_BlueLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_CyanLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_GreenLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1999,23 +1999,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_RedLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_BlueLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_CyanLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_GreenLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -2026,23 +2026,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2053,23 +2053,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -2080,23 +2080,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2107,23 +2107,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_RedLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_MagentaLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_BlueLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_CyanLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_GreenLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2134,9 +2134,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/pteranodon/textures/T_Pteranodon_Adult_Pattern_2.webp",
-                "hatchling": "characters/pteranodon/textures/T_Pteranodon_Hatcling_Pattern.webp",
-                "juvenile": "characters/pteranodon/textures/T_Pteranodon_Juvenile_Pattern.webp"
+                "adult": "characters/pteranodon/textures/pteranodon-adult-pattern-2.webp",
+                "hatchling": "characters/pteranodon/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/pteranodon/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -2145,23 +2145,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_RedLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_MagentaLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_BlueLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_CyanLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_GreenLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -2172,23 +2172,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_RedLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_MagentaLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_BlueLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_CyanLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_GreenLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2199,23 +2199,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_RedLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_BlueLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_CyanLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_GreenLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -2226,23 +2226,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2253,23 +2253,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -2280,23 +2280,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2307,23 +2307,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_RedLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_MagentaLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_BlueLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_CyanLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_GreenLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2334,9 +2334,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/pteranodon/textures/T_Pteranodon_Adult_Pattern_3.webp",
-                "hatchling": "characters/pteranodon/textures/T_Pteranodon_Hatcling_Pattern.webp",
-                "juvenile": "characters/pteranodon/textures/T_Pteranodon_Juvenile_Pattern.webp"
+                "adult": "characters/pteranodon/textures/pteranodon-adult-pattern-3.webp",
+                "hatchling": "characters/pteranodon/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/pteranodon/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -2345,23 +2345,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_RedLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_MagentaLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_BlueLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_CyanLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_GreenLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -2372,23 +2372,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_RedLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_MagentaLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_BlueLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_CyanLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_GreenLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2399,23 +2399,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_RedLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_MagentaLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_BlueLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_CyanLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_GreenLayer.webp"
+                                "texture": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -2426,23 +2426,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.webp"
+                                "texture": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2453,23 +2453,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_RedLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_MagentaLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_BlueLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_CyanLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_GreenLayer.webp"
+                                "texture": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -2480,23 +2480,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2507,23 +2507,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_RedLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_MagentaLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_BlueLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_CyanLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_GreenLayer.webp"
+                                "texture": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -2532,222 +2532,222 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.2,
-        "Detail_Scale": 10,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0,
-        "Wet_Roughness": 0.28
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.2,
+        "detailScale": 10.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0,
+        "wetRoughness": 0.28
     },
     "textures": [
         {
-            "name": "T_Pteranodon_Palette1_BlueLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_BlueLayer.webp"
+            "name": "pteranodon-palette1-bluelayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Pteranodon_Palette1_CyanLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_CyanLayer.webp"
+            "name": "pteranodon-palette1-cyanlayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Pteranodon_Palette1_GreenLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_GreenLayer.webp"
+            "name": "pteranodon-palette1-greenlayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Pteranodon_Palette1_MagentaLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_MagentaLayer.webp"
+            "name": "pteranodon-palette1-magentalayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Pteranodon_Palette1_RedLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette1/T_Pteranodon_Palette1_RedLayer.webp"
+            "name": "pteranodon-palette1-redlayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette1/pteranodon-palette1-redlayer.webp"
         },
         {
-            "name": "T_Pteranodon_palette2_BlueLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_BlueLayer.webp"
+            "name": "pteranodon-palette2-bluelayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Pteranodon_palette2_CyanLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_CyanLayer.webp"
+            "name": "pteranodon-palette2-cyanlayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Pteranodon_palette2_GreenLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_GreenLayer.webp"
+            "name": "pteranodon-palette2-greenlayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Pteranodon_palette2_MagentaLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_MagentaLayer.webp"
+            "name": "pteranodon-palette2-magentalayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Pteranodon_palette2_RedLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette2/T_Pteranodon_palette2_RedLayer.webp"
+            "name": "pteranodon-palette2-redlayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette2/pteranodon-palette2-redlayer.webp"
         },
         {
-            "name": "T_Pteranodon_palette3_BlueLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_BlueLayer.webp"
+            "name": "pteranodon-palette3-bluelayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Pteranodon_palette3_CyanLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_CyanLayer.webp"
+            "name": "pteranodon-palette3-cyanlayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Pteranodon_palette3_GreenLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_GreenLayer.webp"
+            "name": "pteranodon-palette3-greenlayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Pteranodon_palette3_MagentaLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_MagentaLayer.webp"
+            "name": "pteranodon-palette3-magentalayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Pteranodon_palette3_RedLayer.webp",
-            "path": "characters/pteranodon/textures/Gradients/Palette3/T_Pteranodon_palette3_RedLayer.webp"
+            "name": "pteranodon-palette3-redlayer.webp",
+            "path": "characters/pteranodon/textures/gradients/palette3/pteranodon-palette3-redlayer.webp"
         },
         {
-            "name": "T_Pteranodon_Adult_Pattern_1.webp",
-            "path": "characters/pteranodon/textures/T_Pteranodon_Adult_Pattern_1.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/pteranodon/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Pteranodon_Adult_Pattern_2.webp",
-            "path": "characters/pteranodon/textures/T_Pteranodon_Adult_Pattern_2.webp"
+            "name": "pteranodon-adult-pattern-2.webp",
+            "path": "characters/pteranodon/textures/pteranodon-adult-pattern-2.webp"
         },
         {
-            "name": "T_Pteranodon_Adult_Pattern_3.webp",
-            "path": "characters/pteranodon/textures/T_Pteranodon_Adult_Pattern_3.webp"
+            "name": "pteranodon-adult-pattern-3.webp",
+            "path": "characters/pteranodon/textures/pteranodon-adult-pattern-3.webp"
         },
         {
-            "name": "T_Pteranodon_Detail_M.webp",
-            "path": "characters/pteranodon/textures/T_Pteranodon_Detail_M.webp"
+            "name": "base-mask.webp",
+            "path": "characters/pteranodon/textures/base-mask.webp"
         },
         {
-            "name": "T_Pteranodon_FX_M.webp",
-            "path": "characters/pteranodon/textures/T_Pteranodon_FX_M.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/pteranodon/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Pteranodon_Hatcling_Pattern.webp",
-            "path": "characters/pteranodon/textures/T_Pteranodon_Hatcling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/pteranodon/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Pteranodon_Juvenile_Pattern.webp",
-            "path": "characters/pteranodon/textures/T_Pteranodon_Juvenile_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/pteranodon/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Pteranodon_N.webp",
-            "path": "characters/pteranodon/textures/T_Pteranodon_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/pteranodon/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Pteranodon_RAC.webp",
-            "path": "characters/pteranodon/textures/T_Pteranodon_RAC.webp"
+            "name": "pteranodon-rac.webp",
+            "path": "characters/pteranodon/textures/pteranodon-rac.webp"
         },
         {
-            "name": "T_Deinosuchus_palette2_BlueLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_BlueLayer.webp"
+            "name": "deinosuchus-palette2-bluelayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette2_CyanLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_CyanLayer.webp"
+            "name": "deinosuchus-palette2-cyanlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette2_GreenLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_GreenLayer.webp"
+            "name": "deinosuchus-palette2-greenlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette2_MagentaLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_MagentaLayer.webp"
+            "name": "deinosuchus-palette2-magentalayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette2_RedLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_RedLayer.webp"
+            "name": "deinosuchus-palette2-redlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-redlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette3_BlueLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_BlueLayer.webp"
+            "name": "dryosaurus-palette3-bluelayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette3_CyanLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_CyanLayer.webp"
+            "name": "dryosaurus-palette3-cyanlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette3_GreenLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_GreenLayer.webp"
+            "name": "dryosaurus-palette3-greenlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette3_MagentaLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_MagentaLayer.webp"
+            "name": "dryosaurus-palette3-magentalayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Dryosaurus_palette3_RedLayer.webp",
-            "path": "characters/dryosaurus/textures/Gradients/Palette3/T_Dryosaurus_palette3_RedLayer.webp"
+            "name": "dryosaurus-palette3-redlayer.webp",
+            "path": "characters/dryosaurus/textures/gradients/palette3/dryosaurus-palette3-redlayer.webp"
         },
         {
-            "name": "T_Oviraptor_palette2_BlueLayer.webp",
-            "path": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_BlueLayer.webp"
+            "name": "oviraptor-palette2-bluelayer.webp",
+            "path": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Oviraptor_palette2_CyanLayer.webp",
-            "path": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_CyanLayer.webp"
+            "name": "oviraptor-palette2-cyanlayer.webp",
+            "path": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Oviraptor_palette2_GreenLayer.webp",
-            "path": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_GreenLayer.webp"
+            "name": "oviraptor-palette2-greenlayer.webp",
+            "path": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Oviraptor_palette2_MagentaLayer.webp",
-            "path": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_MagentaLayer.webp"
+            "name": "oviraptor-palette2-magentalayer.webp",
+            "path": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Oviraptor_palette2_RedLayer.webp",
-            "path": "characters/oviraptor/textures/Gradients/Palette2/T_Oviraptor_palette2_RedLayer.webp"
+            "name": "oviraptor-palette2-redlayer.webp",
+            "path": "characters/oviraptor/textures/gradients/palette2/oviraptor-palette2-redlayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_BlueLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_BlueLayer.webp"
+            "name": "triceratops-palette2-bluelayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_CyanLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_CyanLayer.webp"
+            "name": "triceratops-palette2-cyanlayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_GreenLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_GreenLayer.webp"
+            "name": "triceratops-palette2-greenlayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_MagentaLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_MagentaLayer.webp"
+            "name": "triceratops-palette2-magentalayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Triceratops_palette2_RedLayer.webp",
-            "path": "characters/triceratops/textures/Gradients/Palette2/T_Triceratops_palette2_RedLayer.webp"
+            "name": "triceratops-palette2-redlayer.webp",
+            "path": "characters/triceratops/textures/gradients/palette2/triceratops-palette2-redlayer.webp"
         }
     ],
     "animations": animations

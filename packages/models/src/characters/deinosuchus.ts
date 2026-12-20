@@ -15,30 +15,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Deinosuchus_Adult_HillSlide",
+                "name": "bs-deinosuchus-adult-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Adult_HillSlideF",
+                        "clip": "a-deinosuchus-adult-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_HillSlideL",
+                        "clip": "a-deinosuchus-adult-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_HillSlideR",
+                        "clip": "a-deinosuchus-adult-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -55,54 +55,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Adult_Injured_Legs_Walking",
+                "name": "bs-deinosuchus-adult-injured-legs-walking",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Adult_Injured_Leg_CrawlF",
+                        "clip": "a-deinosuchus-adult-injured-leg-crawlF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Injured_Leg_CrawlF",
+                        "clip": "a-deinosuchus-adult-injured-leg-crawlF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Injured_Leg_CrawlR",
+                        "clip": "a-deinosuchus-adult-injured-leg-crawlR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Injured_Leg_CrawlR",
+                        "clip": "a-deinosuchus-adult-injured-leg-crawlR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Injured_Leg_CrawlL",
+                        "clip": "a-deinosuchus-adult-injured-leg-crawlL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Injured_Leg_CrawlL",
+                        "clip": "a-deinosuchus-adult-injured-leg-crawlL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -110,7 +110,7 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Average"
                     },
                     {
@@ -119,14 +119,14 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Adult_Jumping",
+                "name": "bs-deinosuchus-adult-jumping",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Adult_Fall",
+                        "clip": "a-deinosuchus-adult-fall",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -143,78 +143,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Adult_Swimming",
+                "name": "bs-deinosuchus-adult-swimming",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_SlowF",
+                        "clip": "a-deinosuchus-adult-swim-slowF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_FastF",
+                        "clip": "a-deinosuchus-adult-swim-fastF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_FastL",
+                        "clip": "a-deinosuchus-adult-swim-fastL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_FastR",
+                        "clip": "a-deinosuchus-adult-swim-fastR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_SlowL",
+                        "clip": "a-deinosuchus-adult-swim-slowL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_SlowR",
+                        "clip": "a-deinosuchus-adult-swim-slowR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_SlowL",
+                        "clip": "a-deinosuchus-adult-swim-slowL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_SlowF",
+                        "clip": "a-deinosuchus-adult-swim-slowF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_SlowR",
+                        "clip": "a-deinosuchus-adult-swim-slowR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -222,7 +222,7 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Average"
                     },
                     {
@@ -231,78 +231,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Adult_Swimming_Down",
+                "name": "bs-deinosuchus-adult-swimming-down",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_DownF",
+                        "clip": "a-deinosuchus-adult-swim-slow-downF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Fast_DownF",
+                        "clip": "a-deinosuchus-adult-swim-fast-downF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Fast_DownL",
+                        "clip": "a-deinosuchus-adult-swim-fast-downL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Fast_DownR",
+                        "clip": "a-deinosuchus-adult-swim-fast-downR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_DownL",
+                        "clip": "a-deinosuchus-adult-swim-slow-downL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_DownR",
+                        "clip": "a-deinosuchus-adult-swim-slow-downR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_DownL",
+                        "clip": "a-deinosuchus-adult-swim-slow-downL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_DownF",
+                        "clip": "a-deinosuchus-adult-swim-slow-downF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_DownR",
+                        "clip": "a-deinosuchus-adult-swim-slow-downR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -310,7 +310,7 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Average"
                     },
                     {
@@ -319,78 +319,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Adult_Swimming_Up",
+                "name": "bs-deinosuchus-adult-swimming-up",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_UpF",
+                        "clip": "a-deinosuchus-adult-swim-slow-upF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Fast_UpF",
+                        "clip": "a-deinosuchus-adult-swim-fast-upF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Fast_UpL",
+                        "clip": "a-deinosuchus-adult-swim-fast-upL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Fast_UpR",
+                        "clip": "a-deinosuchus-adult-swim-fast-upR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_UpL",
+                        "clip": "a-deinosuchus-adult-swim-slow-upL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_UpR",
+                        "clip": "a-deinosuchus-adult-swim-slow-upR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_UpL",
+                        "clip": "a-deinosuchus-adult-swim-slow-upL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_UpF",
+                        "clip": "a-deinosuchus-adult-swim-slow-upF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_Swim_Slow_UpR",
+                        "clip": "a-deinosuchus-adult-swim-slow-upR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -407,102 +407,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Adult_Walking",
+                "name": "bs-deinosuchus-adult-walking",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Adult_WalkF",
+                        "clip": "a-deinosuchus-adult-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_WalkL",
+                        "clip": "a-deinosuchus-adult-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_WalkR",
+                        "clip": "a-deinosuchus-adult-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_RunL",
+                        "clip": "a-deinosuchus-adult-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_RunF",
+                        "clip": "a-deinosuchus-adult-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_RunR",
+                        "clip": "a-deinosuchus-adult-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_WalkF",
+                        "clip": "a-deinosuchus-adult-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_WalkL",
+                        "clip": "a-deinosuchus-adult-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_WalkR",
+                        "clip": "a-deinosuchus-adult-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_TrotF",
+                        "clip": "a-deinosuchus-adult-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_TrotL",
+                        "clip": "a-deinosuchus-adult-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_TrotR",
+                        "clip": "a-deinosuchus-adult-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -516,30 +516,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Deinosuchus_Adult_WaterWalk",
+                "name": "bs-deinosuchus-adult-waterwalk",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Adult_WaterSprint",
+                        "clip": "a-deinosuchus-adult-waterSprint",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_WaterWalk",
+                        "clip": "a-deinosuchus-adult-waterWalk",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Adult_WaterWalk",
+                        "clip": "a-deinosuchus-adult-waterWalk",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -552,30 +552,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Deinosuchus_Juvenile_HillSlide",
+                "name": "bs-deinosuchus-juvenile-hillslide",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Juvenile_HillSlideF",
+                        "clip": "a-deinosuchus-juvenile-hillSlideF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_HillSlideL",
+                        "clip": "a-deinosuchus-juvenile-hillSlideL",
                         "position": [
-                            90,
-                            0,
-                            0
+                            90.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_HillSlideR",
+                        "clip": "a-deinosuchus-juvenile-hillSlideR",
                         "position": [
-                            -90,
-                            0,
-                            0
+                            -90.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -592,54 +592,54 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Juvenile_Injured_Legs_Walking",
+                "name": "bs-deinosuchus-juvenile-injured-legs-walking",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Injured_Leg_CrawlF",
+                        "clip": "a-deinosuchus-juvenile-injured-leg-crawlF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Injured_Leg_CrawlF",
+                        "clip": "a-deinosuchus-juvenile-injured-leg-crawlF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Injured_Leg_CrawlR",
+                        "clip": "a-deinosuchus-juvenile-injured-leg-crawlR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Injured_Leg_CrawlR",
+                        "clip": "a-deinosuchus-juvenile-injured-leg-crawlR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Injured_Leg_CrawlL",
+                        "clip": "a-deinosuchus-juvenile-injured-leg-crawlL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Injured_Leg_CrawlL",
+                        "clip": "a-deinosuchus-juvenile-injured-leg-crawlL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     }
                 ]
@@ -647,7 +647,7 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Average"
                     },
                     {
@@ -656,14 +656,14 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Juvenile_Jumping",
+                "name": "bs-deinosuchus-juvenile-jumping",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Fall",
+                        "clip": "a-deinosuchus-juvenile-fall",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -671,7 +671,7 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Average"
                     },
                     {
@@ -680,78 +680,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Juvenile_Swimming",
+                "name": "bs-deinosuchus-juvenile-swimming",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_SlowF",
+                        "clip": "a-deinosuchus-juvenile-swim-slowF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_SlowL",
+                        "clip": "a-deinosuchus-juvenile-swim-slowL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_SlowR",
+                        "clip": "a-deinosuchus-juvenile-swim-slowR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_SlowR",
+                        "clip": "a-deinosuchus-juvenile-swim-slowR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_SlowF",
+                        "clip": "a-deinosuchus-juvenile-swim-slowF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_SlowL",
+                        "clip": "a-deinosuchus-juvenile-swim-slowL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_FastF",
+                        "clip": "a-deinosuchus-juvenile-swim-fastF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_FastL",
+                        "clip": "a-deinosuchus-juvenile-swim-fastL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_FastR",
+                        "clip": "a-deinosuchus-juvenile-swim-fastR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -759,7 +759,7 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Average"
                     },
                     {
@@ -768,78 +768,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Juvenile_Swimming_Down",
+                "name": "bs-deinosuchus-juvenile-swimming-down",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_DownF",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-downF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_DownR",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-downR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_DownL",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-downL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_DownL",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-downL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_DownF",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-downF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_DownR",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-downR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Fast_DownR",
+                        "clip": "a-deinosuchus-juvenile-swim-fast-downR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Fast_DownL",
+                        "clip": "a-deinosuchus-juvenile-swim-fast-downL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Fast_DownF",
+                        "clip": "a-deinosuchus-juvenile-swim-fast-downF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -847,7 +847,7 @@ export const model: CharacterModel = {
             {
                 "interpolation": [
                     {
-                        "interpolationTime": 1,
+                        "interpolationTime": 1.0,
                         "interpolationType": "EFilterInterpolationType::BSIT_Average"
                     },
                     {
@@ -856,78 +856,78 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Juvenile_Swimming_Up",
+                "name": "bs-deinosuchus-juvenile-swimming-up",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_UpF",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-upF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_UpL",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-upL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_UpR",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-upR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_UpR",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-upR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_UpL",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-upL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Slow_UpF",
+                        "clip": "a-deinosuchus-juvenile-swim-slow-upF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Fast_UpF",
+                        "clip": "a-deinosuchus-juvenile-swim-fast-upF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Fast_UpL",
+                        "clip": "a-deinosuchus-juvenile-swim-fast-upL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_Swim_Fast_UpR",
+                        "clip": "a-deinosuchus-juvenile-swim-fast-upR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -944,102 +944,102 @@ export const model: CharacterModel = {
                     },
                     {}
                 ],
-                "name": "BS_Deinosuchus_Juvenile_Walking",
+                "name": "bs-deinosuchus-juvenile-walking",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Juvenile_WalkF",
+                        "clip": "a-deinosuchus-juvenile-walkF",
                         "position": [
-                            0,
-                            1,
-                            0
+                            0.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_WalkL",
+                        "clip": "a-deinosuchus-juvenile-walkL",
                         "position": [
-                            -1,
-                            1,
-                            0
+                            -1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_WalkR",
+                        "clip": "a-deinosuchus-juvenile-walkR",
                         "position": [
-                            1,
-                            1,
-                            0
+                            1.0,
+                            1.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_RunL",
+                        "clip": "a-deinosuchus-juvenile-runL",
                         "position": [
-                            -1,
-                            3,
-                            0
+                            -1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_RunF",
+                        "clip": "a-deinosuchus-juvenile-runF",
                         "position": [
-                            0,
-                            3,
-                            0
+                            0.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_RunR",
+                        "clip": "a-deinosuchus-juvenile-runR",
                         "position": [
-                            1,
-                            3,
-                            0
+                            1.0,
+                            3.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_WalkF",
+                        "clip": "a-deinosuchus-juvenile-walkF",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_WalkL",
+                        "clip": "a-deinosuchus-juvenile-walkL",
                         "position": [
-                            -1,
-                            0,
-                            0
+                            -1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_WalkR",
+                        "clip": "a-deinosuchus-juvenile-walkR",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_TrotF",
+                        "clip": "a-deinosuchus-juvenile-trotF",
                         "position": [
-                            0,
-                            2,
-                            0
+                            0.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_TrotL",
+                        "clip": "a-deinosuchus-juvenile-trotL",
                         "position": [
-                            -1,
-                            2,
-                            0
+                            -1.0,
+                            2.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_TrotR",
+                        "clip": "a-deinosuchus-juvenile-trotR",
                         "position": [
-                            1,
-                            2,
-                            0
+                            1.0,
+                            2.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1053,30 +1053,30 @@ export const model: CharacterModel = {
                     {},
                     {}
                 ],
-                "name": "BS_Deinosuchus_Juvenile_WaterWalk",
+                "name": "bs-deinosuchus-juvenile-waterwalk",
                 "samples": [
                     {
-                        "clip": "A_Deinosuchus_Juvenile_WaterSprint",
+                        "clip": "a-deinosuchus-juvenile-waterSprint",
                         "position": [
-                            2,
-                            0,
-                            0
+                            2.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_WaterWalk",
+                        "clip": "a-deinosuchus-juvenile-waterWalk",
                         "position": [
-                            1,
-                            0,
-                            0
+                            1.0,
+                            0.0,
+                            0.0
                         ]
                     },
                     {
-                        "clip": "A_Deinosuchus_Juvenile_WaterWalk",
+                        "clip": "a-deinosuchus-juvenile-waterWalk",
                         "position": [
-                            0,
-                            0,
-                            0
+                            0.0,
+                            0.0,
+                            0.0
                         ]
                     }
                 ]
@@ -1084,144 +1084,144 @@ export const model: CharacterModel = {
         ],
         "transitions": []
     },
-    "bytes": 1465348,
+    "bytes": 1465440,
     "displayName": "Deinosuchus",
     "eyeColors": {
-        "Color_Iris_Primary": {
+        "colorIrisPrimary": {
             "r": 0.315,
             "g": 0.4,
             "b": 0.06,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Iris_Secondary": {
-            "r": 1,
+        "colorIrisSecondary": {
+            "r": 1.0,
             "g": 0.948258,
             "b": 0.149999,
-            "a": 1
+            "a": 1.0
         },
-        "Color_Sclera": {
+        "colorSclera": {
             "r": 0.015,
             "g": 0.005511,
             "b": 0.00375,
-            "a": 0
+            "a": 0.0
         },
-        "EyeCarcassColor": {
+        "eyeCarcassColor": {
             "r": 0.591667,
             "g": 0.71,
             "b": 0.650833,
-            "a": 0
+            "a": 0.0
         }
     },
     "eyeScalars": {
-        "Blink": 1,
-        "Iris_Blur": 1,
-        "Iris_Outline_Scale": 0.5,
-        "Iris_Scale": 0.6,
-        "IsCarcass": 0,
-        "Pupil Scale": 0.5,
-        "RefractionDepthBias": 0
+        "blink": 1.0,
+        "irisBlur": 1.0,
+        "irisOutlineScale": 0.5,
+        "irisScale": 0.6,
+        "isCarcass": 0.0,
+        "pupilScale": 0.5,
+        "refractionDepthBias": 0.0
     },
     "eyeTextures": {
-        "Iris Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp",
-        "Pupil Texture": "characters/shared/textures/Character/Eye/T_AnimalEyes_Pupil_1.webp",
-        "T_AnimalEyes_Iris_2": "characters/shared/textures/Character/Eye/T_AnimalEyes_Iris_2.webp"
+        "irisTexture": "characters/shared/textures/character/eye/animaleyes-iris-2.webp",
+        "pupilTexture": "characters/shared/textures/character/eye/animaleyes-pupil-1.webp",
+        "tAnimalEyesIris2": "characters/shared/textures/character/eye/animaleyes-iris-2.webp"
     },
     "id": "deinosuchus",
     "materialRoles": {
-        "m_masterskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur": "body",
-        "m_runtimegoreskin_dinosaur_vtx": "body",
-        "mi_compsognathus_body": "body",
-        "mi_compsognathus_body_runtimegore": "body",
-        "mi_compsognathus_body_vtx_runtimegore": "body",
-        "mi_compsognathus_eye": "eyes",
-        "mi_deinosuchus_body": "body",
-        "mi_deinosuchus_body_runtimegore": "body",
-        "mi_deinosuchus_eye": "eyes",
-        "mi_dinosaurskin_base_runtimegore": "body",
-        "mi_parasaurolophus_body": "body",
-        "mi_parasaurolophus_body_runtimegore": "body",
-        "mi_parasaurolophus_eye": "eyes",
-        "mi_psittacosaurus_body": "body",
-        "mi_psittacosaurus_body_masked": "body",
-        "mi_psittacosaurus_body_masked_runtimegore": "body",
-        "mi_psittacosaurus_body_runtimegore": "body",
-        "mi_psittacosaurus_eye": "eyes",
-        "mi_pterodactylus_body": "body",
-        "mi_pterodactylus_body_runtimegore": "body",
-        "mi_pterodactylus_body_vtx": "body",
-        "mi_pterodactylus_body_vtx_runtimegore": "body",
-        "mi_pterodactylus_eye": "eyes",
-        "mi_quetzalcoatlus_body": "body",
-        "mi_quetzalcoatlus_body_runtimegore": "body",
-        "mi_quetzalcoatlus_eye": "eyes",
-        "mi_spinosaurus_body_runtimegore": "body"
+        "m-masterskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur": "body",
+        "m-runtimegoreskin-dinosaur-vtx": "body",
+        "mi-compsognathus-body": "body",
+        "mi-compsognathus-body-runtimegore": "body",
+        "mi-compsognathus-body-vtx-runtimegore": "body",
+        "mi-compsognathus-eye": "eyes",
+        "mi-deinosuchus-body": "body",
+        "mi-deinosuchus-body-runtimegore": "body",
+        "mi-deinosuchus-eye": "eyes",
+        "mi-dinosaurskin-base-runtimegore": "body",
+        "mi-parasaurolophus-body": "body",
+        "mi-parasaurolophus-body-runtimegore": "body",
+        "mi-parasaurolophus-eye": "eyes",
+        "mi-psittacosaurus-body": "body",
+        "mi-psittacosaurus-body-masked": "body",
+        "mi-psittacosaurus-body-masked-runtimegore": "body",
+        "mi-psittacosaurus-body-runtimegore": "body",
+        "mi-psittacosaurus-eye": "eyes",
+        "mi-pterodactylus-body": "body",
+        "mi-pterodactylus-body-runtimegore": "body",
+        "mi-pterodactylus-body-vtx": "body",
+        "mi-pterodactylus-body-vtx-runtimegore": "body",
+        "mi-pterodactylus-eye": "eyes",
+        "mi-quetzalcoatlus-body": "body",
+        "mi-quetzalcoatlus-body-runtimegore": "body",
+        "mi-quetzalcoatlus-eye": "eyes",
+        "mi-spinosaurus-body-runtimegore": "body"
     },
     "model": "characters/deinosuchus/model.glb",
     "morphTargets": [
-        "BodyGore",
-        "Deinosuchus_Elder_Master",
-        "Deinosuchus_Juvenile_Morph",
-        "LegGore",
-        "NeckGore"
+        "body-gore",
+        "deinosuchus-elder-master",
+        "deinosuchus-juvenile-morph",
+        "leg-gore",
+        "neck-gore"
     ],
     "name": "Deinosuchus",
     "nativeGrowth": {
         "curve": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
-                "value": 0
+                "time": 0.0,
+                "value": 0.0
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.25
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.65
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 0.75000006
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
-                "value": 1
+                "time": 1.0,
+                "value": 1.0
             }
         ],
         "flags": {},
@@ -1231,282 +1231,282 @@ export const model: CharacterModel = {
     "scaleCurves": {
         "ordinary": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.045
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.13
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.75
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 1.05
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.1
             }
         ],
         "prime": [
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 0,
+                "time": 0.0,
                 "value": 0.045
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.25,
                 "value": 0.13
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.375,
                 "value": 0.3
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.5,
                 "value": 0.5
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.625,
                 "value": 0.75
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
                 "time": 0.75,
                 "value": 1.05
             },
             {
-                "arriveTangent": 0,
-                "arriveTangentWeight": 0,
+                "arriveTangent": 0.0,
+                "arriveTangentWeight": 0.0,
                 "interpMode": "RCIM_Linear",
-                "leaveTangent": 0,
-                "leaveTangentWeight": 0,
+                "leaveTangent": 0.0,
+                "leaveTangentWeight": 0.0,
                 "tangentMode": "RCTM_Auto",
                 "tangentWeightMode": "RCTWM_WeightedNone",
-                "time": 1,
+                "time": 1.0,
                 "value": 1.3
             }
         ]
     },
     "skinBindings": {
-        "Adult_Base_ColorOverlay": {
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_Adult_Pattern_M.webp"
+        "adultBaseColorOverlay": {
+            "path": "characters/deinosuchus/textures/adult-base-color-overlay.webp"
         },
-        "Base_Mask": {
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_Detail_M.webp"
+        "baseMask": {
+            "path": "characters/deinosuchus/textures/base-mask.webp"
         },
-        "Base_NormalMap": {
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_N.webp"
+        "baseNormalMap": {
+            "path": "characters/deinosuchus/textures/base-normal-map.webp"
         },
-        "Base_RoughAlbedoCavityMap": {
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_RAC.webp"
+        "baseRoughAlbedoCavityMap": {
+            "path": "characters/deinosuchus/textures/deinosuchus-rac.webp"
         },
-        "Base_VFX_Mask": {
-            "path": "characters/deinosuchus/textures/Deinosuchus_Mask_Face_Gore.webp"
+        "baseVfxMask": {
+            "path": "characters/deinosuchus/textures/base-vfx-mask.webp"
         },
-        "BonePositionTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "bonePositionTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneRotationTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneRotationTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "BoneWeightsTexture": {
-            "path": "characters/shared/textures/DefaultTexture.webp"
+        "boneWeightsTexture": {
+            "path": "characters/shared/textures/defaulttexture.webp"
         },
-        "Deinosuchus_Mask_Face_Gore": {
-            "path": "characters/deinosuchus/textures/Deinosuchus_Mask_Face_Gore.webp"
+        "deinosuchusMaskFaceGore": {
+            "path": "characters/deinosuchus/textures/base-vfx-mask.webp"
         },
-        "Detail_NormalMap": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "detailNormalMap": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "Hatchling_Base_ColorOverlay": {
-            "path": "characters/deinosuchus/textures/T_Deino_Hatchling_Pattern.webp"
+        "hatchlingBaseColorOverlay": {
+            "path": "characters/deinosuchus/textures/hatchling-base-color-overlay.webp"
         },
-        "Juvenile_Base_ColorOverlay": {
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_Juvie_Pattern.webp"
+        "juvenileBaseColorOverlay": {
+            "path": "characters/deinosuchus/textures/juvenile-base-color-overlay.webp"
         },
-        "PM_Diffuse": {
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_RAC.webp"
+        "pmDiffuse": {
+            "path": "characters/deinosuchus/textures/deinosuchus-rac.webp"
         },
-        "PM_Normals": {
-            "path": "characters/shared/textures/Character/Skin/T_DinoSkinDetail_5_N.webp"
+        "pmNormals": {
+            "path": "characters/shared/textures/character/skin/dinoskindetail-5-n.webp"
         },
-        "T_Deinosuchus_Detail_M": {
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_Detail_M.webp"
+        "tDeinosuchusDetailM": {
+            "path": "characters/deinosuchus/textures/base-mask.webp"
         }
     },
     "skinColors": {
-        "ClawColor": {
+        "clawColor": {
             "r": 0.1,
             "g": 0.089582,
             "b": 0.065104,
-            "a": 1
+            "a": 1.0
         },
-        "Color1_RedLayer": {
+        "color1RedLayer": {
             "r": 0.1,
             "g": 0.034375,
             "b": 0.025,
-            "a": 1
+            "a": 1.0
         },
-        "Color2_GreenLayer": {
+        "color2GreenLayer": {
             "r": 0.35,
             "g": 0.29391,
             "b": 0.175,
-            "a": 1
+            "a": 1.0
         },
-        "Color3_BlueLayer": {
+        "color3BlueLayer": {
             "r": 0.05,
             "g": 0.05,
             "b": 0.05,
-            "a": 1
+            "a": 1.0
         },
-        "Color4_CyanLayer": {
+        "color4CyanLayer": {
             "r": 0.15,
             "g": 0.106197,
             "b": 0.0525,
-            "a": 1
+            "a": 1.0
         },
-        "Color5_MagentaLayer": {
+        "color5MagentaLayer": {
             "r": 0.015,
             "g": 0.015,
             "b": 0.015,
-            "a": 1
+            "a": 1.0
         },
-        "Color6_YellowLayer": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 1
+        "color6YellowLayer": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
         },
-        "Detail_Normal_Intensity": {
-            "r": 2,
-            "g": 2,
-            "b": 1,
-            "a": 1
+        "detailNormalIntensity": {
+            "r": 2.0,
+            "g": 2.0,
+            "b": 1.0,
+            "a": 1.0
         },
-        "MinBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "minBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "MouthColor": {
+        "mouthColor": {
             "r": 0.3,
             "g": 0.172007,
             "b": 0.112719,
-            "a": 1
+            "a": 1.0
         },
-        "SizeBBox": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
+        "sizeBBox": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
         },
-        "TeethColor": {
+        "teethColor": {
             "r": 0.45,
             "g": 0.3675,
             "b": 0.2025,
-            "a": 1
+            "a": 1.0
         }
     },
     "skinMasked": false,
@@ -1515,9 +1515,9 @@ export const model: CharacterModel = {
             "name": "Pattern1",
             "nativeIndex": 0,
             "textures": {
-                "adult": "characters/deinosuchus/textures/T_Deinosuchus_Adult_Pattern_M.webp",
-                "hatchling": "characters/deinosuchus/textures/T_Deino_Hatchling_Pattern.webp",
-                "juvenile": "characters/deinosuchus/textures/T_Deinosuchus_Juvie_Pattern.webp"
+                "adult": "characters/deinosuchus/textures/adult-base-color-overlay.webp",
+                "hatchling": "characters/deinosuchus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/deinosuchus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1526,23 +1526,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1553,23 +1553,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1580,23 +1580,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1607,9 +1607,9 @@ export const model: CharacterModel = {
             "name": "Pattern2",
             "nativeIndex": 1,
             "textures": {
-                "adult": "characters/deinosuchus/textures/T_Deino_Adult_Pattern_2.webp",
-                "hatchling": "characters/deinosuchus/textures/T_Deino_Hatchling_Pattern.webp",
-                "juvenile": "characters/deinosuchus/textures/T_Deinosuchus_Juvie_Pattern.webp"
+                "adult": "characters/deinosuchus/textures/deino-adult-pattern-2.webp",
+                "hatchling": "characters/deinosuchus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/deinosuchus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1618,23 +1618,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1645,23 +1645,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1672,23 +1672,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1699,9 +1699,9 @@ export const model: CharacterModel = {
             "name": "Pattern3",
             "nativeIndex": 2,
             "textures": {
-                "adult": "characters/deinosuchus/textures/T_Deinosuchus_Adult_Pattern_3.webp",
-                "hatchling": "characters/deinosuchus/textures/T_Deino_Hatchling_Pattern.webp",
-                "juvenile": "characters/deinosuchus/textures/T_Deinosuchus_Juvie_Pattern.webp"
+                "adult": "characters/deinosuchus/textures/deinosuchus-adult-pattern-3.webp",
+                "hatchling": "characters/deinosuchus/textures/hatchling-base-color-overlay.webp",
+                "juvenile": "characters/deinosuchus/textures/juvenile-base-color-overlay.webp"
             },
             "themes": [
                 {
@@ -1710,23 +1710,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-greenlayer.webp"
                             }
                         ]
                     }
@@ -1737,23 +1737,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-greenlayer.webp"
                             }
                         ]
                     }
@@ -1764,23 +1764,23 @@ export const model: CharacterModel = {
                         "colorsBySection": [
                             {
                                 "key": "Male Display",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_RedLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-redlayer.webp"
                             },
                             {
                                 "key": "Markings",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_MagentaLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-magentalayer.webp"
                             },
                             {
                                 "key": "Flank",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_BlueLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-bluelayer.webp"
                             },
                             {
                                 "key": "Body",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_CyanLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-cyanlayer.webp"
                             },
                             {
                                 "key": "Underbelly",
-                                "texture": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_GreenLayer.webp"
+                                "texture": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-greenlayer.webp"
                             }
                         ]
                     }
@@ -1789,141 +1789,141 @@ export const model: CharacterModel = {
         }
     ],
     "skinScalars": {
-        "BloodAmount": 0,
-        "BoneWeightsRowsPerFrame": 0,
-        "CarcassGoreTiling": 0.5,
-        "Detail_Scale": 12,
-        "DirectionWet": 0,
-        "DirtAmount": 0,
-        "DryBloodAmount": 0,
-        "DryDuckweedAmount": 0,
-        "DryMudAmount": 0,
-        "DuckweedAmount": 0,
-        "DustAmount": 0,
-        "EndFrame": 0,
-        "Frame": 0,
-        "FullWetAmount": 0,
-        "GrowthAmount": 1,
-        "HatchlingToJuvenilePoint": 0.33,
-        "IsEnvenomated": 0,
-        "IsFemale": 0,
-        "IsHallucinating": 0,
-        "IsSignaling": 0,
-        "LowFood": 0,
-        "LowHealth": 0,
-        "MorphCarcassGore": 0,
-        "MouthGore": 0,
-        "MudAmount": 0,
-        "NumBones": 0,
-        "NumFrames": 1,
-        "Playrate": 1,
-        "PrevFrame": 0,
-        "RefractionDepthBias": 0,
-        "RottenCarcassGore": 0,
-        "SS_Mask_Intensity": 0.2,
-        "SampleRate": 30,
-        "SandAmount": 0,
-        "SkinNoiseTiling": 8,
-        "StartFrame": 0,
-        "TimeOffset": 0,
-        "VomitAmount": 0
+        "bloodAmount": 0.0,
+        "boneWeightsRowsPerFrame": 0.0,
+        "carcassGoreTiling": 0.5,
+        "detailScale": 12.0,
+        "directionWet": 0.0,
+        "dirtAmount": 0.0,
+        "dryBloodAmount": 0.0,
+        "dryDuckweedAmount": 0.0,
+        "dryMudAmount": 0.0,
+        "duckweedAmount": 0.0,
+        "dustAmount": 0.0,
+        "endFrame": 0.0,
+        "frame": 0.0,
+        "fullWetAmount": 0.0,
+        "growthAmount": 1.0,
+        "hatchlingToJuvenilePoint": 0.33,
+        "isEnvenomated": 0.0,
+        "isFemale": 0.0,
+        "isHallucinating": 0.0,
+        "isSignaling": 0.0,
+        "lowFood": 0.0,
+        "lowHealth": 0.0,
+        "morphCarcassGore": 0.0,
+        "mouthGore": 0.0,
+        "mudAmount": 0.0,
+        "numBones": 0.0,
+        "numFrames": 1.0,
+        "playrate": 1.0,
+        "prevFrame": 0.0,
+        "refractionDepthBias": 0.0,
+        "rottenCarcassGore": 0.0,
+        "ssMaskIntensity": 0.2,
+        "sampleRate": 30.0,
+        "sandAmount": 0.0,
+        "skinNoiseTiling": 8.0,
+        "startFrame": 0.0,
+        "timeOffset": 0.0,
+        "vomitAmount": 0.0
     },
     "textures": [
         {
-            "name": "Deinosuchus_Mask_Face_Gore.webp",
-            "path": "characters/deinosuchus/textures/Deinosuchus_Mask_Face_Gore.webp"
+            "name": "base-vfx-mask.webp",
+            "path": "characters/deinosuchus/textures/base-vfx-mask.webp"
         },
         {
-            "name": "T_Deinosuchus_Palette1_BlueLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_BlueLayer.webp"
+            "name": "deinosuchus-palette1-bluelayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-bluelayer.webp"
         },
         {
-            "name": "T_Deinosuchus_Palette1_CyanLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_CyanLayer.webp"
+            "name": "deinosuchus-palette1-cyanlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-cyanlayer.webp"
         },
         {
-            "name": "T_Deinosuchus_Palette1_GreenLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_GreenLayer.webp"
+            "name": "deinosuchus-palette1-greenlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-greenlayer.webp"
         },
         {
-            "name": "T_Deinosuchus_Palette1_MagentaLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_MagentaLayer.webp"
+            "name": "deinosuchus-palette1-magentalayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-magentalayer.webp"
         },
         {
-            "name": "T_Deinosuchus_Palette1_RedLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette1/T_Deinosuchus_Palette1_RedLayer.webp"
+            "name": "deinosuchus-palette1-redlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette1/deinosuchus-palette1-redlayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette2_BlueLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_BlueLayer.webp"
+            "name": "deinosuchus-palette2-bluelayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-bluelayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette2_CyanLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_CyanLayer.webp"
+            "name": "deinosuchus-palette2-cyanlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-cyanlayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette2_GreenLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_GreenLayer.webp"
+            "name": "deinosuchus-palette2-greenlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-greenlayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette2_MagentaLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_MagentaLayer.webp"
+            "name": "deinosuchus-palette2-magentalayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-magentalayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette2_RedLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette2/T_Deinosuchus_palette2_RedLayer.webp"
+            "name": "deinosuchus-palette2-redlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette2/deinosuchus-palette2-redlayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette3_BlueLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_BlueLayer.webp"
+            "name": "deinosuchus-palette3-bluelayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-bluelayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette3_CyanLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_CyanLayer.webp"
+            "name": "deinosuchus-palette3-cyanlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-cyanlayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette3_GreenLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_GreenLayer.webp"
+            "name": "deinosuchus-palette3-greenlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-greenlayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette3_MagentaLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_MagentaLayer.webp"
+            "name": "deinosuchus-palette3-magentalayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-magentalayer.webp"
         },
         {
-            "name": "T_Deinosuchus_palette3_RedLayer.webp",
-            "path": "characters/deinosuchus/textures/Gradients/Palette3/T_Deinosuchus_palette3_RedLayer.webp"
+            "name": "deinosuchus-palette3-redlayer.webp",
+            "path": "characters/deinosuchus/textures/gradients/palette3/deinosuchus-palette3-redlayer.webp"
         },
         {
-            "name": "T_Deino_Adult_Pattern_2.webp",
-            "path": "characters/deinosuchus/textures/T_Deino_Adult_Pattern_2.webp"
+            "name": "deino-adult-pattern-2.webp",
+            "path": "characters/deinosuchus/textures/deino-adult-pattern-2.webp"
         },
         {
-            "name": "T_Deino_Hatchling_Pattern.webp",
-            "path": "characters/deinosuchus/textures/T_Deino_Hatchling_Pattern.webp"
+            "name": "hatchling-base-color-overlay.webp",
+            "path": "characters/deinosuchus/textures/hatchling-base-color-overlay.webp"
         },
         {
-            "name": "T_Deinosuchus_Adult_Pattern_3.webp",
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_Adult_Pattern_3.webp"
+            "name": "deinosuchus-adult-pattern-3.webp",
+            "path": "characters/deinosuchus/textures/deinosuchus-adult-pattern-3.webp"
         },
         {
-            "name": "T_Deinosuchus_Adult_Pattern_M.webp",
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_Adult_Pattern_M.webp"
+            "name": "adult-base-color-overlay.webp",
+            "path": "characters/deinosuchus/textures/adult-base-color-overlay.webp"
         },
         {
-            "name": "T_Deinosuchus_Detail_M.webp",
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_Detail_M.webp"
+            "name": "base-mask.webp",
+            "path": "characters/deinosuchus/textures/base-mask.webp"
         },
         {
-            "name": "T_Deinosuchus_Juvie_Pattern.webp",
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_Juvie_Pattern.webp"
+            "name": "juvenile-base-color-overlay.webp",
+            "path": "characters/deinosuchus/textures/juvenile-base-color-overlay.webp"
         },
         {
-            "name": "T_Deinosuchus_N.webp",
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_N.webp"
+            "name": "base-normal-map.webp",
+            "path": "characters/deinosuchus/textures/base-normal-map.webp"
         },
         {
-            "name": "T_Deinosuchus_RAC.webp",
-            "path": "characters/deinosuchus/textures/T_Deinosuchus_RAC.webp"
+            "name": "deinosuchus-rac.webp",
+            "path": "characters/deinosuchus/textures/deinosuchus-rac.webp"
         }
     ],
     "animations": animations
