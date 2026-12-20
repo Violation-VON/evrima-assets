@@ -7,18 +7,19 @@
   "client_manifest": "2660765991604257527",
   "counts": {
     ".glb": 8838,
-    ".json": 4,
+    ".json": 5,
     ".png": 0,
     ".webp": 818
   },
   "data": {
     "characters": "characters.json",
     "migration": "zones/migration.json",
+    "mutations": "mutations.json",
     "patrol": "zones/patrol.json",
     "sanctuaries": "zones/sanctuaries.json"
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v7-e677f2eeba2336a0680b6fe22e6e8696675e26a89443fc79927fe36ebeaf8782-three-0.187.0",
+  "extraction_fingerprint": "v7-856a6bc142535796d038925e2be71ecb330cbcbdf93becc9ce43b16718335ad6-three-0.187.0",
   "files": [
     {
       "bytes": 1157980,
@@ -48306,7 +48307,12 @@
       "source_path": "Gateway runtime reflection"
     },
     {
-      "bytes": 253006,
+      "bytes": 11978,
+      "path": "mutations.json",
+      "source_path": "TICharacterBase.LifecycleMutationsList"
+    },
+    {
+      "bytes": 253028,
       "path": "zones/migration.json",
       "source_path": "Gateway runtime reflection"
     },
@@ -48316,12 +48322,12 @@
       "source_path": "Gateway runtime reflection"
     },
     {
-      "bytes": 283329,
+      "bytes": 283311,
       "path": "zones/sanctuaries.json",
       "source_path": "Gateway runtime reflection"
     }
   ],
-  "schema_version": 9,
+  "schema_version": 10,
   "server_app_id": 412680,
   "server_build_id": "27525464",
   "shared": {
