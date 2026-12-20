@@ -105,7 +105,10 @@ def schema_keys(mapping):
 def model_fields(model):
     model = dict(model)
     for field in ("eyeColors", "skinColors"):
-        model[field] = {key: schema_keys(value) for key, value in model[field].items()}
+        model[field] = {
+            key: {channel.lower(): value[channel] for channel in ("R", "G", "B", "A")}
+            for key, value in model[field].items()
+        }
     growth = model["nativeGrowth"]
     if growth is not None:
         model["nativeGrowth"] = {**growth, "curve": [schema_keys(key) for key in growth["curve"]]}

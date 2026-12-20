@@ -13,12 +13,11 @@ export interface Animation {
     refPoseType?: number;
 }
 
-export interface Color {
+export interface LinearColor {
     r: number;
     g: number;
     b: number;
     a: number;
-    hex: string;
 }
 
 export interface CurveKey {
@@ -96,7 +95,7 @@ export interface CharacterModel {
     animationGraph: AnimationGraph;
     bytes: number;
     displayName: string;
-    eyeColors: Record<string, Color>;
+    eyeColors: Record<string, LinearColor>;
     eyeScalars: Record<string, number>;
     eyeTextures: Record<string, string>;
     materialRoles: Record<string, string>;
@@ -108,7 +107,7 @@ export interface CharacterModel {
         prime: CurveKey[];
     } | null;
     skinBindings: Record<string, { path: string }>;
-    skinColors: Record<string, Color>;
+    skinColors: Record<string, LinearColor>;
     skinMasked: boolean;
     skinPatterns: SkinPattern[];
     skinScalars: Record<string, number>;
