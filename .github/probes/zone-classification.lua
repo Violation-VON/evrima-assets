@@ -244,52 +244,103 @@ local function exportMutations()
     return mutations
 end
 
-
-local function describe(value, kind)
-    if type(value) == "boolean" or type(value) == "number" or type(value) == "string" then return tostring(value) end
-    if kind == "NameProperty" or kind == "TextProperty" or kind == "StrProperty" then return value:ToString() end
-    if kind == "ObjectProperty" or kind == "ClassProperty" then
-        if not value:IsValid() then return "null" end
-        local ok, label = pcall(function() return value.ZoneDebugLabel:ToString() end)
-        return ok and label or value:GetFullName()
-    end
-    if kind == "ArrayProperty" then return "num:" .. tostring(value:GetArrayNum()) end
-    if kind == "SetProperty" then return "num:" .. tostring(value:GetNum()) end
-    return nil
-end
-
 local function exportGameData()
-    progress("Inspecting native spawners and migration manager")
-    local classes = {"TIEdibleSpawner", "TIMigrationManager"}
-    for _, name in ipairs(classes) do
-        local class = StaticFindObject("/Script/TheIsle." .. name)
-        assert(class:IsValid(), name .. " not found")
-        local props = {}
-        class:ForEachProperty(function(prop)
-            local n, k = prop:GetFName():ToString(), prop:GetClass():GetFName():ToString()
-            props[#props+1] = {n=n,k=k}
-            print("[ZoneProbe] property " .. name .. " " .. n .. " " .. k .. "\n")
-        end)
-        class:ForEachFunction(function(func)
-            print("[ZoneProbe] function " .. name .. " " .. func:GetFName():ToString() .. "\n")
-        end)
-        local instances = FindAllOf(name) or {}
-        print("[ZoneProbe] objects " .. name .. " " .. #instances .. "\n")
-        for _, obj in ipairs(instances) do
-            if obj:IsValid() then
-                local full = obj:GetFullName()
-                local row = {object=full}
-                for _, prop in ipairs(props) do
-                    local ok, val = pcall(function() return describe(obj[prop.n], prop.k) end)
-                    if ok and val ~= nil then row[prop.n] = val end
+    local characters = {}
+    -- The game mode exposes the cooked roster, including disabled species.
+    -- EDietType is a native enum; do not infer diets from species names.
+    local dietNames = {[0] = "carnivore", [1] = "herbivore", [2] = "omnivore"}
+    progress("Reading native character registry")
+    local modes = FindAllOf("TIGameModeBase") or {}
+    for _, mode in ipairs(modes) do
+        if placed(mode) then
+            for _, field in ipairs({"CookedClasses", "AvailableClasses"}) do
+                -- UE4SS v4.0.0 grows a TArray on out-of-bounds reads.
+                -- Never use ipairs on native arrays: snapshot Num and stay in bounds.
+                local nativeClasses = mode[field]
+                local count = nativeClasses:GetArrayNum()
+                progress(string.format("Reading %s (%d entries)", field, count))
+                for index = 1, count do
+                    local item = nativeClasses[index]
+                    local name = item.Name:ToString()
+                    local diet = dietNames[item.Diet]
+                    -- Only entries belonging to the three character-selection
+                    -- categories are part of the published character catalogue.
+                    if diet then
+                        if characters[name] then
+                            assert(characters[name].diet == diet, "Conflicting diet for " .. name)
+                        else
+                            characters[name] = {name = name, diet = diet}
+                        end
+                    elseif item.Diet ~= 3 and item.Diet ~= 4 then
+                        error("Unknown EDietType for " .. name .. ": " .. tostring(item.Diet))
+                    end
                 end
-                print("[ZoneProbe] instance " .. json(row) .. "\n")
             end
         end
     end
-    -- This is a read-only probe; no authored output is published.
+    assert(next(characters), "No native cooked character classes found")
+
+    progress("Reading native migration manager's spawner registry")
+    local zones = {migration = {}, patrol = {}, sanctuaries = {}}
+    local counts = {migration = 0, patrol = 0, sanctuaries = 0}
+    local managers = FindAllOf("TIMigrationManager") or {}
+    local registry
+    for _, manager in ipairs(managers) do
+        if manager:IsValid() and manager.AllEdibleSpawners:GetArrayNum() > 0 then
+            assert(not registry, "Multiple populated native migration registries")
+            registry = manager.AllEdibleSpawners
+        end
+    end
+    assert(registry, "Native migration manager has no registered spawners")
+    local seen = {}
+    local excluded = 0
+    local registeredCount = registry:GetArrayNum()
+    for index = 1, registeredCount do
+        local zone = registry[index]
+        assert(zone:IsValid(), "Invalid native registered spawner")
+        local label = zone.ZoneDebugLabel:ToString()
+        assert(label ~= "" and not seen[label], "Missing or duplicate native zone name: " .. label)
+        seen[label] = true
+        local speciesMigration = zone.bEligibleForSpeciesMigration
+        local playerMigration = zone.bEligibleForPlayerMigration
+        local migrationEnabled = zone.bShouldUseMigration
+        local sanctuary = zone.bJuvenilesZone or zone.bCarnivoreSanctuary
+        assert(type(speciesMigration) == "boolean" and type(playerMigration) == "boolean" and
+               type(migrationEnabled) == "boolean" and type(sanctuary) == "boolean",
+               "Missing native spawner flags: " .. label)
+        local category
+        if sanctuary then
+            category = "sanctuaries"
+        elseif migrationEnabled then
+            -- Patrol is the legacy export name for migration-enabled spawners
+            -- that cannot independently be selected for either migration type.
+            category = (speciesMigration or playerMigration) and "migration" or "patrol"
+        else
+            -- Ordinary food spawners are not eligible zones even if their
+            -- eligibility flags have the default value of true.
+            excluded = excluded + 1
+        end
+        print(string.format("[NativeDataExtractor] Zone %s: %s (enabled=%s species=%s player=%s sanctuary=%s)\n",
+            label, category or "excluded food spawner", tostring(migrationEnabled),
+            tostring(speciesMigration), tostring(playerMigration), tostring(sanctuary)))
+        if category then
+            mark("progress: Reading geometry for " .. label)
+            zones[category][label] = zoneGeometry(zone)
+            counts[category] = counts[category] + 1
+        end
+    end
+    local total = excluded
+    for category, count in pairs(counts) do
+        assert(count > 0, "No native " .. category .. " geometry found")
+        total = total + count
+        print(string.format("[NativeDataExtractor] %s: %d zones\n", category, count))
+    end
+    assert(total == registeredCount, "Zone classification lost registered spawners")
+    print(string.format("[NativeDataExtractor] Excluded %d non-migration food spawners\n", excluded))
+    local mutations = exportMutations()
+    progress("Writing native game data")
     local output = assert(io.open(os.getenv("EVRIMA_GAME_DATA"), "w"))
-    output:write("{}")
+    output:write(json({characters = characters, zones = zones, mutations = mutations}))
     output:close()
 end
 

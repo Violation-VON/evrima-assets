@@ -32,7 +32,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/evrima-assets/server
           key: evrima-server-v1-${{ steps.build.outputs.id }}
-      - name: Inspect native spawner and manager properties
+      - name: Verify native registry classification
         shell: pwsh
         env:
           BUILD_ID: ${{ steps.build.outputs.id }}
@@ -41,5 +41,5 @@ jobs:
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
           python tools/pipeline.py --phase native-data --build-id $env:BUILD_ID --work $work --force
           $code = $LASTEXITCODE
-          Get-ChildItem (Join-Path $work 'logs') -File | Select-String -Pattern 'ZoneProbe' | ForEach-Object { $_.Line }
+          Get-ChildItem (Join-Path $work 'logs') -File | Select-String -Pattern '\[NativeDataExtractor\] (Zone |patrol:|migration:|sanctuaries:|Excluded)' | ForEach-Object { $_.Line }
           exit $code
