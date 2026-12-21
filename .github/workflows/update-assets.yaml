@@ -411,7 +411,7 @@ jobs:
               (.path | split("@")[0]) == ".github/workflows/update-assets.yaml" and
               .head_branch == $branch and .status == "completed"
             ' > /dev/null
-      - uses: actions/download-artifact@v8.0.1
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: coordinated-release
           run-id: ${{ inputs.resume_run_id || github.run_id }}
