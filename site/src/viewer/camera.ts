@@ -1,5 +1,4 @@
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import type { Clip } from "../animation/clips";
 import type { MotionGroup } from "../animation/motion";
 import type { PostureFamily, PostureRole } from "../animation/posture";
 import * as THREE from "three";
@@ -8,7 +7,7 @@ import { frameEnvelope, fitDistance } from "./framing";
 
 function referenceEnvelope(
     model: THREE.Object3D,
-    clips: Clip[],
+    clips: ReadonlyMap<number, THREE.AnimationClip>,
     postureFamilies: PostureFamily[],
     movements: MotionGroup[],
 ) {
@@ -79,8 +78,8 @@ function referenceEnvelope(
     const preview = new THREE.AnimationMixer(reference);
     try {
         for (const index of indices) {
-            const clip = clips[index];
-            if (!(clip instanceof THREE.AnimationClip)) continue; // Frame without downloading unused animations.
+            const clip = clips.get(index);
+            if (!clip) continue; // Frame without downloading unused animations.
             const action = preview
                 .clipAction(clip)
                 .setLoop(THREE.LoopOnce, 1)
@@ -119,7 +118,7 @@ export class CameraFramer {
 
     frame(
         model: THREE.Object3D | null,
-        clips: Clip[],
+        clips: ReadonlyMap<number, THREE.AnimationClip>,
         postureFamilies: PostureFamily[],
         movements: MotionGroup[],
         { reset = false, keepZoom = true } = {},

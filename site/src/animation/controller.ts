@@ -1,6 +1,5 @@
 import type { Animation, AnimationGraph } from "@evrima-assets/models";
-import type { Clip } from "./clips";
-import { loadedClip } from "./clips";
+import { AnimationBank } from "./bank";
 import type { GrowthStage } from "../viewer/growth";
 import type { MotionGroup } from "./motion";
 import type { Posture, PostureFamily, PostureStep } from "./posture";
@@ -12,6 +11,10 @@ export interface PosePreference {
     phase: number;
     playing: boolean;
 }
+type Loaded<T> = T & { clip: THREE.AnimationClip };
+type LoadedMotion = Loaded<ReturnType<typeof motionBlend>[number]>;
+type LoadedRouteSample = Loaded<BlendRoute["samples"][number]>;
+
 interface MotionTransition {
     weights: Map<THREE.AnimationAction, { from: number; to: number }>;
     elapsed: number;
@@ -35,7 +38,8 @@ export function createAnimationController() {
     let meshes: THREE.Mesh[] = [];
     let mixer: THREE.AnimationMixer | null = null;
     let action: THREE.AnimationAction | null = null;
-    let clips: Clip[] = [];
+    let bank: AnimationBank | null = null;
+    let actionIndex: number | null = null;
     let movements: MotionGroup[] = [];
     let activeMotion: string | null = null;
     let animationAge: GrowthStage | null = null;
@@ -45,7 +49,7 @@ export function createAnimationController() {
     let postureFamily: PostureFamily | null | undefined = null;
     let postureState: Posture | null = null;
     let postureTarget: Posture | null = null;
-    let postureQueue: PostureStep[] = [];
+    let postureQueue: Loaded<PostureStep>[] = [];
     let postureFinished = false;
     let afterPosture: (() => void) | null = null;
     let nativeAnimation: AnimationGraph | null = null;
@@ -54,29 +58,29 @@ export function createAnimationController() {
     let motionTransition: MotionTransition | null = null;
     let playing = false;
     let lastTimeline = 0;
-    let loadClip:
-        | ((descriptor: Animation) => Promise<THREE.AnimationClip>)
-        | null = null;
     let intent = 0;
-    const pending = new Map<number, Promise<THREE.AnimationClip>>();
-    async function ensure(indices: number[], token: number) {
-        const current = clips;
-        await Promise.all(
-            [...new Set(indices)].map(async (index) => {
-                const descriptor = current[index];
-                if (!descriptor || !("path" in descriptor)) return;
-                if (!pending.has(index))
-                    pending.set(index, loadClip!(descriptor));
-                const promise = pending.get(index)!;
-                try {
-                    const clip = await promise;
-                    if (clips === current) current[index] = clip;
-                } finally {
-                    if (pending.get(index) === promise) pending.delete(index);
-                }
-            }),
-        );
-        return token === intent && clips === current && !!mixer;
+    const emptyClips: ReadonlyMap<number, THREE.AnimationClip> = new Map();
+
+    async function prepare<T extends { index: number }>(
+        items: readonly T[],
+        token: number,
+    ): Promise<Loaded<T>[] | null> {
+        const current = bank;
+        if (!current) return null;
+        try {
+            const loaded = await Promise.all(
+                items.map(async (item) => ({
+                    ...item,
+                    clip: await current.load(item.index),
+                })),
+            );
+            return token === intent && bank === current && mixer
+                ? loaded
+                : null;
+        } catch (error) {
+            if (token !== intent || bank !== current) return null;
+            throw error;
+        }
     }
     function report(error: unknown) {
         console.error("Animation could not be loaded", error);
@@ -84,19 +88,18 @@ export function createAnimationController() {
 
     function attach(
         model: THREE.Object3D,
-        animations: Clip[],
+        animations: readonly Animation[],
         modelMeshes: THREE.Mesh[],
         fetchClip: (descriptor: Animation) => Promise<THREE.AnimationClip>,
         graph: AnimationGraph,
     ) {
         root = model;
         nativeAnimation = graph;
-        clips = [...animations];
-        loadClip = fetchClip;
+        bank = new AnimationBank(animations, fetchClip);
         meshes = modelMeshes;
         mixer = new THREE.AnimationMixer(root);
-        postureFamilies = buildPostureFamilies(clips);
-        movements = motionGroups(clips);
+        postureFamilies = buildPostureFamilies(animations);
+        movements = motionGroups(animations);
         mixer.addEventListener("finished", (event) => {
             if (event.action === action && postureTarget)
                 postureFinished = true;
@@ -110,8 +113,7 @@ export function createAnimationController() {
 
     function dispose() {
         ++intent;
-        pending.clear();
-        loadClip = null;
+        bank = null;
         if (mixer && root) {
             mixer.stopAllAction();
             mixer.uncacheRoot(root);
@@ -120,7 +122,7 @@ export function createAnimationController() {
         meshes = [];
         mixer = null;
         action = null;
-        clips = [];
+        actionIndex = null;
         movements = [];
         motionActions.clear();
         activeMotion = null;
@@ -153,6 +155,7 @@ export function createAnimationController() {
         };
     }
     async function restorePose(preference: PosePreference) {
+        const current = bank;
         restPose();
         const { motion, variant, posture, phase } = preference;
         if (motion && movements.some((m) => m.id === motion))
@@ -175,9 +178,11 @@ export function createAnimationController() {
                 ];
             if (index !== undefined) {
                 const token = ++intent;
-                if (await ensure([index], token)) startClip(index);
+                const prepared = await prepare([{ index }], token);
+                if (prepared) startClip(prepared[0]);
             }
         }
+        if (bank !== current) return;
         if (action) {
             for (const a of new Set([action, ...motionActions.values()]))
                 a.time =
@@ -262,7 +267,7 @@ export function createAnimationController() {
             fadingAction.action.stop();
             fadingAction = null;
         }
-        const next = mixer.clipAction(loadedClip(clips[step.index])).reset();
+        const next = mixer.clipAction(step.clip).reset();
         next.setEffectiveTimeScale(1).setEffectiveWeight(1);
         next.setLoop(
             step.once ? THREE.LoopOnce : THREE.LoopRepeat,
@@ -271,7 +276,7 @@ export function createAnimationController() {
         next.clampWhenFinished = step.once;
         next.play();
         if (previous && previous !== next) {
-            const fade = Math.min(0.18, clips[step.index].duration * 0.25);
+            const fade = Math.min(0.18, step.clip.duration * 0.25);
             if (fade > 0) {
                 previous.fadeOut(fade);
                 next.fadeIn(fade);
@@ -279,6 +284,7 @@ export function createAnimationController() {
             } else previous.stop();
         }
         action = next;
+        actionIndex = step.index;
         playing = true;
         showMotionSelection(step.index);
         $("loop").checked = !step.once;
@@ -322,46 +328,41 @@ export function createAnimationController() {
             steps = planPosture(f, postureState ?? "standing", target);
         if (!steps) return;
         const token = ++intent;
-        if (
-            !(await ensure(
-                steps.map((step) => step.index),
-                token,
-            ))
-        )
-            return;
+        const prepared = await prepare(steps, token);
+        if (!prepared) return;
         clearMotionActions(action);
         activeMotion = null;
         postureFamily = f;
         postureTarget = target;
-        postureQueue = steps;
+        postureQueue = prepared;
         advancePosture();
     }
     function startClip(
-        index: number,
+        { index, clip }: Loaded<{ index: number }>,
         {
             preserve = false,
             motion = null,
         }: { preserve?: boolean; motion?: string | null } = {},
     ) {
-        if (!mixer || !clips[index]) return;
+        if (!mixer) return;
         const previous = action,
             wasPlaying = playing;
         const phase =
             preserve && previous
                 ? previous.time / Math.max(previous.getClip().duration, 0.001)
                 : 0;
-        if (preserve && previous?.getClip() === clips[index]) return;
+        if (preserve && previous?.getClip() === clip) return;
         cancelPosture();
         clearMotionActions(previous);
         const found = identify(postureFamilies, index);
         postureState = found?.state ?? null;
         postureFamily = found?.family ?? null;
         activeMotion = motion;
-        const next = mixer.clipAction(loadedClip(clips[index])).reset();
-        next.time = Math.min(phase, 1) * clips[index].duration;
+        const next = mixer.clipAction(clip).reset();
+        next.time = Math.min(phase, 1) * clip.duration;
         next.setEffectiveWeight(1).setEffectiveTimeScale(1);
         if (previous && previous !== next && wasPlaying) {
-            const fade = Math.min(0.18, clips[index].duration * 0.25);
+            const fade = Math.min(0.18, clip.duration * 0.25);
             previous.fadeOut(fade);
             next.fadeIn(fade);
             fadingAction = { action: previous, end: mixer.time + fade };
@@ -369,6 +370,7 @@ export function createAnimationController() {
             previous.stop();
         }
         action = next;
+        actionIndex = index;
         setLoop();
         action.play();
         playing = preserve ? wasPlaying : true;
@@ -414,8 +416,8 @@ export function createAnimationController() {
         }
         if (t === 1) motionTransition = null;
     }
-    function blendMotionGrowth(
-        growth: number,
+    function blendMotion(
+        blend: LoadedMotion[],
         {
             crossfade = false,
             restart = false,
@@ -425,19 +427,14 @@ export function createAnimationController() {
             crossfade?: boolean;
             restart?: boolean;
             duration?: number;
-            route?: BlendRoute | null;
+            route?: LoadedRouteSample[] | null;
         } = {},
     ) {
         if (!mixer || !activeMotion || postureTarget) return;
-        const blend = motionBlend(
-            movements.find((m) => m.id === activeMotion),
-            growth,
-            activeVariant,
-        );
         if (!blend.length) return;
         const primary = blend.reduce((a, b) => (b.weight > a.weight ? b : a));
         const duration = blend.reduce(
-            (sum, v) => sum + clips[v.index].duration * v.weight,
+            (sum, v) => sum + v.clip.duration * v.weight,
             0,
         );
         const phase =
@@ -471,18 +468,18 @@ export function createAnimationController() {
         );
         motionActions.clear();
         for (const v of blend) {
-            const a = mixer.clipAction(loadedClip(clips[v.index]));
+            const a = mixer.clipAction(v.clip);
             if (!previous.has(a)) a.reset();
             a.stopFading().stopWarping();
             a.enabled = true;
             a.paused = false;
             if (!crossfade || !previous.has(a) || restart)
-                a.time = phase * clips[v.index].duration;
+                a.time = phase * v.clip.duration;
             const from = prior.get(a) ?? 0;
             a.setEffectiveWeight(
                 shouldFade ? from : v.weight,
             ).setEffectiveTimeScale(
-                clips[v.index].duration / Math.max(duration, 0.001),
+                v.clip.duration / Math.max(duration, 0.001),
             );
             a.play();
             motionActions.set(v.index, a);
@@ -491,10 +488,8 @@ export function createAnimationController() {
         if (shouldFade) {
             let routeActions: MotionTransition["route"] = null;
             if (route && blend.length === 1 && previous.size === 1) {
-                routeActions = route.samples.map((sample) => {
-                    const a = mixer!.clipAction(
-                        loadedClip(clips[sample.index]),
-                    );
+                routeActions = route.map((sample) => {
+                    const a = mixer!.clipAction(sample.clip);
                     if (!weights.has(a)) {
                         a.reset();
                         a.time = phase * a.getClip().duration;
@@ -520,6 +515,7 @@ export function createAnimationController() {
             motionTransition = null;
         }
         action = motionActions.get(primary.index) ?? null;
+        actionIndex = action ? primary.index : null;
         setLoop();
 
         const posture = identify(postureFamilies, primary.index);
@@ -566,19 +562,14 @@ export function createAnimationController() {
         if (!variant) return;
         const growth = Number($("growth").value) / 100;
         const token = ++intent;
-        if (
-            !(await ensure(
-                [
-                    variant.index,
-                    ...motionBlend(group, growth, activeVariant).map(
-                        (v) => v.index,
-                    ),
-                ],
-                token,
-            ))
-        )
-            return;
+        const current = bank;
+        if (!current) return;
         const selectedVariant = activeVariant;
+        const blend = await prepare(
+            motionBlend(group, growth, selectedVariant),
+            token,
+        );
+        if (!blend?.length) return;
         // Leave the currently playing posture through its authored wake/rise clips.
         const dest =
             identify(postureFamilies, variant.index)?.state ?? "standing";
@@ -589,41 +580,32 @@ export function createAnimationController() {
             dest === "standing"
         ) {
             const steps = planPosture(postureFamily, postureState, "standing");
-            if (
-                steps &&
-                (await ensure(
-                    steps.map((step) => step.index),
-                    token,
-                ))
-            ) {
+            if (steps) {
+                const prepared = await prepare(steps, token);
+                if (!prepared) return;
                 clearMotionActions(action);
                 activeMotion = null;
                 postureTarget = "standing";
-                postureQueue = steps;
+                postureQueue = prepared;
                 afterPosture = () =>
                     selectMotion(id, selectedVariant, true).catch(report);
                 advancePosture();
                 return;
             }
         }
-        const blend = motionBlend(group, growth, selectedVariant);
         const route =
             !motionTransition && blend.length === 1 && motionActions.size <= 1
                 ? nativeBlendRoute(
                       nativeAnimation,
-                      clips,
-                      action?.getClip().name,
-                      clips[blend[0].index].name,
+                      current.animations,
+                      actionIndex === null
+                          ? undefined
+                          : current.animations[actionIndex]?.name,
+                      current.animations[blend[0].index].name,
                   )
                 : null;
-        if (
-            route &&
-            !(await ensure(
-                route.samples.map((s) => s.index),
-                token,
-            ))
-        )
-            return;
+        const routeSamples = route ? await prepare(route.samples, token) : null;
+        if (route && !routeSamples) return;
         const transitionTime =
             route?.duration ??
             nativeTransitionTime(
@@ -660,11 +642,11 @@ export function createAnimationController() {
         activeVariant = selectedVariant;
         animationAge = age;
         playing = true;
-        blendMotionGrowth(growth, {
+        blendMotion(blend, {
             crossfade: true,
             restart,
             duration: transitionTime ?? 0.3,
-            route,
+            route: routeSamples,
         });
     }
     async function syncMotionGrowth(growth: number) {
@@ -677,14 +659,10 @@ export function createAnimationController() {
                 growth,
                 activeVariant,
             );
-            if (
-                await ensure(
-                    blend.map((v) => v.index),
-                    token,
-                )
-            ) {
+            const prepared = await prepare(blend, token);
+            if (prepared) {
                 animationAge = age;
-                blendMotionGrowth(growth);
+                blendMotion(prepared);
             }
             return;
         }
@@ -696,8 +674,8 @@ export function createAnimationController() {
                 family?.[postureState === "resting" ? "rest" : "sleeping"];
             if (index !== undefined) {
                 const token = ++intent;
-                if (await ensure([index], token))
-                    startClip(index, { preserve: true });
+                const prepared = await prepare([{ index }], token);
+                if (prepared) startClip(prepared[0], { preserve: true });
             }
         }
     }
@@ -708,6 +686,7 @@ export function createAnimationController() {
         clearMotionActions();
         mixer.stopAllAction();
         action = null;
+        actionIndex = null;
         playing = false;
         postureState = null;
         postureFamily = null;
@@ -774,7 +753,8 @@ export function createAnimationController() {
             ) {
                 if (activeMotion)
                     selectMotion(activeMotion, activeVariant).catch(report);
-                else startClip(clips.indexOf(action.getClip()));
+                else if (actionIndex !== null)
+                    startClip({ index: actionIndex, clip: action.getClip() });
                 return;
             }
             playing = !playing;
@@ -809,8 +789,8 @@ export function createAnimationController() {
         restorePose,
         syncMotionGrowth,
         updatePostureButtons,
-        get clips() {
-            return clips;
+        get loadedClips() {
+            return bank?.loadedClips ?? emptyClips;
         },
         get movements() {
             return movements;

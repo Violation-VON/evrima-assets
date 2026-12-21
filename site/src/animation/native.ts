@@ -1,5 +1,4 @@
-import type { AnimationGraph } from "@evrima-assets/models";
-import type { Clip } from "./clips";
+import type { Animation, AnimationGraph } from "@evrima-assets/models";
 export interface BlendRoute {
     duration: number;
     samples: { index: number; t: number }[];
@@ -32,7 +31,7 @@ export function nativeTransitionTime(
 }
 export function nativeBlendRoute(
     graph: AnimationGraph | null,
-    clips: Clip[],
+    clips: readonly Animation[],
     from: string | undefined,
     to: string,
 ) {
@@ -65,9 +64,7 @@ export function nativeBlendRoute(
             )
             .map((sample) => ({
                 index: clips.findIndex(
-                    (clip) =>
-                        clip.name === sample.clip &&
-                        !("additiveType" in clip && clip.additiveType),
+                    (clip) => clip.name === sample.clip && !clip.additiveType,
                 ),
                 t: (sample.position[axis] - start[axis]) / distance,
             }))

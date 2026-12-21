@@ -1,4 +1,4 @@
-import type { Clip } from "./clips";
+import type { Animation } from "@evrima-assets/models";
 import animationRules from "./rules.json";
 
 const stateRoles = {
@@ -26,10 +26,10 @@ export interface PostureStep {
     once: boolean;
 }
 
-function buildPostureFamilies(clips: Clip[]) {
+function buildPostureFamilies(clips: readonly Animation[]) {
     const groups = new Map<string, Map<string, number>>();
     for (const [index, clip] of clips.entries()) {
-        if ("additiveType" in clip && clip.additiveType) continue;
+        if (clip.additiveType) continue;
         const match = clip.name
             .toLowerCase()
             .match(/^a-.+?-(adult|juvenile|hatchling|subadult|elder)-(.+)$/);

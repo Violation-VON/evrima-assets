@@ -123,17 +123,24 @@ function adoptModel(gltf: GLTF) {
     scene.add(model);
     animation.attach(
         model,
-        selected.animations ?? gltf.animations,
+        selected.animations,
         meshes,
-        async (descriptor) =>
-            (await loader.loadAsync(assetURL(descriptor.path))).animations[0],
+        async (descriptor) => {
+            const { animations } = await loader.loadAsync(
+                assetURL(descriptor.path),
+            );
+            const clip = animations[0];
+            if (!clip)
+                throw new Error("Missing animation in " + descriptor.path);
+            return clip;
+        },
         selected.animationGraph,
     );
 }
 function frameModel(options: { reset?: boolean; keepZoom?: boolean }) {
     framer.frame(
         model,
-        animation.clips,
+        animation.loadedClips,
         animation.postureFamilies,
         animation.movements,
         options,

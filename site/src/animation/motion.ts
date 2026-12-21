@@ -1,5 +1,5 @@
 import type { GrowthStage } from "../viewer/growth";
-import type { Clip } from "./clips";
+import type { Animation } from "@evrima-assets/models";
 import animationRules from "./rules.json";
 import {
     ageAt,
@@ -26,7 +26,10 @@ export interface MotionGroup {
 
 const format = (name: string) =>
     name.replace(/([a-z])([A-Z])/g, "$1 $2").replaceAll("-", " ");
-function clipInfo(clip: Clip, index: number): Omit<MotionVariant, "priority"> {
+function clipInfo(
+    clip: Animation,
+    index: number,
+): Omit<MotionVariant, "priority"> {
     const match = clip.name.match(
         /^(a|am)-.+?-(hatchling|juvenile|subadult|adult|elder)-(.+)$/i,
     );
@@ -72,10 +75,10 @@ function familyFor(v: Omit<MotionVariant, "priority">): [string, string] {
     // complete original suffix selectable rather than inventing a variant.
     return ["clip:" + natural.toLowerCase(), format(natural)];
 }
-function motionGroups(clips: Clip[]): MotionGroup[] {
+function motionGroups(clips: readonly Animation[]): MotionGroup[] {
     const groups = new Map<string, MotionGroup>();
     for (const [index, clip] of clips.entries()) {
-        if ("additiveType" in clip && clip.additiveType) continue; // An additive sequence requires its native graph/base pose.
+        if (clip.additiveType) continue; // An additive sequence requires its native graph/base pose.
         const v = clipInfo(clip, index);
         const [id, label] = familyFor(v);
         if (!groups.has(id)) groups.set(id, { id, label, variants: [] });
