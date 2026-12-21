@@ -33,9 +33,11 @@ export function prepareScene(
     const meshes: THREE.Mesh[] = [];
     const replacements = new Map<THREE.Material, THREE.MeshStandardMaterial>();
     function replace(source: THREE.Material) {
-        if (!replacements.has(source))
-            replacements.set(source, makeMaterial(source));
-        return replacements.get(source)!;
+        const cached = replacements.get(source);
+        if (cached) return cached;
+        const material = makeMaterial(source);
+        replacements.set(source, material);
+        return material;
     }
     root.traverse((node) => {
         if (!(node instanceof THREE.Mesh)) return;

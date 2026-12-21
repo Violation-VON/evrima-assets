@@ -41,7 +41,11 @@ function bezier(a: number, b: number, c: number, d: number, t: number) {
     );
 }
 
-function tangentControl(key: CurvePoint, side: "Leave" | "Arrive", dt: number) {
+function tangentControl(
+    key: CurvePoint,
+    side: "Leave" | "Arrive",
+    dt: number,
+): [number, number] {
     const tangent =
         (side === "Leave" ? key.leaveTangent : key.arriveTangent) ?? 0;
     const mode = key.tangentWeightMode;
@@ -75,19 +79,20 @@ function evaluateCurve(
     keys: readonly CurvePoint[] | null | undefined,
     x: number,
 ) {
-    if (!keys?.length) return x;
-    if (x <= keys[0].time) return keys[0].value;
-    for (let i = 1; i < keys.length; i++) {
-        const a = keys[i - 1],
-            b = keys[i];
-        if (x > b.time) continue;
-        if (x === b.time) return b.value;
-        if (a.interpMode === "RCIM_Constant") return a.value;
-        if (a.interpMode === "RCIM_Cubic") return cubicCurve(a, b, x);
-        const t = (x - a.time) / (b.time - a.time);
-        return a.value + (b.value - a.value) * t;
+    let a = keys?.[0];
+    if (!a || !keys) return x;
+    if (x <= a.time) return a.value;
+    for (const b of keys.slice(1)) {
+        if (x <= b.time) {
+            if (x === b.time) return b.value;
+            if (a.interpMode === "RCIM_Constant") return a.value;
+            if (a.interpMode === "RCIM_Cubic") return cubicCurve(a, b, x);
+            const t = (x - a.time) / (b.time - a.time);
+            return a.value + (b.value - a.value) * t;
+        }
+        a = b;
     }
-    return keys.at(-1)!.value;
+    return a.value;
 }
 // A named target is an explicit shape preview, not evidence of runtime eligibility.
 function explicitMorphStage(name: string): GrowthStage | "female" | null {
@@ -196,9 +201,12 @@ function morphWeights(
         elder: 0,
     };
     g = Math.max(0, Math.min(1, g));
-    for (let i = 1; i < points.length; i++) {
-        const [lo, a] = points[i - 1],
-            [hi, b] = points[i];
+    let previous = points[0];
+    for (const current of points.slice(1)) {
+        if (!previous) break;
+        const [lo, a] = previous,
+            [hi, b] = current;
+        previous = current;
         if (g > hi) continue;
         const w = (g - lo) / (hi - lo);
         if (a) result[a] += 1 - w;

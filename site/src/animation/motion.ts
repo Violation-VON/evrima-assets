@@ -1,6 +1,6 @@
 import type { GrowthStage } from "../viewer/growth";
 import type { Animation } from "@evrima-assets/models";
-import animationRules from "./rules.json";
+import { animationRules } from "./rules";
 import {
     ageAt,
     growthStages as stages,
@@ -8,7 +8,7 @@ import {
     smoothBlend,
 } from "../viewer/growth";
 
-const definitions = animationRules.motions as [string, string, string[]][];
+const definitions = animationRules.motions;
 export interface MotionVariant {
     index: number;
     age: GrowthStage;
@@ -33,7 +33,8 @@ function clipInfo(
     const match = clip.name.match(
         /^(a|am)-.+?-(hatchling|juvenile|subadult|adult|elder)-(.+)$/i,
     );
-    const age = (match?.[2].toLowerCase() ?? "adult") as GrowthStage;
+    const age =
+        stages.find((stage) => stage === match?.[2]?.toLowerCase()) ?? "adult";
     const name = match?.[3] ?? clip.name.replace(/^(?:a|am)-[^-]+-/i, "");
     return {
         index,
@@ -41,7 +42,7 @@ function clipInfo(
         name,
         suffix: name.toLowerCase().replaceAll("-", ""),
         label: format(name),
-        montage: match?.[1].toLowerCase() === "am",
+        montage: match?.[1]?.toLowerCase() === "am",
     };
 }
 const directions = "(?:F|B|L|R|FL|FR|LF|RF|BL|BR|SF|U|D|DL|DR|UL|UR)(?:\\d+)?";
@@ -68,7 +69,7 @@ function familyFor(v: Omit<MotionVariant, "priority">): [string, string] {
     if (known) return [known[0], known[1]];
     const move = locomotion.find(([, , pattern]) => pattern.test(v.suffix));
     if (move) return [move[0], move[1]];
-    const first = v.name.split("-")[0];
+    const first = v.name.split("-")[0] ?? v.name;
     const direction = first.match(directional);
     const natural = direction?.[1] ?? first.replace(/\d+$/, "");
     // Group only names that share an explicit asset-name family. Keep the
@@ -81,8 +82,8 @@ function motionGroups(clips: readonly Animation[]): MotionGroup[] {
         if (clip.additiveType) continue; // An additive sequence requires its native graph/base pose.
         const v = clipInfo(clip, index);
         const [id, label] = familyFor(v);
-        if (!groups.has(id)) groups.set(id, { id, label, variants: [] });
-        const group = groups.get(id)!;
+        const group = groups.get(id) ?? { id, label, variants: [] };
+        groups.set(id, group);
         const aliases = definitions.find((d) => d[0] === id)?.[2] ?? [];
         const priority = aliases.includes(v.suffix)
             ? aliases.indexOf(v.suffix)
@@ -137,31 +138,28 @@ function motionBlend(
     if (!group?.variants.length) return [];
     const exact = group.variants.filter((v) => v.suffix === preferred);
     const source = exact.length ? exact : group.variants;
-    const variants = stages
-        .map(
-            (age) =>
-                source
-                    .filter((variant) => variant.age === age)
-                    .sort((a, b) => compareVariant(a, b, preferred))[0],
-        )
-        .filter(Boolean);
-    if (growth <= anchors[variants[0].age])
-        return [{ ...variants[0], weight: 1 }];
-
-    for (let i = 1; i < variants.length; i++) {
-        const a = variants[i - 1],
-            b = variants[i];
-        const lo = anchors[a.age],
-            hi = anchors[b.age];
+    const variants = stages.flatMap((age) => {
+        const best = source
+            .filter((variant) => variant.age === age)
+            .sort((a, b) => compareVariant(a, b, preferred))[0];
+        return best ? [best] : [];
+    });
+    let previous = variants[0];
+    if (!previous) return [];
+    if (growth <= anchors[previous.age]) return [{ ...previous, weight: 1 }];
+    for (const next of variants.slice(1)) {
+        const lo = anchors[previous.age],
+            hi = anchors[next.age];
         if (growth <= hi) {
             const weight = smoothBlend((growth - lo) / (hi - lo));
             return [
-                { ...a, weight: 1 - weight },
-                { ...b, weight },
+                { ...previous, weight: 1 - weight },
+                { ...next, weight },
             ].filter((variant) => variant.weight > 0);
         }
+        previous = next;
     }
-    return [{ ...variants.at(-1)!, weight: 1 }];
+    return [{ ...previous, weight: 1 }];
 }
 
 export { ageAt, motionGroups, resolveMotion, motionBlend };

@@ -1,44 +1,19 @@
 import type { RGB } from "./palette";
-interface GradientRecord {
-    image: HTMLImageElement;
-    ready: boolean;
-    promise: Promise<GradientRecord | null>;
-    pixels: ImageData | null;
-}
-import * as THREE from "three";
+import type { HSL } from "./colors";
+import {
+    clamp,
+    hue,
+    hslToRgb,
+    rgbToHsl,
+    linearFromDisplay,
+    displayFromLinear,
+    hexFromLinear,
+    linearFromHex,
+    mapRGB,
+} from "./colors";
 import { $ } from "../ui/dom";
-
-const clamp = (value: number) => Math.max(0, Math.min(1, value));
-const hue = (value: number) => ((value % 1) + 1) % 1;
-function hslToRgb([h, s, l]: RGB): RGB {
-    const a = s * Math.min(l, 1 - l);
-    return [0, 8, 4].map((n) => {
-        const k = (n + 12 * h) % 12;
-        return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
-    }) as RGB;
-}
-function rgbToHsl([r, g, b]: RGB, previousHue = 0): RGB {
-    const max = Math.max(r, g, b),
-        min = Math.min(r, g, b),
-        d = max - min,
-        l = (max + min) / 2;
-    let h = previousHue;
-    if (d)
-        h = hue(
-            (max === r
-                ? (g - b) / d
-                : max === g
-                  ? (b - r) / d + 2
-                  : (r - g) / d + 4) / 6,
-        );
-    return [h, d ? clamp(d / (1 - Math.abs(2 * l - 1))) : 0, l];
-}
-const linearFromDisplay = (rgb: RGB): RGB =>
-    new THREE.Color().setRGB(...rgb, THREE.SRGBColorSpace).toArray() as RGB;
-const displayFromLinear = (rgb: RGB): RGB =>
-    new THREE.Color(...rgb).convertLinearToSRGB().toArray().map(clamp) as RGB;
-const hexFromLinear = (rgb: RGB) =>
-    "#" + new THREE.Color(...rgb).getHexString().toUpperCase();
+import { canvasContext } from "../ui/canvas";
+import { GradientBank, nearestSample, pixelColor } from "./gradients";
 
 function drag(element: HTMLElement, callback: (event: PointerEvent) => void) {
     element.addEventListener("pointerdown", (event) => {
@@ -52,6 +27,7 @@ function drag(element: HTMLElement, callback: (event: PointerEvent) => void) {
 }
 
 export function createColourPicker(
+    gradients: GradientBank,
     onChange: (rgb: RGB) => void,
     onModeChange: (paletteMode: boolean) => void,
 ) {
@@ -63,19 +39,19 @@ export function createColourPicker(
         gradient = $("colourGradient");
     const gradientMarker = $("colourGradientMarker"),
         gradientStatus = $("colourGradientStatus");
-    const rgbFields = (["colourR", "colourG", "colourB"] as const).map(
-        (channel) => $(channel),
-    );
-    const values = wheel.getContext("2d")!,
-        samples = gradient.getContext("2d", { willReadFrequently: true })!;
+    const rgbFields = [$("colourR"), $("colourG"), $("colourB")] as const;
+    const values = canvasContext(wheel);
+    const samples = canvasContext(gradient, { willReadFrequently: true });
+    const brightnessParent = brightness.parentElement;
+    if (!brightnessParent) throw new Error("Missing brightness slider wrapper");
+    const brightnessStyle = brightnessParent.style;
     const imageData = values.createImageData(wheel.width, wheel.height);
-    const gradientCache = new Map<string, GradientRecord>();
-    let hsl: RGB = [0, 0, 1],
-        linear: RGB = [1, 1, 1],
-        gradientURL: string | null = null,
-        gradientReady = false,
-        request = 0,
-        enabled = false;
+    let hsl: HSL = [0, 0, 1];
+    let linear: RGB = [1, 1, 1];
+    let gradientURL: string | null = null;
+    let displayedGradient: ImageData | null = null;
+    let request = 0;
+    let enabled = false;
     let wheelLightness: number | null = null;
     // At half lightness, the wheel spans neutral grey to fully saturated hues.
     // The other lightness levels interpolate this image towards black or white.
@@ -113,7 +89,7 @@ export function createColourPicker(
         marker.style.left = 50 + 50 * hsl[1] * Math.cos(angle) + "%";
         marker.style.top = 50 + 50 * hsl[1] * Math.sin(angle) + "%";
         brightness.value = String(hsl[2]);
-        brightness.parentElement!.style.setProperty(
+        brightnessStyle.setProperty(
             "--bright-colour",
             "rgb(" +
                 hslToRgb([hsl[0], hsl[1], 0.5])
@@ -123,7 +99,7 @@ export function createColourPicker(
         );
         drawWheel(hsl[2]);
         if (skip !== hex) hex.value = value;
-        for (let i = 0; i < 3; i++)
+        for (const i of [0, 1, 2] as const)
             if (skip !== rgbFields[i])
                 rgbFields[i].value = linear[i].toFixed(6);
     }
@@ -139,13 +115,13 @@ export function createColourPicker(
             fromGradient?: boolean;
         } = {},
     ) {
-        linear = rgb.map(clamp) as RGB;
+        linear = mapRGB(rgb, clamp);
         if (!fromHSL) hsl = rgbToHsl(displayFromLinear(linear), hsl[0]);
         if (!fromGradient) gradientMarker.hidden = true;
         syncFields(skip);
         onChange([...linear]);
     }
-    function changeHSL(next: RGB) {
+    function changeHSL(next: HSL) {
         hsl = next;
         change(linearFromDisplay(hslToRgb(hsl)), { fromHSL: true });
     }
@@ -166,7 +142,7 @@ export function createColourPicker(
     hex.addEventListener("input", () => {
         const raw = hex.value.trim().replace(/^#/, "");
         if (/^[0-9a-f]{6}$/i.test(raw))
-            change(new THREE.Color("#" + raw).toArray() as RGB, { skip: hex });
+            change(linearFromHex("#" + raw), { skip: hex });
     });
     hex.addEventListener("blur", () => syncFields());
     $("copyColour").addEventListener("click", async () => {
@@ -176,7 +152,8 @@ export function createColourPicker(
             hex.select();
         }
     });
-    for (const [i, field] of rgbFields.entries()) {
+    for (const i of [0, 1, 2] as const) {
+        const field = rgbFields[i];
         field.addEventListener("input", () => {
             if (
                 field.value.trim() === "" ||
@@ -206,127 +183,36 @@ export function createColourPicker(
     tab(0);
     syncFields();
     drag(gradient, (event) => {
-        if (!enabled || !gradientReady) return;
+        if (!enabled || !displayedGradient) return;
         const r = gradient.getBoundingClientRect(),
             u = clamp((event.clientX - r.left) / r.width),
             v = clamp((event.clientY - r.top) / r.height);
         const x = Math.min(gradient.width - 1, Math.floor(u * gradient.width)),
             y = Math.min(gradient.height - 1, Math.floor(v * gradient.height));
-        const data = gradientCache.get(gradientURL!)!.pixels!.data,
-            i = (y * gradient.width + x) * 4;
-        const [red, green, blue] = data.subarray(i, i + 3);
+        const colour = pixelColor(
+            displayedGradient,
+            (y * gradient.width + x) * 4,
+        );
+        if (!colour) return;
         gradientMarker.style.left = ((x + 0.5) / gradient.width) * 100 + "%";
         gradientMarker.style.top = ((y + 0.5) / gradient.height) * 100 + "%";
         gradientMarker.hidden = false;
-        change(linearFromDisplay([red / 255, green / 255, blue / 255]), {
-            fromGradient: true,
-        });
+        change(colour, { fromGradient: true });
     });
-    function loadGradient(url: string): GradientRecord {
-        if (!gradientCache.has(url)) {
-            const image = new Image();
-            const record: GradientRecord = {
-                image,
-                ready: false,
-                promise: null!,
-                pixels: null,
-            };
-            record.promise = new Promise((resolve) => {
-                image.onload = () => {
-                    try {
-                        const canvas = document.createElement("canvas");
-                        canvas.width = image.naturalWidth;
-                        canvas.height = image.naturalHeight;
-                        const context = canvas.getContext("2d", {
-                            willReadFrequently: true,
-                        });
-                        context!.drawImage(image, 0, 0);
-                        record.pixels = context!.getImageData(
-                            0,
-                            0,
-                            canvas.width,
-                            canvas.height,
-                        );
-                        record.ready = true;
-                        resolve(record);
-                    } catch (error) {
-                        console.warn(
-                            "Palette could not be sampled",
-                            url,
-                            error,
-                        );
-                        gradientCache.delete(url);
-                        resolve(null);
-                    }
-                };
-                image.onerror = () => {
-                    resolve(null);
-                    gradientCache.delete(url);
-                };
-                image.src = url;
-            });
-            gradientCache.set(url, record);
-        }
-        return gradientCache.get(url)!;
-    }
-    // Project to a real gradient sample, using display-space RGB distance.
-    function nearestSample(
-        record: GradientRecord | null | undefined,
-        rgb: RGB,
-    ) {
-        if (!record?.pixels) return null;
-        const target = displayFromLinear(rgb).map((v) => v * 255);
-        const { data, width } = record.pixels;
-        let best = -1,
-            minimum = Infinity;
-        for (let i = 0; i < data.length; i += 4) {
-            if (data[i + 3] === 0) continue;
-            const distance =
-                (data[i] - target[0]) ** 2 +
-                (data[i + 1] - target[1]) ** 2 +
-                (data[i + 2] - target[2]) ** 2;
-            if (distance < minimum) {
-                best = i;
-                minimum = distance;
-                if (distance < 1e-8) break;
-            }
-        }
-        if (best < 0) return null;
-        const pixel = best / 4;
-        return {
-            colour: linearFromDisplay(
-                Array.from(
-                    data.subarray(best, best + 3),
-                    (v) => v / 255,
-                ) as RGB,
-            ),
-            x: ((pixel % width) + 0.5) / width,
-            y: (Math.floor(pixel / width) + 0.5) / record.pixels.height,
-            distance: minimum,
-        };
-    }
-    function nearestColour(url: string, rgb: RGB) {
-        const record = loadGradient(url);
-        const project = (r: GradientRecord | null) =>
-            nearestSample(r, rgb)?.colour ?? null;
-        return record.ready ? project(record) : record.promise.then(project);
-    }
     function markGradient() {
-        const sample = nearestSample(gradientCache.get(gradientURL!), linear);
-        gradientMarker.hidden =
-            !gradientReady || !sample || sample.distance > 1e-5;
+        const sample = displayedGradient
+            ? nearestSample(displayedGradient, linear)
+            : null;
+        gradientMarker.hidden = !sample || sample.distance > 1e-5;
         if (!gradientMarker.hidden && sample) {
             gradientMarker.style.left = sample.x * 100 + "%";
             gradientMarker.style.top = sample.y * 100 + "%";
         }
     }
-    function preload(urls: string[]) {
-        for (const url of new Set(urls)) loadGradient(url);
-    }
     function setGradient(url: string | null) {
         if (url === gradientURL) return;
         gradientURL = url;
-        gradientReady = false;
+        displayedGradient = null;
         gradient.hidden = true;
         gradientMarker.hidden = true;
         const token = ++request;
@@ -334,24 +220,23 @@ export function createColourPicker(
             ? "Loading palette…"
             : "No gradient for this colour";
         if (!url) return;
-        const draw = (record: GradientRecord | null) => {
+        const draw = (pixels: ImageData | null) => {
             if (token !== request) return;
-            if (!record) {
+            if (!pixels) {
                 gradientStatus.textContent = "Palette unavailable";
                 return;
             }
-            const image = record.image;
-            gradient.width = image.naturalWidth;
-            gradient.height = image.naturalHeight;
-            samples.putImageData(record.pixels!, 0, 0);
-            gradientReady = true;
+            gradient.width = pixels.width;
+            gradient.height = pixels.height;
+            samples.putImageData(pixels, 0, 0);
+            displayedGradient = pixels;
             gradient.hidden = false;
             gradientStatus.textContent = "";
             markGradient();
         };
-        const record = loadGradient(url);
-        if (record.ready) draw(record);
-        else record.promise.then(draw);
+        const cached = gradients.get(url);
+        if (cached) draw(cached);
+        else void gradients.load(url).then(draw);
     }
     return {
         setColour(rgb: RGB) {
@@ -362,8 +247,6 @@ export function createColourPicker(
             markGradient();
         },
         setGradient,
-        preload,
-        nearestColour,
         setEnabled(value: boolean, visible: boolean) {
             enabled = value;
             $("skinColourPicker").hidden = !visible;

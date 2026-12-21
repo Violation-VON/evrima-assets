@@ -1,32 +1,49 @@
 import type { Animation } from "@evrima-assets/models";
-import animationRules from "./rules.json";
+import { animationRules } from "./rules";
+import type { PostureRole } from "./rules";
 
-const stateRoles = {
-    standing: "stand",
-    resting: "rest",
-    sleeping: "sleeping",
-} as const;
-export type Posture = keyof typeof stateRoles;
-export type PostureRole =
-    | "stand"
-    | "enter"
-    | "rest"
-    | "leave"
-    | "sleep"
-    | "sleeping"
-    | "wake";
-export interface PostureFamily extends Partial<Record<PostureRole, number>> {
+export type Posture = "standing" | "resting" | "sleeping";
+
+interface SleepClips {
+    enter: number;
+    hold: number;
+    leave: number;
+}
+
+export interface PostureFamily {
     age: string;
     id: string;
-    canRest: boolean;
-    canSleep: boolean;
+    stand: number;
+    enter: number;
+    rest: number;
+    leave: number;
+    // A sleep capability exists only when its entire transition chain exists.
+    sleep: SleepClips | null;
 }
+
 export interface PostureStep {
     index: number;
     once: boolean;
 }
 
-function buildPostureFamilies(clips: readonly Animation[]) {
+export function clipForPosture(
+    family: PostureFamily | null | undefined,
+    posture: Posture,
+): number | undefined {
+    if (!family) return;
+    if (posture === "standing") return family.stand;
+    if (posture === "resting") return family.rest;
+    return family.sleep?.hold;
+}
+
+export function postureIndices(family: PostureFamily): number[] {
+    const indices = [family.stand, family.enter, family.rest, family.leave];
+    if (family.sleep)
+        indices.push(family.sleep.enter, family.sleep.hold, family.sleep.leave);
+    return indices;
+}
+
+export function buildPostureFamilies(clips: readonly Animation[]) {
     const groups = new Map<string, Map<string, number>>();
     for (const [index, clip] of clips.entries()) {
         if (clip.additiveType) continue;
@@ -37,42 +54,58 @@ function buildPostureFamilies(clips: readonly Animation[]) {
         const suffix = (match?.[2] ?? clip.name.replace(/^a-[^-]+-/i, ""))
             .toLowerCase()
             .replaceAll("-", "");
-        if (!groups.has(age)) groups.set(age, new Map());
-        const group = groups.get(age)!;
+        const group = groups.get(age) ?? new Map<string, number>();
         if (!group.has(suffix)) group.set(suffix, index);
+        groups.set(age, group);
     }
 
     const families: PostureFamily[] = [];
     for (const [age, group] of groups) {
         for (const definition of animationRules.postureFamilies) {
-            const family: PostureFamily = {
-                age,
-                id: definition.id,
-                canRest: false,
-                canSleep: false,
-            };
-            for (const [role, aliases] of Object.entries(definition.roles)) {
-                family[role as PostureRole] = aliases
+            const resolve = (role: PostureRole) =>
+                definition.roles[role]
                     .map((alias) => group.get(alias))
                     .find((index) => index !== undefined);
-            }
-            const available = (role: string) =>
-                family[role as PostureRole] !== undefined;
-            family.canRest = ["stand", "enter", "rest", "leave"].every(
-                available,
-            );
-            family.canSleep =
-                family.canRest &&
-                ["sleep", "sleeping", "wake"].every(available);
-            if (family.canRest) families.push(family);
+            const stand = resolve("stand"),
+                enter = resolve("enter"),
+                rest = resolve("rest"),
+                leave = resolve("leave");
+            if (
+                stand === undefined ||
+                enter === undefined ||
+                rest === undefined ||
+                leave === undefined
+            )
+                continue;
+            const sleep = resolve("sleep"),
+                sleeping = resolve("sleeping"),
+                wake = resolve("wake");
+            families.push({
+                age,
+                id: definition.id,
+                stand,
+                enter,
+                rest,
+                leave,
+                sleep:
+                    sleep !== undefined &&
+                    sleeping !== undefined &&
+                    wake !== undefined
+                        ? { enter: sleep, hold: sleeping, leave: wake }
+                        : null,
+            });
         }
     }
     return families;
 }
 
-function selectFamily(families: PostureFamily[], age: string, target: Posture) {
+export function selectFamily(
+    families: PostureFamily[],
+    age: string,
+    target: Posture,
+) {
     const capable = (family: PostureFamily) =>
-        target === "sleeping" ? family.canSleep : family.canRest;
+        target !== "sleeping" || family.sleep !== null;
     return (
         families.find((family) => family.age === age && capable(family)) ??
         families.find((family) => family.age === "adult" && capable(family)) ??
@@ -80,44 +113,41 @@ function selectFamily(families: PostureFamily[], age: string, target: Posture) {
     );
 }
 
-function identify(families: PostureFamily[], index: number) {
+export function identify(families: PostureFamily[], index: number) {
     for (const family of families) {
-        for (const [state, role] of Object.entries(stateRoles)) {
-            if (family[role as PostureRole] === index)
-                return { state: state as Posture, family };
+        for (const state of ["standing", "resting", "sleeping"] as const) {
+            if (clipForPosture(family, state) === index)
+                return { state, family };
         }
     }
     return null;
 }
 
-function planPosture(
+export function planPosture(
     family: PostureFamily | null | undefined,
     from: Posture,
     to: Posture,
 ) {
     if (
-        !family?.canRest ||
-        !stateRoles[from] ||
-        !stateRoles[to] ||
-        ((from === "sleeping" || to === "sleeping") && !family.canSleep)
+        !family ||
+        ((from === "sleeping" || to === "sleeping") && !family.sleep)
     )
         return null;
-
     const steps: PostureStep[] = [];
-    const once = (role: PostureRole) =>
-        steps.push({ index: family[role]!, once: true });
-    if (from === "sleeping" && to !== "sleeping") {
-        once("wake");
+    const once = (index: number) => steps.push({ index, once: true });
+    if (from === "sleeping" && to !== "sleeping" && family.sleep) {
+        once(family.sleep.leave);
         from = "resting";
     }
     if (from === "standing" && to !== "standing") {
-        once("enter");
+        once(family.enter);
         from = "resting";
     }
-    if (from === "resting" && to === "standing") once("leave");
-    if (from === "resting" && to === "sleeping") once("sleep");
-    steps.push({ index: family[stateRoles[to]]!, once: false });
+    if (from === "resting" && to === "standing") once(family.leave);
+    if (from === "resting" && to === "sleeping" && family.sleep)
+        once(family.sleep.enter);
+    const index = clipForPosture(family, to);
+    if (index === undefined) return null;
+    steps.push({ index, once: false });
     return steps;
 }
-
-export { buildPostureFamilies, selectFamily, identify, planPosture };

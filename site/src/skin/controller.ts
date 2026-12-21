@@ -1,557 +1,557 @@
 import type { CharacterModel, SkinTheme } from "@evrima-assets/models";
+import type * as THREE from "three";
+import { $, setOptions } from "../ui/dom";
+import { colourNames, initialPalette, mergeSelections } from "./palette";
 import type { ColorName, ColorSelections, RGB } from "./palette";
+import { SkinPreview } from "./renderer";
+import type { PreparedSkin } from "./renderer";
+import { patterns } from "./patterns";
+import { SkinSelection } from "./selection";
+import { decodeSkinCode, encodeSkinCode } from "./code";
 import type { SkinCode } from "./code";
+import { createColourPicker } from "./color-picker";
+import { GradientBank, nearestSample } from "./gradients";
+import { hexFromLinear, linearFromHex } from "./colors";
+
 interface SkinControllerOptions {
-    getEntries: () => CharacterModel[];
-    getModel: () => THREE.Object3D | null;
-    getMaterials: () => ReadonlySet<THREE.MeshStandardMaterial>;
+    entries: readonly CharacterModel[];
     assetURL: (path: string) => string;
 }
-import * as THREE from "three";
-import { $, setOptions } from "../ui/dom";
-import {
-    colourNames,
-    materialPalette,
-    initialPalette,
-    inputPalette,
-    effectivePalette,
-    mergeSelections,
-} from "./palette";
-import { nativePatternIndex, patterns, SkinPreview } from "./renderer";
-import { decodeSkinCode, encodeSkinCode } from "./code";
-import { createColourPicker } from "./color-picker";
 
-// Skin inputs, native code and preview textures have a separate lifetime.
+interface PreviewSession {
+    preview: SkinPreview;
+    materials: ReadonlySet<THREE.MeshStandardMaterial> | null;
+    prepared: PreparedSkin | null;
+    pattern: number;
+    revision: number;
+}
+
 export function createSkinController({
-    getEntries,
-    getModel,
-    getMaterials,
+    entries,
     assetURL,
 }: SkinControllerOptions) {
-    let selected: CharacterModel | null = null;
-    let skinPreview: SkinPreview | null = null;
-    let preparedSkin: Awaited<ReturnType<SkinPreview["prepare"]>> = null;
-    let skinRequest = 0;
+    // User-selected colors persist across species; native defaults belong to each selection.
+    const selections: ColorSelections = {};
+    let selection: SkinSelection | null = null;
+    let session: PreviewSession | null = null;
     let importedCode: SkinCode | null = null;
     let editingCode = false;
-    const selections: ColorSelections = {};
-    let defaults: ColorSelections = {};
-    let palette = initialPalette(defaults);
-    let activeColour: ColorName | null = "body";
-    const activeColours = new Set<ColorName>([activeColour]);
-    const colourEdits = new Map<ColorName, symbol>();
-    let picker: ReturnType<typeof createColourPicker> | null = null;
     let female = false;
+    let growth = 0.75;
     let paletteMode = false;
+    let activeColor: ColorName | null = "body";
+    const activeColors = new Set<ColorName>(["body"]);
+    const swatches = new Map<
+        ColorName,
+        { button: HTMLButtonElement; dot: HTMLSpanElement }
+    >();
+    const colorEdits = new Map<ColorName, symbol>();
+    const gradients = new GradientBank();
     let paletteRevision = 0;
 
     function dispose() {
-        skinRequest++;
-        skinPreview?.dispose();
-        skinPreview = null;
-        preparedSkin = null;
+        ++paletteRevision;
+        session?.preview.dispose();
+        session = null;
+        selection = null;
     }
 
-    function prepare(renderer: THREE.WebGLRenderer) {
-        const preview = new SkinPreview(selected!, renderer, assetURL, palette);
-        skinPreview = preview;
-        const index = Number($("pattern").value);
-        return { index, preparation: preview.prepare(index) };
+    async function prepare(renderer: THREE.WebGLRenderer) {
+        const current = selection;
+        if (!current)
+            throw new Error("Select a species before preparing its skin");
+        const preview = new SkinPreview(
+            current.entry,
+            renderer,
+            assetURL,
+            current.palette,
+        );
+        const next: PreviewSession = {
+            preview,
+            materials: null,
+            prepared: null,
+            pattern: current.index,
+            revision: 0,
+        };
+        session = next;
+        await preparePattern(next, current.index);
     }
 
-    function setPrepared(
-        prepared: Awaited<ReturnType<SkinPreview["prepare"]>>,
-    ) {
-        preparedSkin = prepared;
+    async function preparePattern(current: PreviewSession, pattern: number) {
+        const revision = ++current.revision;
+        const prepared = await current.preview.prepare(
+            selection?.patterns[pattern],
+        );
+        if (session !== current || revision !== current.revision || !prepared)
+            return;
+        current.prepared = prepared;
+        current.pattern = pattern;
+        show();
     }
 
-    function setGrowth(growth: number) {
-        skinPreview?.setGrowth(growth);
+    function attach(materials: ReadonlySet<THREE.MeshStandardMaterial>) {
+        if (!session || !selection) return;
+        session.materials = materials;
+        show();
+        if (session.pattern !== selection.index) void applyPattern();
+    }
+
+    function setGrowth(value: number) {
+        growth = value;
+        session?.preview.setGrowth(value);
     }
 
     function setSex(value: boolean) {
-        skinPreview?.setSex(value);
-        if (female === value) return;
         female = value;
-        updateColourRegions();
-        showSkinStage();
-        refreshSkinCode();
+        session?.preview.setSex(value);
+        if (!selection || selection.female === value) return;
+        selection.female = value;
+        updateColorRegions();
+        show();
+        refreshCode();
     }
 
-    function showSkinStage() {
-        if (!getModel() || !skinPreview || !preparedSkin) return;
-        skinPreview.setSex(
-            $("sex").querySelector<HTMLInputElement>(":checked")!.value ===
-                "female",
-        );
-        skinPreview.show(
-            preparedSkin,
-            Number($("growth").value) / 100,
-            getMaterials(),
-            palette,
+    function show() {
+        if (!selection || !session?.materials || !session.prepared) return;
+        session.preview.setSex(selection.female);
+        session.preview.show(
+            session.prepared,
+            growth,
+            session.materials,
+            selection.palette,
         );
     }
-    async function applyDefaultSkin() {
-        if (!getModel() || !skinPreview) return;
-        const id = ++skinRequest,
-            preview = skinPreview;
-        const prepared = await preview.prepare(Number($("pattern").value));
-        if (id !== skinRequest || preview !== skinPreview || !prepared) return;
-        preparedSkin = prepared;
-        showSkinStage();
+
+    async function applyPattern() {
+        if (!selection || !session) return;
+        await preparePattern(session, selection.index);
     }
-    const codeSections: Record<string, ColorName> = {
-        "male display": "maleDisplay",
-        markings: "markings",
-        flank: "flank",
-        body: "body",
-        underbelly: "underbelly",
-        teeth: "teeth",
-        mouth: "mouth",
-        claws: "claws",
-        accents: "detail",
-        accent: "detail",
-        detail: "detail",
-        eyes: "eyes",
-    };
-    function patternChoice() {
-        return selected ? patterns(selected)[Number($("pattern").value)] : null;
+
+    function gradientURL(name: ColorName) {
+        const path = selection?.gradientPath(name);
+        return path ? assetURL(path) : null;
     }
-    function themeChoice() {
-        return patternChoice()?.themes?.[Number($("skinTheme").value)];
-    }
-    function themeRegions(
-        theme: SkinTheme | null | undefined = themeChoice(),
-        includeHidden = false,
-    ): Set<ColorName> {
-        const regions = theme
-            ? new Set(
-                  (theme.value?.colorsBySection ?? [])
-                      .map((section) => codeSections[section.key.toLowerCase()])
-                      .filter(Boolean),
-              )
-            : new Set(colourNames.filter((key) => key in defaults));
-        if (female && !includeHidden) regions.delete("maleDisplay");
-        return regions;
-    }
-    function syncColourInputs() {
-        const inputs = inputPalette(defaults, selections);
-        const available = colourNames.filter((key) => !$("skin-" + key).hidden);
-        for (const key of activeColours)
-            if (!available.includes(key)) activeColours.delete(key);
-        if (!activeColours.size && available.length)
-            activeColours.add(available[0]);
-        if (!activeColour || !activeColours.has(activeColour))
-            activeColour = [...activeColours].at(-1) ?? null;
-        for (const key of colourNames) {
-            const button = $("skin-" + key);
-            button.querySelector<HTMLElement>(
-                ".swatch-dot",
-            )!.style.backgroundColor =
-                "#" + new THREE.Color(...inputs[key]).getHexString();
-            button.setAttribute("aria-pressed", String(activeColours.has(key)));
-            button.dataset.primary = String(key === activeColour);
+
+    function syncColorInputs() {
+        if (!selection) return;
+        const inputs = selection.inputs;
+        const available = selection.editableRegions();
+        for (const key of activeColors)
+            if (!available.has(key)) activeColors.delete(key);
+        if (!activeColors.size) {
+            const first = colourNames.find((key) => available.has(key));
+            if (first) activeColors.add(first);
         }
-        picker?.setEnabled(!!activeColour, !!selected);
-        if (activeColour) {
-            picker?.setColour(inputs[activeColour]);
-            picker?.setGradient(gradientURL(activeColour));
-        } else picker?.setGradient(null);
+        if (!activeColor || !activeColors.has(activeColor))
+            activeColor = [...activeColors].at(-1) ?? null;
+        for (const [key, { button, dot }] of swatches) {
+            button.hidden = !available.has(key);
+            dot.style.backgroundColor = hexFromLinear(inputs[key]);
+            button.setAttribute("aria-pressed", String(activeColors.has(key)));
+            button.dataset.primary = String(key === activeColor);
+        }
+        picker.setEnabled(!!activeColor, true);
+        if (activeColor) {
+            picker.setColour(inputs[activeColor]);
+            picker.setGradient(gradientURL(activeColor));
+        } else picker.setGradient(null);
     }
-    function gradientURL(key: ColorName) {
-        const reference = themeChoice()?.value?.colorsBySection?.find(
-            (section) => codeSections[section.key.toLowerCase()] === key,
-        )?.texture;
-        const gradient =
-            reference &&
-            selected?.textures.find((texture) => texture.path === reference);
-        return gradient ? assetURL(gradient.path) : null;
+
+    function changed() {
+        syncColorInputs();
+        editingCode = false;
+        refreshCode();
+        show();
     }
-    function editableRegions() {
-        const regions = themeRegions();
-        if (paletteMode)
-            for (const key of regions)
-                if (!gradientURL(key)) regions.delete(key);
-        return regions;
-    }
+
     function fitPalette() {
         const revision = ++paletteRevision;
-        if (!paletteMode || !picker || !selected) return;
-        const input = inputPalette(defaults, selections);
-        const jobs = [...themeRegions()].flatMap((key) => {
+        const current = selection;
+        if (!current?.paletteMode) return;
+        const inputs = current.inputs;
+        const pending: Promise<void>[] = [];
+        let updated = false;
+        for (const key of current.regions()) {
             const url = gradientURL(key);
-            if (!url) return [];
-            return [
-                {
-                    key,
-                    previous: selections[key],
-                    result: picker!.nearestColour(url, input[key]),
-                },
-            ];
-        });
-        const apply = (results: (RGB | null)[]) => {
-            if (revision !== paletteRevision || !paletteMode) return;
-            for (const [i, colour] of results.entries()) {
-                const { key, previous } = jobs[i];
-                // A live drag made while the image was loading already chose a valid sample.
-                if (colour && selections[key] === previous)
-                    selections[key] = colour;
-            }
-            palette = effectivePalette(defaults, selections, editableRegions());
-            syncColourInputs();
-            syncCodeFromControls();
-            showSkinStage();
-        };
-        if (jobs.every((job) => !(job.result instanceof Promise)))
-            apply(jobs.map((job) => job.result as RGB | null));
-        else Promise.all(jobs.map((job) => job.result)).then(apply);
+            if (!url) continue;
+            const previous = selections[key];
+            const apply = (pixels: ImageData | null) => {
+                if (
+                    !pixels ||
+                    revision !== paletteRevision ||
+                    selection !== current ||
+                    selections[key] !== previous
+                )
+                    return false;
+                const sample = nearestSample(pixels, inputs[key]);
+                if (!sample) return false;
+                selections[key] = sample.colour;
+                return true;
+            };
+            const cached = gradients.get(url);
+            if (cached) updated = apply(cached) || updated;
+            else
+                pending.push(
+                    gradients.load(url).then((pixels) => {
+                        if (apply(pixels)) changed();
+                    }),
+                );
+        }
+        if (updated) changed();
+        // Loading never blocks the live custom-color controls.
+        void Promise.all(pending);
     }
-    function optionalSections(
-        theme: SkinTheme | null | undefined = themeChoice(),
-    ) {
-        const sections = themeRegions(theme);
-        return (["detail", "claws", "mouth", "teeth", "eyes"] as const).filter(
-            (k) => sections.has(k),
-        );
-    }
-    function updateThemes(preferred = 0) {
-        const themes = patternChoice()?.themes ?? [];
-        setOptions(
-            $("skinTheme"),
-            themes.map((t, i) => [String(i), t.key]),
-            themes.length ? undefined : "Unavailable",
-        );
-        if (themes.length)
-            $("skinTheme").value = String(themes[preferred] ? preferred : 0);
-        updateColourRegions();
-    }
-    function updateColourRegions() {
-        const regions = editableRegions();
-        palette = effectivePalette(defaults, selections, regions);
-        for (const name of colourNames)
-            $("skin-" + name).hidden = !regions.has(name);
-        syncColourInputs();
+
+    function updateColorRegions() {
+        syncColorInputs();
         fitPalette();
     }
-    function configureSkin(entry: CharacterModel) {
-        selected = entry;
-        female =
-            $("sex").querySelector<HTMLInputElement>(":checked")!.value ===
-            "female";
+
+    function renderThemes() {
+        if (!selection) return;
+        const themes = selection.themes;
+        setOptions(
+            $("skinTheme"),
+            themes.map((theme, i) => [String(i), theme.key]),
+            themes.length ? undefined : "Unavailable",
+        );
+        $("skinTheme").value = String(selection.themeNumber);
+        updateColorRegions();
+    }
+
+    function configure(
+        entry: CharacterModel,
+        isFemale: boolean,
+        value: number,
+    ) {
+        female = isFemale;
+        growth = value;
+        selection = new SkinSelection(entry, selections, female, paletteMode);
         editingCode = false;
-        const options = patterns(entry);
+        const options = selection.patterns;
         setOptions(
             $("pattern"),
             options.map((p, i) => [String(i), p.name]),
         );
         for (const option of $("pattern").options)
             if (!options[Number(option.value)]?.adult) option.disabled = true;
-        const base = entry.skinBindings?.adultBaseColorOverlay?.path;
-        const preferred = options.findIndex(
-                (t) => base && t.adult?.path === base,
-            ),
-            first = options.findIndex((t) => t.adult);
-        $("pattern").value = String(
-            preferred >= 0 ? preferred : Math.max(0, first),
-        );
-        defaults = materialPalette(entry);
-        palette = initialPalette(defaults);
-        $("skinDefaultNote").textContent = defaults.body
+        $("pattern").value = String(selection.index);
+        $("skinDefaultNote").textContent = selection.defaults.body
             ? ""
             : "Native material colours unavailable; showing a neutral preview.";
         importedCode = null;
-        $("skinVariation").value = "1";
-        picker?.preload(
-            options
-                .flatMap((p) =>
-                    (p.themes ?? []).flatMap((t) =>
-                        (t.value?.colorsBySection ?? []).map(
-                            (section) => section.texture,
-                        ),
-                    ),
-                )
-                .filter(Boolean)
-                .map((path) => assetURL(path)),
+        $("skinVariation").value = String(selection.variation);
+        gradients.preload(
+            options.flatMap((p) =>
+                (p.themes ?? []).flatMap((t) =>
+                    t.value.colorsBySection
+                        .filter((section) => section.texture)
+                        .map((section) => assetURL(section.texture)),
+                ),
+            ),
         );
-        updateThemes();
-        refreshSkinCode();
+        renderThemes();
+        refreshCode();
     }
-    function selectColour(name: ColorName, multiple: boolean) {
+
+    function selectColor(name: ColorName, multiple: boolean) {
         if (!multiple) {
-            activeColours.clear();
-            activeColours.add(name);
-            activeColour = name;
-        } else if (activeColours.has(name)) {
-            if (activeColours.size > 1) activeColours.delete(name);
+            activeColors.clear();
+            activeColors.add(name);
+            activeColor = name;
+        } else if (activeColors.has(name)) {
+            if (activeColors.size > 1) activeColors.delete(name);
         } else {
-            activeColours.add(name);
-            activeColour = name;
+            activeColors.add(name);
+            activeColor = name;
         }
-        syncColourInputs();
+        syncColorInputs();
     }
-    function applyColour(colour: RGB) {
-        if (!activeColour) return;
-        const context = paletteRevision,
-            edit = Symbol();
-        const update = () => {
-            palette = effectivePalette(defaults, selections, editableRegions());
-            syncColourInputs();
-            syncCodeFromControls();
-            showSkinStage();
-        };
-        let changed = false;
-        for (const key of activeColours) {
-            if ($("skin-" + key).hidden) continue;
-            colourEdits.set(key, edit);
-            // The primary gradient supplies the exact colour. Other selected
-            // regions must use their own valid palette samples in palette mode.
+
+    function applyColor(color: RGB) {
+        const current = selection;
+        if (!current || !activeColor) return;
+        const revision = paletteRevision;
+        const edit = Symbol();
+        let updated = false;
+        const editable = current.editableRegions();
+        for (const key of activeColors) {
+            if (!editable.has(key)) continue;
+            colorEdits.set(key, edit);
             const url =
-                paletteMode && key !== activeColour ? gradientURL(key) : null;
-            const result = url ? picker!.nearestColour(url, colour) : colour;
-            if (result instanceof Promise) {
-                result.then((value) => {
-                    if (
-                        !value ||
-                        context !== paletteRevision ||
-                        colourEdits.get(key) !== edit
-                    )
-                        return;
-                    selections[key] = [...value];
-                    update();
-                });
-            } else if (result) {
-                selections[key] = [...result];
-                changed = true;
+                current.paletteMode && key !== activeColor
+                    ? gradientURL(key)
+                    : null;
+            if (!url) {
+                selections[key] = [...color];
+                updated = true;
+                continue;
             }
+            const apply = (pixels: ImageData | null) => {
+                if (
+                    !pixels ||
+                    selection !== current ||
+                    revision !== paletteRevision ||
+                    colorEdits.get(key) !== edit
+                )
+                    return false;
+                const sample = nearestSample(pixels, color);
+                if (!sample) return false;
+                selections[key] = sample.colour;
+                return true;
+            };
+            const cached = gradients.get(url);
+            if (cached) updated = apply(cached) || updated;
+            else
+                void gradients.load(url).then((pixels) => {
+                    if (apply(pixels)) changed();
+                });
         }
-        if (changed) update();
+        if (updated) changed();
     }
-    function colourControls() {
-        for (const name of colourNames) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "swatch";
-            const title = document.createElement("span");
-            title.textContent =
-                name === "detail" ? "Accents" : name.replace(/([A-Z])/g, " $1");
-            const swatch = document.createElement("span");
-            swatch.className = "swatch-dot";
-            button.id = "skin-" + name;
-            button.hidden = true;
-            button.setAttribute("aria-pressed", "false");
-            button.title = "Ctrl-click to toggle selection";
-            button.addEventListener("click", (event) =>
-                selectColour(name, event.ctrlKey || event.metaKey),
-            );
-            button.append(title, swatch);
-            $("skinColours").append(button);
-        }
-        picker = createColourPicker(applyColour, (mode) => {
-            paletteMode = mode;
-            $("skinThemeRow").hidden = !mode;
-            updateColourRegions();
-            syncCodeFromControls();
-            showSkinStage();
-        });
-    }
-    function refreshSkinCode() {
-        if (!selected || editingCode) return;
-        $("skinCode").removeAttribute("aria-invalid");
-        const pattern = nativePatternIndex(patternChoice()),
-            output = $("skinCode"),
+
+    function refreshCode() {
+        const current = selection;
+        if (!current || editingCode) return;
+        const output = $("skinCode"),
             error = $("skinCodeError");
-        if (pattern === null || !themeChoice()) {
+        output.removeAttribute("aria-invalid");
+        const pattern = current.pattern?.nativeIndex;
+        if (pattern === null || pattern === undefined || !current.theme) {
             output.value = "Native skin code unavailable for this pattern";
             $("copySkin").disabled = true;
             error.textContent = "No matching native skin-table entry.";
             return;
         }
-        const variation = Number($("skinVariation").value),
-            theme = Number($("skinTheme").value);
         const previous =
             importedCode?.species.toLowerCase() ===
-                selected.name.toLowerCase() &&
+                current.entry.name.toLowerCase() &&
             importedCode.pattern === pattern &&
-            importedCode.theme === theme
+            importedCode.theme === current.themeNumber
                 ? importedCode
                 : null;
         try {
-            const alpha = Object.fromEntries(
-                Object.entries(previous?.alpha ?? {}).filter(([key]) =>
-                    themeRegions().has(key as ColorName),
-                ),
-            );
+            const alpha: Partial<Record<ColorName, string>> = {};
+            for (const key of current.regions()) {
+                const value = previous?.alpha[key];
+                if (value) alpha[key] = value;
+            }
             output.value = encodeSkinCode({
-                species: selected.name,
+                species: current.entry.name,
                 pattern,
-                variation,
-                theme,
-                colours: palette,
+                variation: current.variation,
+                theme: current.themeNumber,
+                colours: current.palette,
                 alpha,
                 extra: previous?.extra,
                 extraNames:
-                    previous?.extraNames === null ? null : optionalSections(),
+                    previous?.extraNames === null
+                        ? null
+                        : current.optionalSections(),
             });
             $("copySkin").disabled = false;
             error.textContent =
                 previous?.extraNames === null
                     ? "Extra colour blocks preserved."
                     : "";
-        } catch (e) {
+        } catch (errorValue) {
             output.value = "Cannot encode current skin";
-            error.textContent = e instanceof Error ? e.message : String(e);
+            error.textContent =
+                errorValue instanceof Error
+                    ? errorValue.message
+                    : String(errorValue);
             $("copySkin").disabled = true;
         }
     }
-    function syncCodeFromControls() {
-        editingCode = false;
-        refreshSkinCode();
-    }
+
     function applyCodeValues(
+        current: SkinSelection,
         code: SkinCode,
         pattern: number,
         theme: number,
         sourceTheme: SkinTheme | null | undefined,
         sameSpecies: boolean,
     ) {
-        $("pattern").value = String(pattern);
-        updateThemes(theme);
+        current.selectPattern(pattern);
+        current.selectTheme(theme);
+        current.variation = code.variation;
+        $("pattern").value = String(current.index);
         $("skinVariation").value = String(code.variation);
-        const names = sourceTheme ? optionalSections(sourceTheme) : null;
+        const names = sourceTheme
+            ? current.optionalSections(sourceTheme)
+            : null;
         if (names && names.length === code.extra.length) {
             code.extraNames = names;
-            for (let j = 0; j < names.length; j++) {
-                code.colours[names[j]] = new THREE.Color(
-                    "#" + code.extra[j].slice(0, 6),
-                ).toArray() as RGB;
-                code.alpha[names[j]] = code.extra[j].slice(6, 8);
+            for (const [j, name] of names.entries()) {
+                const block = code.extra[j];
+                if (!block) continue;
+                code.colours[name] = linearFromHex("#" + block.slice(0, 6));
+                code.alpha[name] = block.slice(6, 8);
             }
         } else {
             code.extraNames = null;
-            // Do not transfer optional colours inferred using an incompatible schema.
-            for (const key of ["detail", "claws", "mouth", "teeth", "eyes"])
+            for (const key of [
+                "detail",
+                "claws",
+                "mouth",
+                "teeth",
+                "eyes",
+            ] as const)
                 delete code.colours[key];
         }
-        const targetExtras = optionalSections();
+        const targetPattern = current.pattern?.nativeIndex;
         importedCode = sameSpecies
             ? code
-            : {
-                  ...code,
-                  species: selected!.name,
-                  pattern: nativePatternIndex(patternChoice())!,
-                  theme,
-                  extraNames: targetExtras,
-                  extra: [],
-              };
-        // Import only explicitly represented, editable colours; never erase saved input values.
-        const regions = editableRegions();
+            : targetPattern === null || targetPattern === undefined
+              ? null
+              : {
+                    ...code,
+                    species: current.entry.name,
+                    pattern: targetPattern,
+                    theme,
+                    extraNames: current.optionalSections(),
+                    extra: [],
+                };
         const sourceRegions = sourceTheme
-            ? themeRegions(sourceTheme, true)
+            ? current.regions(sourceTheme, true)
             : new Set(Object.keys(code.colours));
         mergeSelections(
             selections,
             code.colours,
             new Set(
-                [...themeRegions(themeChoice(), true)].filter((key) =>
+                [...current.regions(current.theme, true)].filter((key) =>
                     sourceRegions.has(key),
                 ),
             ),
         );
-        palette = effectivePalette(defaults, selections, regions);
-        syncColourInputs();
-        fitPalette();
+        renderThemes();
     }
-    function editSkinCode() {
+
+    function editCode() {
         editingCode = true;
         const field = $("skinCode"),
             error = $("skinCodeError");
         try {
             const code = decodeSkinCode(field.value);
-            if (!selected) throw Error("Select a species first");
+            const current = selection;
+            if (!current) throw new Error("Select a species first");
             const sameSpecies =
-                code.species.toLowerCase() === selected.name.toLowerCase();
-            const source = getEntries().find(
-                (e) => e.name.toLowerCase() === code.species.toLowerCase(),
+                code.species.toLowerCase() === current.entry.name.toLowerCase();
+            const source = entries.find(
+                (entry) =>
+                    entry.name.toLowerCase() === code.species.toLowerCase(),
             );
             const sourceTheme = source
-                ? patterns(source).find((t) => t.nativeIndex === code.pattern)
+                ? patterns(source).find((p) => p.nativeIndex === code.pattern)
                       ?.themes?.[code.theme]
                 : null;
-            const options = patterns(selected);
-            let pattern = options.findIndex(
-                (t) => t.nativeIndex === code.pattern && t.adult,
+            let pattern = current.patterns.findIndex(
+                (p) => p.nativeIndex === code.pattern && p.adult,
             );
             if (pattern < 0) {
                 if (sameSpecies)
-                    throw Error("Pattern unavailable for " + selected.name);
-                pattern = Number($("pattern").value);
+                    throw new Error(
+                        "Pattern unavailable for " + current.entry.name,
+                    );
+                pattern = current.index;
             }
-            const themes = options[pattern]?.themes ?? [];
+            const themes = current.patterns[pattern]?.themes ?? [];
             let theme = code.theme;
             if (!themes[theme]) {
                 if (sameSpecies)
-                    throw Error("Theme unavailable for this pattern");
-                const current = Number($("skinTheme").value);
-                theme = themes[current] ? current : 0;
+                    throw new Error("Theme unavailable for this pattern");
+                theme = themes[current.themeNumber] ? current.themeNumber : 0;
             }
             if (!themes[theme])
-                throw Error("No native skin table for " + selected.name);
-            field.removeAttribute("aria-invalid");
-            $("copySkin").disabled = false;
-            const changed = Number($("pattern").value) !== pattern;
-            applyCodeValues(code, pattern, theme, sourceTheme, sameSpecies);
-            showSkinStage();
-            if (changed) applyDefaultSkin();
-            // Re-encode the rendered palette so omitted channels cannot retain stale code values.
+                throw new Error(
+                    "No native skin table for " + current.entry.name,
+                );
+            const patternChanged = current.index !== pattern;
+            applyCodeValues(
+                current,
+                code,
+                pattern,
+                theme,
+                sourceTheme,
+                sameSpecies,
+            );
             editingCode = false;
-            refreshSkinCode();
-        } catch (e) {
+            refreshCode();
+            show();
+            if (patternChanged) void applyPattern();
+        } catch (errorValue) {
             field.setAttribute("aria-invalid", "true");
             $("copySkin").disabled = true;
-            error.textContent = e instanceof Error ? e.message : String(e);
+            error.textContent =
+                errorValue instanceof Error
+                    ? errorValue.message
+                    : String(errorValue);
         }
     }
 
-    function bindControls() {
-        $("pattern").addEventListener("change", () => {
-            updateThemes();
-            syncCodeFromControls();
-            showSkinStage();
-            applyDefaultSkin();
-        });
-        $("skinVariation").addEventListener("change", () => {
-            syncCodeFromControls();
-            showSkinStage();
-        });
-        $("skinTheme").addEventListener("change", () => {
-            updateThemes(Number($("skinTheme").value));
-            syncCodeFromControls();
-            showSkinStage();
-        });
-        $("skinCode").addEventListener("input", editSkinCode);
-        $("copySkin").addEventListener("click", async () => {
-            try {
-                await navigator.clipboard.writeText($("skinCode").value);
-            } catch {
-                $("skinCode").select();
-            }
-        });
-        colourControls();
+    const picker = createColourPicker(gradients, applyColor, (mode) => {
+        paletteMode = mode;
+        if (selection) selection.paletteMode = mode;
+        $("skinThemeRow").hidden = !mode;
+        updateColorRegions();
+        changed();
+    });
+    for (const name of colourNames) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "swatch";
+        const title = document.createElement("span");
+        title.textContent =
+            name === "detail" ? "Accents" : name.replace(/([A-Z])/g, " $1");
+        const dot = document.createElement("span");
+        dot.className = "swatch-dot";
+        button.id = "skin-" + name;
+        button.hidden = true;
+        button.setAttribute("aria-pressed", "false");
+        button.title = "Ctrl-click to toggle selection";
+        button.addEventListener("click", (event) =>
+            selectColor(name, event.ctrlKey || event.metaKey),
+        );
+        button.append(title, dot);
+        swatches.set(name, { button, dot });
+        $("skinColours").append(button);
     }
+    $("pattern").addEventListener("change", () => {
+        if (!selection?.selectPattern(Number($("pattern").value))) return;
+        renderThemes();
+        changed();
+        void applyPattern();
+    });
+    $("skinVariation").addEventListener("change", () => {
+        if (!selection) return;
+        selection.variation = Number($("skinVariation").value);
+        changed();
+    });
+    $("skinTheme").addEventListener("change", () => {
+        if (!selection) return;
+        selection.selectTheme(Number($("skinTheme").value));
+        renderThemes();
+        changed();
+    });
+    $("skinCode").addEventListener("input", editCode);
+    $("copySkin").addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText($("skinCode").value);
+        } catch {
+            $("skinCode").select();
+        }
+    });
 
     return {
         dispose,
         prepare,
-        setPrepared,
+        attach,
         setGrowth,
         setSex,
-        bindControls,
-        configure: configureSkin,
-        show: showSkinStage,
-        refreshCode: refreshSkinCode,
-        applyPattern: applyDefaultSkin,
+        configure,
+        refreshCode,
         get palette() {
-            return palette;
+            return selection?.palette ?? initialPalette({});
         },
     };
 }

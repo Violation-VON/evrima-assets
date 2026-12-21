@@ -1,55 +1,15 @@
 import type {
     CharacterModel,
     LinearColor,
-    SkinPattern,
-    SkinTheme,
     Texture,
 } from "@evrima-assets/models";
-import type { ColorName, Palette, RGB } from "./palette";
+import type { Palette, RGB } from "./palette";
 import * as THREE from "three";
 import { adultGrowth, growthAnchors } from "../viewer/growth";
 
-const textureAt = (entry: CharacterModel, path: string | undefined) =>
-    path ? entry.textures.find((texture) => texture.path === path) : null;
-const stages = ["adult", "juvenile", "hatchling"] as const;
-type Stage = (typeof stages)[number];
-interface Pattern
-    extends Omit<SkinPattern, "nativeIndex" | "textures" | "themes">,
-        Partial<Record<Stage, Texture | null>> {
-    nativeIndex: number | null;
-    themes?: SkinTheme[];
-}
-function patterns(entry: CharacterModel): Pattern[] {
-    if (entry.skinPatterns?.length) {
-        return entry.skinPatterns.map((pattern) => ({
-            ...pattern,
-            ...Object.fromEntries(
-                stages.map((stage) => [
-                    stage,
-                    textureAt(entry, pattern.textures[stage]),
-                ]),
-            ),
-        }));
-    }
-    const fallback = Object.fromEntries(
-        stages.map((stage) => [
-            stage,
-            textureAt(
-                entry,
-                entry.skinBindings?.[stage + "BaseColorOverlay"]?.path,
-            ),
-        ]),
-    );
-    return fallback.adult
-        ? [{ name: "Material default", nativeIndex: null, ...fallback }]
-        : [];
-}
-function nativePatternIndex(pattern: Pattern | null | undefined) {
-    return pattern?.nativeIndex ?? null;
-}
-function choosePattern(entry: CharacterModel, stage: Stage, index: number) {
-    return patterns(entry)[index]?.[stage];
-}
+import { textureAt, stages } from "./patterns";
+import type { Stage, Pattern } from "./patterns";
+
 // Keep the raw masks resident on the GPU. Recolour directly in linear RGB
 // in the fragment shader instead of creating and uploading CPU-baked canvases.
 const declarations = /* glsl */ `
@@ -175,22 +135,23 @@ function eyeColour(value: LinearColor | undefined, fallback: RGB): RGB {
         ? [value.r, value.g, value.b]
         : fallback;
 }
-function eyeScalar(value: number, fallback: number) {
-    return Number.isFinite(value) && value > 0
+function eyeScalar(value: number | undefined, fallback: number) {
+    return value !== undefined && Number.isFinite(value) && value > 0
         ? THREE.MathUtils.clamp(value, 0.01, 0.99)
         : fallback;
 }
-const paletteKeys: Record<string, ColorName> = {
-    evrimaBody: "body",
-    evrimaFlank: "flank",
-    evrimaBelly: "underbelly",
-    evrimaMarkings: "markings",
-    evrimaDisplay: "maleDisplay",
-    evrimaDetail: "detail",
-    evrimaTeeth: "teeth",
-    evrimaMouth: "mouth",
-    evrimaClaws: "claws",
-};
+export interface PreparedSkin {
+    normalMap: THREE.Texture | null;
+    racMap: THREE.Texture | null;
+    tmcMap: THREE.Texture | null;
+    detailMap: THREE.Texture | null;
+    irisMap: THREE.Texture | null;
+    pupilMap: THREE.Texture | null;
+    redChannel: boolean;
+    detailScale: number;
+    juvenilePoint: number;
+    variants: Record<Stage, THREE.Texture | null>;
+}
 
 class SkinPreview {
     private readonly entry: CharacterModel;
@@ -201,8 +162,19 @@ class SkinPreview {
     private disposed: boolean;
     private readonly black: THREE.DataTexture;
     private readonly white: THREE.DataTexture;
-    private readonly uniforms: Record<string, THREE.IUniform>;
-    private readonly eyeUniforms: Record<string, THREE.IUniform>;
+    private readonly uniforms;
+    private readonly eyeUniforms;
+    private readonly colorUniforms = {
+        evrimaBody: { value: new THREE.Vector3() },
+        evrimaFlank: { value: new THREE.Vector3() },
+        evrimaBelly: { value: new THREE.Vector3() },
+        evrimaMarkings: { value: new THREE.Vector3() },
+        evrimaDisplay: { value: new THREE.Vector3() },
+        evrimaDetail: { value: new THREE.Vector3() },
+        evrimaTeeth: { value: new THREE.Vector3() },
+        evrimaMouth: { value: new THREE.Vector3() },
+        evrimaClaws: { value: new THREE.Vector3() },
+    };
     constructor(
         entry: CharacterModel,
         renderer: THREE.WebGLRenderer,
@@ -217,28 +189,28 @@ class SkinPreview {
         this.disposed = false;
         this.black = solidTexture(0);
         this.white = solidTexture(255);
+        const texture = (value: THREE.Texture) => ({ value });
         this.uniforms = {
+            ...this.colorUniforms,
             evrimaEnabled: { value: 1 },
             evrimaRedChannel: { value: 0 },
-            evrimaHatchlingPattern: { value: this.black },
-            evrimaJuvenilePattern: { value: this.black },
-            evrimaAdultPattern: { value: this.black },
+            evrimaHatchlingPattern: texture(this.black),
+            evrimaJuvenilePattern: texture(this.black),
+            evrimaAdultPattern: texture(this.black),
             evrimaGrowth: { value: 0.75 },
             evrimaJuvenilePoint: { value: 0.33 },
             evrimaIsFemale: { value: 0 },
-            evrimaRac: { value: this.white },
-            evrimaTmc: { value: this.black },
+            evrimaRac: texture(this.white),
+            evrimaTmc: texture(this.black),
             evrimaMaskedTmc: { value: entry.skinMasked ? 1 : 0 },
-            evrimaDetailNormal: { value: this.black },
+            evrimaDetailNormal: texture(this.black),
             evrimaDetailScale: { value: 1 },
             evrimaDetailEnabled: { value: 0 },
         };
-        for (const key of Object.keys(paletteKeys))
-            this.uniforms[key] = { value: new THREE.Vector3() };
         const colors = entry.eyeColors ?? {},
             scalars = entry.eyeScalars ?? {};
         this.eyeUniforms = {
-            evrimaPupilMap: { value: this.white },
+            evrimaPupilMap: texture(this.white),
             evrimaIrisPrimary: { value: new THREE.Vector3(...palette.eyes) },
             evrimaIrisSecondary: {
                 value: new THREE.Vector3(
@@ -259,35 +231,42 @@ class SkinPreview {
         this.setPalette(palette);
     }
     setPalette(palette: Palette) {
-        for (const [uniform, key] of Object.entries(paletteKeys))
-            this.uniforms[uniform].value.fromArray(palette[key]);
+        this.colorUniforms.evrimaBody.value.fromArray(palette.body);
+        this.colorUniforms.evrimaFlank.value.fromArray(palette.flank);
+        this.colorUniforms.evrimaBelly.value.fromArray(palette.underbelly);
+        this.colorUniforms.evrimaMarkings.value.fromArray(palette.markings);
+        this.colorUniforms.evrimaDisplay.value.fromArray(palette.maleDisplay);
+        this.colorUniforms.evrimaDetail.value.fromArray(palette.detail);
+        this.colorUniforms.evrimaTeeth.value.fromArray(palette.teeth);
+        this.colorUniforms.evrimaMouth.value.fromArray(palette.mouth);
+        this.colorUniforms.evrimaClaws.value.fromArray(palette.claws);
         this.eyeUniforms.evrimaIrisPrimary.value.fromArray(palette.eyes);
     }
     texture(asset: Texture | null | undefined): Promise<THREE.Texture | null> {
         if (!asset || this.disposed) return Promise.resolve(null);
-        if (!this.cache.has(asset.path)) {
-            const promise = this.loader
-                .loadAsync(this.url(asset.path))
-                .then((t) => {
-                    if (this.disposed) {
-                        t.dispose();
-                        return null;
-                    }
-                    t.flipY = false;
-                    t.colorSpace = THREE.NoColorSpace;
-                    // Force upload before the growth control becomes interactive.
-                    this.renderer.initTexture(t);
-                    return t;
-                })
-                .catch((e) => {
-                    console.warn("Skin texture unavailable:", asset.name, e);
+        const cached = this.cache.get(asset.path);
+        if (cached) return cached;
+        const promise = this.loader
+            .loadAsync(this.url(asset.path))
+            .then((t) => {
+                if (this.disposed) {
+                    t.dispose();
                     return null;
-                });
-            this.cache.set(asset.path, promise);
-        }
-        return this.cache.get(asset.path)!;
+                }
+                t.flipY = false;
+                t.colorSpace = THREE.NoColorSpace;
+                this.renderer.initTexture(t);
+                return t;
+            })
+            .catch((error) => {
+                this.cache.delete(asset.path);
+                console.warn("Skin texture unavailable:", asset.name, error);
+                return null;
+            });
+        this.cache.set(asset.path, promise);
+        return promise;
     }
-    async prepare(index: number) {
+    async prepare(pattern: Pattern | undefined): Promise<PreparedSkin | null> {
         const entry = this.entry;
         if (this.disposed) return null;
         const referenced = (key: string) =>
@@ -302,7 +281,6 @@ class SkinPreview {
             Number.isFinite(point) && point > 0 && point < adultGrowth
                 ? point
                 : growthAnchors.juvenile;
-        const pattern = patterns(entry)[index];
         const sections = new Set(
             (pattern?.themes ?? []).flatMap((t) =>
                 (t.value?.colorsBySection ?? []).map((c) =>
@@ -317,7 +295,7 @@ class SkinPreview {
             );
         const sources = stages.map((stage) => {
             const key = stage + "BaseColorOverlay";
-            return choosePattern(entry, stage, index) ?? referenced(key);
+            return pattern?.[stage] ?? referenced(key);
         });
         const eyeReference = (key: string) =>
             textureAt(entry, entry.eyeTextures?.[key]);
@@ -357,9 +335,11 @@ class SkinPreview {
                     ? detailScale
                     : 1,
             juvenilePoint,
-            variants: Object.fromEntries(
-                stages.map((stage, i) => [stage, maps[i]]),
-            ),
+            variants: {
+                adult: maps[0] ?? null,
+                juvenile: maps[1] ?? null,
+                hatchling: maps[2] ?? null,
+            },
         };
     }
     installEye(material: THREE.MeshStandardMaterial) {
@@ -419,12 +399,12 @@ class SkinPreview {
         this.uniforms.evrimaGrowth.value = THREE.MathUtils.clamp(growth, 0, 1);
     }
     show(
-        prepared: Awaited<ReturnType<SkinPreview["prepare"]>>,
+        prepared: PreparedSkin,
         growth: number,
         materials: ReadonlySet<THREE.MeshStandardMaterial>,
         palette: Palette,
     ) {
-        if (this.disposed || !prepared) return;
+        if (this.disposed) return;
         const { adult, juvenile, hatchling } = prepared.variants;
         this.setPalette(palette);
         this.setGrowth(growth);
@@ -446,7 +426,7 @@ class SkinPreview {
         for (const mat of materials) {
             const eye = mat.userData.role === "eyes";
             const texturedEye = eye && prepared.irisMap && prepared.pupilMap;
-            if (texturedEye) {
+            if (eye && prepared.irisMap && prepared.pupilMap) {
                 this.eyeUniforms.evrimaPupilMap.value = prepared.pupilMap;
                 this.installEye(mat);
             } else this.install(mat);
@@ -490,4 +470,4 @@ class SkinPreview {
     }
 }
 
-export { nativePatternIndex, patterns, SkinPreview };
+export { SkinPreview };

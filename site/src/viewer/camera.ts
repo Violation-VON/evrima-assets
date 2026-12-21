@@ -1,6 +1,7 @@
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { MotionGroup } from "../animation/motion";
-import type { PostureFamily, PostureRole } from "../animation/posture";
+import type { PostureFamily } from "../animation/posture";
+import { postureIndices } from "../animation/posture";
 import * as THREE from "three";
 import { clone as cloneSkeleton } from "three/addons/utils/SkeletonUtils.js";
 import { frameEnvelope, fitDistance } from "./framing";
@@ -13,27 +14,24 @@ function referenceEnvelope(
 ) {
     // A separate skeleton keeps the live pose unchanged.
     const reference = cloneSkeleton(model);
-    const parts: THREE.Mesh[] = [];
+    const parts: { mesh: THREE.Mesh; count: number }[] = [];
     const samples: Float32Array[] = [];
     const point = new THREE.Vector3();
     reference.traverse((node) => {
         if (node instanceof THREE.Mesh) {
-            parts.push(node);
+            const position = node.geometry.getAttribute("position");
+            if (position) parts.push({ mesh: node, count: position.count });
             if (node instanceof THREE.SkinnedMesh) node.pose();
         }
     });
 
     function capture() {
         reference.updateMatrixWorld(true);
-        const count = parts.reduce(
-            (total, mesh) =>
-                total + mesh.geometry.attributes.position.count * 3,
-            0,
-        );
+        const count = parts.reduce((total, part) => total + part.count * 3, 0);
         const points = new Float32Array(count);
         let offset = 0;
-        for (const mesh of parts) {
-            for (let i = 0; i < mesh.geometry.attributes.position.count; i++) {
+        for (const { mesh, count } of parts) {
+            for (let i = 0; i < count; i++) {
                 mesh.getVertexPosition(i, point)
                     .applyMatrix4(mesh.matrixWorld)
                     .toArray(points, offset);
@@ -44,37 +42,23 @@ function referenceEnvelope(
     }
 
     capture();
-    let pelvis: THREE.Bone | undefined;
+    const bones: THREE.Bone[] = [];
     reference.traverse((node) => {
         if (node instanceof THREE.Bone && /pelvis$|^hips?$/i.test(node.name))
-            pelvis ??= node;
+            bones.push(node);
     });
-    const axis = (pelvis as THREE.Bone | undefined)
-        ?.getWorldPosition(new THREE.Vector3())
-        .toArray();
-    const postureRoles: PostureRole[] = [
-        "stand",
-        "enter",
-        "rest",
-        "leave",
-        "sleep",
-        "sleeping",
-        "wake",
-    ];
-    const indices = new Set(
-        [
-            ...postureFamilies.flatMap((family) =>
-                postureRoles.map((role) => family[role]),
+    const axis = bones[0]?.getWorldPosition(new THREE.Vector3());
+
+    const indices = new Set([
+        ...postureFamilies.flatMap(postureIndices),
+        ...movements
+            .filter((motion) =>
+                ["idle", "quadidle", "sleep"].includes(motion.id),
+            )
+            .flatMap((motion) =>
+                motion.variants.map((variant) => variant.index),
             ),
-            ...movements
-                .filter((motion) =>
-                    ["idle", "quadidle", "sleep"].includes(motion.id),
-                )
-                .flatMap((motion) =>
-                    motion.variants.map((variant) => variant.index),
-                ),
-        ].filter((index): index is number => index !== undefined),
-    );
+    ]);
     const preview = new THREE.AnimationMixer(reference);
     try {
         for (const index of indices) {
@@ -92,10 +76,13 @@ function referenceEnvelope(
             action.stop();
             preview.uncacheClip(clip);
         }
-        return frameEnvelope(samples, axis);
+        return frameEnvelope(
+            samples,
+            axis ? [axis.x, axis.y, axis.z] : undefined,
+        );
     } finally {
         preview.uncacheRoot(reference);
-        for (const mesh of parts) {
+        for (const { mesh } of parts) {
             if (mesh instanceof THREE.SkinnedMesh) mesh.skeleton.dispose();
         }
     }
@@ -147,9 +134,9 @@ export class CameraFramer {
         this.distance = fitDistance(
             samples,
             coords,
-            right.toArray(),
-            up.toArray(),
-            direction.toArray(),
+            [right.x, right.y, right.z],
+            [up.x, up.y, up.z],
+            [direction.x, direction.y, direction.z],
             fov,
             camera.aspect,
         );

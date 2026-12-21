@@ -1,3 +1,14 @@
+import * as THREE from "three";
+import { ageAt, motionGroups, resolveMotion, motionBlend } from "./motion";
+import {
+    buildPostureFamilies,
+    selectFamily,
+    identify,
+    planPosture,
+    clipForPosture,
+} from "./posture";
+import { nativeTransitionTime, nativeBlendRoute } from "./native";
+
 import type { Animation, AnimationGraph } from "@evrima-assets/models";
 import { AnimationBank } from "./bank";
 import type { GrowthStage } from "../viewer/growth";
@@ -21,19 +32,34 @@ interface MotionTransition {
     duration: number;
     route: { action: THREE.AnimationAction; t: number }[] | null;
 }
-import * as THREE from "three";
-import { $, setOptions } from "../ui/dom";
-import { ageAt, motionGroups, resolveMotion, motionBlend } from "./motion";
-import {
-    buildPostureFamilies,
-    selectFamily,
-    identify,
-    planPosture,
-} from "./posture";
-import { nativeTransitionTime, nativeBlendRoute } from "./native";
+// Playback state consumed by the UI.
+export interface PlaybackState {
+    movements: readonly MotionGroup[];
+    motion: string;
+    variants: readonly (readonly [string, string])[];
+    variant: string;
+    posture: Posture | null;
+    availablePostures: ReadonlySet<Posture>;
+    playing: boolean;
+    duration: number;
+    time: number;
+    canPlay: boolean;
+    canScrub: boolean;
+    loop: boolean;
+    loopLocked: boolean;
+}
 
-// Playback, transitions, and animation UI share one model-scoped controller.
-export function createAnimationController() {
+export function createAnimationPlayer(
+    onChange: (state: PlaybackState) => void,
+) {
+    let growth = 0.75;
+    let speed = 1;
+    let loop = true;
+    let loopLocked = false;
+    let canScrub = false;
+    let selectedMotion = "";
+    let variantOptions: [string, string][] = [];
+
     let root: THREE.Object3D | null = null;
     let meshes: THREE.Mesh[] = [];
     let mixer: THREE.AnimationMixer | null = null;
@@ -48,10 +74,12 @@ export function createAnimationController() {
     let postureFamilies: PostureFamily[] = [];
     let postureFamily: PostureFamily | null | undefined = null;
     let postureState: Posture | null = null;
-    let postureTarget: Posture | null = null;
-    let postureQueue: Loaded<PostureStep>[] = [];
-    let postureFinished = false;
-    let afterPosture: (() => void) | null = null;
+    let postureTransition: {
+        target: Posture;
+        queue: Loaded<PostureStep>[];
+        finished: boolean;
+        onComplete?: () => void;
+    } | null = null;
     let nativeAnimation: AnimationGraph | null = null;
     let fadingAction: { action: THREE.AnimationAction; end: number } | null =
         null;
@@ -101,14 +129,10 @@ export function createAnimationController() {
         postureFamilies = buildPostureFamilies(animations);
         movements = motionGroups(animations);
         mixer.addEventListener("finished", (event) => {
-            if (event.action === action && postureTarget)
-                postureFinished = true;
+            if (event.action === action && postureTransition)
+                postureTransition.finished = true;
         });
-        setOptions(
-            $("motion"),
-            movements.map((motion) => [motion.id, motion.label]),
-            "Static pose",
-        );
+        notify();
     }
 
     function dispose() {
@@ -131,23 +155,23 @@ export function createAnimationController() {
         postureFamilies = [];
         postureFamily = null;
         postureState = null;
-        postureTarget = null;
-        postureQueue = [];
-        postureFinished = false;
-        afterPosture = null;
+        postureTransition = null;
         nativeAnimation = null;
         fadingAction = null;
         motionTransition = null;
         playing = false;
-        $("loop").disabled = false;
-        updatePostureButtons();
+        loopLocked = false;
+        canScrub = false;
+        selectedMotion = "";
+        variantOptions = [];
+        notify();
     }
 
     function capturePose(): PosePreference {
         return {
             motion: activeMotion,
             variant: activeVariant,
-            posture: postureTarget ?? postureState,
+            posture: postureTransition?.target ?? postureState,
             phase: action
                 ? action.time / Math.max(action.getClip().duration, 0.001)
                 : 0,
@@ -158,85 +182,78 @@ export function createAnimationController() {
         const current = bank;
         restPose();
         const { motion, variant, posture, phase } = preference;
-        if (motion && movements.some((m) => m.id === motion))
-            await selectMotion(motion, variant);
-        else if (posture) {
-            const f = selectFamily(
-                postureFamilies,
-                ageAt(Number($("growth").value) / 100),
-                posture,
-            );
-            const index =
-                f?.[
-                    (
-                        {
-                            standing: "stand",
-                            resting: "rest",
-                            sleeping: "sleeping",
-                        } as const
-                    )[posture]
-                ];
+        let token = intent;
+        if (motion && movements.some((m) => m.id === motion)) {
+            const restoring = selectMotion(motion, variant);
+            token = intent;
+            await restoring;
+        } else if (posture) {
+            const f = selectFamily(postureFamilies, ageAt(growth), posture);
+            const index = clipForPosture(f, posture);
             if (index !== undefined) {
-                const token = ++intent;
+                token = ++intent;
                 const prepared = await prepare([{ index }], token);
-                if (prepared) startClip(prepared[0]);
+                if (prepared?.[0]) startClip(prepared[0]);
             }
         }
-        if (bank !== current) return;
-        if (action) {
+        if (bank !== current || token !== intent) return;
+        if (action && mixer) {
             for (const a of new Set([action, ...motionActions.values()]))
                 a.time =
                     THREE.MathUtils.clamp(phase, 0, 0.999) *
                     a.getClip().duration;
             playing = preference.playing;
-            mixer!.update(0);
-            syncTimeline();
+            mixer.update(0);
+            notify();
         }
     }
-    function syncTimeline() {
-        const duration = action?.getClip().duration ?? 0;
-        const t = action?.time ?? 0;
-        $("current").textContent = t.toFixed(2) + " s";
-        $("duration").textContent = duration.toFixed(2) + " s";
-        $("scrub").max = String(Math.max(duration, 0.001));
-        $("scrub").value = String(t);
-        $("play").textContent = playing ? "Pause" : "Play";
-    }
     function setLoop() {
-        if (!action || postureTarget) return;
+        if (!action || postureTransition) return;
         for (const a of new Set([action, ...motionActions.values()])) {
             a.setLoop(
-                $("loop").checked ? THREE.LoopRepeat : THREE.LoopOnce,
-                $("loop").checked ? Infinity : 1,
+                loop ? THREE.LoopRepeat : THREE.LoopOnce,
+                loop ? Infinity : 1,
             );
-            a.clampWhenFinished = !$("loop").checked;
+            a.clampWhenFinished = !loop;
         }
     }
     function familyFor(target: Posture) {
         if (postureState === "resting" || postureState === "sleeping")
             return postureFamily;
-        const age = ageAt(Number($("growth").value) / 100);
+        const age = ageAt(growth);
         return selectFamily(postureFamilies, age, target);
     }
-    function updatePostureButtons() {
-        for (const [id, target] of [
-            ["stand", "standing"],
-            ["sit", "resting"],
-            ["sleep", "sleeping"],
-        ] as const) {
-            const f = familyFor(target),
-                available = !!planPosture(
-                    f,
+    function notify() {
+        const availablePostures = new Set<Posture>();
+        for (const target of ["standing", "resting", "sleeping"] as const) {
+            if (
+                mixer &&
+                !postureTransition &&
+                postureState !== target &&
+                planPosture(
+                    familyFor(target),
                     postureState ?? "standing",
                     target,
-                );
-            $(id).disabled =
-                !mixer ||
-                !!postureTarget ||
-                !available ||
-                postureState === target;
-            $(id).setAttribute("aria-pressed", String(postureState === target));
+                )
+            ) {
+                availablePostures.add(target);
+            }
         }
+        onChange({
+            movements,
+            motion: selectedMotion,
+            variants: variantOptions,
+            variant: activeVariant,
+            posture: postureState,
+            availablePostures,
+            playing,
+            duration: action?.getClip().duration ?? 0,
+            time: action?.time ?? 0,
+            canPlay: action !== null,
+            canScrub: action !== null && canScrub,
+            loop,
+            loopLocked,
+        });
     }
     function clearMotionActions(keep: THREE.AnimationAction | null = null) {
         const actions = new Set([
@@ -250,19 +267,18 @@ export function createAnimationController() {
             keep.stopFading().setEffectiveWeight(1).setEffectiveTimeScale(1);
     }
     function cancelPosture() {
-        postureQueue = [];
-        postureTarget = null;
-        postureFinished = false;
-        afterPosture = null;
+        postureTransition = null;
         fadingAction?.action.stop();
         fadingAction = null;
-        $("loop").disabled = false;
+        loopLocked = false;
     }
     function advancePosture() {
-        if (!mixer || !postureTarget || !postureQueue.length) return false;
-        postureFinished = false;
-        const step = postureQueue.shift()!,
-            previous = action;
+        const transition = postureTransition;
+        if (!mixer || !transition) return false;
+        const step = transition.queue.shift();
+        if (!step) return false;
+        transition.finished = false;
+        const previous = action;
         if (fadingAction) {
             fadingAction.action.stop();
             fadingAction = null;
@@ -287,35 +303,29 @@ export function createAnimationController() {
         actionIndex = step.index;
         playing = true;
         showMotionSelection(step.index);
-        $("loop").checked = !step.once;
-        $("loop").disabled = step.once;
-        $("scrub").disabled = step.once;
-        $("play").disabled = false;
+        loop = !step.once;
+        loopLocked = step.once;
+        canScrub = !step.once;
         if (!step.once) {
-            postureState = postureTarget;
-            postureTarget = null;
-            postureQueue = [];
+            postureState = transition.target;
+            postureTransition = null;
             const group = showMotionSelection(step.index);
             activeMotion = group?.id ?? null;
-            if (afterPosture) {
-                const resume = afterPosture;
-                afterPosture = null;
-                resume();
-                mixer!.update(0);
-                syncTimeline();
-                updatePostureButtons();
+            if (transition.onComplete) {
+                transition.onComplete();
+                mixer.update(0);
+                notify();
                 return true;
             }
         } else postureState = null;
-        mixer!.update(0);
-        syncTimeline();
-        updatePostureButtons();
+        mixer.update(0);
+        notify();
     }
     function showMotionSelection(index: number) {
         const group = movements.find((m) =>
             m.variants.some((v) => v.index === index),
         );
-        $("motion").value = group?.id ?? "";
+        selectedMotion = group?.id ?? "";
         configureVariants(
             group,
             group?.variants.find((v) => v.index === index)?.suffix,
@@ -323,7 +333,7 @@ export function createAnimationController() {
         return group;
     }
     async function requestPosture(target: Posture) {
-        if (!mixer || postureTarget) return;
+        if (!mixer || postureTransition) return;
         const f = familyFor(target),
             steps = planPosture(f, postureState ?? "standing", target);
         if (!steps) return;
@@ -333,8 +343,7 @@ export function createAnimationController() {
         clearMotionActions(action);
         activeMotion = null;
         postureFamily = f;
-        postureTarget = target;
-        postureQueue = prepared;
+        postureTransition = { target, queue: prepared, finished: false };
         advancePosture();
     }
     function startClip(
@@ -376,11 +385,9 @@ export function createAnimationController() {
         playing = preserve ? wasPlaying : true;
         const group = showMotionSelection(index);
         activeMotion = motion ?? group?.id ?? null;
-        $("scrub").disabled = false;
-        $("play").disabled = false;
-        mixer!.update(0);
-        syncTimeline();
-        updatePostureButtons();
+        canScrub = true;
+        mixer.update(0);
+        notify();
     }
     function updateMotionTransition(dt: number) {
         if (!motionTransition) return;
@@ -400,11 +407,13 @@ export function createAnimationController() {
             );
             const left = samples[hi - 1],
                 right = samples[hi];
-            const u = (t - left.t) / (right.t - left.t);
-            routed = new Map([
-                [left.action, 1 - u],
-                [right.action, u],
-            ]);
+            if (left && right && right.t > left.t) {
+                const u = (t - left.t) / (right.t - left.t);
+                routed = new Map([
+                    [left.action, 1 - u],
+                    [right.action, u],
+                ]);
+            }
         }
         for (const [a, range] of transition.weights) {
             a.setEffectiveWeight(
@@ -430,7 +439,8 @@ export function createAnimationController() {
             route?: LoadedRouteSample[] | null;
         } = {},
     ) {
-        if (!mixer || !activeMotion || postureTarget) return;
+        const currentMixer = mixer;
+        if (!currentMixer || !activeMotion || postureTransition) return;
         if (!blend.length) return;
         const primary = blend.reduce((a, b) => (b.weight > a.weight ? b : a));
         const duration = blend.reduce(
@@ -468,7 +478,7 @@ export function createAnimationController() {
         );
         motionActions.clear();
         for (const v of blend) {
-            const a = mixer.clipAction(v.clip);
+            const a = currentMixer.clipAction(v.clip);
             if (!previous.has(a)) a.reset();
             a.stopFading().stopWarping();
             a.enabled = true;
@@ -489,7 +499,7 @@ export function createAnimationController() {
             let routeActions: MotionTransition["route"] = null;
             if (route && blend.length === 1 && previous.size === 1) {
                 routeActions = route.map((sample) => {
-                    const a = mixer!.clipAction(sample.clip);
+                    const a = currentMixer.clipAction(sample.clip);
                     if (!weights.has(a)) {
                         a.reset();
                         a.time = phase * a.getClip().duration;
@@ -523,12 +533,10 @@ export function createAnimationController() {
             posture?.state ??
             (activeMotion === "sleep" ? "sleeping" : "standing");
         postureFamily = posture?.family ?? null;
-        $("motion").value = activeMotion;
-        $("scrub").disabled = false;
-        $("play").disabled = false;
-        mixer!.update(0);
-        syncTimeline();
-        updatePostureButtons();
+        selectedMotion = activeMotion;
+        canScrub = true;
+        currentMixer.update(0);
+        notify();
     }
     function configureVariants(group: MotionGroup | undefined, preferred = "") {
         const variants = new Map<string, string>();
@@ -538,29 +546,24 @@ export function createAnimationController() {
             if (!variants.has(variant.suffix))
                 variants.set(variant.suffix, variant.label);
         }
-        setOptions(
-            $("variant"),
-            [...variants],
-            variants.size ? undefined : "Variant",
-        );
+        variantOptions = [...variants];
         activeVariant = variants.has(preferred)
             ? preferred
             : (variants.keys().next().value ?? "");
-        $("variant").value = activeVariant;
-        $("variant").disabled = variants.size < 2;
     }
     async function selectMotion(
         id: string,
         preferred = "",
         fromPosture = false,
     ) {
-        const age = ageAt(Number($("growth").value) / 100),
+        const age = ageAt(growth),
             group = movements.find((m) => m.id === id);
         const previousVariant = activeVariant;
+        selectedMotion = id;
         configureVariants(group, preferred);
+        notify();
         const variant = resolveMotion(group, age, activeVariant);
         if (!variant) return;
-        const growth = Number($("growth").value) / 100;
         const token = ++intent;
         const current = bank;
         if (!current) return;
@@ -575,7 +578,7 @@ export function createAnimationController() {
             identify(postureFamilies, variant.index)?.state ?? "standing";
         if (
             !fromPosture &&
-            !postureTarget &&
+            !postureTransition &&
             (postureState === "resting" || postureState === "sleeping") &&
             dest === "standing"
         ) {
@@ -585,23 +588,30 @@ export function createAnimationController() {
                 if (!prepared) return;
                 clearMotionActions(action);
                 activeMotion = null;
-                postureTarget = "standing";
-                postureQueue = prepared;
-                afterPosture = () =>
-                    selectMotion(id, selectedVariant, true).catch(report);
+                postureTransition = {
+                    target: "standing",
+                    queue: prepared,
+                    finished: false,
+                    onComplete: () =>
+                        selectMotion(id, selectedVariant, true).catch(report),
+                };
                 advancePosture();
                 return;
             }
         }
+        const target =
+            blend.length === 1
+                ? current.animations[blend[0]?.index ?? -1]
+                : undefined;
         const route =
-            !motionTransition && blend.length === 1 && motionActions.size <= 1
+            !motionTransition && target && motionActions.size <= 1
                 ? nativeBlendRoute(
                       nativeAnimation,
                       current.animations,
                       actionIndex === null
                           ? undefined
                           : current.animations[actionIndex]?.name,
-                      current.animations[blend[0].index].name,
+                      target.name,
                   )
                 : null;
         const routeSamples = route ? await prepare(route.samples, token) : null;
@@ -649,8 +659,13 @@ export function createAnimationController() {
             route: routeSamples,
         });
     }
-    async function syncMotionGrowth(growth: number) {
-        if (postureTarget) return;
+    async function setGrowth(value: number) {
+        growth = value;
+        notify();
+        await syncMotionGrowth();
+    }
+    async function syncMotionGrowth() {
+        if (postureTransition) return;
         const age = ageAt(growth);
         if (activeMotion) {
             const token = ++intent;
@@ -670,12 +685,11 @@ export function createAnimationController() {
         animationAge = age;
         if (postureState === "resting" || postureState === "sleeping") {
             const family = selectFamily(postureFamilies, age, postureState);
-            const index =
-                family?.[postureState === "resting" ? "rest" : "sleeping"];
+            const index = clipForPosture(family, postureState);
             if (index !== undefined) {
                 const token = ++intent;
                 const prepared = await prepare([{ index }], token);
-                if (prepared) startClip(prepared[0], { preserve: true });
+                if (prepared?.[0]) startClip(prepared[0], { preserve: true });
             }
         }
     }
@@ -691,104 +705,100 @@ export function createAnimationController() {
         postureState = null;
         postureFamily = null;
         activeMotion = null;
-        $("motion").value = "";
-        setOptions($("variant"), [], "Variant");
+        selectedMotion = "";
+        variantOptions = [];
+        activeVariant = "";
         for (const mesh of meshes)
             if (mesh instanceof THREE.SkinnedMesh) mesh.pose();
 
-        $("scrub").disabled = true;
-        $("play").disabled = true;
-        syncTimeline();
-        updatePostureButtons();
+        canScrub = false;
+        notify();
     }
 
     function tick(now: number, dt: number) {
         if (!mixer || !action || !playing) return;
         updateMotionTransition(dt);
-        mixer.update(dt * Number($("speed").value));
+        mixer.update(dt * speed);
         if (fadingAction && mixer.time >= fadingAction.end) {
             fadingAction.action.stop();
             fadingAction = null;
         }
-        if (postureFinished) {
+        if (postureTransition?.finished) {
             const resumed = advancePosture();
-            if (!resumed && !postureTarget)
-                syncMotionGrowth(Number($("growth").value) / 100).catch(report);
+            if (!resumed && !postureTransition)
+                syncMotionGrowth().catch(report);
         }
-        if (!postureTarget && !$("loop").checked && action?.paused) {
+        if (!postureTransition && !loop && action?.paused) {
             updateMotionTransition(Infinity);
             playing = false;
-            syncTimeline();
+            notify();
         } else if (now - lastTimeline >= 100) {
             lastTimeline = now;
-            syncTimeline();
+            notify();
         }
     }
 
-    function bindControls() {
-        for (const [id, target] of [
-            ["stand", "standing"],
-            ["sit", "resting"],
-            ["sleep", "sleeping"],
-        ] as const) {
-            $(id).addEventListener("click", () =>
-                requestPosture(target).catch(report),
-            );
+    function selectVariant(variant: string) {
+        if (selectedMotion) return selectMotion(selectedMotion, variant);
+        return Promise.resolve();
+    }
+
+    async function togglePlayback() {
+        if (!action) return;
+        if (
+            action.paused &&
+            !playing &&
+            action.time >= action.getClip().duration
+        ) {
+            if (activeMotion) await selectMotion(activeMotion, activeVariant);
+            else if (actionIndex !== null)
+                startClip({ index: actionIndex, clip: action.getClip() });
+            return;
         }
-        $("motion").addEventListener("change", () => {
-            if ($("motion").value)
-                selectMotion($("motion").value).catch(report);
-            else restPose();
-        });
-        $("variant").addEventListener("change", () => {
-            if (activeMotion)
-                selectMotion(activeMotion, $("variant").value).catch(report);
-        });
-        $("play").addEventListener("click", () => {
-            if (!action) return;
-            if (
-                action.paused &&
-                !playing &&
-                action.time >= action.getClip().duration
-            ) {
-                if (activeMotion)
-                    selectMotion(activeMotion, activeVariant).catch(report);
-                else if (actionIndex !== null)
-                    startClip({ index: actionIndex, clip: action.getClip() });
-                return;
-            }
-            playing = !playing;
-            syncTimeline();
-        });
-        $("loop").addEventListener("change", setLoop);
-        $("scrub").addEventListener("input", () => {
-            if (!action) return;
-            playing = false;
-            updateMotionTransition(Infinity);
-            action.paused = false;
-            action.enabled = true;
-            action.time = Number($("scrub").value);
-            const phase =
-                action.time / Math.max(action.getClip().duration, 0.001);
-            for (const motionAction of motionActions.values()) {
-                motionAction.paused = false;
-                motionAction.enabled = true;
-                motionAction.time = phase * motionAction.getClip().duration;
-            }
-            mixer!.update(0);
-            syncTimeline();
-        });
+        playing = !playing;
+        notify();
+    }
+
+    function changeLoop(value: boolean) {
+        loop = value;
+        setLoop();
+        notify();
+    }
+
+    function scrub(time: number) {
+        if (!action || !mixer || !canScrub) return;
+        playing = false;
+        updateMotionTransition(Infinity);
+        action.paused = false;
+        action.enabled = true;
+        action.time = time;
+        const phase = action.time / Math.max(action.getClip().duration, 0.001);
+        for (const motionAction of motionActions.values()) {
+            motionAction.paused = false;
+            motionAction.enabled = true;
+            motionAction.time = phase * motionAction.getClip().duration;
+        }
+        mixer.update(0);
+        notify();
     }
 
     return {
         attach,
         dispose,
-        bindControls,
         tick,
         capturePose,
         restorePose,
-        syncMotionGrowth,
-        updatePostureButtons,
+        setGrowth,
+        setSpeed(value: number) {
+            speed = value;
+        },
+        changeLoop,
+        selectMotion,
+        selectVariant,
+        requestPosture,
+        restPose,
+        togglePlayback,
+        scrub,
         get loadedClips() {
             return bank?.loadedClips ?? emptyClips;
         },

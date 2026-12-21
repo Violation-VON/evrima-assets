@@ -41,14 +41,22 @@ export function nativeBlendRoute(
         const a = space.samples.filter((s) => s.clip === from),
             b = space.samples.filter((s) => s.clip === to);
         if (a.length !== 1 || b.length !== 1) continue;
-        const start = a[0].position,
-            end = b[0].position;
+        const fromSample = a[0],
+            toSample = b[0];
+        if (!fromSample || !toSample) continue;
+        const start = fromSample.position,
+            end = toSample.position;
+        if (start.length !== end.length) continue;
         const axes = start
             .map((v, i) => (v !== end[i] ? i : -1))
             .filter((i) => i >= 0);
         if (axes.length !== 1) continue;
-        const axis = axes[0],
-            distance = end[axis] - start[axis];
+        const axis = axes[0];
+        if (axis === undefined) continue;
+        const startValue = start[axis],
+            endValue = end[axis];
+        if (startValue === undefined || endValue === undefined) continue;
+        const distance = endValue - startValue;
         const interpolation = space.interpolation[axis];
         const duration = interpolation?.interpolationTime;
         // Do not simulate a different filter from the cooked blend space.
@@ -59,26 +67,31 @@ export function nativeBlendRoute(
         )
             continue;
         const samples = space.samples
-            .filter((sample) =>
-                sample.position.every((v, i) => i === axis || v === start[i]),
+            .filter(
+                (sample) =>
+                    sample.position.length === start.length &&
+                    sample.position.every(
+                        (v, i) => i === axis || v === start[i],
+                    ),
             )
             .map((sample) => ({
                 index: clips.findIndex(
                     (clip) => clip.name === sample.clip && !clip.additiveType,
                 ),
-                t: (sample.position[axis] - start[axis]) / distance,
+                t: ((sample.position[axis] ?? NaN) - startValue) / distance,
             }))
             .filter((sample) => sample.t >= 0 && sample.t <= 1)
             .sort((a, b) => a.t - b.t);
         if (
             samples.some(
                 (sample, i) =>
-                    sample.index < 0 || (i && sample.t === samples[i - 1].t),
+                    sample.index < 0 ||
+                    (i > 0 && sample.t === samples[i - 1]?.t),
             )
         )
             continue;
         if (samples[0]?.t !== 0 || samples.at(-1)?.t !== 1) continue;
         paths.push({ duration, samples });
     }
-    return paths.length === 1 ? paths[0] : null;
+    return paths.length === 1 ? (paths[0] ?? null) : null;
 }
