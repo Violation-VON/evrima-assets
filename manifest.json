@@ -19,7 +19,7 @@
     "sanctuaries": "zones/sanctuaries.json"
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v8-396f15cd65002ed92c0dc66ec4c7389f4a16eeebfcafce969b91cedba9485638-three-0.187.0-meshopt-1.3.0",
+  "extraction_fingerprint": "v8-11f2db4011ec84a90d01368f21f44a0ab8608c64052273d0768889950d87876c-three-0.187.0-meshopt-1.3.0",
   "files": [
     {
       "bytes": 1158032,
@@ -48312,7 +48312,7 @@
       "source_path": "TIGameModeBase.LifecycleMutations; TICharacterBase.GetAllEnabledLifecycleMutations"
     },
     {
-      "bytes": 145035,
+      "bytes": 20989,
       "path": "zones/migration.json",
       "source_path": "Gateway runtime reflection"
     },
@@ -48322,7 +48322,7 @@
       "source_path": "Gateway runtime reflection"
     },
     {
-      "bytes": 161835,
+      "bytes": 10541,
       "path": "zones/sanctuaries.json",
       "source_path": "Gateway runtime reflection"
     }
