@@ -65,6 +65,7 @@ jobs:
         if: inputs.resume_run_id == ''
         with:
           lfs: false
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
       - uses: actions/setup-python@v7.1.0
         if: inputs.resume_run_id == ''
         with:
@@ -390,6 +391,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           lfs: false
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: '24'
