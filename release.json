@@ -13,9 +13,10 @@
       "integrity": "sha512-9XY1Pf3DCtd3hiParKR5Wu9c2eTebuLAYCEvF7yCDqaJdhe6EpyYPIQ1205BDZ7Owe1uUlsNA2AtZaUPgwrgSA=="
     }
   },
-  "packaging_fingerprint": "120d0ad4e7e484461ea81719659cb25bd1e7e0394bb82bc0c8247514ec514b36",
+  "packaging_fingerprint": "ef6566ce31866231c933c4ba6eb6a8087943268100fb8611ede8eaefe57af6b9",
   "previous_version": "0.1.0",
   "snapshot": "a676ce0f70f33fb99c8efb8f96a2c8dc699c2491fc3fc23cf2da3e5234afadd5",
+  "snapshot_fingerprint": "120d0ad4e7e484461ea81719659cb25bd1e7e0394bb82bc0c8247514ec514b36",
   "tag": "v0.1.1",
   "target": "aeb489aa8d18059352ead13e741d820881ae39b9",
   "version": "0.1.1"
