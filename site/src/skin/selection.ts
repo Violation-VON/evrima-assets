@@ -3,26 +3,12 @@ import { patterns } from "./patterns";
 import type { Pattern } from "./patterns";
 import {
     colourNames,
+    colorNameForSection,
     effectivePalette,
     materialPalette,
     inputPalette,
 } from "./palette";
 import type { ColorName, ColorSelections } from "./palette";
-
-const codeSections: Readonly<Partial<Record<string, ColorName>>> = {
-    "male display": "maleDisplay",
-    markings: "markings",
-    flank: "flank",
-    body: "body",
-    underbelly: "underbelly",
-    teeth: "teeth",
-    mouth: "mouth",
-    claws: "claws",
-    accents: "detail",
-    accent: "detail",
-    detail: "detail",
-    eyes: "eyes",
-};
 
 export class SkinSelection {
     readonly patterns: readonly Pattern[];
@@ -91,7 +77,7 @@ export class SkinSelection {
         const regions = new Set<ColorName>();
         if (theme) {
             for (const section of theme.value.colorsBySection) {
-                const name = codeSections[section.key.toLowerCase()];
+                const name = colorNameForSection(section.key);
                 if (name) regions.add(name);
             }
         } else {
@@ -104,7 +90,7 @@ export class SkinSelection {
 
     gradientPath(name: ColorName): string | null {
         const path = this.theme?.value.colorsBySection.find(
-            (section) => codeSections[section.key.toLowerCase()] === name,
+            (section) => colorNameForSection(section.key) === name,
         )?.texture;
         return path &&
             this.entry.textures.some((texture) => texture.path === path)
@@ -118,12 +104,5 @@ export class SkinSelection {
             for (const name of regions)
                 if (!this.gradientPath(name)) regions.delete(name);
         return regions;
-    }
-
-    optionalSections(theme: SkinTheme | null | undefined = this.theme) {
-        const sections = this.regions(theme);
-        return (["detail", "claws", "mouth", "teeth", "eyes"] as const).filter(
-            (name) => sections.has(name),
-        );
     }
 }

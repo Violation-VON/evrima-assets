@@ -15,6 +15,25 @@ const fields = [
 export type ColorName = (typeof fields)[number][0];
 export type RGB = [number, number, number];
 export type Palette = Record<ColorName, RGB>;
+const sectionNames: Readonly<Partial<Record<string, ColorName>>> = {
+    "male display": "maleDisplay",
+    markings: "markings",
+    flank: "flank",
+    body: "body",
+    underbelly: "underbelly",
+    teeth: "teeth",
+    mouth: "mouth",
+    claws: "claws",
+    accents: "detail",
+    accent: "detail",
+    detail: "detail",
+    eyes: "eyes",
+};
+
+export function colorNameForSection(section: string): ColorName | undefined {
+    return sectionNames[section.toLowerCase()];
+}
+
 export type ColorSelections = Partial<Record<ColorName, RGB>>;
 export const colourNames = fields.map(([name]) => name);
 export function materialPalette(entry: CharacterModel): ColorSelections {
