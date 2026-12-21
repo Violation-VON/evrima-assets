@@ -75,22 +75,22 @@ npm ci
 npm run dev
 ```
 
-The models package downloads and verifies the binary assets at installation. Vite serves the installed character directory as static files; the editor imports model metadata directly and loads the selected model, textures, and animations on demand. Run `npm run build` to type-check the source and build the static Pages output in `site/dist/`.
+Extract a release's `characters.tar.gz` into `site/public/`, without its top-level `characters/` directory, before starting Vite. The editor imports model metadata from `packages/models/src` and loads the selected model, textures, and animations on demand. Run `npm run build` to type-check the source and build the static Pages output in `site/dist/`.
 
 ### Automated releases
 
 The hourly job (minute 17 UTC) independently checks the viewer and the published asset snapshot. Changed snapshots are published automatically. New release tags use `v<version>` (starting with `v0.1.1`); the existing `assets-v0.1.0` tag is unchanged.
 
-The workflow packs both npm packages and the verified binary archive into a temporary Actions artifact. The publish job publishes both immutable npm versions with a temporary `candidate` dist-tag, checks their registry integrity, and only then creates and publishes the GitHub release containing `characters.tar.gz`. Once the release archive's SHA-256 is validated, both packages are promoted to `latest` and the published snapshot is committed. The npm tarballs are not GitHub release assets. Existing tags and releases are never replaced.
+The workflow packs both npm packages and the verified binary archive into a temporary Actions artifact. The publish job creates and publishes the GitHub release containing `characters.tar.gz`, then publishes both npm versions to `latest` without waiting for npm to serve them, and commits the published snapshot. The npm tarballs are not GitHub release assets. Published releases, tags, and npm versions are never replaced.
 
 The workflow uses npm trusted publishing (GitHub Actions OIDC) exclusively. No npm token or secret is required.
 
-The packages are already bootstrapped. Both trusted publishers use GitHub Actions, owner `Violation-VON`, repository `evrima-assets`, workflow `update-assets.yaml`, no environment, and allow direct publishing and dist-tag management.
+The packages are already bootstrapped. Both trusted publishers use GitHub Actions, owner `Violation-VON`, repository `evrima-assets`, workflow `update-assets.yaml`, no environment, and allow direct publishing.
 
 [Update Evrima assets](https://github.com/Violation-VON/evrima-assets/actions/workflows/update-assets.yaml) has three jobs:
 - `extract` detects changes, reuses cached assets when possible, and prepares releases.
-- `publish` publishes changed assets automatically using OIDC and updates the viewer's pinned models dependency.
-- `deploy` installs the pinned models package, verifies and downloads its assets, runs Vite, and publishes the output only if the release version or viewer source tree changed.
+- `publish` publishes changed assets automatically using OIDC.
+- `deploy` downloads and verifies the released archive, runs Vite, and publishes the output only if the release version or viewer source tree changed.
 
 For a failed publication, rerun the failed publish job. Alternatively, run the workflow on the default branch with `resume_run_id` set to the completed run's numeric ID (the number following `/actions/runs/` in its URL). Both paths reuse the original coordinated-release artifact; the latter skips extraction even if the original workflow failed. Leave `force` and `dry_run` disabled when resuming.
 

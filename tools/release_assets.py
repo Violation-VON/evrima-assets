@@ -8,8 +8,6 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
-import re
-import time
 import shutil
 import subprocess
 import tarfile
@@ -270,16 +268,7 @@ def publish_packages(work, state):
         package = state["packages"][name]
         spec = f"@evrima-assets/{name}@{state['version']}"
         if registry_integrity(spec) is None:
-            npm("publish", str(work / package["file"]), "--access", "public", "--tag", "candidate", "--ignore-scripts")
-        for attempt in range(10):
-            observed = registry_integrity(spec)
-            if observed == package["integrity"]:
-                break
-            if observed is not None:
-                raise ValueError(f"Registry contains different content at {spec}")
-            time.sleep(3)
-        else:
-            raise ValueError(f"Registry failed integrity verification for {spec}")
+            npm("publish", str(work / package["file"]), "--access", "public", "--ignore-scripts")
 
 
 def get_release(repo, state):
@@ -320,6 +309,11 @@ def publish(work, repo):
     validate_archive(work / ARCHIVE, state["archive"])
     # Fail before any publication if the tag is already occupied by other content.
     existing = get_release(repo, state)
+    marker = f"<!-- snapshot:{state['snapshot']} -->"
+    if existing and existing["draft"] and (existing["target_commitish"] != state["target"]
+                                          or marker not in (existing.get("body") or "")):
+        run("gh", "api", "--method", "DELETE", f"repos/{repo}/releases/{existing['id']}")
+        existing = None
     if existing:
         verify_release(existing, state)
     else:
@@ -331,8 +325,7 @@ def publish(work, repo):
         raise ValueError("Release state advanced; refusing to publish an older snapshot")
     if current and current["version"] == state["version"] and current["snapshot"] != state["snapshot"]:
         raise ValueError("Release state contains different content")
-    publish_packages(work, state)
-    # Both immutable npm versions must exist and match before creating any Git tag.
+    verify_packages(work, state)
     if not existing:
         existing = json.loads(run("gh", "api", "--method", "POST", f"repos/{repo}/releases",
                                   "-f", f"tag_name={tag}", "-f", f"target_commitish={state['target']}",
@@ -360,19 +353,7 @@ def publish(work, repo):
     tagged_commit = tag_refs.get(f"refs/tags/{tag}^{{}}", tag_refs.get(f"refs/tags/{tag}"))
     if tagged_commit != state["target"]:
         raise ValueError("Published tag points to a different source commit")
-    # Only expose latest once the exact downloadable archive exists.
-    for name in PACKAGE_NAMES:
-        spec = f"@evrima-assets/{name}@{state['version']}"
-        latest = registry_value(npm("view", spec, "dist-tags.latest", "--json", "--prefer-online", capture=True))
-        if latest and re.fullmatch(r"\d+\.\d+\.\d+", latest) and tuple(map(int, latest.split("."))) > tuple(map(int, state["version"].split("."))):
-            raise ValueError("Refusing to downgrade latest")
-        if latest != state["version"]:
-            npm("dist-tag", "add", spec, "latest")
-    for name in PACKAGE_NAMES:
-        spec = f"@evrima-assets/{name}@{state['version']}"
-        candidate = registry_value(npm("view", spec, "dist-tags.candidate", "--json", "--prefer-online", capture=True))
-        if candidate == state["version"]:
-            npm("dist-tag", "rm", f"@evrima-assets/{name}", "candidate")
+    publish_packages(work, state)
     manifest = read(work / "manifest.json")
     for path in manifest["data"].values():
         destination = ROOT / "assets" / path

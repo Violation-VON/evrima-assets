@@ -8,7 +8,6 @@
         "preview": "vite preview"
     },
     "dependencies": {
-        "@evrima-assets/models": "0.1.1",
         "three": "0.187.0"
     },
     "devDependencies": {
