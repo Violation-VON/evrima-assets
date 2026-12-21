@@ -52,7 +52,7 @@ export interface PlaybackState {
 export function createAnimationPlayer(
     onChange: (state: PlaybackState) => void,
 ) {
-    let growth = 0.75;
+    let growth = 1;
     let speed = 1;
     let loop = true;
     let loopLocked = false;

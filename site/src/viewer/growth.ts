@@ -109,24 +109,6 @@ function explicitMorphStage(name: string): GrowthStage | "female" | null {
     if (tokens.includes("adult")) return "adult";
     return null;
 }
-// The shared client asset Curve_AcceleratedMorph_Visual_Growth contains
-// this exact post-adult segment. Species curves that end at adulthood do
-// not define an elder segment; use the shared morph curve for the preview
-// rather than suppressing their exported elder shape entirely.
-// Source: /Game/TheIsle/Core/Characters/Dinosaurs/Curve_AcceleratedMorph_Visual_Growth
-const sharedElderCurve = [
-    {
-        time: 0.75,
-        value: 0.75000006,
-        interpMode: "RCIM_Linear",
-    },
-    {
-        time: 0.875,
-        value: 1,
-        interpMode: "RCIM_Linear",
-    },
-];
-
 function elderProgress(
     g: number,
     keys: readonly CurvePoint[] | null | undefined,
@@ -159,8 +141,10 @@ function visualGrowth(g: number, native: NativeGrowth | null, prime = false) {
             : Math.max(0, g);
     }
     if (!prime || native?.flags?.bHasElderStage === false) return adultGrowth;
-    const curve = hasElderRamp(native) ? keys : sharedElderCurve;
-    return adultGrowth + (1 - adultGrowth) * (elderProgress(g, curve) ?? 0);
+    // Only use a post-adult curve when it is present in this character's data.
+    // Otherwise the preview blends linearly from adulthood to full growth.
+    if (!hasElderRamp(native)) return Math.max(adultGrowth, Math.min(1, g));
+    return adultGrowth + (1 - adultGrowth) * (elderProgress(g, keys) ?? 0);
 }
 function scaleAt(
     g: number,

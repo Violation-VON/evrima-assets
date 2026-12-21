@@ -42,7 +42,8 @@ vec3 evrimaDecode(vec3 mask) {
   // Ignore a channel when the native pattern has no corresponding layers.
   // This also handles two-colour green/cyan masks without a special decoder.
   mask.r *= evrimaRedChannel;
-  // Normalise non-black region hues before blending adjacent layers.
+  // Hue selects the palette regions, while value carries shading and
+  // pattern detail (including dark spots within a single region).
   float peak = max(mask.r, max(mask.g, mask.b));
   vec3 hue = mask / max(peak, 0.00001);
   // Merge the display layer into the markings region for females.
@@ -51,7 +52,7 @@ vec3 evrimaDecode(vec3 mask) {
                  mix(evrimaBelly, evrimaDetail, hue.r), hue.g);
   vec3 high = mix(mix(evrimaFlank, evrimaMarkings, hue.r),
                   evrimaBody, hue.g);
-  return mix(evrimaBody, mix(low, high, hue.b), smoothstep(0.0, 16.0/255.0, peak));
+  return mix(low, high, hue.b) * peak;
 }
 `;
 const mapFragment = /* glsl */ `
@@ -87,9 +88,9 @@ const mapFragment = /* glsl */ `
 #endif
 `;
 
-function solidTexture(value: number) {
+function solidTexture(r: number, g = r, b = r) {
     const t = new THREE.DataTexture(
-        new Uint8Array([value, value, value, 255]),
+        new Uint8Array([r, g, b, 255]),
         1,
         1,
     );
@@ -162,6 +163,7 @@ class SkinPreview {
     private disposed: boolean;
     private readonly black: THREE.DataTexture;
     private readonly white: THREE.DataTexture;
+    private readonly bodyMask: THREE.DataTexture;
     private readonly uniforms;
     private readonly eyeUniforms;
     private readonly colorUniforms = {
@@ -189,15 +191,16 @@ class SkinPreview {
         this.disposed = false;
         this.black = solidTexture(0);
         this.white = solidTexture(255);
+        this.bodyMask = solidTexture(0, 255, 255);
         const texture = (value: THREE.Texture) => ({ value });
         this.uniforms = {
             ...this.colorUniforms,
             evrimaEnabled: { value: 1 },
             evrimaRedChannel: { value: 0 },
-            evrimaHatchlingPattern: texture(this.black),
-            evrimaJuvenilePattern: texture(this.black),
-            evrimaAdultPattern: texture(this.black),
-            evrimaGrowth: { value: 0.75 },
+            evrimaHatchlingPattern: texture(this.bodyMask),
+            evrimaJuvenilePattern: texture(this.bodyMask),
+            evrimaAdultPattern: texture(this.bodyMask),
+            evrimaGrowth: { value: 1 },
             evrimaJuvenilePoint: { value: 0.33 },
             evrimaIsFemale: { value: 0 },
             evrimaRac: texture(this.white),
@@ -388,7 +391,7 @@ class SkinPreview {
                         ),
                     );
         };
-        material.customProgramCacheKey = () => "evrima-mask-v10-sex";
+        material.customProgramCacheKey = () => "evrima-mask-v11-value";
         material.userData.evrimaShader = true;
         material.needsUpdate = true;
     }
@@ -412,11 +415,11 @@ class SkinPreview {
         this.uniforms.evrimaRedChannel.value = prepared.redChannel ? 1 : 0;
         this.uniforms.evrimaJuvenilePoint.value = prepared.juvenilePoint;
         this.uniforms.evrimaAdultPattern.value =
-            adult ?? juvenile ?? hatchling ?? this.black;
+            adult ?? juvenile ?? hatchling ?? this.bodyMask;
         this.uniforms.evrimaJuvenilePattern.value =
-            juvenile ?? adult ?? hatchling ?? this.black;
+            juvenile ?? adult ?? hatchling ?? this.bodyMask;
         this.uniforms.evrimaHatchlingPattern.value =
-            hatchling ?? juvenile ?? adult ?? this.black;
+            hatchling ?? juvenile ?? adult ?? this.bodyMask;
         this.uniforms.evrimaRac.value = prepared.racMap ?? this.white;
         this.uniforms.evrimaTmc.value = prepared.tmcMap ?? this.black;
         this.uniforms.evrimaDetailNormal.value =
@@ -465,6 +468,7 @@ class SkinPreview {
         this.disposed = true;
         this.black.dispose();
         this.white.dispose();
+        this.bodyMask.dispose();
         for (const p of this.cache.values()) p.then((t) => t?.dispose());
         this.cache.clear();
     }

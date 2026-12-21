@@ -37,7 +37,7 @@ export function createSkinController({
     let importedCode: SkinCode | null = null;
     let editingCode = false;
     let female = false;
-    let growth = 0.75;
+    let growth = 1;
     let paletteMode = false;
     let activeColor: ColorName | null = "body";
     const activeColors = new Set<ColorName>(["body"]);
