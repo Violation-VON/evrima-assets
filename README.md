@@ -11,7 +11,7 @@ Raw Unreal JSON, material dumps, cooked packages, and conversion intermediates a
 - `assets/mutations.json`: native mutation definitions and eligibility categories.
 - `assets/zones/`: Gateway zone geometry.
 - `manifest.json`: browser-facing asset catalogue.
-- `site/`: Vite and Three.js skin editor consuming the published models package.
+- `site/`: TypeScript, Vite, and Three.js skin editor consuming the published models package. Viewer source is under `site/src/`, organised into `animation/`, `skin/`, `viewer/`, and `ui/` modules.
 - `tools/`: extraction and web packaging.
 - `.github/workflows/`: automated updates and Pages deployment.
 
@@ -75,7 +75,7 @@ npm ci
 npm run dev
 ```
 
-The models package downloads and verifies the binary assets at installation. Vite serves the installed character directory as static files; the editor imports model metadata directly and loads the selected model, textures, and animations on demand. Run `npm run build` for the static Pages output in `site/dist/`.
+The models package downloads and verifies the binary assets at installation. Vite serves the installed character directory as static files; the editor imports model metadata directly and loads the selected model, textures, and animations on demand. Run `npm run build` to type-check the source and build the static Pages output in `site/dist/`.
 
 ### Automated releases
 
