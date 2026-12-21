@@ -1,17 +1,16 @@
-import type { CharacterModel, SkinTheme } from "@evrima-assets/models";
+import type { CharacterModel } from "@evrima-assets/models";
 import type * as THREE from "three";
 import { $, setOptions } from "../ui/dom";
 import { colourNames, initialPalette, mergeSelections } from "./palette";
 import type { ColorName, ColorSelections, RGB } from "./palette";
 import { SkinPreview } from "./renderer";
 import type { PreparedSkin } from "./renderer";
-import { patterns } from "./patterns";
 import { SkinSelection } from "./selection";
 import { decodeSkinCode, encodeSkinCode } from "./code";
 import type { SkinCode } from "./code";
 import { createColourPicker } from "./color-picker";
 import { GradientBank, nearestSample } from "./gradients";
-import { hexFromLinear, linearFromHex } from "./colors";
+import { hexFromLinear } from "./colors";
 
 interface SkinControllerOptions {
     entries: readonly CharacterModel[];
@@ -331,29 +330,20 @@ export function createSkinController({
                 ? importedCode
                 : null;
         try {
-            const alpha: Partial<Record<ColorName, string>> = {};
-            for (const key of current.regions()) {
-                const value = previous?.alpha[key];
-                if (value) alpha[key] = value;
-            }
-            output.value = encodeSkinCode({
-                species: current.entry.name,
-                pattern,
-                variation: current.variation,
-                theme: current.themeNumber,
-                colours: current.palette,
-                alpha,
-                extra: previous?.extra,
-                extraNames:
-                    previous?.extraNames === null
-                        ? null
-                        : current.optionalSections(),
-            });
+            output.value = encodeSkinCode(
+                {
+                    species: current.entry.name,
+                    pattern,
+                    variation: current.variation,
+                    theme: current.themeNumber,
+                    // Code sections are independent of sex and UI visibility.
+                    colours: current.inputs,
+                    alpha: previous?.alpha ?? {},
+                },
+                current.theme,
+            );
             $("copySkin").disabled = false;
-            error.textContent =
-                previous?.extraNames === null
-                    ? "Extra colour blocks preserved."
-                    : "";
+            error.textContent = "";
         } catch (errorValue) {
             output.value = "Cannot encode current skin";
             error.textContent =
@@ -369,7 +359,6 @@ export function createSkinController({
         code: SkinCode,
         pattern: number,
         theme: number,
-        sourceTheme: SkinTheme | null | undefined,
         sameSpecies: boolean,
     ) {
         current.selectPattern(pattern);
@@ -377,28 +366,6 @@ export function createSkinController({
         current.variation = code.variation;
         $("pattern").value = String(current.index);
         $("skinVariation").value = String(code.variation);
-        const names = sourceTheme
-            ? current.optionalSections(sourceTheme)
-            : null;
-        if (names && names.length === code.extra.length) {
-            code.extraNames = names;
-            for (const [j, name] of names.entries()) {
-                const block = code.extra[j];
-                if (!block) continue;
-                code.colours[name] = linearFromHex("#" + block.slice(0, 6));
-                code.alpha[name] = block.slice(6, 8);
-            }
-        } else {
-            code.extraNames = null;
-            for (const key of [
-                "detail",
-                "claws",
-                "mouth",
-                "teeth",
-                "eyes",
-            ] as const)
-                delete code.colours[key];
-        }
         const targetPattern = current.pattern?.nativeIndex;
         importedCode = sameSpecies
             ? code
@@ -409,20 +376,11 @@ export function createSkinController({
                     species: current.entry.name,
                     pattern: targetPattern,
                     theme,
-                    extraNames: current.optionalSections(),
-                    extra: [],
                 };
-        const sourceRegions = sourceTheme
-            ? current.regions(sourceTheme, true)
-            : new Set(Object.keys(code.colours));
         mergeSelections(
             selections,
             code.colours,
-            new Set(
-                [...current.regions(current.theme, true)].filter((key) =>
-                    sourceRegions.has(key),
-                ),
-            ),
+            current.regions(current.theme, true),
         );
         renderThemes();
     }
@@ -432,19 +390,11 @@ export function createSkinController({
         const field = $("skinCode"),
             error = $("skinCodeError");
         try {
-            const code = decodeSkinCode(field.value);
+            const code = decodeSkinCode(field.value, entries);
             const current = selection;
             if (!current) throw new Error("Select a species first");
             const sameSpecies =
                 code.species.toLowerCase() === current.entry.name.toLowerCase();
-            const source = entries.find(
-                (entry) =>
-                    entry.name.toLowerCase() === code.species.toLowerCase(),
-            );
-            const sourceTheme = source
-                ? patterns(source).find((p) => p.nativeIndex === code.pattern)
-                      ?.themes?.[code.theme]
-                : null;
             let pattern = current.patterns.findIndex(
                 (p) => p.nativeIndex === code.pattern && p.adult,
             );
@@ -467,14 +417,7 @@ export function createSkinController({
                     "No native skin table for " + current.entry.name,
                 );
             const patternChanged = current.index !== pattern;
-            applyCodeValues(
-                current,
-                code,
-                pattern,
-                theme,
-                sourceTheme,
-                sameSpecies,
-            );
+            applyCodeValues(current, code, pattern, theme, sameSpecies);
             editingCode = false;
             refreshCode();
             show();

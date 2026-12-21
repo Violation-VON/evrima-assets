@@ -1,16 +1,22 @@
 // Generated from extracted game data. Do not edit by hand.
 
+/** Represents dietary classifications and mutation diet restrictions. */
 export const enum Diet {
     HERBIVORE = "herbivore",
     OMNIVORE = "omnivore",
     CARNIVORE = "carnivore",
+    /** Indicates no dietary restriction. */
+    ANY = "any",
 }
 
+/** Represents a character species. */
 export interface Character {
+    /** Display name. */
     name: string;
-    diet: Diet;
+    diet: Exclude<Diet, Diet.ANY>;
 }
 
+/** Character metadata indexed by species identifier. */
 export const characters = {
     "allosaurus": {
         "diet": Diet.CARNIVORE,
