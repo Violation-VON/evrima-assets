@@ -122,15 +122,39 @@ export interface Box {
     rotation: Rotation;
 }
 
-/** Represents polygonal zone geometry. */
-export interface Polygon {
-    type: "polygon";
-    /** Native spline shape points in serialized order. */
-    points: Vector[];
+/** Represents native Unreal Engine spline point interpolation types. */
+export const enum SplinePointType {
+    LINEAR = 0,
+    CURVE = 1,
+    CONSTANT = 2,
+    CURVE_CLAMPED = 3,
+    CURVE_CUSTOM_TANGENT = 4,
+}
+
+/** Represents an area spline control point. */
+export interface SplinePoint {
+    /** Native spline input key. */
+    key: number;
+    /** World-space position. */
+    position: Vector;
+    /** Incoming tangent in world units per input key. */
+    arriveTangent: Vector;
+    /** Outgoing tangent in world units per input key. */
+    leaveTangent: Vector;
+    type: SplinePointType;
+}
+
+/** Represents a closed native area spline. */
+export interface Spline {
+    type: "spline";
+    /** Control points in native spline order. */
+    points: SplinePoint[];
+    /** Input key at the closing point, equal in position to the first point. */
+    loopKey: number;
 }
 
 /** Represents supported zone geometry. */
-export type Zone = Sphere | Box | Polygon;
+export type Zone = Sphere | Box | Spline;
 
 """ + "\n".join(f"/** {name_description[name]} indexed by native name. */\nexport const {name} = {zone_literal(value)} satisfies Record<string, Zone>;\n"
                  for name, value in zones.items()))
