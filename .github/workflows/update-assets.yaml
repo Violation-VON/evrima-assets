@@ -489,7 +489,7 @@ jobs:
           (cd site && npm exec -- evrima-assets --output node_modules/@evrima-assets/models)
           npm run build --prefix site
           jq -n --arg version "$VERSION" --arg revision "$REVISION" '{version: $version, revision: $revision}' > site/dist/viewer.json
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         if: steps.viewer.outputs.needed == 'true'
         with:
           path: site/dist
