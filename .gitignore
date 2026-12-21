@@ -14,3 +14,4 @@ node_modules/
 packages/*/dist/
 assets/characters/
 site/dist/
+site/public/

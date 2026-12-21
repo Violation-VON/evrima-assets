@@ -424,19 +424,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python tools/release_assets.py publish --work "${RUNNER_TEMP}/evrima-npm"
-      - name: Update viewer's models dependency
-        run: |
-          version=$(jq -er .version release.json)
-          if [[ "$(jq -r '.dependencies["@evrima-assets/models"]' site/package.json)" != "$version" ]]; then
-            npm install --prefix site --package-lock-only --ignore-scripts --save-exact --no-audit --no-fund "@evrima-assets/models@$version"
-          fi
       - name: Commit published snapshot
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- assets manifest.json release.json site/package.json site/package-lock.json
+          git add -- assets manifest.json release.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "chore(assets): record coordinated release"
           git push origin "HEAD:refs/heads/$BRANCH"
@@ -464,7 +458,6 @@ jobs:
         run: |
           version=$(jq -er .version release.json)
           revision=$(git rev-parse HEAD:site)
-          [[ "$(jq -r '.dependencies["@evrima-assets/models"]' site/package.json)" == "$version" ]]
           if curl -fsS --max-time 15 "https://violation-von.github.io/evrima-assets/viewer.json?check=$(date +%s)" |
             jq -e --arg version "$version" --arg revision "$revision" '.version == $version and .revision == $revision' > /dev/null; then
             echo "Viewer already deployed."
@@ -478,15 +471,18 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Build Vite viewer from published models
+      - name: Build Vite viewer from the released archive
         if: steps.viewer.outputs.needed == 'true'
         env:
           VERSION: ${{ steps.viewer.outputs.version }}
           REVISION: ${{ steps.viewer.outputs.revision }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           npm ci --prefix site --ignore-scripts --no-audit --no-fund
-          [[ "$(cat site/node_modules/@evrima-assets/models/characters.sha256)" == "$(jq -er .archive.sha256 release.json)" ]]
-          (cd site && npm exec -- evrima-assets --output node_modules/@evrima-assets/models)
+          gh release download "v$VERSION" --pattern characters.tar.gz --dir "$RUNNER_TEMP"
+          echo "$(jq -er .archive.sha256 release.json)  $RUNNER_TEMP/characters.tar.gz" | sha256sum -c
+          mkdir -p site/public
+          tar -xzf "$RUNNER_TEMP/characters.tar.gz" -C site/public --strip-components=1
           npm run build --prefix site
           jq -n --arg version "$VERSION" --arg revision "$REVISION" '{version: $version, revision: $revision}' > site/dist/viewer.json
       - uses: actions/upload-pages-artifact@v5.0.1
