@@ -81,7 +81,7 @@ Extract a release's `characters.tar.gz` into `site/public/`, without its top-lev
 
 The hourly job (minute 17 UTC) independently checks the viewer and the published asset snapshot. Changed snapshots are published automatically. New release tags use `v<version>` (starting with `v0.1.1`); the existing `assets-v0.1.0` tag is unchanged.
 
-The workflow packs both npm packages and the verified binary archive into a temporary Actions artifact. The publish job creates and publishes the GitHub release containing `characters.tar.gz`, then publishes both npm versions to `latest` without waiting for npm to serve them, and commits the published snapshot. The npm tarballs are not GitHub release assets. Published releases, tags, and npm versions are never replaced.
+The workflow packs both npm packages and the verified binary archive into a temporary Actions artifact. The publish job creates and publishes the GitHub release containing `characters.tar.gz`, then publishes both npm versions to `latest` without waiting for npm to serve them, and commits the published snapshot. The npm tarballs are not GitHub release assets. Published releases, tags, and npm versions are never replaced. A new release skips any version number already used by a tag or an npm package.
 
 The workflow uses npm trusted publishing (GitHub Actions OIDC) exclusively. No npm token or secret is required.
 

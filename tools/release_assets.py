@@ -28,8 +28,11 @@ def run(*args, cwd=ROOT, capture=False):
     return result.stdout.strip() if capture else None
 
 
+NPM = "npm.cmd" if os.name == "nt" else "npm"
+
+
 def npm(*args, **kwargs):
-    return run("npm.cmd" if os.name == "nt" else "npm", *args, **kwargs)
+    return run(NPM, *args, **kwargs)
 
 
 def write(path, value):
@@ -159,7 +162,15 @@ def build_packages(stage, manifest_path, output, version, archive):
 
 def next_version(state):
     major, minor, patch = map(int, state["version"].split(".")) if state else (0, 1, -1)
-    return f"{major}.{minor}.{patch + 1}"
+    patch += 1
+    while version_taken(f"{major}.{minor}.{patch}"):
+        patch += 1
+    return f"{major}.{minor}.{patch}"
+
+
+def version_taken(version):
+    return bool(run("git", "ls-remote", "--tags", "origin", f"refs/tags/{TAG_PREFIX}{version}", capture=True)) or any(
+        registry_integrity(f"@evrima-assets/{name}@{version}") is not None for name in PACKAGE_NAMES)
 
 
 def prepare(work, repo, target):
@@ -240,7 +251,7 @@ def registry_value(output):
 
 
 def registry_integrity(spec):
-    result = subprocess.run(["npm", "view", spec, "dist.integrity", "--json", "--prefer-online"],
+    result = subprocess.run([NPM, "view", spec, "dist.integrity", "--json", "--prefer-online"],
                             cwd=ROOT, text=True, capture_output=True)
     if result.returncode == 0:
         return registry_value(result.stdout)
