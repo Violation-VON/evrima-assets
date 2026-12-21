@@ -2,15 +2,23 @@
 
 import { Diet } from "./characters.js";
 
+/** Represents a native mutation definition. */
 export interface Mutation {
+    /** In-game description. */
     description: string;
-    diet: Diet | "any";
+    /** Dietary restriction. */
+    diet: Diet;
+    /** Indicates an exceptional classification in the native mutation type. */
     exceptional: boolean;
+    /** Indicates whether selection is restricted to females. */
     femaleOnly: boolean;
+    /** Indicates whether the native definition specifies an unlock requirement. */
     requiresUnlock: boolean;
+    /** Native effect values in EffectValue, EffectValueLife2, EffectValueLife3 order. */
     values: [number, number, number];
 }
 
+/** Mutation definitions indexed by name. */
 export const mutations = {
     "Accelerated Prey Drive": {
         "description": "Deal more damage to animals with low health",
@@ -26,7 +34,7 @@ export const mutations = {
     },
     "Advanced Gestation": {
         "description": "Faster Egg Gestation/Incubation/Cooldown Rate",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": true,
         "requiresUnlock": false,
@@ -74,7 +82,7 @@ export const mutations = {
     },
     "Cellular Regeneration": {
         "description": "Recovers health slightly faster",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -86,7 +94,7 @@ export const mutations = {
     },
     "Congenital Hypoalgesia": {
         "description": "Reduce incoming damage when fighting larger species",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -98,7 +106,7 @@ export const mutations = {
     },
     "Efficient Digestion": {
         "description": "Your food drains more slowly",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -110,7 +118,7 @@ export const mutations = {
     },
     "Enhanced Digestion": {
         "description": "Decrease nutrition decay rate",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": true,
@@ -122,7 +130,7 @@ export const mutations = {
     },
     "Enlarged meniscus": {
         "description": "Fall damage hits stamina before draining health, no value",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -134,7 +142,7 @@ export const mutations = {
     },
     "Epidermal Fibrosis": {
         "description": "Increase bleed resistance",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -146,7 +154,7 @@ export const mutations = {
     },
     "Featherweight": {
         "description": "Your footprints fade much faster",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -158,7 +166,7 @@ export const mutations = {
     },
     "Heightened Ghrelin": {
         "description": "Increase overeating capacity by a large amount",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": true,
         "femaleOnly": false,
         "requiresUnlock": true,
@@ -194,7 +202,7 @@ export const mutations = {
     },
     "Hydrodynamic": {
         "description": "Increased swimming speed",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -206,7 +214,7 @@ export const mutations = {
     },
     "Hydroregenerative": {
         "description": "Recover health faster during rain",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -242,7 +250,7 @@ export const mutations = {
     },
     "Increased Inspiratory Capacity": {
         "description": "Increased O2 capacity",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -254,7 +262,7 @@ export const mutations = {
     },
     "Infrasound Communication": {
         "description": "Make significantly less noise when talking in chat",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -266,7 +274,7 @@ export const mutations = {
     },
     "Multichambered Lungs": {
         "description": "Reduce stamina regeneration threshold",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": true,
@@ -278,7 +286,7 @@ export const mutations = {
     },
     "NHJ-INF": {
         "description": "N&%J3, 8iU$&#@0, no value",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -290,7 +298,7 @@ export const mutations = {
     },
     "NHJ-UND": {
         "description": "N&%J3, 7ie%$*#, no value",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -302,7 +310,7 @@ export const mutations = {
     },
     "Nocturnal": {
         "description": "Faster health / locked health recovery during the night",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -326,7 +334,7 @@ export const mutations = {
     },
     "Osteosclerosis": {
         "description": "Resist or Reduce Fracture damage",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -338,7 +346,7 @@ export const mutations = {
     },
     "Parthenogenesis": {
         "description": "Allows the player to nest without a mate, no value",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": true,
         "femaleOnly": true,
         "requiresUnlock": false,
@@ -362,7 +370,7 @@ export const mutations = {
     },
     "Photosynthetic Tissue": {
         "description": "Faster health / locked health recovery during the day",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -374,7 +382,7 @@ export const mutations = {
     },
     "Prolific Reproduction": {
         "description": "Your babies have increased health and stamina regen. Your babies require less food. Your babies grow faster",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": true,
         "femaleOnly": true,
         "requiresUnlock": false,
@@ -386,7 +394,7 @@ export const mutations = {
     },
     "Reabsorption": {
         "description": "Recover a small amount of water during the rainy weather or while swimming in drinkable water",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -398,7 +406,7 @@ export const mutations = {
     },
     "Reinforced Tendons": {
         "description": "Jumping costs less stamina",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": true,
@@ -410,7 +418,7 @@ export const mutations = {
     },
     "Reniculate Kidneys": {
         "description": "Can drink saltwater, no value",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": true,
@@ -422,7 +430,7 @@ export const mutations = {
     },
     "Sequential Hermaphroditism": {
         "description": "Taking this mutation will change your asset sex. Does not inherit by offspring, no value",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -446,7 +454,7 @@ export const mutations = {
     },
     "Submerged Optical Retention": {
         "description": "Increased underwater vision range",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -458,7 +466,7 @@ export const mutations = {
     },
     "Sustained Hydration": {
         "description": "Your water drains more slowly",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,
@@ -482,7 +490,7 @@ export const mutations = {
     },
     "Wader": {
         "description": "Less hindered when wading through shallow water",
-        "diet": "any",
+        "diet": Diet.ANY,
         "exceptional": false,
         "femaleOnly": false,
         "requiresUnlock": false,

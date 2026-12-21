@@ -32,70 +32,107 @@ def write(path, content):
 
 def data_literal(value):
     # Serialize the extracted diet strings as their corresponding enum members.
-    return re.sub(r'("diet": )"(herbivore|omnivore|carnivore)"',
+    return re.sub(r'("diet": )"(herbivore|omnivore|carnivore|any)"',
                   lambda match: match[1] + "Diet." + match[2].upper(), literal(value))
 
 
 def generate_data(data, output):
     src = output / "src"
-    write(src / "characters.ts", HEADER + """export const enum Diet {
+    write(src / "characters.ts", HEADER + """/** Represents dietary classifications and mutation diet restrictions. */
+export const enum Diet {
     HERBIVORE = "herbivore",
     OMNIVORE = "omnivore",
     CARNIVORE = "carnivore",
+    /** Indicates no dietary restriction. */
+    ANY = "any",
 }
 
+/** Represents a character species. */
 export interface Character {
+    /** Display name. */
     name: string;
-    diet: Diet;
+    diet: Exclude<Diet, Diet.ANY>;
 }
 
+/** Character metadata indexed by species identifier. */
 export const characters = """ + data_literal(data["characters"]) + " satisfies Record<string, Character>;\n")
     write(src / "mutations.ts", HEADER + """import { Diet } from "./characters.js";
 
+/** Represents a native mutation definition. */
 export interface Mutation {
+    /** In-game description. */
     description: string;
-    diet: Diet | "any";
+    /** Dietary restriction. */
+    diet: Diet;
+    /** Indicates an exceptional classification in the native mutation type. */
     exceptional: boolean;
+    /** Indicates whether selection is restricted to females. */
     femaleOnly: boolean;
+    /** Indicates whether the native definition specifies an unlock requirement. */
     requiresUnlock: boolean;
+    /** Native effect values in EffectValue, EffectValueLife2, EffectValueLife3 order. */
     values: [number, number, number];
 }
 
+/** Mutation definitions indexed by name. */
 export const mutations = """ + data_literal(data["mutations"]) + " satisfies Record<string, Mutation>;\n")
     zones = {
         "migrationZones": data["migration"],
         "patrolZones": data["patrol"],
         "sanctuaries": data["sanctuaries"],
     }
-    write(src / "zones.ts", HEADER + """export type Vector = [x: number, y: number, z: number];
+    name_description = {
+        "migrationZones": "Migration zones",
+        "patrolZones": "Patrol zones",
+        "sanctuaries": "Sanctuaries",
+    }
+    write(src / "zones.ts", HEADER + """/** Represents longitude (X), latitude (Y), and altitude (Z) in Unreal Engine units. */
+export type Vector = [x: number, y: number, z: number];
 
+/** Represents Euler angles in degrees, applied in yaw, pitch, roll order. */
 export interface Rotation {
+    /** Rotation about the Y axis; positive angles pitch upwards. */
     pitch: number;
+    /**
+     * Rotation about the Z axis, clockwise when viewed from above.
+     * East is 0°, south 90°, west ±180°, and north -90°.
+     */
     yaw: number;
+    /** Rotation about the X axis; positive angles roll clockwise when viewed along +X. */
     roll: number;
 }
 
+/** Represents spherical zone geometry. */
 export interface Sphere {
     type: "sphere";
+    /** World-space center. */
     center: Vector;
+    /** Scaled radius in Unreal Engine units. */
     radius: number;
 }
 
+/** Represents oriented box zone geometry. */
 export interface Box {
     type: "box";
+    /** World-space center. */
     center: Vector;
+    /** Scaled half-lengths along the box's local axes. */
     halfExtent: Vector;
+    /** World-space orientation. */
     rotation: Rotation;
 }
 
+/** Represents polygonal zone geometry. */
 export interface Polygon {
     type: "polygon";
+    /** Native spline shape points in serialized order. */
     points: Vector[];
 }
 
+/** Represents supported zone geometry. */
 export type Zone = Sphere | Box | Polygon;
 
-""" + "\n".join(f"export const {name} = {zone_literal(value)} satisfies Record<string, Zone>;\n"
+""" + "\n".join(f"/** {name_description[name]} indexed by native name. */\nexport const {name} = {zone_literal(value)} satisfies Record<string, Zone>;\n"
                  for name, value in zones.items()))
     write(output / "zones.json", zone_literal(zones) + "\n")
 

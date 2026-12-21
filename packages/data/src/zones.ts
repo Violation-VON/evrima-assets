@@ -1,33 +1,52 @@
 // Generated from extracted game data. Do not edit by hand.
 
+/** Represents longitude (X), latitude (Y), and altitude (Z) in Unreal Engine units. */
 export type Vector = [x: number, y: number, z: number];
 
+/** Represents Euler angles in degrees, applied in yaw, pitch, roll order. */
 export interface Rotation {
+    /** Rotation about the Y axis; positive angles pitch upwards. */
     pitch: number;
+    /**
+     * Rotation about the Z axis, clockwise when viewed from above.
+     * East is 0°, south 90°, west ±180°, and north -90°.
+     */
     yaw: number;
+    /** Rotation about the X axis; positive angles roll clockwise when viewed along +X. */
     roll: number;
 }
 
+/** Represents spherical zone geometry. */
 export interface Sphere {
     type: "sphere";
+    /** World-space center. */
     center: Vector;
+    /** Scaled radius in Unreal Engine units. */
     radius: number;
 }
 
+/** Represents oriented box zone geometry. */
 export interface Box {
     type: "box";
+    /** World-space center. */
     center: Vector;
+    /** Scaled half-lengths along the box's local axes. */
     halfExtent: Vector;
+    /** World-space orientation. */
     rotation: Rotation;
 }
 
+/** Represents polygonal zone geometry. */
 export interface Polygon {
     type: "polygon";
+    /** Native spline shape points in serialized order. */
     points: Vector[];
 }
 
+/** Represents supported zone geometry. */
 export type Zone = Sphere | Box | Polygon;
 
+/** Migration zones indexed by native name. */
 export const migrationZones = {
     "EPS_Coastal0": {
         "center": [450360.7563783803, -37105.56586172629, 32033.33142570959],
@@ -2399,6 +2418,7 @@ export const migrationZones = {
     }
 } satisfies Record<string, Zone>;
 
+/** Patrol zones indexed by native name. */
 export const patrolZones = {
     "EPS_PatrolCoastal0": {
         "center": [329645.1036460084, 62076.35745538031, 20361.376448],
@@ -2797,6 +2817,7 @@ export const patrolZones = {
     }
 } satisfies Record<string, Zone>;
 
+/** Sanctuaries indexed by native name. */
 export const sanctuaries = {
     "EPS_Sanctuary_EastPalms": {
         "center": [428571.70862495457, -176697.47404875988, 30153.79012901466],
