@@ -132,11 +132,11 @@ def build_packages(stage, manifest_path, output, version, archive):
         package = output / name
         package.mkdir()
         if name == "data":
-            # Keep const enum in source, but publish a non-ambient-const declaration
-            # alongside the preserved runtime enum for isolatedModules consumers.
-            declaration = source / "dist/characters.d.ts"
-            declaration.write_text(declaration.read_text(encoding="utf-8").replace("const enum Diet", "enum Diet"),
-                                   encoding="utf-8", newline="\n")
+            # Keep const enums in source and runtime enums in the package declarations
+            # for isolatedModules consumers.
+            for declaration in (source / "dist").glob("*.d.ts"):
+                declaration.write_text(declaration.read_text(encoding="utf-8").replace("const enum ", "enum "),
+                                       encoding="utf-8", newline="\n")
             shutil.copyfile(source / "zones.json", package / "zones.json")
             for key, path in manifest["data"].items():
                 destination = package / path

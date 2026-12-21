@@ -94,16 +94,34 @@ local function zoneGeometry(zone)
                 halfExtent = vector(component:GetScaledBoxExtent()),
                 rotation = rotation(component:K2_GetComponentRotation())}
     elseif shape == 2 then
-        -- These are the game's generated polygon vertices, not a sampled
-        -- visual approximation of its editor spline.
+        local spline = zone.AreaSpline
+        assert(spline:IsValid() and spline:IsClosedLoop(),
+               "Missing closed native area spline: " .. zone:GetFullName())
+        local count = spline:GetNumberOfSplinePoints()
+        assert(count >= 3, "Missing native spline control points: " .. zone:GetFullName())
         local points = array()
-        local nativePoints = zone.SplineShapePointsList
-        local count = nativePoints:GetArrayNum()
-        for index = 1, count do
-            points[#points + 1] = vector(nativePoints[index])
+        -- ESplineCoordinateSpace::World = 1. Preserve the native curve,
+        -- including input keys, interpolation modes and world-space tangents.
+        for index = 0, count - 1 do
+            local key = spline:GetInputKeyValueAtSplinePoint(index)
+            local pointType = spline:GetSplinePointType(index)
+            assert(type(key) == "number" and type(pointType) == "number" and
+                   pointType >= 0 and pointType <= 4 and pointType % 1 == 0,
+                   "Invalid native spline point: " .. zone:GetFullName())
+            assert(index == 0 or key > points[index].key,
+                   "Non-increasing native spline input keys: " .. zone:GetFullName())
+            points[#points + 1] = {
+                key = key,
+                position = vector(spline:GetLocationAtSplinePoint(index, 1)),
+                arriveTangent = vector(spline:GetArriveTangentAtSplinePoint(index, 1)),
+                leaveTangent = vector(spline:GetLeaveTangentAtSplinePoint(index, 1)),
+                type = pointType
+            }
         end
-        assert(#points >= 3, "Missing generated polygon: " .. zone:GetFullName())
-        return {type = "polygon", points = points}
+        local loopKey = spline:GetInputKeyValueAtDistanceAlongSpline(spline:GetSplineLength())
+        assert(type(loopKey) == "number" and loopKey > points[count].key,
+               "Invalid native spline loop key: " .. zone:GetFullName())
+        return {type = "spline", points = points, loopKey = loopKey}
     end
     error("Unknown EShapes value: " .. tostring(shape))
 end
