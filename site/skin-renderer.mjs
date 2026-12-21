@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {adultGrowth, growthAnchors} from './growth.mjs';
 
-const textureAt = (entry, path) => path ? entry.textures.find(texture => texture.path === 'assets/' + path) : null;
+const textureAt = (entry, path) => path ? entry.textures.find(texture => texture.path === path) : null;
 const stages = ['adult', 'juvenile', 'hatchling'];
 function patterns(entry) {
   if (entry.skinPatterns?.length) {
@@ -138,7 +138,7 @@ const eyeFragment=/* glsl */`
 #endif
 `;
 function eyeColour(value,fallback){
-  return value&&[value.R,value.G,value.B].every(Number.isFinite)?[value.R,value.G,value.B]:fallback;
+  return value&&[value.r,value.g,value.b].every(Number.isFinite)?[value.r,value.g,value.b]:fallback;
 }
 function eyeScalar(value,fallback){
   return Number.isFinite(value)&&value>0?THREE.MathUtils.clamp(value,0.01,0.99):fallback;
@@ -205,7 +205,7 @@ class SkinPreview {
     const point=Number(entry.skinScalars?.hatchlingToJuvenilePoint);
     const juvenilePoint=Number.isFinite(point)&&point>0&&point < adultGrowth ? point : growthAnchors.juvenile;
     const pattern=patterns(entry)[index];
-    const sections=new Set((pattern?.themes??[]).flatMap(t=>(t.Value?.ColorsBySection??[]).map(c=>c.Key.toLowerCase())));
+    const sections=new Set((pattern?.themes??[]).flatMap(t=>(t.value?.colorsBySection??[]).map(c=>c.key.toLowerCase())));
     const redChannel = !sections.size || ['male display', 'markings', 'accents', 'accent', 'detail'].some(section => sections.has(section));
     const sources=stages.map(stage=>{
       const key=stage+'BaseColorOverlay';

@@ -10,7 +10,7 @@ export function materialPalette(entry){
   const defaults={};
   for(const [key,field] of Object.entries(fields)){
     const c=key==='eyes'?entry.eyeColors?.[field]:entry.skinColors?.[field];
-    if(c&&[c.R,c.G,c.B].every(Number.isFinite))defaults[key]=[c.R,c.G,c.B];
+    if(c&&[c.r,c.g,c.b].every(Number.isFinite))defaults[key]=[c.r,c.g,c.b];
   }
   return defaults;
 }

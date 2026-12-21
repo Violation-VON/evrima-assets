@@ -17,7 +17,6 @@ on:
       - 'tools/config.json'
       - 'tools/build-*.ps1'
       - 'tools/native-discovery.cs'
-      - 'tools/build_pages.py'
       - 'tools/export_names.py'
       - 'site/**'
   workflow_dispatch:
@@ -54,7 +53,7 @@ jobs:
       THREE_VERSION: '0.187.0'
       MESHOPT_VERSION: '1.3.0'
     outputs:
-      site_ready: ${{ steps.upload-pages.conclusion == 'success' && steps.source.outputs.target != '' }}
+      site_ready: ${{ steps.build.outputs.site_needed }}
       release_ready: ${{ steps.release-artifact.conclusion == 'success' }}
     permissions:
       contents: write
@@ -80,10 +79,8 @@ jobs:
         env:
           EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/asset_metadata.py', 'tools/web_catalog.py', 'tools/web_codecs.py', 'tools/meshopt.mjs', 'tools/animations.mjs', 'tools/extract-native-data.lua', 'tools/config.json', 'tools/build-*.ps1', 'tools/native-discovery.cs') }}
           PACKAGING_HASH: ${{ hashFiles('packages/data/package.json', 'packages/data/tsconfig.json', 'packages/data/**/*.json.d.ts', 'packages/data/src/index.ts', 'packages/models/package.json', 'packages/models/tsconfig.json', 'packages/models/src/models.ts', 'packages/models/src/index.ts', 'packages/models/src/download.ts', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py', 'tools/export_names.py') }}
-          VIEWER_HASH: ${{ hashFiles('site/**', 'tools/build_pages.py', 'tools/asset_metadata.py', 'tools/export_names.py') }}
         run: |
           "EVRIMA_EXTRACT_FINGERPRINT=v8-$env:EXTRACT_HASH-three-$env:THREE_VERSION-meshopt-$env:MESHOPT_VERSION" >> $env:GITHUB_ENV
-          "EVRIMA_VIEWER_FINGERPRINT=$env:VIEWER_HASH" >> $env:GITHUB_ENV
           "EVRIMA_PACKAGING_FINGERPRINT=$env:PACKAGING_HASH" >> $env:GITHUB_ENV
       - name: Detect current client and server builds
         if: inputs.resume_run_id == ''
@@ -99,28 +96,27 @@ jobs:
             "build_id=$($published.server_build_id)" >> $env:GITHUB_OUTPUT
             "client_build_id=$($published.build_id)" >> $env:GITHUB_OUTPUT
             "client_manifest=$($published.client_manifest)" >> $env:GITHUB_OUTPUT
-            'needed=true' >> $env:GITHUB_OUTPUT
             Write-Host 'Using existing published build without Steam.'
           } else {
             python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase build --force
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
           $outputs = Get-Content -Raw $env:GITHUB_OUTPUT | ConvertFrom-StringData
-          $siteNeeded = $true
-          if ($env:FORCE -ne 'true') {
-            try {
-              $live = Invoke-RestMethod -Uri "https://violation-von.github.io/evrima-assets/catalog.json?check=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -TimeoutSec 15
-              $siteNeeded = !($live.client_manifest -eq $outputs.client_manifest -and $live.server_build_id -eq $outputs.build_id -and $live.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT -and $live.viewer_revision -eq $env:EVRIMA_VIEWER_FINGERPRINT)
-            } catch { Write-Host 'No matching live catalog; package and deploy.' }
-          }
           $release = if (Test-Path release.json) { Get-Content -Raw release.json | ConvertFrom-Json } else { $null }
+          $siteRevision = (git rev-parse HEAD:site).Trim()
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $siteNeeded = $true
+          try {
+            $live = Invoke-RestMethod -Uri "https://violation-von.github.io/evrima-assets/viewer.json?check=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -TimeoutSec 15
+            $siteNeeded = !($live.version -eq $release.version -and $live.revision -eq $siteRevision)
+          } catch { Write-Host 'No matching deployed viewer.' }
           $releaseNeeded = $env:DRY_RUN -ne 'true' -and (
             !$release -or !$published -or $release.packaging_fingerprint -ne $env:EVRIMA_PACKAGING_FINGERPRINT -or
             $published.build_id -ne $outputs.client_build_id -or $published.server_build_id -ne $outputs.build_id -or
             $published.client_manifest -ne $outputs.client_manifest -or $published.extraction_fingerprint -ne $env:EVRIMA_EXTRACT_FINGERPRINT -or $env:FORCE -eq 'true')
           "site_needed=$siteNeeded".ToLowerInvariant() >> $env:GITHUB_OUTPUT
           "release_needed=$releaseNeeded".ToLowerInvariant() >> $env:GITHUB_OUTPUT
-          "needed=$($siteNeeded -or $releaseNeeded -or $env:FORCE -eq 'true' -or $env:DRY_RUN -eq 'true')".ToLowerInvariant() >> $env:GITHUB_OUTPUT
+          "needed=$($releaseNeeded -or $env:FORCE -eq 'true' -or $env:DRY_RUN -eq 'true')".ToLowerInvariant() >> $env:GITHUB_OUTPUT
       - name: Restore extracted assets
         if: steps.build.outputs.needed == 'true' && inputs.force != true
         id: snapshot-cache
@@ -264,19 +260,19 @@ jobs:
           python tools/pipeline.py --phase client --client-manifest $env:CLIENT_MANIFEST --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Restore Three.js
-        if: steps.build.outputs.needed == 'true'
+        if: steps.extraction.outputs.needed == 'true'
         id: three-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-three/node_modules
           key: evrima-three-${{ env.THREE_VERSION }}-meshopt-${{ env.MESHOPT_VERSION }}
       - name: Install Three.js
-        if: steps.build.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
         run: |
           npm install --prefix (Join-Path $env:RUNNER_TEMP 'evrima-three') --no-audit --no-fund --ignore-scripts --save-exact "three@$env:THREE_VERSION" "meshoptimizer@$env:MESHOPT_VERSION"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache Three.js
-        if: steps.build.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-three/node_modules
@@ -317,18 +313,6 @@ jobs:
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
           python tools/generate_packages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Package model inspector
-        if: steps.build.outputs.site_needed == 'true' && inputs.dry_run != true
-        run: |
-          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          python tools/build_pages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json') (Join-Path $env:RUNNER_TEMP 'evrima-three/node_modules/three') (Join-Path $env:RUNNER_TEMP 'evrima-pages')
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Upload Pages artifact
-        if: steps.build.outputs.site_needed == 'true' && inputs.dry_run != true
-        id: upload-pages
-        uses: actions/upload-pages-artifact@v5.0.0
-        with:
-          path: ${{ runner.temp }}/evrima-pages
       - name: Commit generated package source
         id: source
         if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
@@ -440,30 +424,76 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python tools/release_assets.py publish --work "${RUNNER_TEMP}/evrima-npm"
+      - name: Update viewer's models dependency
+        run: |
+          version=$(jq -er .version release.json)
+          if [[ "$(jq -r '.dependencies["@evrima-assets/models"]' site/package.json)" != "$version" ]]; then
+            npm install --prefix site --package-lock-only --ignore-scripts --save-exact --no-audit --no-fund "@evrima-assets/models@$version"
+          fi
       - name: Commit published snapshot
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- assets manifest.json release.json
+          git add -- assets manifest.json release.json site/package.json site/package-lock.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "chore(assets): record coordinated release"
           git push origin "HEAD:refs/heads/$BRANCH"
 
   deploy:
-    needs: extract
-    if: needs.extract.outputs.site_ready == 'true'
+    needs: [extract, publish]
+    if: >-
+      ${{ !failure() && !cancelled() && inputs.dry_run != true &&
+          (needs.extract.outputs.site_ready == 'true' || needs.publish.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          lfs: false
+      - name: Check published viewer version
+        id: viewer
+        run: |
+          version=$(jq -er .version release.json)
+          revision=$(git rev-parse HEAD:site)
+          [[ "$(jq -r '.dependencies["@evrima-assets/models"]' site/package.json)" == "$version" ]]
+          if curl -fsS --max-time 15 "https://violation-von.github.io/evrima-assets/viewer.json?check=$(date +%s)" |
+            jq -e --arg version "$version" --arg revision "$revision" '.version == $version and .revision == $revision' > /dev/null; then
+            echo "Viewer already deployed."
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+            echo "version=$version" >> "$GITHUB_OUTPUT"
+            echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v7.2.0
+        if: steps.viewer.outputs.needed == 'true'
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build Vite viewer from published models
+        if: steps.viewer.outputs.needed == 'true'
+        env:
+          VERSION: ${{ steps.viewer.outputs.version }}
+          REVISION: ${{ steps.viewer.outputs.revision }}
+        run: |
+          npm ci --prefix site --ignore-scripts --no-audit --no-fund
+          [[ "$(cat site/node_modules/@evrima-assets/models/characters.sha256)" == "$(jq -er .archive.sha256 release.json)" ]]
+          (cd site && npm exec -- evrima-assets --output node_modules/@evrima-assets/models)
+          npm run build --prefix site
+          jq -n --arg version "$VERSION" --arg revision "$REVISION" '{version: $version, revision: $revision}' > site/dist/viewer.json
+      - uses: actions/upload-pages-artifact@v5.0.0
+        if: steps.viewer.outputs.needed == 'true'
+        with:
+          path: site/dist
       - name: Deploy model inspector
+        if: steps.viewer.outputs.needed == 'true'
         id: deployment
         uses: actions/deploy-pages@v5.0.1
-
-

@@ -11,11 +11,11 @@ Raw Unreal JSON, material dumps, cooked packages, and conversion intermediates a
 - `assets/mutations.json`: native mutation definitions and eligibility categories.
 - `assets/zones/`: Gateway zone geometry.
 - `manifest.json`: browser-facing asset catalogue.
-- `site/`: Three.js demo.
+- `site/`: Vite and Three.js skin editor consuming the published models package.
 - `tools/`: extraction and web packaging.
 - `.github/workflows/`: automated updates and Pages deployment.
 
-Native Unreal types determine asset discovery; original skeleton references associate animations with models. Species and animation filenames are not allowlisted. Pages copies the finished assets and adapts catalogue URLs; it does not process native data.
+Native Unreal types determine asset discovery; original skeleton references associate animations with models. Species and animation filenames are not allowlisted. The Pages viewer uses the published models package directly; it does not process native data.
 
 ## Web compression
 
@@ -38,7 +38,7 @@ Mass migration is a dynamic selection of an existing migration zone. No separate
 
 Each file is an object keyed by the native `ZoneDebugLabel`, with geometry as its value. No transient actor ID, live migration assignment, or classification flags are included. Coordinates and distances use Unreal world-space centimetres, with each vector serialized as `[x, y, z]`; there is no map projection, axis swap, or conversion to metres. Spheres have `center` and scaled `radius`, boxes have `center`, scaled `halfExtent` and world `rotation` (pitch, yaw, and roll in degrees), and custom areas have the game's generated `SplineShapePointsList` polygon points in their native order. No bounding boxes are substituted for polygons.
 
-Zone exports enumerate the native `TIMigrationManager.AllEdibleSpawners` registry in Gateway. Migration, patrol, and sanctuary categories are mutually exclusive. Non-sanctuary food spawners with migration disabled are excluded, including subordinate food spawners; they are not independent zones. Missing flags, invalid or duplicate entries, empty required categories, or a mismatch in the total registered count fail extraction. The `data` field in the manifest and Pages catalogue points to the generated files.
+Zone exports enumerate the native `TIMigrationManager.AllEdibleSpawners` registry in Gateway. Migration, patrol, and sanctuary categories are mutually exclusive. Non-sanctuary food spawners with migration disabled are excluded, including subordinate food spawners; they are not independent zones. Missing flags, invalid or duplicate entries, empty required categories, or a mismatch in the total registered count fail extraction. The `data` field in the manifest points to the generated files.
 
 ## npm packages
 
@@ -65,6 +65,18 @@ npx --ignore-scripts @evrima-assets/models@0.1.1 --output ./assets
 
 `--output` is the directory in which `characters/` is created. The invoked package version determines the exact archive; the CLI does not look up `latest` at runtime. It caches the verified archive and refuses to overwrite an unmanaged character directory.
 
+### Skin editor
+
+Run the viewer locally:
+
+```sh
+cd site
+npm ci
+npm run dev
+```
+
+The models package downloads and verifies the binary assets at installation. Vite serves the installed character directory as static files; the editor imports model metadata directly and loads the selected model, textures, and animations on demand. Run `npm run build` for the static Pages output in `site/dist/`.
+
 ### Automated releases
 
 The hourly job (minute 17 UTC) independently checks the viewer and the published asset snapshot. Changed snapshots are published automatically. New release tags use `v<version>` (starting with `v0.1.1`); the existing `assets-v0.1.0` tag is unchanged.
@@ -76,9 +88,9 @@ The workflow uses npm trusted publishing (GitHub Actions OIDC) exclusively. No n
 The packages are already bootstrapped. Both trusted publishers use GitHub Actions, owner `Violation-VON`, repository `evrima-assets`, workflow `update-assets.yaml`, no environment, and allow direct publishing and dist-tag management.
 
 [Update Evrima assets](https://github.com/Violation-VON/evrima-assets/actions/workflows/update-assets.yaml) has three jobs:
-- `extract` detects changes, reuses cached assets when possible, and prepares releases and viewer artifacts.
-- `publish` publishes changed assets automatically, with no manual release gate.
-- `deploy` publishes the viewer only when a new viewer artifact is ready.
+- `extract` detects changes, reuses cached assets when possible, and prepares releases.
+- `publish` publishes changed assets automatically using OIDC and updates the viewer's pinned models dependency.
+- `deploy` installs the pinned models package, verifies and downloads its assets, runs Vite, and publishes the output only if the release version or viewer source tree changed.
 
 For a failed publication, rerun the failed publish job. Alternatively, run the workflow on the default branch with `resume_run_id` set to the completed run's numeric ID (the number following `/actions/runs/` in its URL). Both paths reuse the original coordinated-release artifact; the latter skips extraction even if the original workflow failed. Leave `force` and `dry_run` disabled when resuming.
 

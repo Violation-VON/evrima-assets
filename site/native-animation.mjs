@@ -21,9 +21,9 @@ export function nativeBlendRoute(graph,clips,from,to){
     if(axes.length!==1)continue;
     const axis=axes[0],distance=end[axis]-start[axis];
     const interpolation=space.interpolation[axis];
-    const duration=interpolation?.InterpolationTime;
+    const duration=interpolation?.interpolationTime;
     // Do not simulate a different filter from the cooked blend space.
-    if(!(duration>0)||interpolation.InterpolationType!=='BSIT_Linear')continue;
+    if(!(duration>0)||interpolation.interpolationType?.split('::').at(-1)!=='BSIT_Linear')continue;
     const samples=space.samples.filter(sample=>sample.position.every((v,i)=>i===axis||v===start[i]))
       .map(sample=>({index:clips.findIndex(clip=>clip.name===sample.clip&&!clip.additiveType),t:(sample.position[axis]-start[axis])/distance}))
       .filter(sample=>sample.t>=0&&sample.t<=1).sort((a,b)=>a.t-b.t);

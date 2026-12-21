@@ -73,7 +73,7 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
   function themeChoice(){return patternChoice()?.themes?.[Number($('skinTheme').value)];}
   function themeRegions(theme=themeChoice(),includeHidden=false){
     const regions=theme
-      ? new Set((theme.Value?.ColorsBySection ?? []).map(section => codeSections[section.Key.toLowerCase()]).filter(Boolean))
+      ? new Set((theme.value?.colorsBySection ?? []).map(section => codeSections[section.key.toLowerCase()]).filter(Boolean))
       : new Set(Object.keys(defaults));
     if(female&&!includeHidden)regions.delete('maleDisplay');
     return regions;
@@ -97,9 +97,9 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
     }else picker?.setGradient(null);
   }
   function gradientURL(key){
-    const reference=themeChoice()?.Value?.ColorsBySection?.find(
-      section=>codeSections[section.Key.toLowerCase()]===key)?.texture;
-    const gradient=reference&&selected?.textures.find(texture=>texture.path==='assets/'+reference);
+    const reference=themeChoice()?.value?.colorsBySection?.find(
+      section=>codeSections[section.key.toLowerCase()]===key)?.texture;
+    const gradient=reference&&selected?.textures.find(texture=>texture.path===reference);
     return gradient?assetURL(gradient.path):null;
   }
   function editableRegions(){
@@ -135,7 +135,7 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
   }
   function updateThemes(preferred=0){
     const themes=patternChoice()?.themes??[];
-    setOptions($('skinTheme'),themes.map((t,i)=>[String(i),t.Key]),themes.length?undefined:'Unavailable');
+    setOptions($('skinTheme'),themes.map((t,i)=>[String(i),t.key]),themes.length?undefined:'Unavailable');
     if(themes.length)$('skinTheme').value=String(themes[preferred]?preferred:0);
     updateColourRegions();
   }
@@ -154,13 +154,13 @@ export function createSkinController({getEntries, getModel, getMaterials, assetU
     setOptions($('pattern'),options.map((p,i)=>[String(i),p.name]));
     for(const option of $('pattern').options)if(!options[Number(option.value)]?.adult)option.disabled=true;
     const base=entry.skinBindings?.adultBaseColorOverlay?.path;
-    const preferred=options.findIndex(t=>base&&t.adult?.path==='assets/'+base),first=options.findIndex(t=>t.adult);
+    const preferred=options.findIndex(t=>base&&t.adult?.path===base),first=options.findIndex(t=>t.adult);
     $('pattern').value=String(preferred>=0?preferred:Math.max(0,first));
     defaults=materialPalette(entry);
     palette=initialPalette(defaults);
     $('skinDefaultNote').textContent=defaults.body?'':'Native material colours unavailable; showing a neutral preview.';
     importedCode=null;$('skinVariation').value='1';
-    picker?.preload(options.flatMap(p=>(p.themes??[]).flatMap(t=>(t.Value?.ColorsBySection??[]).map(section=>section.texture))).filter(Boolean).map(path=>assetURL('assets/'+path)));
+    picker?.preload(options.flatMap(p=>(p.themes??[]).flatMap(t=>(t.value?.colorsBySection??[]).map(section=>section.texture))).filter(Boolean).map(path=>assetURL(path)));
     updateThemes();refreshSkinCode();
   }
   function selectColour(name,multiple){

@@ -12,10 +12,10 @@ import {visualGrowth,morphWeights,scaleAt,explicitMorphStage} from './growth.mjs
 import {$} from './ui.mjs';
 import {createAnimationController} from './animation-controller.mjs';
 import {createSkinController} from './skin-controller.mjs';
+import { entries, assetURL } from './assets.ts';
 const viewport = $('viewport'), status = $('status');
 const mb = n => (n / 1048576).toFixed(1) + ' MiB';
 let renderer, scene, camera, controls, grid, model, selected, framer;
-let entries = [];
 let requestId = 0;
 let growthTargets = new Map();
 let sexTargets = [];
@@ -26,7 +26,6 @@ let posePreference = {motion: null, posture: null, variant: '', phase: 0, playin
 let lastTick = performance.now();
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-const assetURL = path => './' + path.split('/').map(encodeURIComponent).join('/');
 const animation = createAnimationController();
 const skin = createSkinController({
   getEntries: () => entries,
@@ -67,7 +66,7 @@ function adoptModel(gltf) {
   materialSet = prepared.materials;
   baseScale = prepared.baseScale;
   scene.add(model);
-  animation.attach(model, selected.animationClips ?? gltf.animations, meshes,
+  animation.attach(model, selected.animations ?? gltf.animations, meshes,
     async descriptor => (await loader.loadAsync(assetURL(descriptor.path))).animations[0], selected.animationGraph);
 
 }
@@ -199,14 +198,6 @@ $('sex').addEventListener('change',updateSex);
 skin.bindControls();
 try {
   init();
-  const response = await fetch('./catalog.json',{cache:'no-cache'});
-  if(!response.ok)throw Error('Catalog HTTP '+response.status);
-  const catalog = await response.json();
-  entries = catalog.species.map(entry => ({
-    ...entry,
-    animationClips: catalog.shared.animationBanks?.[entry.animationBank] ?? undefined,
-    textures: [...entry.textures, ...catalog.shared.textures.map(texture => ({...texture, shared: true}))],
-  }));
   const speciesSelect=$('species');
   speciesSelect.replaceChildren();
   const hasCode=entry=>patterns(entry).some(p=>p.adult&&p.nativeIndex!==null&&p.themes?.length);

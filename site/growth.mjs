@@ -15,43 +15,43 @@ function bezier(a, b, c, d, t) {
 }
 
 function tangentControl(key, side, dt) {
-  const tangent = key[side + 'Tangent'] ?? 0;
-  const mode = key.TangentWeightMode;
+  const tangent = key[side.toLowerCase() + 'Tangent'] ?? 0;
+  const mode = key.tangentWeightMode;
   const weighted = mode === 'RCTWM_WeightedBoth' || mode === 'RCTWM_Weighted' + side;
   const distance = weighted
-    ? (key[side + 'TangentWeight'] ?? 0) / Math.hypot(1, tangent)
+    ? (key[side.toLowerCase() + 'TangentWeight'] ?? 0) / Math.hypot(1, tangent)
     : dt / 3;
   const sign = side === 'Leave' ? 1 : -1;
-  return [key.Time + sign * distance, key.Value + sign * distance * tangent];
+  return [key.time + sign * distance, key.value + sign * distance * tangent];
 }
 
 function cubicCurve(a, b, x) {
-  const dt = b.Time - a.Time;
+  const dt = b.time - a.time;
   const [x1, y1] = tangentControl(a, 'Leave', dt);
   const [x2, y2] = tangentControl(b, 'Arrive', dt);
   let low = 0, high = 1;
   // Solve the time coordinate of the weighted Bezier segment.
   for (let i = 0; i < 32; i++) {
     const mid = (low + high) / 2;
-    if (bezier(a.Time, x1, x2, b.Time, mid) < x) low = mid;
+    if (bezier(a.time, x1, x2, b.time, mid) < x) low = mid;
     else high = mid;
   }
-  return bezier(a.Value, y1, y2, b.Value, (low + high) / 2);
+  return bezier(a.value, y1, y2, b.value, (low + high) / 2);
 }
 
 function evaluateCurve(keys, x) {
   if (!keys?.length) return x;
-  if (x <= keys[0].Time) return keys[0].Value;
+  if (x <= keys[0].time) return keys[0].value;
   for (let i = 1; i < keys.length; i++) {
     const a = keys[i - 1], b = keys[i];
-    if (x > b.Time) continue;
-    if (x === b.Time) return b.Value;
-    if (a.InterpMode === 'RCIM_Constant') return a.Value;
-    if (a.InterpMode === 'RCIM_Cubic') return cubicCurve(a, b, x);
-    const t = (x - a.Time) / (b.Time - a.Time);
-    return a.Value + (b.Value - a.Value) * t;
+    if (x > b.time) continue;
+    if (x === b.time) return b.value;
+    if (a.interpMode === 'RCIM_Constant') return a.value;
+    if (a.interpMode === 'RCIM_Cubic') return cubicCurve(a, b, x);
+    const t = (x - a.time) / (b.time - a.time);
+    return a.value + (b.value - a.value) * t;
   }
-  return keys.at(-1).Value;
+  return keys.at(-1).value;
 }
 // A named target is an explicit shape preview, not evidence of runtime eligibility.
 function explicitMorphStage(name) {
@@ -73,14 +73,14 @@ function explicitMorphStage(name) {
 // Source: /Game/TheIsle/Core/Characters/Dinosaurs/Curve_AcceleratedMorph_Visual_Growth
 const sharedElderCurve = [
   {
-    "Time": 0.75,
-    "Value": 0.75000006,
-    "InterpMode": "RCIM_Linear"
+    "time": 0.75,
+    "value": 0.75000006,
+    "interpMode": "RCIM_Linear"
   },
   {
-    "Time": 0.875,
-    "Value": 1,
-    "InterpMode": "RCIM_Linear"
+    "time": 0.875,
+    "value": 1,
+    "interpMode": "RCIM_Linear"
   }
 ];
 
