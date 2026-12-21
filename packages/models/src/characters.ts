@@ -50,6 +50,7 @@ import { model as model_triceratops } from "./characters/triceratops.js";
 import { model as model_troodon } from "./characters/troodon.js";
 import { model as model_tyrannosaurus } from "./characters/tyrannosaurus.js";
 
+/** Animation clips indexed by skeleton bank identifier. */
 export const animationBanks = {
     "skel-allosaurus": bank_skel_allosaurus,
     "skel-austroraptor": bank_skel_austroraptor,
@@ -77,6 +78,7 @@ export const animationBanks = {
     "skel-tyrannosaurus": bank_skel_tyrannosaurus,
 } satisfies Record<string, Animation[]>;
 
+/** Shared texture assets. */
 export const sharedTextures: Texture[] = [
     {
         "name": "defaulttexture.webp",
@@ -128,6 +130,7 @@ export const sharedTextures: Texture[] = [
     }
 ];
 
+/** Character model metadata indexed by model identifier. */
 export const models = {
     "allosaurus": model_allosaurus,
     "austroraptor": model_austroraptor,
