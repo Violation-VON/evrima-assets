@@ -1,23 +1,22 @@
 {
   "archive": {
     "sha256": "e814fdaea82610ede57c59e7fd3902fcfd4dd8c695ab127ed1d398b9e73dad83",
-    "url": "https://github.com/Violation-VON/evrima-assets/releases/download/v0.1.1/characters.tar.gz"
+    "url": "https://github.com/Violation-VON/evrima-assets/releases/download/v0.1.3/characters.tar.gz"
   },
   "packages": {
     "data": {
-      "file": "evrima-assets-data-0.1.1.tgz",
-      "integrity": "sha512-chdU3XGcHlrGvmNDlX6tkETyxXvvpGCkRtnG+254Muy4W8wdXy61E/ZKjsBbAdKLxaQYzJjZiSUGagQah31zzg=="
+      "file": "evrima-assets-data-0.1.3.tgz",
+      "integrity": "sha512-/6hE3Le5o9x+t9uR6KGMRtQk6Izh20gj7RUBuvfTgsIdzh9buXL6Uqb9yNle42n4vKQo2yime90ubPjAI6H0xg=="
     },
     "models": {
-      "file": "evrima-assets-models-0.1.1.tgz",
-      "integrity": "sha512-9XY1Pf3DCtd3hiParKR5Wu9c2eTebuLAYCEvF7yCDqaJdhe6EpyYPIQ1205BDZ7Owe1uUlsNA2AtZaUPgwrgSA=="
+      "file": "evrima-assets-models-0.1.3.tgz",
+      "integrity": "sha512-gaFapV1dDRnqKzWf8lpMRaDU/ORu8TmxATntJZzvma5oKjTG0x8LPM1jX416MXTSHPT7FZ+IQxwIKa1HJ/E7jg=="
     }
   },
-  "packaging_fingerprint": "ef6566ce31866231c933c4ba6eb6a8087943268100fb8611ede8eaefe57af6b9",
-  "previous_version": "0.1.0",
-  "snapshot": "a676ce0f70f33fb99c8efb8f96a2c8dc699c2491fc3fc23cf2da3e5234afadd5",
-  "snapshot_fingerprint": "120d0ad4e7e484461ea81719659cb25bd1e7e0394bb82bc0c8247514ec514b36",
-  "tag": "v0.1.1",
-  "target": "aeb489aa8d18059352ead13e741d820881ae39b9",
-  "version": "0.1.1"
+  "packaging_fingerprint": "3f922d3701ca3f48b810f51e57a6471b6a11c1cea41d5637c5db80d23f9cb201",
+  "previous_version": "0.1.1",
+  "snapshot": "31514ec0bf344c2eecf0d51e4b8ed99c60ceb8fd0f75ae2c36c446970e2d7956",
+  "tag": "v0.1.3",
+  "target": "8f7c60f32862204facbc1b7e98cac98fca5fe947",
+  "version": "0.1.3"
 }
