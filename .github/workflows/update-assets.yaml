@@ -29,12 +29,8 @@ on:
         description: Extract without publishing or committing
         type: boolean
         default: false
-      prepare_only:
-        description: Prepare the release artifacts without publishing
-        type: boolean
-        default: false
       resume_run_id:
-        description: Run ID of a successful preparation to publish
+        description: Run ID with a prepared release to retry
         type: string
         default: ""
 
@@ -47,34 +43,38 @@ concurrency:
 
 jobs:
   extract:
-    if: github.ref_name == github.event.repository.default_branch && inputs.resume_run_id == ''
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: windows-2025
     timeout-minutes: 120
+    defaults:
+      run:
     env:
       THREE_VERSION: '0.187.0'
       MESHOPT_VERSION: '1.3.0'
     outputs:
-      site_ready: ${{ steps.pages.outputs.ready }}
+      site_ready: ${{ steps.upload-pages.conclusion == 'success' && steps.source.outputs.target != '' }}
       release_ready: ${{ steps.release-artifact.conclusion == 'success' }}
-      build_id: ${{ steps.build.outputs.client_build_id }}
-      server_build_id: ${{ steps.build.outputs.build_id }}
-      client_manifest: ${{ steps.build.outputs.client_manifest }}
     permissions:
       contents: write
     steps:
+      - name: Reuse prepared release
+        if: inputs.resume_run_id != ''
+        run: Write-Host "Skipping extraction; the publish job will use the requested artifact."
       - uses: actions/checkout@v7.0.1
+        if: inputs.resume_run_id == ''
         with:
           lfs: false
-          fetch-depth: 2
       - uses: actions/setup-python@v7.1.0
+        if: inputs.resume_run_id == ''
         with:
           python-version: '3.14'
       - uses: actions/setup-node@v7.2.0
+        if: inputs.resume_run_id == ''
         with:
           node-version: '24'
           package-manager-cache: false
       - name: Fingerprint checked-out sources
-        shell: pwsh
+        if: inputs.resume_run_id == ''
         env:
           EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/asset_metadata.py', 'tools/web_catalog.py', 'tools/web_codecs.py', 'tools/meshopt.mjs', 'tools/animations.mjs', 'tools/extract-native-data.lua', 'tools/config.json', 'tools/build-*.ps1', 'tools/native-discovery.cs') }}
           PACKAGING_HASH: ${{ hashFiles('packages/data/package.json', 'packages/data/tsconfig.json', 'packages/data/**/*.json.d.ts', 'packages/data/src/index.ts', 'packages/models/package.json', 'packages/models/tsconfig.json', 'packages/models/src/models.ts', 'packages/models/src/index.ts', 'packages/models/src/download.ts', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py', 'tools/export_names.py') }}
@@ -83,33 +83,16 @@ jobs:
           "EVRIMA_EXTRACT_FINGERPRINT=v8-$env:EXTRACT_HASH-three-$env:THREE_VERSION-meshopt-$env:MESHOPT_VERSION" >> $env:GITHUB_ENV
           "EVRIMA_VIEWER_FINGERPRINT=$env:VIEWER_HASH" >> $env:GITHUB_ENV
           "EVRIMA_PACKAGING_FINGERPRINT=$env:PACKAGING_HASH" >> $env:GITHUB_ENV
-      - name: Check whether existing binary snapshot can bootstrap releases
-        id: bootstrap
-        if: github.event_name == 'push' && inputs.force != true
-        shell: pwsh
-        env:
-          PREVIOUS_REF: ${{ github.event.before }}
-        run: |
-          # During the migration only, reuse the existing verified extraction if
-          # none of the extraction inputs changed in this push.
-          if ((Test-Path release.json) -or !(Test-Path manifest.json) -or !$env:PREVIOUS_REF) { exit 0 }
-          git cat-file -e "$env:PREVIOUS_REF^{commit}" 2>$null
-          if ($LASTEXITCODE -ne 0) { exit 0 }
-          $changed = git diff --name-only $env:PREVIOUS_REF HEAD -- tools/pipeline.py tools/asset_metadata.py tools/web_catalog.py tools/web_codecs.py tools/meshopt.mjs tools/animations.mjs tools/extract-native-data.lua tools/config.json 'tools/build-*.ps1' tools/native-discovery.cs manifest.json assets
-          if ($LASTEXITCODE -ne 0) { exit 0 }
-          if (!$changed) { 'reusable=true' >> $env:GITHUB_OUTPUT }
       - name: Detect current client and server builds
+        if: inputs.resume_run_id == ''
         id: build
-        shell: pwsh
         env:
           FORCE: ${{ inputs.force || false }}
           DRY_RUN: ${{ inputs.dry_run || false }}
-          PREPARE_ONLY: ${{ inputs.prepare_only || false }}
           IS_PUSH: ${{ github.event_name == 'push' }}
-          BOOTSTRAP: ${{ steps.bootstrap.outputs.reusable }}
         run: |
           $published = if (Test-Path manifest.json) { Get-Content -Raw manifest.json | ConvertFrom-Json } else { $null }
-          if ($env:IS_PUSH -eq 'true' -and $env:FORCE -ne 'true' -and $published -and ($published.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT -or $env:BOOTSTRAP -eq 'true')) {
+          if ($env:IS_PUSH -eq 'true' -and $env:FORCE -ne 'true' -and $published -and $published.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT) {
             # Source-only viewer changes deploy the existing build; hourly polling handles upstream changes.
             "build_id=$($published.server_build_id)" >> $env:GITHUB_OUTPUT
             "client_build_id=$($published.build_id)" >> $env:GITHUB_OUTPUT
@@ -129,13 +112,10 @@ jobs:
             } catch { Write-Host 'No matching live catalog; package and deploy.' }
           }
           $release = if (Test-Path release.json) { Get-Content -Raw release.json | ConvertFrom-Json } else { $null }
-          # The legacy release has no data package; only an explicit preparation may bootstrap it.
-          $bootstrapComplete = $null -ne $release -and $null -ne $release.packages.data -and $null -ne $release.packages.models
-          $releaseNeeded = ($bootstrapComplete -or $env:PREPARE_ONLY -eq 'true') -and $env:DRY_RUN -ne 'true' -and (
+          $releaseNeeded = $env:DRY_RUN -ne 'true' -and (
             !$release -or !$published -or $release.packaging_fingerprint -ne $env:EVRIMA_PACKAGING_FINGERPRINT -or
             $published.build_id -ne $outputs.client_build_id -or $published.server_build_id -ne $outputs.build_id -or
             $published.client_manifest -ne $outputs.client_manifest -or $published.extraction_fingerprint -ne $env:EVRIMA_EXTRACT_FINGERPRINT -or $env:FORCE -eq 'true')
-          if ($env:PREPARE_ONLY -eq 'true') { $siteNeeded = $false }
           "site_needed=$siteNeeded".ToLowerInvariant() >> $env:GITHUB_OUTPUT
           "release_needed=$releaseNeeded".ToLowerInvariant() >> $env:GITHUB_OUTPUT
           "needed=$($siteNeeded -or $releaseNeeded -or $env:FORCE -eq 'true' -or $env:DRY_RUN -eq 'true')".ToLowerInvariant() >> $env:GITHUB_OUTPUT
@@ -151,37 +131,22 @@ jobs:
       - name: Restore published snapshot if cache was evicted
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && inputs.force != true
         id: committed
-        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_ID: ${{ steps.build.outputs.client_build_id }}
           SERVER_BUILD: ${{ steps.build.outputs.build_id }}
           CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
-          BOOTSTRAP: ${{ steps.bootstrap.outputs.reusable }}
         run: |
           $old = if (Test-Path manifest.json) { Get-Content -Raw manifest.json | ConvertFrom-Json } else { $null }
-          if (!$old -or ($old.extraction_fingerprint -ne $env:EVRIMA_EXTRACT_FINGERPRINT -and $env:BOOTSTRAP -ne 'true') -or $old.build_id -ne $env:BUILD_ID -or $old.server_build_id -ne $env:SERVER_BUILD -or $old.client_manifest -ne $env:CLIENT_MANIFEST) { exit 0 }
+          if (!$old -or $old.extraction_fingerprint -ne $env:EVRIMA_EXTRACT_FINGERPRINT -or $old.build_id -ne $env:BUILD_ID -or $old.server_build_id -ne $env:SERVER_BUILD -or $old.client_manifest -ne $env:CLIENT_MANIFEST) { exit 0 }
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          if (Test-Path release.json) {
-            python tools/release_assets.py restore --work $work
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          } else {
-            git lfs pull
-            if ($LASTEXITCODE -ne 0) { throw 'Unable to retrieve legacy LFS assets' }
-            New-Item -ItemType Directory -Force $work | Out-Null
-            Copy-Item -Recurse assets (Join-Path $work 'staged-assets')
-            Copy-Item manifest.json (Join-Path $work 'export-manifest.json')
-            if ($env:BOOTSTRAP -eq 'true') {
-              # Only the release orchestration changed; retain the verified data.
-              python -c "import json,os,pathlib; p=pathlib.Path(r'$work')/'export-manifest.json'; m=json.loads(p.read_text(encoding='utf-8')); m['extraction_fingerprint']=os.environ['EVRIMA_EXTRACT_FINGERPRINT']; p.write_text(json.dumps(m,indent=2,sort_keys=True,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')"
-              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            }
-          }
+          if (!(Test-Path release.json)) { exit 0 }
+          python tools/release_assets.py restore --work $work
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           'reused=true' >> $env:GITHUB_OUTPUT
       - name: Select extraction path
         id: extraction
         if: steps.build.outputs.needed == 'true'
-        shell: pwsh
         env:
           CACHED: ${{ steps.snapshot-cache.outputs.cache-hit }}
           COMMITTED: ${{ steps.committed.outputs.reused }}
@@ -197,7 +162,6 @@ jobs:
           key: evrima-server-v1-${{ steps.build.outputs.build_id }}
       - name: Install server
         if: steps.extraction.outputs.needed == 'true'
-        shell: pwsh
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
         run: |
@@ -221,7 +185,6 @@ jobs:
           key: evrima-native-data-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/extract-native-data.lua', 'tools/config.json') }}
       - name: Extract native data and mappings
         if: steps.extraction.outputs.needed == 'true'
-        shell: pwsh
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
         run: |
@@ -249,7 +212,6 @@ jobs:
           key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
       - name: Build exporter with ACL
         if: steps.extraction.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
-        shell: pwsh
         run: ./tools/build-exporter.ps1
       - name: Cache exporter
         if: steps.extraction.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
@@ -266,7 +228,6 @@ jobs:
           key: evrima-scanner-${{ hashFiles('tools/build-scanner.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Build AES scanner
         if: steps.extraction.outputs.needed == 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
-        shell: pwsh
         run: ./tools/build-scanner.ps1
       - name: Cache compiled scanner
         if: steps.extraction.outputs.needed == 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
@@ -283,7 +244,6 @@ jobs:
           key: evrima-dd-${{ hashFiles('tools/build-downloader.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Build Steam depot downloader
         if: steps.extraction.outputs.needed == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
-        shell: pwsh
         run: ./tools/build-downloader.ps1
       - name: Cache Steam depot downloader
         if: steps.extraction.outputs.needed == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
@@ -293,7 +253,6 @@ jobs:
           key: evrima-dd-${{ hashFiles('tools/build-downloader.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Download owned Windows client archives
         if: steps.extraction.outputs.needed == 'true'
-        shell: pwsh
         env:
           STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
           STEAM_ACCOUNT_CONFIG: ${{ secrets.STEAM_ACCOUNT_CONFIG }}
@@ -311,7 +270,6 @@ jobs:
           key: evrima-three-${{ env.THREE_VERSION }}-meshopt-${{ env.MESHOPT_VERSION }}
       - name: Install Three.js
         if: steps.build.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
-        shell: pwsh
         run: |
           npm install --prefix (Join-Path $env:RUNNER_TEMP 'evrima-three') --no-audit --no-fund --ignore-scripts --save-exact "three@$env:THREE_VERSION" "meshoptimizer@$env:MESHOPT_VERSION"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -327,7 +285,6 @@ jobs:
       - name: Extract assets
         id: extract
         if: steps.extraction.outputs.needed == 'true'
-        shell: pwsh
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
           CLIENT_BUILD_ID: ${{ steps.build.outputs.client_build_id }}
@@ -348,21 +305,18 @@ jobs:
           key: evrima-snapshot-${{ env.EVRIMA_EXTRACT_FINGERPRINT }}-${{ steps.build.outputs.client_build_id }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}
       - name: Normalize resolved export names
         if: steps.build.outputs.needed == 'true'
-        shell: pwsh
         run: |
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
           python tools/export_names.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Generate TypeScript package data from the extracted snapshot
         if: steps.build.outputs.needed == 'true'
-        shell: pwsh
         run: |
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
           python tools/generate_packages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package model inspector
         if: steps.build.outputs.site_needed == 'true' && inputs.dry_run != true
-        shell: pwsh
         run: |
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
           python tools/build_pages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json') (Join-Path $env:RUNNER_TEMP 'evrima-three/node_modules/three') (Join-Path $env:RUNNER_TEMP 'evrima-pages')
@@ -376,7 +330,6 @@ jobs:
       - name: Commit generated package source
         id: source
         if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
-        shell: pwsh
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
@@ -399,7 +352,6 @@ jobs:
       - name: Prepare coordinated release
         id: prepare-release
         if: steps.build.outputs.release_needed == 'true' && steps.source.outputs.target != ''
-        shell: pwsh
         env:
           TARGET: ${{ steps.source.outputs.target }}
         run: |
@@ -408,7 +360,6 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Record unchanged asset snapshot
         if: steps.prepare-release.outputs.unchanged == 'true'
-        shell: pwsh
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
@@ -431,19 +382,6 @@ jobs:
           path: ${{ runner.temp }}/evrima-assets/release-output
           compression-level: 0
           retention-days: 90
-      - name: Upload npm packages for interactive first publication
-        if: steps.prepare-release.outputs.ready == 'true' && inputs.prepare_only == true
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: npm-packages
-          path: ${{ runner.temp }}/evrima-assets/release-output/*.tgz
-          if-no-files-found: error
-          retention-days: 90
-      - name: Mark Pages snapshot ready
-        if: steps.upload-pages.conclusion == 'success' && steps.source.outputs.target != ''
-        id: pages
-        shell: pwsh
-        run: "'ready=true' >> $env:GITHUB_OUTPUT"
       - name: Publish sanitised diagnostic logs
         if: failure()
         uses: actions/upload-artifact@v7.0.2
@@ -453,19 +391,15 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  npm:
+  publish:
     needs: extract
-    if: >-
-      ${{ !failure() && !cancelled() &&
-          github.ref_name == github.event.repository.default_branch &&
-          inputs.prepare_only != true && inputs.dry_run != true &&
-          inputs.resume_run_id == '' && needs.extract.outputs.release_ready == 'true' }}
+    if: inputs.dry_run != true && (inputs.resume_run_id != '' || needs.extract.outputs.release_ready == 'true')
     runs-on: ubuntu-latest
-    permissions: &publish_permissions
+    permissions:
       contents: write
       id-token: write
       actions: read
-    steps: &publish_steps
+    steps:
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
@@ -489,7 +423,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RESUME_RUN_ID" |
             jq -e --arg branch "$BRANCH" '
               (.path | split("@")[0]) == ".github/workflows/update-assets.yaml" and
-              .head_branch == $branch and .conclusion == "success"
+              .head_branch == $branch and .status == "completed"
             ' > /dev/null
       - uses: actions/download-artifact@v8.0.1
         with:
@@ -514,14 +448,6 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "chore(assets): record coordinated release"
           git push origin "HEAD:refs/heads/$BRANCH"
-
-  resume:
-    if: >-
-      ${{ github.ref_name == github.event.repository.default_branch &&
-          inputs.resume_run_id != '' && inputs.prepare_only != true && inputs.dry_run != true }}
-    runs-on: ubuntu-latest
-    permissions: *publish_permissions
-    steps: *publish_steps
 
   deploy:
     needs: extract
