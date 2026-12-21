@@ -214,9 +214,9 @@ def generate_models(manifest, output):
         model_entries.append(f'    "{key}": model_{key},')
     write(src / "characters.ts", HEADER + 'import type { Animation, CharacterModel, Texture } from "./models.js";\n' +
           "\n".join(imports) + "\n\n" +
-          "export const animationBanks = {\n" + "\n".join(bank_entries) + "\n} satisfies Record<string, Animation[]>;\n\n" +
-          f"export const sharedTextures: Texture[] = {literal(manifest['shared']['textures'])};\n\n" +
-          "export const models = {\n" + "\n".join(model_entries) + "\n} satisfies Record<string, CharacterModel>;\n")
+          "/** Animation clips indexed by skeleton bank identifier. */\nexport const animationBanks = {\n" + "\n".join(bank_entries) + "\n} satisfies Record<string, Animation[]>;\n\n" +
+          f"/** Shared texture assets. */\nexport const sharedTextures: Texture[] = {literal(manifest['shared']['textures'])};\n\n" +
+          "/** Character model metadata indexed by model identifier. */\nexport const models = {\n" + "\n".join(model_entries) + "\n} satisfies Record<string, CharacterModel>;\n")
 
 
 def generate(stage: Path, manifest_path: Path, packages: Path = ROOT / "packages"):
