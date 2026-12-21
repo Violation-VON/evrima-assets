@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/update-assets.yaml'
       - 'tools/pipeline.py'
       - 'tools/asset_metadata.py'
       - 'tools/web_catalog.py'
@@ -48,6 +49,7 @@ jobs:
     timeout-minutes: 120
     defaults:
       run:
+        shell: pwsh
     env:
       THREE_VERSION: '0.187.0'
       MESHOPT_VERSION: '1.3.0'
