@@ -1,0 +1,56 @@
+name: Investigate native gastrolith locations
+
+on:
+  push:
+    branches: [research/gastrolith-locations]
+    paths:
+      - '.github/workflows/gastrolith-research.yaml'
+      - 'tools/gastrolith-probe.lua'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    if: github.ref_name == 'research/gastrolith-locations'
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Detect current build
+        id: build
+        run: python tools/pipeline.py --phase build --force --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+      - name: Restore clean server installation
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: ${{ runner.temp }}/evrima-assets/server
+          key: evrima-server-v1-${{ steps.build.outputs.build_id }}
+      - name: Inspect Gateway native resources
+        env:
+          BUILD_ID: ${{ steps.build.outputs.build_id }}
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          Copy-Item tools/gastrolith-probe.lua tools/extract-native-data.lua -Force
+          python tools/pipeline.py --phase native-data --build-id $env:BUILD_ID --work $work --force
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $report = Join-Path $work 'game-data.json'
+          Copy-Item $report (Join-Path $work 'gastrolith-evidence.tsv')
+          Get-Content $report | Where-Object { $_ -match '^(actor|asset|native-field|mesh-component|summary|world|world-field)\t' } | Select-Object -First 700
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: gastrolith-evidence
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/evrima-assets/gastrolith-evidence.tsv
+            ${{ runner.temp }}/evrima-assets/game-data.json
+            ${{ runner.temp }}/evrima-assets/logs
