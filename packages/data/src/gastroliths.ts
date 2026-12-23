@@ -13,7 +13,7 @@ export interface GastrolithGrid {
     rows: [y: number, intervals: GridInterval[]][];
 }
 
-/** Represents an implicitly closed boundary in grid coordinates. */
+/** Represents an implicitly closed boundary in potentially fractional grid coordinates. */
 export type GastrolithRing = GridPoint[];
 
 /** Represents an exterior boundary followed by interior holes. */
@@ -24,10 +24,14 @@ export interface GastrolithPolygons {
     origin: GridPoint;
     cellSize: GridPoint;
     size: GridPoint;
-    /** Maximum simplification tolerance in Unreal units. */
+    /** Polyline simplification tolerance in Unreal units, excluding smoothing. */
     tolerance: number;
     /** Minimum retained source area in squared Unreal units. */
     minimumArea: number;
+    /** Morphological closing radius in Unreal units. */
+    closingRadius: number;
+    /** Maximum Gaussian smoothing standard deviation in Unreal units. */
+    smoothingSigma: number;
     polygons: GastrolithPolygon[];
 }
 
