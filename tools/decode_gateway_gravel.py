@@ -45,7 +45,7 @@ def extract(runtime, cooked):
         p = row["position"]
         scale = row["scale"]
         quads = row["quads"]
-        cell = (scale[0] * row["collisionScale"], scale[1] * float(row[5]))
+        cell = (scale[0] * row["collisionScale"], scale[1] * row["collisionScale"])
         xs.add(round(p[0], 6))
         ys.add(round(p[1], 6))
         cell_sizes.add(cell)
