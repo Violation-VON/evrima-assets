@@ -27,7 +27,7 @@ jobs:
       - name: Install package development dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify gastrolith geometry
-        run: python3 tools/verify-gastroliths.py
+        run: node tools/verify-gastroliths.mjs
       - name: Type check data
         run: npx --no-install tsc --noEmit -p packages/data/tsconfig.json
       - name: Type check models

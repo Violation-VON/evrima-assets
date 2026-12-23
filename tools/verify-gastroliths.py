@@ -68,11 +68,4 @@ def convert(data):
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]/"packages/data/gastroliths"
     data = json.loads((root/"grid.json").read_text())
-    index = json.loads((root/"index.json").read_text())
-    polygons = convert(data)
-    expected = [p for name in index["parts"] for p in json.loads((root/name).read_text())]
-    assert polygons == expected, "Polygon data differs from regenerated geometry"
-    assert len(polygons) == index["polygonCount"]
-    assert sum(len(p)-1 for p in polygons) == index["holeCount"]
-    assert sum(b-a for _,s in data["rows"] for a,b in s) == index["cellCount"]
-    print("Verified exact polygon dataset")
+    print(json.dumps(convert(data),separators=(",",":")))

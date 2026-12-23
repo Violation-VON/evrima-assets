@@ -19,15 +19,16 @@ export type GastrolithRing = GridPoint[];
 /** Represents an exterior boundary followed by interior holes. */
 export type GastrolithPolygon = [exterior: GastrolithRing, ...holes: GastrolithRing[]];
 
-/** Describes the partitioned polygon dataset. */
-export interface GastrolithPolygonIndex {
+/** Represents simplified landscape outlines for map rendering. */
+export interface GastrolithPolygons {
     origin: GridPoint;
     cellSize: GridPoint;
     size: GridPoint;
-    polygonCount: number;
-    holeCount: number;
-    cellCount: number;
-    parts: string[];
+    /** Maximum simplification tolerance in Unreal units. */
+    tolerance: number;
+    /** Minimum retained source area in squared Unreal units. */
+    minimumArea: number;
+    polygons: GastrolithPolygon[];
 }
 
 /** Identifies the server build from which the landscape data was extracted. */
