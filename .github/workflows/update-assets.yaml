@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '17 * * * *'
   push:
-    branches: [main]
+    branches: [main, research/gastrolith-validation]
     paths:
       - '.github/workflows/update-assets.yaml'
       - 'tools/pipeline.py'
@@ -55,6 +55,7 @@ jobs:
   extract:
     if: >-
       github.ref_name == github.event.repository.default_branch ||
+      (github.event_name == 'push' && github.ref_name == 'research/gastrolith-validation') ||
       (github.event_name == 'workflow_dispatch' && inputs.dry_run == true && inputs.resume_run_id == '')
     runs-on: windows-2025
     timeout-minutes: 120
@@ -68,7 +69,7 @@ jobs:
       site_ready: ${{ steps.build.outputs.site_needed }}
       release_ready: ${{ steps.release-artifact.conclusion == 'success' }}
     permissions:
-      contents: write
+      contents: read
     steps:
       - name: Reuse prepared release
         if: inputs.resume_run_id != ''
@@ -77,8 +78,8 @@ jobs:
         if: inputs.resume_run_id == ''
         with:
           lfs: false
-          ssh-key: ${{ inputs.dry_run != true && secrets.DEPLOY_KEY || '' }}
-          persist-credentials: ${{ inputs.dry_run != true }}
+          ssh-key: ${{ (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true) && secrets.DEPLOY_KEY || '' }}
+          persist-credentials: ${{ (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true) }}
       - uses: actions/setup-python@v7.1.0
         if: inputs.resume_run_id == ''
         with:
@@ -101,7 +102,7 @@ jobs:
         id: build
         env:
           FORCE: ${{ inputs.force || false }}
-          DRY_RUN: ${{ inputs.dry_run || false }}
+          DRY_RUN: ${{ github.ref_name != github.event.repository.default_branch || inputs.dry_run == true }}
           IS_PUSH: ${{ github.event_name == 'push' }}
         run: |
           $published = if (Test-Path manifest.json) { Get-Content -Raw manifest.json | ConvertFrom-Json } else { $null }
@@ -132,7 +133,7 @@ jobs:
           "release_needed=$releaseNeeded".ToLowerInvariant() >> $env:GITHUB_OUTPUT
           "needed=$($releaseNeeded -or $env:FORCE -eq 'true' -or $env:DRY_RUN -eq 'true')".ToLowerInvariant() >> $env:GITHUB_OUTPUT
       - name: Restore extracted assets
-        if: steps.build.outputs.needed == 'true' && inputs.force != true && inputs.dry_run != true
+        if: steps.build.outputs.needed == 'true' && inputs.force != true && (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true)
         id: snapshot-cache
         uses: actions/cache/restore@v6.1.0
         with:
@@ -141,7 +142,7 @@ jobs:
             ${{ runner.temp }}/evrima-assets/export-manifest.json
           key: evrima-snapshot-${{ env.EVRIMA_EXTRACT_FINGERPRINT }}-${{ steps.build.outputs.client_build_id }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}
       - name: Restore published snapshot if cache was evicted
-        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && inputs.force != true && inputs.dry_run != true
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && inputs.force != true && (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true)
         id: committed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -186,7 +187,7 @@ jobs:
           path: ${{ runner.temp }}/evrima-assets/server
           key: evrima-server-v1-${{ steps.build.outputs.build_id }}
       - name: Restore native data and mappings
-        if: steps.extraction.outputs.needed == 'true' && inputs.dry_run != true
+        if: steps.extraction.outputs.needed == 'true' && (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true)
         id: native-data-cache
         uses: actions/cache/restore@v6.1.0
         with:
@@ -203,7 +204,7 @@ jobs:
           python tools/pipeline.py --phase native-data --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache native data and mappings
-        if: steps.extraction.outputs.needed == 'true' && steps.native-data-cache.outputs.cache-hit != 'true' && inputs.dry_run != true
+        if: steps.extraction.outputs.needed == 'true' && steps.native-data-cache.outputs.cache-hit != 'true' && (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true)
         uses: actions/cache/save@v6.1.0
         with:
           path: |
@@ -216,7 +217,7 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Restore source-built exporter
-        if: steps.extraction.outputs.needed == 'true' && inputs.dry_run != true
+        if: steps.extraction.outputs.needed == 'true' && (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true)
         id: cli-cache
         uses: actions/cache/restore@v6.1.0
         with:
@@ -226,7 +227,7 @@ jobs:
         if: steps.extraction.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
         run: ./tools/build-exporter.ps1
       - name: Cache exporter
-        if: steps.extraction.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true' && inputs.dry_run != true
+        if: steps.extraction.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true' && (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true)
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
@@ -308,7 +309,7 @@ jobs:
           python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase extract --build-id $env:BUILD_ID --client-build-id $env:CLIENT_BUILD_ID --client-manifest $env:CLIENT_MANIFEST --force --dry-run
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache extracted assets
-        if: inputs.dry_run != true && (steps.extract.conclusion == 'success' || steps.committed.outputs.reused == 'true') && steps.snapshot-cache.outputs.cache-hit != 'true'
+        if: (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true) && (steps.extract.conclusion == 'success' || steps.committed.outputs.reused == 'true') && steps.snapshot-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: |
@@ -329,7 +330,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Commit generated package source
         id: source
-        if: steps.build.outputs.needed == 'true' && inputs.dry_run != true
+        if: steps.build.outputs.needed == 'true' && (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true)
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
@@ -393,7 +394,7 @@ jobs:
 
   publish:
     needs: extract
-    if: github.ref_name == github.event.repository.default_branch && inputs.dry_run != true && (inputs.resume_run_id != '' || needs.extract.outputs.release_ready == 'true')
+    if: false && github.ref_name == github.event.repository.default_branch && (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true) && (inputs.resume_run_id != '' || needs.extract.outputs.release_ready == 'true')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -453,7 +454,7 @@ jobs:
   deploy:
     needs: [extract, publish]
     if: >-
-      ${{ !failure() && !cancelled() && github.ref_name == github.event.repository.default_branch && inputs.dry_run != true &&
+      ${{ false && !failure() && !cancelled() && github.ref_name == github.event.repository.default_branch && (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true) &&
           (needs.extract.outputs.site_ready == 'true' || needs.publish.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
