@@ -5,10 +5,7 @@ on:
     branches: [research/gastrolith-locations]
     paths:
       - '.github/workflows/gastrolith-research.yaml'
-      - 'tools/gastrolith-probe.lua'
-      - 'tools/gastrolith-cooked-probe.py'
-      - 'tools/decode-gateway-gravel.py'
-      - 'tools/build-gastrolith-probe.ps1'
+      - 'tools/inspect-gastrolith-callers.py'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +15,7 @@ jobs:
   probe:
     if: github.ref_name == 'research/gastrolith-locations'
     runs-on: windows-2025
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -27,53 +24,23 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.14'
-      - name: Detect current build
-        id: build
-        run: python tools/pipeline.py --phase build --force --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
-      - name: Restore clean server installation
+      - name: Restore exact verified server build
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-assets/server
-          key: evrima-server-v1-${{ steps.build.outputs.build_id }}
-      - name: Install inspection dependencies
-        run: python -m pip install capstone pefile
-      - name: Inspect Gateway native resources
-        env:
-          BUILD_ID: ${{ steps.build.outputs.build_id }}
+          key: evrima-server-v1-27525464
+          fail-on-cache-miss: true
+      - name: Inspect native callers
         run: |
+          python -m pip install capstone pefile
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          Copy-Item tools/gastrolith-probe.lua tools/extract-native-data.lua -Force
-          python tools/patch-gastrolith-probe.py
-          python tools/pipeline.py --phase native-data --build-id $env:BUILD_ID --work $work --force
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $report = Join-Path $work 'game-data.json'
-          Copy-Item $report (Join-Path $work 'gastrolith-evidence.tsv')
-          Get-Content $report | Where-Object { $_ -match '^(surface|ability|summary|native-function)\t' } | Select-Object -First 1000
-
-      - name: Download cooked collision evidence
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: gastrolith-evidence
-          run-id: 51398312851
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/cooked-evidence
-      - name: Decode every native gravel cell
-        run: |
-          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          $evidence = Join-Path $env:RUNNER_TEMP 'cooked-evidence'
-          Compress-Archive -Path "$evidence/*" -DestinationPath (Join-Path $work 'cooked-evidence.zip')
-          python tools/decode-gateway-gravel.py (Join-Path $work 'cooked-evidence.zip') (Join-Path $work 'gateway-gravel.json')
+          $build = Get-Content -Raw (Join-Path $work 'server/.evrima-build')
+          if ($build.Trim() -ne '27525464') { throw 'Wrong server build' }
+          python tools/inspect-gastrolith-callers.py (Join-Path $work 'server/TheIsle/Binaries/Win64/TheIsleServer-Win64-Shipping.exe') (Join-Path $work 'native-callers.txt')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Upload evidence
-        if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: gastrolith-evidence
+          name: gastrolith-native-callers
+          path: ${{ runner.temp }}/evrima-assets/native-callers.txt
           retention-days: 7
-          if-no-files-found: warn
-          path: |
-            ${{ runner.temp }}/evrima-assets/gastrolith-evidence.tsv
-            ${{ runner.temp }}/evrima-assets/game-data.json
-            ${{ runner.temp }}/evrima-assets/logs
-            ${{ runner.temp }}/evrima-assets/gateway-gravel.json
-            ${{ runner.temp }}/evrima-assets/native-dispatch.txt
