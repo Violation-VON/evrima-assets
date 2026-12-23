@@ -8,6 +8,7 @@ from math import ceil, floor
 import contourpy
 import numpy as np
 from scipy import ndimage
+from scipy.cluster.hierarchy import fcluster, linkage
 
 # Map generalisation parameters, not game rules.
 FINE_SIGMA_M = 1.5
@@ -18,6 +19,7 @@ MIN_AREA_M2 = 100
 CLOSING_RADIUS_M = 10
 SMALL_PATCH_EXPANSION_M = 3
 MIN_CLUSTER_DEPOSITS = 3
+MARKER_CLUSTER_DIAMETER_M = 10
 SMOOTHING_M = 3
 SIMPLIFY_M = 2
 
@@ -194,8 +196,8 @@ def generate(data, density_scales, min_area, simplify, closing_radius):
             areas.append(rings)
             covered[y0:y1, x0:x1] |= footprint
 
-    # Every native deposit not actually intersected by a rendered area gets
-    # its own true area-weighted centroid, with no arbitrary point relocation.
+    # Cluster only deposits not represented by an area. Complete linkage
+    # bounds the distance between all constituent centroids.
     represented = np.bincount(native_labels[covered & native], minlength=native_count + 1) > 0
     represented[0] = True
     marker_ids = np.flatnonzero(~represented)
@@ -203,11 +205,38 @@ def generate(data, density_scales, min_area, simplify, closing_radius):
         value = round(float(value), 6)
         return int(value) if value.is_integer() else value
 
-    positions = [
-        [coordinate(origin[0] + cell[0] * sums_x[i] / counts[i]),
-         coordinate(origin[1] + cell[1] * sums_y[i] / counts[i])]
-        for i in marker_ids
-    ]
+    centroids = origin + cell * np.column_stack((
+        sums_x[marker_ids] / counts[marker_ids],
+        sums_y[marker_ids] / counts[marker_ids],
+    ))
+    if len(marker_ids) > 1:
+        labels = fcluster(
+            linkage(centroids, method="complete"),
+            MARKER_CLUSTER_DIAMETER_M * 100,
+            criterion="distance",
+        )
+    else:
+        labels = np.ones(len(marker_ids), dtype=int)
+    clusters = {}
+    for marker_id, label in zip(marker_ids, labels):
+        clusters.setdefault(label, []).append(marker_id)
+    positions = []
+    max_displacement = 0.
+    for members in clusters.values():
+        weight = counts[members].sum()
+        centroid = origin + cell * np.array([
+            sums_x[members].sum() / weight,
+            sums_y[members].sum() / weight,
+        ])
+        positions.append([coordinate(value) for value in centroid])
+        member_centroids = origin + cell * np.column_stack((
+            sums_x[members] / counts[members],
+            sums_y[members] / counts[members],
+        ))
+        max_displacement = max(max_displacement, float(np.max(
+            np.linalg.norm(member_centroids - centroid, axis=1)
+        )))
+    assert sorted(member for members in clusters.values() for member in members) == marker_ids.tolist()
     assert len(marker_ids) + np.count_nonzero(represented[1:]) == native_count
     represented_cells = int(counts[represented].sum())
     marker_cells = int(counts[marker_ids].sum())
@@ -219,6 +248,9 @@ def generate(data, density_scales, min_area, simplify, closing_radius):
         "nativeCells": int(native.sum()), "nativeDeposits": native_count,
         "areaDeposits": int(np.count_nonzero(represented[1:])),
         "positions": len(positions), "areas": len(areas),
+        "positionDeposits": len(marker_ids),
+        "mergedPositionClusters": sum(len(members) > 1 for members in clusters.values()),
+        "maxMarkerDisplacementM": max_displacement / 100,
         "vertices": sum(len(r) for p in areas for r in p),
         "holes": sum(len(p)-1 for p in areas),
         "nativeCellsInsideAreas": int(np.count_nonzero(covered & native)),

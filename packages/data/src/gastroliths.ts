@@ -24,7 +24,7 @@ export type GastrolithPolygon = [exterior: GastrolithRing, ...holes: GastrolithR
 
 /** Represents gastrolith locations for map rendering. */
 export interface Gastroliths {
-    /** Geometric centroids of native deposits not represented by an area. */
+    /** Geometric centroids of individual or clustered native deposits not represented by an area. */
     positions: Vector2[];
     /** Generalized native gravel areas. */
     areas: GastrolithPolygon[];
