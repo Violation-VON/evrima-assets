@@ -8,7 +8,6 @@ from math import ceil, floor
 import contourpy
 import numpy as np
 from scipy import ndimage
-from scipy.cluster.hierarchy import fcluster, linkage
 
 # Map generalisation parameters, not game rules.
 FINE_SIGMA_M = 1.5
@@ -19,7 +18,7 @@ MIN_AREA_M2 = 100
 CLOSING_RADIUS_M = 10
 SMALL_PATCH_EXPANSION_M = 3
 MIN_CLUSTER_DEPOSITS = 3
-MARKER_CLUSTER_DIAMETER_M = 10
+MARKER_CLUSTER_DIAMETER_M = 100
 SMOOTHING_M = 3
 SIMPLIFY_M = 2
 
@@ -209,17 +208,24 @@ def generate(data, density_scales, min_area, simplify, closing_radius):
         sums_x[marker_ids] / counts[marker_ids],
         sums_y[marker_ids] / counts[marker_ids],
     ))
-    if len(marker_ids) > 1:
-        labels = fcluster(
-            linkage(centroids, method="complete"),
-            MARKER_CLUSTER_DIAMETER_M * 100,
-            criterion="distance",
-        )
-    else:
-        labels = np.ones(len(marker_ids), dtype=int)
-    clusters = {}
-    for marker_id, label in zip(marker_ids, labels):
-        clusters.setdefault(label, []).append(marker_id)
+    # Resolve equal-distance merges by source order for reproducible clusters.
+    points = np.round(centroids, 6)
+    delta = points[:, None, :] - points[None, :, :]
+    distances = delta[:, :, 0] ** 2 + delta[:, :, 1] ** 2
+    groups = [[i] for i in range(len(marker_ids))]
+    while len(groups) > 1:
+        best = float("inf")
+        pair = None
+        for i, a in enumerate(groups):
+            for j in range(i + 1, len(groups)):
+                distance = max(distances[u, v] for u in a for v in groups[j])
+                if distance < best:
+                    best, pair = distance, (i, j)
+        if best > (MARKER_CLUSTER_DIAMETER_M * 100) ** 2:
+            break
+        i, j = pair
+        groups[i].extend(groups.pop(j))
+    clusters = {i: marker_ids[group].tolist() for i, group in enumerate(groups)}
     positions = []
     max_displacement = 0.
     for members in clusters.values():
