@@ -247,6 +247,11 @@ def generate(stage: Path, manifest_path: Path, packages: Path = ROOT / "packages
     manifest = read(manifest_path)
     data = {key: read(stage / value) for key, value in manifest["data"].items()}
     generate_data(data, packages / "data")
+    for key in ("gastrolithGrid", "gastrolithPatches"):
+        relative = manifest["data"][key]
+        destination = packages / "data" / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((stage / relative).read_bytes())
     generate_models(manifest, packages / "models")
 
 
