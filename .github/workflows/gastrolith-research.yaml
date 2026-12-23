@@ -42,10 +42,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $report = Join-Path $work 'game-data.json'
           Copy-Item $report (Join-Path $work 'gastrolith-evidence.tsv')
-          Get-Content $report | Where-Object { $_ -match '^(actor|asset|native-field|mesh-component|summary|world|world-field)\t' } | Select-Object -First 700
+          Get-Content $report | Where-Object { $_ -match '^(gravel|material|function|collision-field|summary|trace)\t' } | Select-Object -First 1000
       - name: Upload evidence
         if: always()
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: gastrolith-evidence
           retention-days: 7
