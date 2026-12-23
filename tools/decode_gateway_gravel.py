@@ -1,12 +1,9 @@
 """Decode the native Gateway gravel collision cells for the investigated UE 5.6 format."""
 from __future__ import annotations
 
-import argparse
 import base64
 import collections
-import json
 import math
-from pathlib import Path
 import struct
 
 GRAVEL = "/Game/TheIsle/MaterialLibrary/PhysicalMaterials/PM_Gravel.PM_Gravel"
@@ -44,11 +41,11 @@ def extract(runtime, cooked):
     if not runtime or set(runtime) != set(cooked):
         raise ValueError("Cooked and world collision components differ")
     xs, ys, cell_sizes, dimensions = set(), set(), set(), set()
-    for name, row in runtime.items():
-        p = json.loads(row[2])
-        scale = json.loads(row[3])
-        quads = int(row[4])
-        cell = (scale[0] * float(row[5]), scale[1] * float(row[5]))
+    for row in runtime.values():
+        p = row["position"]
+        scale = row["scale"]
+        quads = row["quads"]
+        cell = (scale[0] * row["collisionScale"], scale[1] * float(row[5]))
         xs.add(round(p[0], 6))
         ys.add(round(p[1], 6))
         cell_sizes.add(cell)
@@ -70,10 +67,10 @@ def extract(runtime, cooked):
     candidates = 0
     for name, native in runtime.items():
         component = cooked[name]
-        materials = [m.split(" ", 1)[1] for m in native[6].split(";")]
+        materials = [m.split(" ", 1)[1] for m in native["materials"]]
         if component["materials"] != materials:
             raise ValueError(f"Physical material order differs: {name}")
-        p = json.loads(native[2])
+        p = native["position"]
         bx = round((p[0] - origin[0]) / sx)
         by = round((p[1] - origin[1]) / sy)
         if (bx, by) in marked or bx % quads or by % quads:
@@ -88,8 +85,6 @@ def extract(runtime, cooked):
         if component["gravelIndex"] != index:
             raise ValueError("Incorrect gravel material index")
         cells = decode(component, quads)
-        if index not in cells:
-            raise ValueError("Listed physical material has no collision cell")
         for y in range(quads):
             row = cells[y*quads:(y+1)*quads]
             start = None

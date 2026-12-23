@@ -1,5 +1,5 @@
-/** Represents a horizontal collision-grid coordinate. */
-export type GridPoint = [x: number, y: number];
+/** Represents an X/Y coordinate or dimension pair. */
+export type Vector2 = [x: number, y: number];
 
 /** Represents a row interval with an exclusive end. */
 export type GridInterval = [start: number, end: number];
@@ -7,14 +7,14 @@ export type GridInterval = [start: number, end: number];
 /** Represents gravel collision cells encoded as row intervals. */
 export interface GastrolithGrid {
     material: string;
-    origin: GridPoint;
-    cellSize: GridPoint;
-    size: GridPoint;
+    /** World-space corner of the first cell, in Unreal Engine units. */
+    origin: Vector2;
+    /** Cell dimensions in Unreal Engine units. */
+    cellSize: Vector2;
+    /** Grid dimensions in cells. */
+    size: Vector2;
     rows: [y: number, intervals: GridInterval[]][];
 }
-
-/** Represents longitude (X) and latitude (Y) in Unreal Engine units. */
-export type Vector2 = [x: number, y: number];
 
 /** Represents an implicitly closed world-space boundary. */
 export type GastrolithRing = Vector2[];

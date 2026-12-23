@@ -64,7 +64,9 @@ $code = [IO.File]::ReadAllText($collision)
 $old = 'Ar.SkipBulkArrayData(); // CookedCollisionData'
 if (!$code.Contains($old)) { throw 'Collision serialization changed' }
 $code = $code.Replace($old, 'CookedCollisionData = Ar.ReadBulkArray<byte>();')
-$code = $code.Replace('public override void Deserialize', 'public byte[] CookedCollisionData = []; public override void Deserialize')
+$old = 'public override void Deserialize'
+if (!$code.Contains($old)) { throw 'Collision Deserialize anchor changed' }
+$code = $code.Replace($old, 'public byte[] CookedCollisionData = []; public override void Deserialize')
 [IO.File]::WriteAllText($collision, $code)
 
 # Native class discovery and export dispatch, against the pinned CLI source.
@@ -103,7 +105,9 @@ $registry = @'
 
 '@
 $code = $code.Replace('        var packagePaths = new List<string>();', $registry + '        var packagePaths = new List<string>();')
-$code = $code.Replace('if (targetFormat == "png") { // allow heightmap export', 'if (targetFormat == "png" || targetFormat == "evrima-collision") { // allow heightmap export')
+$old = 'if (targetFormat == "png") { // allow heightmap export'
+if (!$code.Contains($old)) { throw 'CLI heightmap dispatch anchor changed' }
+$code = $code.Replace($old, 'if (targetFormat == "png" || targetFormat == "evrima-collision") { // allow heightmap export')
 $anchor = '            // types below are only auto and texture'
 $dispatch = @'
             if (targetFormat == "evrima-collision")
@@ -121,14 +125,11 @@ $dispatch = @'
                     entries.Add(new
                     {
                         component = component.GetPathName(),
-                        properties = component,
                         materials = paths,
                         gravelIndex = gravel,
-                        cookedBytes = component.CookedCollisionData.Length,
                         data = gravel >= 0 ? Convert.ToBase64String(component.CookedCollisionData) : null,
                     });
                 }
-                Console.WriteLine("COLLISION_PACKAGE " + package.Path + " " + entries.Count);
                 if (entries.Count > 0) SaveJson(folder, package.Name, entries, ref exportCount);
                 counter++;
                 return;

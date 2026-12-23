@@ -21,6 +21,7 @@ MIN_CLUSTER_DEPOSITS = 3
 MARKER_CLUSTER_DIAMETER_M = 100
 SMOOTHING_M = 3
 SIMPLIFY_M = 2
+CORNER_RADIUS_M = 3
 
 
 def simplify_open(points, tolerance):
@@ -178,7 +179,7 @@ def generate(data):
                 ring = coords[a:b - 1]
                 if len(ring) < 3:
                     continue
-                ring = rounded_ring(ring, SIMPLIFY_M / metres, 3 / metres)
+                ring = rounded_ring(ring, SIMPLIFY_M / metres, CORNER_RADIUS_M / metres)
                 # The contour grid describes cell centres; store native UE coordinates.
                 world = np.rint((ring + [x0 + .5, y0 + .5]) * cell + origin).astype(np.int64)
                 # Remove consecutive vertices collapsed by centimetre quantisation.
@@ -284,14 +285,15 @@ def generate(data):
     return result, report
 
 
+def write_patches(data, path):
+    result, report = generate(data)
+    path.write_text(stringify(result), encoding="utf-8", newline="\n")
+    print(json.dumps(report), flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("grid")
-    parser.add_argument("--out")
+    parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    result, report = generate(json.loads(Path(args.grid).read_text(encoding="utf-8")))
-    if args.out:
-        Path(args.out).write_text(stringify(result), encoding="utf-8", newline="\n")
-        print(json.dumps(report), flush=True)
-    else:
-        print(json.dumps(result, separators=(",", ":")))
+    write_patches(json.loads(Path(args.grid).read_text(encoding="utf-8")), args.out)

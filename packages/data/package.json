@@ -3,15 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Typed Evrima gameplay data",
-  "files": [
-    "dist",
-    "characters.json",
-    "mutations.json",
-    "zones.json",
-    "zones",
-    "*.json.d.ts",
-    "gastroliths"
-  ],
+  "files": ["dist", "characters.json", "mutations.json", "zones.json", "zones", "*.json.d.ts", "gastroliths"],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -42,7 +34,5 @@
     "type": "git",
     "url": "https://github.com/Violation-VON/evrima-assets.git"
   },
-  "publishConfig": {
-    "access": "public"
-  }
+  "publishConfig": {"access": "public"}
 }
