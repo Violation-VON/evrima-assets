@@ -29,6 +29,3 @@ export interface Gastroliths {
     /** Generalized native gravel areas. */
     areas: GastrolithPolygon[];
 }
-
-/** Identifies the server build from which the landscape data was extracted. */
-export const gastrolithServerBuild = "27525464";

@@ -10,6 +10,7 @@ Raw Unreal JSON, material dumps, cooked packages, and conversion intermediates a
 - `assets/characters.json`: native character names and diets.
 - `assets/mutations.json`: native mutation definitions and eligibility categories.
 - `assets/zones/`: Gateway zone geometry.
+- `assets/gastroliths/`: lossless Gateway gravel collision grid and generalized map locations.
 - `manifest.json`: browser-facing asset catalogue.
 - `site/`: TypeScript, Vite, and Three.js skin editor consuming the published models package. Viewer source is under `site/src/`, organised into `animation/`, `skin/`, `viewer/`, and `ui/` modules.
 - `tools/`: extraction and web packaging.
@@ -34,9 +35,12 @@ The `NativeDataExtractor` UE4SS mod (`tools/extract-native-data.lua`) extracts r
 - `assets/zones/migration.json`: registered edible spawners with native migration enabled (`bShouldUseMigration`) and eligibility for species or player migration, excluding sanctuaries.
 - `assets/zones/patrol.json`: legacy export category for registered, migration-enabled edible spawners with neither native migration-eligibility flag set, excluding sanctuaries. The current game removed its explicit patrol flag and patrol-only registry in 0.22.164. The category is defined by the current native flags; zone labels are used only as output keys.
 - `assets/zones/sanctuaries.json`: edible spawners marked as sanctuaries.
+- `assets/gastroliths/grid.json`: lossless native landscape gravel collision cells, encoded as row intervals.
+- `assets/gastroliths/patches.json`: generalized area boundaries and geometric centroid positions for map rendering. Consult the [gastrolith data reference](packages/data/gastroliths/README.md) for the distinction between map geometry and exact collision data. Unknown collision formats fail extraction rather than publish an unverified snapshot. Non-landscape surfaces have not been audited.
+
 Mass migration is a dynamic selection of an existing migration zone. No separate mass-migration geometry or live state is published.
 
-Each file is an object keyed by the native `ZoneDebugLabel`, with geometry as its value. No transient actor ID, live migration assignment, or classification flags are included. Coordinates and distances use Unreal world-space centimetres, with each vector serialized as `[x, y, z]`; there is no map projection, axis swap, or conversion to metres. Spheres have `center` and scaled `radius`, boxes have `center`, scaled `halfExtent` and world `rotation` (pitch, yaw, and roll in degrees), and custom areas have `type: "spline"` and retain the closed native `AreaSpline` geometry. Each control point contains its input key, world-space position, incoming and outgoing tangents, and native `ESplinePointType`. `loopKey` specifies the closing input key. Evaluate the spline segments rather than joining the control points as a polygon; interior `SplineShapePointsList` samples are not boundary vertices.
+Each zone file is an object keyed by the native `ZoneDebugLabel`, with geometry as its value. No transient actor ID, live migration assignment, or classification flags are included. Coordinates and distances use Unreal world-space centimetres, with each vector serialized as `[x, y, z]`; there is no map projection, axis swap, or conversion to metres. Spheres have `center` and scaled `radius`, boxes have `center`, scaled `halfExtent` and world `rotation` (pitch, yaw, and roll in degrees), and custom areas have `type: "spline"` and retain the closed native `AreaSpline` geometry. Each control point contains its input key, world-space position, incoming and outgoing tangents, and native `ESplinePointType`. `loopKey` specifies the closing input key. Evaluate the spline segments rather than joining the control points as a polygon; interior `SplineShapePointsList` samples are not boundary vertices.
 
 Zone exports enumerate the native `TIMigrationManager.AllEdibleSpawners` registry in Gateway. Migration, patrol, and sanctuary categories are mutually exclusive. Non-sanctuary food spawners with migration disabled are excluded, including subordinate food spawners; they are not independent zones. Missing flags, invalid or duplicate entries, empty required categories, or a mismatch in the total registered count fail extraction. The `data` field in the manifest points to the generated files.
 
@@ -55,7 +59,7 @@ import { models, animationBanks, sharedTextures } from "@evrima-assets/models";
 import modelUrl from '@evrima-assets/models/characters/stegosaurus/model.glb?url';
 ```
 
-Raw JSON is also exported by the data package: `@evrima-assets/data/characters.json`, `@evrima-assets/data/mutations.json`, `@evrima-assets/data/zones.json` (all three zone groups), and `@evrima-assets/data/zones/{migration,patrol,sanctuaries}.json`. TypeScript-aware resolvers that honor package exports can use the accompanying declarations. Use your runtime's JSON import syntax.
+Raw JSON is also exported by the data package: `@evrima-assets/data/characters.json`, `@evrima-assets/data/mutations.json`, `@evrima-assets/data/zones.json` (all three zone groups), `@evrima-assets/data/zones/{migration,patrol,sanctuaries}.json`, `@evrima-assets/data/gastroliths/grid.json`, and `@evrima-assets/data/gastroliths/patches.json`. TypeScript-aware resolvers that honor package exports can use the accompanying declarations. Use your runtime's JSON import syntax.
 
 Other runtimes and bundlers may resolve or serve the same package subpath directly. The CLI is not exported to browser code. Use the same CLI for a manual download:
 

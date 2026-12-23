@@ -280,7 +280,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result, report = generate(json.loads(Path(args.grid).read_text()), args.scales, args.min_area, args.simplify, args.closing_radius)
     if args.out:
-        Path(args.out).write_text(stringify(result))
+        Path(args.out).write_text(stringify(result), encoding="utf-8", newline="\n")
         print(json.dumps(report), flush=True)
     else:
         print(json.dumps(result, separators=(",", ":")))
