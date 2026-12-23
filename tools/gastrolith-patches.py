@@ -1,0 +1,223 @@
+"""Generate map positions and areas from the lossless gastrolith collision grid."""
+import argparse
+import gzip
+import json
+from pathlib import Path
+from math import ceil, floor
+
+import contourpy
+import numpy as np
+from scipy import ndimage
+
+# Map generalisation parameters, not game rules.
+FINE_SIGMA_M = 1.5
+FINE_DENSITY = 0.20
+BROAD_SIGMA_M = 5
+BROAD_DENSITY = 0.35
+MIN_AREA_M2 = 100
+SMOOTHING_M = 3
+SIMPLIFY_M = 2
+
+
+def simplify_open(points, tolerance):
+    keep = {0, len(points) - 1}
+    work = [(0, len(points) - 1)]
+    while work:
+        a, b = work.pop()
+        if b - a < 2:
+            continue
+        vector = points[b] - points[a]
+        delta = points[a + 1:b] - points[a]
+        norm = vector @ vector
+        fraction = np.clip(delta @ vector / norm, 0, 1) if norm else np.zeros(len(delta))
+        distances = np.sum((delta - fraction[:, None] * vector) ** 2, axis=1)
+        j = int(np.argmax(distances))
+        if distances[j] > tolerance ** 2:
+            k = a + j + 1
+            keep.add(k)
+            work.extend([(a, k), (k, b)])
+    return points[sorted(keep)]
+
+
+def rounded_ring(points, tolerance, corner_radius):
+    opposite = int(np.argmax(np.sum((points - points[0]) ** 2, axis=1)))
+    reduced = np.concatenate((
+        simplify_open(points[:opposite + 1], tolerance)[:-1],
+        simplify_open(np.concatenate((points[opposite:], points[:1])), tolerance)[:-1],
+    ))
+    if len(reduced) < 3:
+        reduced = points
+    next_points = np.roll(reduced, -1, axis=0)
+    lengths = np.linalg.norm(next_points - reduced, axis=1)
+    fraction = np.minimum(.25, corner_radius / np.maximum(lengths, 1e-12))[:, None]
+    return np.stack((
+        reduced + (next_points - reduced) * fraction,
+        next_points - (next_points - reduced) * fraction,
+    ), axis=1).reshape(-1, 2)
+
+
+def stringify(data):
+    entries = lambda values: ",\n".join("    " + json.dumps(value, separators=(",", ":")) for value in values)
+    return '{\n  "positions": [\n' + entries(data["positions"]) + '\n  ],\n  "areas": [\n' + entries(data["areas"]) + '\n  ]\n}\n'
+
+
+def rasterize(rings, shape):
+    """Rasterise polygon rings at cell centres using even-odd filling."""
+    h, w = shape
+    crossings = [[] for _ in range(h)]
+    boundary = []
+    epsilon = 1e-8
+    for ring in rings:
+        for a, b in zip(ring, np.roll(ring, -1, axis=0)):
+            if a[1] > b[1]:
+                a, b = b, a
+            if abs(a[1] - .5 - round(a[1] - .5)) < epsilon:
+                y = round(a[1] - .5)
+                if 0 <= y < h:
+                    if a[1] == b[1]:
+                        boundary.append((y, ceil(min(a[0], b[0]) - .5 - epsilon), floor(max(a[0], b[0]) - .5 + epsilon) + 1))
+                    elif abs(a[0] - .5 - round(a[0] - .5)) < epsilon:
+                        x = round(a[0] - .5)
+                        boundary.append((y, x, x + 1))
+            if a[1] == b[1]:
+                continue
+            for y in range(max(0, ceil(a[1] - .5)), min(h, ceil(b[1] - .5))):
+                crossings[y].append(a[0] + (y + .5 - a[1]) * (b[0] - a[0]) / (b[1] - a[1]))
+    out = np.zeros(shape, bool)
+    for y, row in enumerate(crossings):
+        row.sort()
+        if len(row) % 2:
+            raise ValueError("Unpaired ring crossings")
+        for a, b in zip(row[::2], row[1::2]):
+            lo = max(0, min(w, floor(a - .5 + epsilon) + 1))
+            hi = max(0, min(w, ceil(b - .5 - epsilon)))
+            out[y, lo:hi] = True
+    # A boundary-only contact is not sufficient to suppress a marker.
+    for y, lo, hi in boundary:
+        out[y, max(0, min(w, lo)):max(0, min(w, hi))] = False
+    return out
+
+
+def generate(data, density_scales, min_area, simplify):
+    if data["cellSize"] != [150, 150]:
+        raise ValueError("Expected 1.5 m grid cells")
+    origin = np.array(data["origin"])
+    cell = np.array(data["cellSize"])
+    metres = cell[0] / 100
+    width, height = data["size"]
+    native = np.zeros((height, width), dtype=bool)
+    for y, spans in data["rows"]:
+        for a, b in spans:
+            native[y, a:b] = True
+
+    # Aggregate at both local and neighbourhood scales before labelling patches.
+    aggregate = native.copy()
+    for sigma, threshold in density_scales:
+        density = ndimage.gaussian_filter(native.astype(np.float32), sigma / metres)
+        aggregate |= density >= threshold
+        del density
+    regions, region_count = ndimage.label(aggregate)
+    source_counts = np.bincount(regions[native], minlength=region_count + 1)
+    area_regions = source_counts * metres**2 >= min_area
+    boxes = ndimage.find_objects(regions)
+    native_labels, native_count = ndimage.label(native)
+    ny, nx = np.nonzero(native)
+    source_ids = native_labels[ny, nx]
+    counts = np.bincount(source_ids, minlength=native_count + 1)
+    sums_x = np.bincount(source_ids, weights=nx + .5, minlength=native_count + 1)
+    sums_y = np.bincount(source_ids, weights=ny + .5, minlength=native_count + 1)
+
+    covered = np.zeros(native.shape, dtype=bool)
+    areas = []
+    padding = int(4 * SMOOTHING_M / metres) + 8
+    for i, box in enumerate(boxes, 1):
+        if not area_regions[i]:
+            continue
+        ys, xs = box
+        y0, y1 = max(0, ys.start-padding), min(height, ys.stop+padding)
+        x0, x1 = max(0, xs.start-padding), min(width, xs.stop+padding)
+        region = regions[y0:y1, x0:x1] == i
+        source = region & native[y0:y1, x0:x1]
+        # Smooth signed distances, adjusting the contour level to protect
+        # thin or fragmented deposits instead of deleting them.
+        distance = ndimage.distance_transform_edt(region) - ndimage.distance_transform_edt(~region)
+        field = ndimage.gaussian_filter(distance, SMOOTHING_M / metres)
+        level = min(0., float(np.quantile(field[source], .005)) - .001)
+        contours = contourpy.contour_generator(z=field, fill_type="OuterOffset", corner_mask=False)
+        points, offsets = contours.filled(level, float("inf"))
+        for coords, starts in zip(points, offsets):
+            rings = []
+            grid_rings = []
+            for a, b in zip(starts[:-1], starts[1:]):
+                ring = coords[a:b - 1]
+                if len(ring) < 3:
+                    continue
+                ring = rounded_ring(ring, simplify / metres, 3 / metres)
+                # The contour grid describes cell centres; store native UE coordinates.
+                world = np.rint((ring + [x0 + .5, y0 + .5]) * cell + origin).astype(np.int64)
+                # Remove consecutive vertices collapsed by centimetre quantisation.
+                world = world[np.any(world != np.roll(world, 1, axis=0), axis=1)]
+                if len(world) < 3:
+                    continue
+                rings.append(world.tolist())
+                grid_rings.append((world-origin)/cell-[x0,y0])
+            if not rings:
+                continue
+            footprint = rasterize(grid_rings, region.shape)
+            # Do not export density artefacts that represent no native gravel at all.
+            if not np.any(footprint & source):
+                continue
+            areas.append(rings)
+            covered[y0:y1, x0:x1] |= footprint
+
+    # Every native deposit not actually intersected by a rendered area gets
+    # its own true area-weighted centroid, with no arbitrary point relocation.
+    represented = np.bincount(native_labels[covered & native], minlength=native_count + 1) > 0
+    represented[0] = True
+    marker_ids = np.flatnonzero(~represented)
+    def coordinate(value):
+        value = round(float(value), 6)
+        return int(value) if value.is_integer() else value
+
+    positions = [
+        [coordinate(origin[0] + cell[0] * sums_x[i] / counts[i]),
+         coordinate(origin[1] + cell[1] * sums_y[i] / counts[i])]
+        for i in marker_ids
+    ]
+    assert len(marker_ids) + np.count_nonzero(represented[1:]) == native_count
+    represented_cells = int(counts[represented].sum())
+    marker_cells = int(counts[marker_ids].sum())
+    assert represented_cells + marker_cells == int(native.sum())
+    result = {"positions": positions, "areas": areas}
+    raw = stringify(result).encode()
+    report = {
+        "scales": density_scales, "minArea": min_area, "simplify": simplify,
+        "nativeCells": int(native.sum()), "nativeDeposits": native_count,
+        "areaDeposits": int(np.count_nonzero(represented[1:])),
+        "positions": len(positions), "areas": len(areas),
+        "vertices": sum(len(r) for p in areas for r in p),
+        "holes": sum(len(p)-1 for p in areas),
+        "nativeCellsInsideAreas": int(np.count_nonzero(covered & native)),
+        "nativeCellsRepresentedByAreas": represented_cells,
+        "nativeCellsRepresentedByPositions": marker_cells,
+        "additionalAreaCells": int(np.count_nonzero(covered & ~native)),
+        "areaCells": int(np.count_nonzero(covered)),
+        "bytes": len(raw), "gzipBytes": len(gzip.compress(raw, mtime=0)),
+    }
+    return result, report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("grid")
+    parser.add_argument("--scales", type=json.loads, default=[[FINE_SIGMA_M, FINE_DENSITY], [BROAD_SIGMA_M, BROAD_DENSITY]])
+    parser.add_argument("--min-area", type=float, default=MIN_AREA_M2)
+    parser.add_argument("--simplify", type=float, default=SIMPLIFY_M)
+    parser.add_argument("--out")
+    args = parser.parse_args()
+    result, report = generate(json.loads(Path(args.grid).read_text()), args.scales, args.min_area, args.simplify)
+    if args.out:
+        Path(args.out).write_text(stringify(result))
+        print(json.dumps(report), flush=True)
+    else:
+        print(json.dumps(result, separators=(",", ":")))
