@@ -138,6 +138,7 @@ def build_packages(stage, manifest_path, output, version, archive):
                 declaration.write_text(declaration.read_text(encoding="utf-8").replace("const enum ", "enum "),
                                        encoding="utf-8", newline="\n")
             shutil.copyfile(source / "zones.json", package / "zones.json")
+            shutil.copytree(source / "gastroliths", package / "gastroliths")
             for key, path in manifest["data"].items():
                 destination = package / path
                 destination.parent.mkdir(parents=True, exist_ok=True)
