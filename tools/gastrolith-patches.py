@@ -102,7 +102,8 @@ def rasterize(rings, shape):
     return out
 
 
-def generate(data, density_scales, min_area, simplify, closing_radius):
+def generate(data):
+    density_scales = [[FINE_SIGMA_M, FINE_DENSITY], [BROAD_SIGMA_M, BROAD_DENSITY]]
     if data["cellSize"] != [150, 150]:
         raise ValueError("Expected 1.5 m grid cells")
     origin = np.array(data["origin"])
@@ -123,12 +124,12 @@ def generate(data, density_scales, min_area, simplify, closing_radius):
     # Expand only small native deposits before closing gaps between neighbours.
     native_labels, native_count = ndimage.label(native)
     sizes = np.bincount(native_labels[native], minlength=native_count + 1)
-    small = (sizes * metres**2 < min_area)
+    small = (sizes * metres**2 < MIN_AREA_M2)
     small[0] = False
     aggregate |= ndimage.distance_transform_edt(~small[native_labels]) <= SMALL_PATCH_EXPANSION_M / metres
     # Close short gaps between nearby deposits, without dilating the outer boundary.
-    dilated = ndimage.distance_transform_edt(~aggregate) <= closing_radius / metres
-    aggregate |= ndimage.distance_transform_edt(dilated) > closing_radius / metres
+    dilated = ndimage.distance_transform_edt(~aggregate) <= CLOSING_RADIUS_M / metres
+    aggregate |= ndimage.distance_transform_edt(dilated) > CLOSING_RADIUS_M / metres
     del dilated
     regions, region_count = ndimage.label(aggregate)
     source_counts = np.bincount(regions[native], minlength=region_count + 1)
@@ -136,8 +137,8 @@ def generate(data, density_scales, min_area, simplify, closing_radius):
     region_for_deposit = np.zeros(native_count + 1, dtype=np.int32)
     region_for_deposit[native_labels[native]] = regions[native]
     deposit_counts = np.bincount(region_for_deposit[1:], minlength=region_count + 1)
-    area_regions = (source_counts * metres**2 >= min_area) | (
-        (deposit_counts >= MIN_CLUSTER_DEPOSITS) & (footprint_counts * metres**2 >= min_area)
+    area_regions = (source_counts * metres**2 >= MIN_AREA_M2) | (
+        (deposit_counts >= MIN_CLUSTER_DEPOSITS) & (footprint_counts * metres**2 >= MIN_AREA_M2)
     )
     area_regions[0] = False
     boxes = ndimage.find_objects(regions)
@@ -177,7 +178,7 @@ def generate(data, density_scales, min_area, simplify, closing_radius):
                 ring = coords[a:b - 1]
                 if len(ring) < 3:
                     continue
-                ring = rounded_ring(ring, simplify / metres, 3 / metres)
+                ring = rounded_ring(ring, SIMPLIFY_M / metres, 3 / metres)
                 # The contour grid describes cell centres; store native UE coordinates.
                 world = np.rint((ring + [x0 + .5, y0 + .5]) * cell + origin).astype(np.int64)
                 # Remove consecutive vertices collapsed by centimetre quantisation.
@@ -228,19 +229,31 @@ def generate(data, density_scales, min_area, simplify, closing_radius):
     clusters = {i: marker_ids[group].tolist() for i, group in enumerate(groups)}
     positions = []
     max_displacement = 0.
+    max_snap = 0.
+    snapped = 0
     for members in clusters.values():
         weight = counts[members].sum()
         centroid = origin + cell * np.array([
             sums_x[members].sum() / weight,
             sums_y[members].sum() / weight,
         ])
-        positions.append([coordinate(value) for value in centroid])
+        # Preserve on-gravel centroids; otherwise snap to the nearest cell
+        # centre belonging to this cluster. Equal distances use row-major order.
+        position = np.array([coordinate(value) for value in centroid])
+        x, y = np.floor((position - origin) / cell).astype(int)
+        if not (0 <= x < width and 0 <= y < height and native_labels[y, x] in members):
+            selected = np.isin(source_ids, members)
+            candidates = origin + cell * np.column_stack((nx[selected] + .5, ny[selected] + .5))
+            position = candidates[np.argmin(np.sum((candidates - centroid) ** 2, axis=1))]
+            snapped += 1
+            max_snap = max(max_snap, float(np.linalg.norm(position - centroid)))
+        positions.append([coordinate(value) for value in position])
         member_centroids = origin + cell * np.column_stack((
             sums_x[members] / counts[members],
             sums_y[members] / counts[members],
         ))
         max_displacement = max(max_displacement, float(np.max(
-            np.linalg.norm(member_centroids - centroid, axis=1)
+            np.linalg.norm(member_centroids - position, axis=1)
         )))
     assert sorted(member for members in clusters.values() for member in members) == marker_ids.tolist()
     assert len(marker_ids) + np.count_nonzero(represented[1:]) == native_count
@@ -250,13 +263,15 @@ def generate(data, density_scales, min_area, simplify, closing_radius):
     result = {"positions": positions, "areas": areas}
     raw = stringify(result).encode()
     report = {
-        "scales": density_scales, "minArea": min_area, "simplify": simplify, "closingRadius": closing_radius,
+        "scales": density_scales, "minArea": MIN_AREA_M2, "simplify": SIMPLIFY_M, "closingRadius": CLOSING_RADIUS_M,
         "nativeCells": int(native.sum()), "nativeDeposits": native_count,
         "areaDeposits": int(np.count_nonzero(represented[1:])),
         "positions": len(positions), "areas": len(areas),
         "positionDeposits": len(marker_ids),
         "mergedPositionClusters": sum(len(members) > 1 for members in clusters.values()),
         "maxMarkerDisplacementM": max_displacement / 100,
+        "snappedPositions": snapped,
+        "maxSnapDistanceM": max_snap / 100,
         "vertices": sum(len(r) for p in areas for r in p),
         "holes": sum(len(p)-1 for p in areas),
         "nativeCellsInsideAreas": int(np.count_nonzero(covered & native)),
@@ -272,13 +287,9 @@ def generate(data, density_scales, min_area, simplify, closing_radius):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("grid")
-    parser.add_argument("--scales", type=json.loads, default=[[FINE_SIGMA_M, FINE_DENSITY], [BROAD_SIGMA_M, BROAD_DENSITY]])
-    parser.add_argument("--min-area", type=float, default=MIN_AREA_M2)
-    parser.add_argument("--simplify", type=float, default=SIMPLIFY_M)
-    parser.add_argument("--closing-radius", type=float, default=CLOSING_RADIUS_M)
     parser.add_argument("--out")
     args = parser.parse_args()
-    result, report = generate(json.loads(Path(args.grid).read_text()), args.scales, args.min_area, args.simplify, args.closing_radius)
+    result, report = generate(json.loads(Path(args.grid).read_text(encoding="utf-8")))
     if args.out:
         Path(args.out).write_text(stringify(result), encoding="utf-8", newline="\n")
         print(json.dumps(report), flush=True)
