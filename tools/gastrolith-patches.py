@@ -15,6 +15,9 @@ FINE_DENSITY = 0.20
 BROAD_SIGMA_M = 5
 BROAD_DENSITY = 0.35
 MIN_AREA_M2 = 100
+CLOSING_RADIUS_M = 10
+SMALL_PATCH_EXPANSION_M = 3
+MIN_CLUSTER_DEPOSITS = 3
 SMOOTHING_M = 3
 SIMPLIFY_M = 2
 
@@ -98,7 +101,7 @@ def rasterize(rings, shape):
     return out
 
 
-def generate(data, density_scales, min_area, simplify):
+def generate(data, density_scales, min_area, simplify, closing_radius):
     if data["cellSize"] != [150, 150]:
         raise ValueError("Expected 1.5 m grid cells")
     origin = np.array(data["origin"])
@@ -116,11 +119,27 @@ def generate(data, density_scales, min_area, simplify):
         density = ndimage.gaussian_filter(native.astype(np.float32), sigma / metres)
         aggregate |= density >= threshold
         del density
+    # Expand only small native deposits before closing gaps between neighbours.
+    native_labels, native_count = ndimage.label(native)
+    sizes = np.bincount(native_labels[native], minlength=native_count + 1)
+    small = (sizes * metres**2 < min_area)
+    small[0] = False
+    aggregate |= ndimage.distance_transform_edt(~small[native_labels]) <= SMALL_PATCH_EXPANSION_M / metres
+    # Close short gaps between nearby deposits, without dilating the outer boundary.
+    dilated = ndimage.distance_transform_edt(~aggregate) <= closing_radius / metres
+    aggregate |= ndimage.distance_transform_edt(dilated) > closing_radius / metres
+    del dilated
     regions, region_count = ndimage.label(aggregate)
     source_counts = np.bincount(regions[native], minlength=region_count + 1)
-    area_regions = source_counts * metres**2 >= min_area
+    footprint_counts = np.bincount(regions[aggregate], minlength=region_count + 1)
+    region_for_deposit = np.zeros(native_count + 1, dtype=np.int32)
+    region_for_deposit[native_labels[native]] = regions[native]
+    deposit_counts = np.bincount(region_for_deposit[1:], minlength=region_count + 1)
+    area_regions = (source_counts * metres**2 >= min_area) | (
+        (deposit_counts >= MIN_CLUSTER_DEPOSITS) & (footprint_counts * metres**2 >= min_area)
+    )
+    area_regions[0] = False
     boxes = ndimage.find_objects(regions)
-    native_labels, native_count = ndimage.label(native)
     ny, nx = np.nonzero(native)
     source_ids = native_labels[ny, nx]
     counts = np.bincount(source_ids, minlength=native_count + 1)
@@ -142,7 +161,12 @@ def generate(data, density_scales, min_area, simplify):
         # thin or fragmented deposits instead of deleting them.
         distance = ndimage.distance_transform_edt(region) - ndimage.distance_transform_edt(~region)
         field = ndimage.gaussian_filter(distance, SMOOTHING_M / metres)
-        level = min(0., float(np.quantile(field[source], .005)) - .001)
+        # Preserve small source deposits as well as overall coverage.
+        ids = native_labels[y0:y1, x0:x1]
+        source_ids_in_region = ids[source]
+        maxima = np.full(native_count + 1, -np.inf)
+        np.maximum.at(maxima, source_ids_in_region, field[source])
+        level = min(0., float(np.min(maxima[np.unique(source_ids_in_region)])) - 0.75)
         contours = contourpy.contour_generator(z=field, fill_type="OuterOffset", corner_mask=False)
         points, offsets = contours.filled(level, float("inf"))
         for coords, starts in zip(points, offsets):
@@ -191,7 +215,7 @@ def generate(data, density_scales, min_area, simplify):
     result = {"positions": positions, "areas": areas}
     raw = stringify(result).encode()
     report = {
-        "scales": density_scales, "minArea": min_area, "simplify": simplify,
+        "scales": density_scales, "minArea": min_area, "simplify": simplify, "closingRadius": closing_radius,
         "nativeCells": int(native.sum()), "nativeDeposits": native_count,
         "areaDeposits": int(np.count_nonzero(represented[1:])),
         "positions": len(positions), "areas": len(areas),
@@ -213,9 +237,10 @@ if __name__ == "__main__":
     parser.add_argument("--scales", type=json.loads, default=[[FINE_SIGMA_M, FINE_DENSITY], [BROAD_SIGMA_M, BROAD_DENSITY]])
     parser.add_argument("--min-area", type=float, default=MIN_AREA_M2)
     parser.add_argument("--simplify", type=float, default=SIMPLIFY_M)
+    parser.add_argument("--closing-radius", type=float, default=CLOSING_RADIUS_M)
     parser.add_argument("--out")
     args = parser.parse_args()
-    result, report = generate(json.loads(Path(args.grid).read_text()), args.scales, args.min_area, args.simplify)
+    result, report = generate(json.loads(Path(args.grid).read_text()), args.scales, args.min_area, args.simplify, args.closing_radius)
     if args.out:
         Path(args.out).write_text(stringify(result))
         print(json.dumps(report), flush=True)
