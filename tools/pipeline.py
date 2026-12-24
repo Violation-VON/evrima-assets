@@ -839,9 +839,11 @@ def main():
         write_json(mapping_info, ue4ss)
     if args.phase == 'native-data':
         return
+    from extract_gastroliths import extract_gastroliths, add_gastrolith_data
+    server_keys, _ = get_keys(shipping, work)
+    gastroliths = extract_gastroliths(work, paks, mappings, server_keys, run, cfg)
     client_shipping, client_paks = client_files(work)
     keys, scanner = get_keys(client_shipping, work)
-    server_keys, _ = get_keys(shipping, work)
     stage, cli, packages = export_assets(client_paks, mappings, sorted(set(keys + server_keys)), work, cfg, logs)
     source_paths, species, shared = normalise(stage)
     files, counts, skinned, animation_count = inventory(stage, source_paths)
@@ -855,8 +857,7 @@ def main():
     from web_codecs import optimise_textures
     manifest = optimise_textures(stage, manifest)
     add_game_data(stage, manifest, work/'game-data.json')
-    from extract_gastroliths import extract_gastroliths
-    extract_gastroliths(work, paks, mappings, server_keys, stage, manifest, run, cfg)
+    add_gastrolith_data(gastroliths, stage, manifest)
     print(f"Web assets: {manifest['counts']}; skinned GLBs: {skinned}; glTF animations: {animation_count}", flush=True)
     write_json(work/'export-manifest.json', manifest)
     if args.dry_run:

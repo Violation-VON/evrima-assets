@@ -73,8 +73,6 @@ $code = $code.Replace($old, 'public byte[] CookedCollisionData = []; public over
 $program = Join-Path $src 'CUE4Parse.CLI/Program.cs'
 $code = [IO.File]::ReadAllText($program)
 $discovery = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'native-discovery.cs'))
-$anchor = '            // types below are only auto and texture'
-$code = $code.Replace($anchor, $discovery + $anchor)
 # An unreadable package does not prevent discovery of the remaining packages.
 $anchor = '                Log.Information($"Could not load asset (maybe raw data) {package.Name}");'
 $code = $code.Replace($anchor, $anchor + "`n" + '                if (targetFormat.StartsWith("evrima-", StringComparison.Ordinal)) return;')
@@ -137,7 +135,7 @@ $dispatch = @'
 
 '@
 if (!$code.Contains($anchor)) { throw 'CLI dispatch anchor changed' }
-$code = $code.Replace($anchor, $dispatch + $anchor)
+$code = $code.Replace($anchor, $dispatch + $discovery + $anchor)
 [IO.File]::WriteAllText($program, $code)
 dotnet publish (Join-Path $src 'CUE4Parse.CLI/CUE4Parse.CLI.csproj') -c Release -r win-x64 --self-contained false -p:PublishSingleFile=false -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=false -o $out
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

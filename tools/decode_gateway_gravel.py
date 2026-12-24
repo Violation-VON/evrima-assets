@@ -38,14 +38,20 @@ def decode(component, quads):
 
 
 def extract(runtime, cooked):
+    print(f"Runtime collision components: {len(runtime)}; cooked: {len(cooked)}", flush=True)
     if not runtime or set(runtime) != set(cooked):
-        raise ValueError("Cooked and world collision components differ")
+        missing = sorted(set(runtime) - set(cooked))
+        extra = sorted(set(cooked) - set(runtime))
+        raise ValueError(f"Cooked and world collision components differ: "
+                         f"{len(missing)} missing, {len(extra)} extra; "
+                         f"examples missing={missing[:3]}, extra={extra[:3]}")
     xs, ys, cell_sizes, dimensions = set(), set(), set(), set()
     for row in runtime.values():
         p = row["position"]
         scale = row["scale"]
         quads = row["quads"]
-        cell = (scale[0] * row["collisionScale"], scale[1] * row["collisionScale"])
+        collision_scale = float(row["collisionScale"])
+        cell = (scale[0] * collision_scale, scale[1] * collision_scale)
         xs.add(round(p[0], 6))
         ys.add(round(p[1], 6))
         cell_sizes.add(cell)

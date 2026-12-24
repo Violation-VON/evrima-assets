@@ -328,6 +328,16 @@ jobs:
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
           python tools/generate_packages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload validated gastrolith data
+        if: steps.extract.conclusion == 'success'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: validated-gastroliths
+          path: |
+            packages/data/gastroliths/grid.json
+            packages/data/gastroliths/patches.json
+            packages/data/src/gastrolith-build.ts
+          retention-days: 7
       - name: Commit generated package source
         id: source
         if: steps.build.outputs.needed == 'true' && (github.ref_name == github.event.repository.default_branch && inputs.dry_run != true)
