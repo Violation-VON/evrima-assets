@@ -7,19 +7,21 @@
   "client_manifest": "2660765991604257527",
   "counts": {
     ".glb": 8838,
-    ".json": 5,
+    ".json": 7,
     ".png": 0,
     ".webp": 818
   },
   "data": {
     "characters": "characters.json",
+    "gastrolithGrid": "gastroliths/grid.json",
+    "gastrolithPatches": "gastroliths/patches.json",
     "migration": "zones/migration.json",
     "mutations": "mutations.json",
     "patrol": "zones/patrol.json",
     "sanctuaries": "zones/sanctuaries.json"
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v8-11f2db4011ec84a90d01368f21f44a0ab8608c64052273d0768889950d87876c-three-0.187.0-meshopt-1.3.0",
+  "extraction_fingerprint": "v8-95e81daf17f82801f7b899478ea3448fbf7fa7d278608901959172cfe90acd49-three-0.187.0-meshopt-1.3.0",
   "files": [
     {
       "bytes": 1158032,
@@ -48325,6 +48327,16 @@
       "bytes": 10541,
       "path": "zones/sanctuaries.json",
       "source_path": "Gateway runtime reflection"
+    },
+    {
+      "bytes": 1040463,
+      "path": "gastroliths/grid.json",
+      "source_path": "Gateway cooked landscape collision"
+    },
+    {
+      "bytes": 355965,
+      "path": "gastroliths/patches.json",
+      "source_path": "Gateway cooked landscape collision"
     }
   ],
   "schema_version": 11,
@@ -149128,7 +149140,7 @@
     "cue4parse": {
       "animation_tracks": "raw-local-v1",
       "revision": "ab447bbcd4e11f426c41c417cacd937fab71c789",
-      "sha256": "1d8c64939a6906398a2c5aa09260e70c94393789c161583876b3efdf9506860c"
+      "sha256": "fdddeb6163ed393e7df86762e5bc615ee23af7198e3b117bc7acba8ac72cec0b"
     },
     "ue4ss": {
       "asset": "UE4SS_v4.0.0.zip",
