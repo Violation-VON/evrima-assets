@@ -245,13 +245,14 @@ def generate_models(manifest, output):
 
 def generate(stage: Path, manifest_path: Path, packages: Path = ROOT / "packages"):
     manifest = read(manifest_path)
-    data = {key: read(stage / value) for key, value in manifest["data"].items()}
+    data_files = manifest["data"]
+    gastrolith_keys = ("gastrolithGrid", "gastrolithPatches")
+    gastrolith_paths = [data_files[key] for key in gastrolith_keys if key in data_files]
+    if len(gastrolith_paths) == 1:
+        raise ValueError("Incomplete gastrolith dataset")
+    data = {key: read(stage / value) for key, value in data_files.items() if key not in gastrolith_keys}
     generate_data(data, packages / "data")
-    write(packages / "data" / "src" / "gastrolith-build.ts", HEADER +
-          "/** Steam server build from which the gastrolith data was extracted. */\n" +
-          f"export const gastrolithServerBuild = {literal(manifest['server_build_id'])};\n")
-    for key in ("gastrolithGrid", "gastrolithPatches"):
-        relative = manifest["data"][key]
+    for relative in gastrolith_paths:
         destination = packages / "data" / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes((stage / relative).read_bytes())

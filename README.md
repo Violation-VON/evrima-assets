@@ -36,7 +36,7 @@ The `NativeDataExtractor` UE4SS mod (`tools/extract-native-data.lua`) extracts r
 - `assets/zones/patrol.json`: legacy export category for registered, migration-enabled edible spawners with neither native migration-eligibility flag set, excluding sanctuaries. The current game removed its explicit patrol flag and patrol-only registry in 0.22.164. The category is defined by the current native flags; zone labels are used only as output keys.
 - `assets/zones/sanctuaries.json`: edible spawners marked as sanctuaries.
 - `assets/gastroliths/grid.json`: lossless native landscape gravel collision cells, encoded as row intervals.
-- `assets/gastroliths/patches.json`: generalized area boundaries and positions for map rendering (centroids snapped to constituent gravel when necessary). Consult the [gastrolith data reference](packages/data/gastroliths/README.md) for the distinction between map geometry and exact collision data. Unknown collision formats fail extraction rather than publish an unverified snapshot. Non-landscape surfaces have not been audited.
+- `assets/gastroliths/patches.json`: approximate area boundaries and positions for map rendering.
 
 Mass migration is a dynamic selection of an existing migration zone. No separate mass-migration geometry or live state is published.
 
@@ -59,7 +59,7 @@ import { models, animationBanks, sharedTextures } from "@evrima-assets/models";
 import modelUrl from '@evrima-assets/models/characters/stegosaurus/model.glb?url';
 ```
 
-Raw JSON is also exported by the data package: `@evrima-assets/data/characters.json`, `@evrima-assets/data/mutations.json`, `@evrima-assets/data/zones.json` (all three zone groups), `@evrima-assets/data/zones/{migration,patrol,sanctuaries}.json`, `@evrima-assets/data/gastroliths/grid.json`, and `@evrima-assets/data/gastroliths/patches.json`. The package also exports `gastrolithServerBuild` for the source server build of both gastrolith datasets. TypeScript-aware resolvers that honor package exports can use the accompanying declarations. Use your runtime's JSON import syntax.
+Raw JSON is also exported by the data package: `@evrima-assets/data/characters.json`, `@evrima-assets/data/mutations.json`, `@evrima-assets/data/zones.json` (all three zone groups), `@evrima-assets/data/zones/{migration,patrol,sanctuaries}.json`, `@evrima-assets/data/gastroliths/grid.json`, and `@evrima-assets/data/gastroliths/patches.json`. TypeScript-aware resolvers that honor package exports can use the accompanying declarations. Use your runtime's JSON import syntax.
 
 Other runtimes and bundlers may resolve or serve the same package subpath directly. The CLI is not exported to browser code. Use the same CLI for a manual download:
 
@@ -95,8 +95,6 @@ The packages are already bootstrapped. Both trusted publishers use GitHub Action
 - `extract` detects changes, reuses cached assets when possible, and prepares releases.
 - `publish` publishes changed assets automatically using OIDC.
 - `deploy` downloads and verifies the released archive, runs Vite, and publishes the output only if the release version or viewer source tree changed.
-
-To validate extraction changes before merging, manually run the workflow on the feature branch with `dry_run` enabled and `resume_run_id` empty. This rebuilds the exporter and extracts native data without publishing, committing, or deploying.
 
 For a failed publication, rerun the failed publish job. Alternatively, run the workflow on the default branch with `resume_run_id` set to the completed run's numeric ID (the number following `/actions/runs/` in its URL). Both paths reuse the original coordinated-release artifact; the latter skips extraction even if the original workflow failed. Leave `force` and `dry_run` disabled when resuming.
 
