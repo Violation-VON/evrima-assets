@@ -8,6 +8,11 @@ on:
     paths:
       - '.github/workflows/update-assets.yaml'
       - 'tools/pipeline.py'
+      - 'tools/extract_gastroliths.py'
+      - 'tools/decode_gateway_gravel.py'
+      - 'tools/gastrolith_patches.py'
+      - 'tools/gastrolith-requirements.txt'
+      - 'tools/generate_packages.py'
       - 'tools/asset_metadata.py'
       - 'tools/web_catalog.py'
       - 'tools/web_codecs.py'
@@ -19,6 +24,10 @@ on:
       - 'tools/native-discovery.cs'
       - 'tools/export_names.py'
       - 'site/**'
+      - 'packages/data/gastroliths/*.json.d.ts'
+      - 'packages/data/src/gastroliths.ts'
+      - 'packages/data/package.json'
+      - 'tools/release_assets.py'
   workflow_dispatch:
     inputs:
       force:
@@ -69,7 +78,7 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         if: inputs.resume_run_id == ''
         with:
-          python-version: '3.14'
+          python-version: '3.13'
       - uses: actions/setup-node@v7.2.0
         if: inputs.resume_run_id == ''
         with:
@@ -78,8 +87,8 @@ jobs:
       - name: Fingerprint checked-out sources
         if: inputs.resume_run_id == ''
         env:
-          EXTRACT_HASH: ${{ hashFiles('tools/pipeline.py', 'tools/asset_metadata.py', 'tools/web_catalog.py', 'tools/web_codecs.py', 'tools/meshopt.mjs', 'tools/animations.mjs', 'tools/extract-native-data.lua', 'tools/config.json', 'tools/build-*.ps1', 'tools/native-discovery.cs') }}
-          PACKAGING_HASH: ${{ hashFiles('packages/data/package.json', 'packages/data/tsconfig.json', 'packages/data/**/*.json.d.ts', 'packages/data/src/index.ts', 'packages/models/package.json', 'packages/models/tsconfig.json', 'packages/models/src/models.ts', 'packages/models/src/index.ts', 'packages/models/src/download.ts', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py', 'tools/export_names.py') }}
+          EXTRACT_HASH: ${{ hashFiles('tools/extract_gastroliths.py', 'tools/decode_gateway_gravel.py', 'tools/gastrolith_patches.py', 'tools/gastrolith-requirements.txt', 'tools/pipeline.py', 'tools/asset_metadata.py', 'tools/web_catalog.py', 'tools/web_codecs.py', 'tools/meshopt.mjs', 'tools/animations.mjs', 'tools/extract-native-data.lua', 'tools/config.json', 'tools/build-*.ps1', 'tools/native-discovery.cs') }}
+          PACKAGING_HASH: ${{ hashFiles('packages/data/package.json', 'packages/data/tsconfig.json', 'packages/data/**/*.json.d.ts', 'packages/data/src/index.ts', 'packages/data/src/gastroliths.ts', 'packages/models/package.json', 'packages/models/tsconfig.json', 'packages/models/src/models.ts', 'packages/models/src/index.ts', 'packages/models/src/download.ts', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py', 'tools/export_names.py') }}
         run: |
           "EVRIMA_EXTRACT_FINGERPRINT=v8-$env:EXTRACT_HASH-three-$env:THREE_VERSION-meshopt-$env:MESHOPT_VERSION" >> $env:GITHUB_ENV
           "EVRIMA_PACKAGING_FINGERPRINT=$env:PACKAGING_HASH" >> $env:GITHUB_ENV
@@ -278,9 +287,9 @@ jobs:
         with:
           path: ${{ runner.temp }}/evrima-three/node_modules
           key: evrima-three-${{ env.THREE_VERSION }}-meshopt-${{ env.MESHOPT_VERSION }}
-      - name: Install lossless texture encoder
+      - name: Install extraction dependencies
         if: steps.extraction.outputs.needed == 'true'
-        run: python -m pip install Pillow==13.0.0
+        run: python -m pip install Pillow==13.0.0 -r tools/gastrolith-requirements.txt
       - name: Extract assets
         id: extract
         if: steps.extraction.outputs.needed == 'true'

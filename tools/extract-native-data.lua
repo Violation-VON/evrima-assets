@@ -358,7 +358,20 @@ local function exportGameData()
     local mutations = exportMutations()
     progress("Writing native game data")
     local output = assert(io.open(os.getenv("EVRIMA_GAME_DATA"), "w"))
-    output:write(json({characters = characters, zones = zones, mutations = mutations}))
+    local collision = array()
+    for _, c in ipairs(FindAllOf("LandscapeHeightfieldCollisionComponent") or {}) do
+        if c:IsValid() and c:GetFullName():find("/Gateway/", 1, true) then
+            local materials = array()
+            local native = c.CookedPhysicalMaterials
+            for i = 1, native:GetArrayNum() do
+                materials[#materials + 1] = native[i]:GetFullName()
+            end
+            collision[#collision + 1] = {name = c:GetFullName(), position = vector(c:K2_GetComponentLocation()),
+                scale = vector(c:K2_GetComponentScale()), quads = c.CollisionSizeQuads,
+                collisionScale = c.CollisionScale, materials = materials}
+        end
+    end
+    output:write(json({characters = characters, zones = zones, mutations = mutations, collision = collision}))
     output:close()
 end
 

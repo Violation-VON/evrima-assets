@@ -722,8 +722,7 @@ def add_game_data(stage, manifest, source):
     if any(entry['diet'] not in {'herbivore', 'omnivore', 'carnivore'}
            for entry in data['characters'].values()):
         raise ValueError('Character catalogue contains a non-selection diet')
-    # A gameplay-only refresh replaces the previous data inventory, without
-    # duplicating existing entries or touching binary files.
+    # Replace the gameplay data inventory without duplicating existing entries.
     old_data_paths = set(manifest.get('data', {}).values())
     manifest['files'] = [item for item in manifest['files'] if item['path'] not in old_data_paths]
     for relative in old_data_paths - {relative for relative, _ in outputs.values()}:
@@ -781,7 +780,7 @@ def main():
     parser.add_argument('--work', type=Path, default=ROOT/'.work')
     parser.add_argument('--force', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--phase', choices=('build', 'server', 'native-data', 'client', 'extract', 'refresh-data', 'publish'), default='extract')
+    parser.add_argument('--phase', choices=('build', 'server', 'native-data', 'client', 'extract', 'publish'), default='extract')
     parser.add_argument('--build-id')
     parser.add_argument('--client-build-id')
     parser.add_argument('--client-manifest')
@@ -799,19 +798,6 @@ def main():
         publish_snapshot(work / 'staged-assets', manifest, previous_path)
         return
     previous = json.loads(previous_path.read_text(encoding='utf-8')) if previous_path.exists() else {}
-    if args.phase == 'refresh-data':
-        if (previous.get('build_id') != args.client_build_id or
-                previous.get('server_build_id') != args.build_id or
-                previous.get('client_manifest') != args.client_manifest):
-            raise RuntimeError('Cannot refresh gameplay data across different builds')
-        stage = work/'staged-assets'
-        shutil.rmtree(stage, ignore_errors=True)
-        shutil.copytree(ROOT/'assets', stage)
-        add_game_data(stage, previous, work/'game-data.json')
-        previous['extraction_fingerprint'] = os.environ['EVRIMA_EXTRACT_FINGERPRINT']
-        previous['tools']['ue4ss'] = read_json(work/'native-data-provenance.json')
-        write_json(work/'export-manifest.json', previous)
-        return
     if args.phase == 'client':
         download_client(work, cfg, args.client_manifest)
         return
@@ -853,9 +839,11 @@ def main():
         write_json(mapping_info, ue4ss)
     if args.phase == 'native-data':
         return
+    from extract_gastroliths import extract_gastroliths, add_gastrolith_data
+    server_keys, _ = get_keys(shipping, work)
+    gastroliths = extract_gastroliths(work, paks, mappings, server_keys, run, cfg)
     client_shipping, client_paks = client_files(work)
     keys, scanner = get_keys(client_shipping, work)
-    server_keys, _ = get_keys(shipping, work)
     stage, cli, packages = export_assets(client_paks, mappings, sorted(set(keys + server_keys)), work, cfg, logs)
     source_paths, species, shared = normalise(stage)
     files, counts, skinned, animation_count = inventory(stage, source_paths)
@@ -869,6 +857,7 @@ def main():
     from web_codecs import optimise_textures
     manifest = optimise_textures(stage, manifest)
     add_game_data(stage, manifest, work/'game-data.json')
+    add_gastrolith_data(gastroliths, stage, manifest)
     print(f"Web assets: {manifest['counts']}; skinned GLBs: {skinned}; glTF animations: {animation_count}", flush=True)
     write_json(work/'export-manifest.json', manifest)
     if args.dry_run:
