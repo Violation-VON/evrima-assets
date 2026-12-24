@@ -247,9 +247,6 @@ def generate(stage: Path, manifest_path: Path, packages: Path = ROOT / "packages
     manifest = read(manifest_path)
     data = {key: read(stage / value) for key, value in manifest["data"].items()}
     generate_data(data, packages / "data")
-    write(packages / "data" / "src" / "gastrolith-build.ts", HEADER +
-          "/** Steam server build from which the gastrolith data was extracted. */\n" +
-          f"export const gastrolithServerBuild = {literal(manifest['server_build_id'])};\n")
     for key in ("gastrolithGrid", "gastrolithPatches"):
         relative = manifest["data"][key]
         destination = packages / "data" / relative

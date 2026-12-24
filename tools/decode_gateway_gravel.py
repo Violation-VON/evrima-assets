@@ -1,4 +1,4 @@
-"""Decode the native Gateway gravel collision cells for the investigated UE 5.6 format."""
+"""Decode Gateway landscape collision material indices."""
 from __future__ import annotations
 
 import base64
@@ -7,16 +7,15 @@ import math
 import struct
 
 GRAVEL = "/Game/TheIsle/MaterialLibrary/PhysicalMaterials/PM_Gravel.PM_Gravel"
-# Verified across every candidate component on server build 27525464.
-# This is a versioned serialization prefix, not a search for byte patterns.
-HEADER = bytes.fromhex("0000000001000000000000000c00000000010000000c0800000002000000")
+# Chaos heightfield header immediately preceding the height vertex count.
+HEIGHTFIELD_HEADER = bytes.fromhex("0000000001000000000000000c00000000010000000c0800000002000000")
 
 
 def decode(component, quads):
     data = base64.b64decode(component["data"], validate=True)
-    if not data.startswith(HEADER):
+    if not data.startswith(HEIGHTFIELD_HEADER):
         raise ValueError(f"Unknown Chaos heightfield serialization: {component['component']}")
-    offset = len(HEADER)
+    offset = len(HEIGHTFIELD_HEADER)
     count, = struct.unpack_from("<I", data, offset)
     if count != (quads + 1) ** 2:
         raise ValueError("Unexpected height vertex count")
@@ -120,7 +119,6 @@ def extract(runtime, cooked):
         count += sum(b-a for a,b in merged)
     print(f"{len(runtime)} native collision components; {candidates} gravel components; {count} gravel cells")
     return {
-        "material": GRAVEL,
         "origin": origin,
         "cellSize": [sx, sy],
         "size": [len(xs)*quads, len(ys)*quads],
