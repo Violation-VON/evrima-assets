@@ -169,8 +169,9 @@ def features():
     for k,i in enumerate(sorted(selected)):
         if k not in attached and candidates[i]["id"]!="SM_Perimeter_Door_Frame":
             chains.append(axis(candidates[i]))
+    from generalize import reduce_line
     for points in join(chains):
-        yield "perimeter wall",[points],"#ffc376",8,"LineString"
+        yield "perimeter wall",[reduce_line(points,125)],"#ffc376",8,"LineString"
     for centre in frames:
         yield "perimeter gate",[[centre]],"#66dfff",27,"Point"
     for centre in openings:

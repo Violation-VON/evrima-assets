@@ -1,5 +1,7 @@
 # Gateway perimeter walls
 
+Wall centre lines are simplified after joining with a 1.25 m Douglas–Peucker tolerance. Endpoints, gates, and broken wall markers are preserved.
+
 The perimeter splines provide the seed geometry. A reusable perimeter wall or door-frame mesh is included only when its transformed placement bounds connect to the spline wall or another connected placement. The connectivity test uses plan-view footprint overlap, vertical bounds, and a 1 cm numerical tolerance. Spline footprints use matched static mesh bounds and the recorded spline deformation parameters; two splines have no matching static bounds and use their centre lines. This is a geometric association, since the surveyed static placements have no explicit perimeter-system identifier.
 
 597 native spline sections and 114 connected static modules form 34 wall polylines. Static centre lines are approximated by a minimum spanning forest through touching module bounds and incident spline endpoints. Isolated modules retain their bounds axis. No extra point symbols mark joints.
