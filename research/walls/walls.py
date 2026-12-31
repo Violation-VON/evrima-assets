@@ -44,7 +44,7 @@ def connected(a,b):
     return (a[1] <= b[2] + JOIN_TOLERANCE and b[1] <= a[2] + JOIN_TOLERANCE
             and a[0].Distance(b[0]) <= JOIN_TOLERANCE)
 
-def spline_wall_geometry(bounds):
+def spline_wall_geometry(bounds, openings):
     for kind,name,p in rows:
         if kind != "SplineMeshComponent":
             continue
@@ -54,6 +54,8 @@ def spline_wall_geometry(bounds):
         local = curve(p["SplineParams"], 8)
         m = world(name)
         points = local @ m[:3,:3].T + m[:3,3]
+        if "_NDW_Broken_" in mesh:
+            openings.append(points[len(points)//2,:2])
         # Expand the spline by the actual transverse bounds where the same
         # mesh is present in the static placement survey.
         b = bounds.get(mesh.split("'")[1])
@@ -102,7 +104,8 @@ def spline_wall_geometry(bounds):
 def features():
     items = list(placements(sys.argv[1]))
     bounds = {item["id"]:item["LocalBounds"] for item in items}
-    splines = list(spline_wall_geometry(bounds))
+    openings = []
+    splines = list(spline_wall_geometry(bounds, openings))
     candidates = [i for i in items if i["id"].startswith("SM_Perimeter_Wall") or i["id"]=="SM_Perimeter_Door_Frame"]
     footprints = [footprint(i) for i in candidates]
     pending = set(range(len(candidates)))
@@ -123,7 +126,8 @@ def features():
             if i in selected:
                 frames.append(xyz(item["WorldBounds"]["Origin"])[:2])
         elif i in selected:
-            walls.append(axis(item))
+            if "_NDW_Broken_" in item["id"]:
+                openings.append(axis(item).mean(axis=0))
     leaves = [xyz(i["WorldBounds"]["Origin"])[:2] for i in items if i["id"]=="SM_Perimeter_Door_Gate"]
     distances = np.linalg.norm(np.array(all_frames)[:,None]-leaves,axis=2)
     assert np.all(np.bincount(distances.argmin(0),minlength=len(all_frames))==2)
@@ -139,9 +143,37 @@ def features():
     save("unassociated",disconnected())
     print("Selected static wall modules:",len(selected)-len(frames),"of",len(candidates)-len(all_frames))
     print("Selected wall-connected gate frames:",len(frames),"of",len(all_frames))
-    for points in join(walls):
+    # Connect contiguous module centres to the ends of the native splines.
+    from scipy.sparse.csgraph import minimum_spanning_tree
+    chains=list(join(walls))
+    centres=[xyz(candidates[i]["WorldBounds"]["Origin"])[:2] for i in sorted(selected)]
+    shapes=[footprints[i] for i in sorted(selected)]
+    count=len(centres)
+    ends=[p for chain in chains for p in (chain[0],chain[-1])]
+    centres.extend(ends)
+    weights=np.zeros((len(centres),len(centres)))
+    for i,shape in enumerate(shapes):
+        for j in range(i):
+            if connected(shape,shapes[j]):
+                weights[i,j]=max(1,np.linalg.norm(centres[i]-centres[j]))
+    for k,end in enumerate(ends):
+        matches=[i for i,shape in enumerate(shapes) if shape[0].Distance(line([end,end]))<=JOIN_TOLERANCE]
+        if matches:
+            i=min(matches,key=lambda j:np.linalg.norm(centres[j]-end))
+            weights[count+k,i]=max(1,np.linalg.norm(centres[i]-end))
+    links=minimum_spanning_tree(weights).tocoo()
+    attached=set(links.row)|set(links.col)
+    for i,j in zip(links.row,links.col):
+        if weights[i,j]>1 or weights[j,i]>1:
+            chains.append(np.array([centres[i],centres[j]]))
+    for k,i in enumerate(sorted(selected)):
+        if k not in attached and candidates[i]["id"]!="SM_Perimeter_Door_Frame":
+            chains.append(axis(candidates[i]))
+    for points in join(chains):
         yield "perimeter wall",[points],"#ffc376",8,"LineString"
     for centre in frames:
         yield "perimeter gate",[[centre]],"#66dfff",27,"Point"
+    for centre in openings:
+        yield "broken wall",[[centre]],"#66dfff",27,"Point"
 
 save("walls",features())

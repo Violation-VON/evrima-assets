@@ -2,7 +2,9 @@
 
 The perimeter splines provide the seed geometry. A reusable perimeter wall or door-frame mesh is included only when its transformed placement bounds connect to the spline wall or another connected placement. The connectivity test uses plan-view footprint overlap, vertical bounds, and a 1 cm numerical tolerance. Spline footprints use matched static mesh bounds and the recorded spline deformation parameters; two splines have no matching static bounds and use their centre lines. This is a geometric association, since the surveyed static placements have no explicit perimeter-system identifier.
 
-597 native spline sections and 114 of 201 static wall modules produce 124 polylines covering 11.91 km. 21 coincident sections are deduplicated. Adjacent endpoints within 1 cm are joined, retaining gaps and junctions. Static wall module centre lines are approximate axes from transformed mesh bounds, particularly uncertain for corners and end caps. Of 20 perimeter door frames (each matched to two leaves), 16 connect to this network. Points use the world bounds centre of each frame.
+597 native spline sections and 114 connected static modules form 34 wall polylines. Static centre lines are approximated by a minimum spanning forest through touching module bounds and incident spline endpoints. Isolated modules retain their bounds axis. No extra point symbols mark joints.
+
+16 connected gate frames and 12 broken-wall centres share the same preview symbol. Broken-wall positions use the midpoint of the NDW_Broken spline or the centre of a connected broken static module. These indicate possible crossings. Collision clearance for individual species has not been measured.
 
 The unassociated subdirectory is a diagnostic of the 87 disconnected static modules and four disconnected gate frames. It includes the reported SM_Perimeter_Wall_Base_D placement in a streamed cell shared with enclosure gates and fence modules. No exclusion depends on a specific actor identity, location, or map region. Disconnected placement groups could contain legitimate isolated wall pieces and require further evidence before inclusion.
 
