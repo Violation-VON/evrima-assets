@@ -33,7 +33,7 @@ def save(name,features):
             else:
                 d=''.join('M'+' '.join(f'{x:g},{y:g}' for x,y in p)+('Z' if kind=="Polygon" else '') for p in paths)
                 fill=colour if kind=="Polygon" else 'none'
-                print(f'<path d="{d}" fill="{fill}" fill-rule="evenodd" stroke="{colour}" stroke-width="{width}" stroke-linejoin="round"/>',file=f)
+                print(f'<path d="{d}" fill="{fill}" fill-rule="evenodd" stroke="{colour}" stroke-width="{width}" stroke-linejoin="round" stroke-linecap="round"/>',file=f)
         print(']',file=data)
         print('</svg>',file=f)
     print(name,stats)
