@@ -86,11 +86,15 @@ npm run dev
 
 Extract a release's `characters.tar.gz` into `site/public/`, without its top-level `characters/` directory, before starting Vite. The editor imports model metadata from `packages/models/src` and loads the selected model, textures, and animations on demand. Run `npm run build` to type-check the source and build the static Pages output in `site/dist/`.
 
-### Automated releases
+### Releases
 
-The hourly job (minute 17 UTC) independently checks the viewer and the published asset snapshot. Changed snapshots are published automatically. New release tags use `v<version>` (starting with `v0.1.1`); the existing `assets-v0.1.0` tag is unchanged.
+Push a stable version tag such as `v1.2.0` at the current tip of `main` to publish both packages at that exact version. Use a version higher than the last release. Let the workflow create the GitHub release. Merging a PR runs CI only.
 
-The workflow packs both npm packages and the verified binary archive into a temporary Actions artifact. The publish job creates and publishes the GitHub release containing `characters.tar.gz`, then publishes both npm versions to `latest` without waiting for npm to serve them, and commits the published snapshot. The npm tarballs are not GitHub release assets. Published releases, tags, and npm versions are never replaced. A new release skips any version number already used by a tag or an npm package.
+Hourly checks at minute 17 UTC can publish a game update only when the latest commit is the workflow's snapshot commit for the published source. Any subsequent commit pauses automatic releases until a developer tags `main`. Manual runs validate extraction without publishing unless resuming a prepared release.
+
+Scheduled releases compare character, mutation, migration zone, patrol zone, sanctuary, model, and animation bank keys with the published snapshot. Removing or renaming a key increments the major version. Adding keys without removals increments the minor version. Other content changes increment the patch version. Identical output only updates build provenance. These rules also apply before 1.0.
+
+The workflow packs both npm packages and the verified binary archive into a temporary Actions artifact. The publish job creates and publishes the GitHub release containing `characters.tar.gz`, then publishes both npm versions to `latest` without waiting for npm to serve them, and commits the published snapshot. The npm tarballs are not GitHub release assets. Published releases, tags, and npm versions are never replaced. Scheduled publication skips any version number already used by a tag or an npm package.
 
 The workflow uses npm trusted publishing (GitHub Actions OIDC) exclusively. No npm token or secret is required.
 
@@ -103,7 +107,7 @@ The packages are already bootstrapped. Both trusted publishers use GitHub Action
 
 On a snapshot cache miss, the workflow compares per-stage fingerprints with the published manifest. Gateway changes reuse the verified character archive. Client updates rebuild character assets and reuse server datasets unless character directory IDs change. Server updates rebuild all server datasets and reuse the published character archive. SteamCMD installations must match the requested server build before caching or extraction. Shared extractor changes, missing stage fingerprints, and forced runs also trigger full extraction.
 
-For a failed publication, rerun the failed publish job. Alternatively, run the workflow on the default branch with `resume_run_id` set to the completed run's numeric ID (the number following `/actions/runs/` in its URL). Both paths reuse the original coordinated-release artifact; the latter skips extraction even if the original workflow failed. Leave `force` and `dry_run` disabled when resuming.
+For a failed publication, rerun the failed publish job. Alternatively, run the workflow on the default branch with `resume_run_id` set to the completed run's numeric ID (the number following `/actions/runs/` in its URL). Both paths reuse the original coordinated-release artifact; the latter skips extraction even if the original workflow failed. Resume before advancing `main`.
 
 npm requires newly configured trusted publishers to complete their first successful publication within its validation window. If that window expires before the next release, reconfigure the trusted publishers before publishing again.
 

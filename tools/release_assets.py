@@ -8,11 +8,12 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 import shutil
 import subprocess
 import tarfile
 
-from generate_packages import read
+from generate_packages import generate, read
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "release.json"
@@ -184,12 +185,65 @@ def build_packages(stage, manifest_path, output, version, archive):
     return packages
 
 
-def next_version(state):
-    major, minor, patch = map(int, state["version"].split(".")) if state else (0, 1, -1)
-    patch += 1
+def public_keys(root, manifest):
+    keys = set()
+    for collection in ("characters", "mutations", "migration", "patrol", "sanctuaries"):
+        entries = read(root / manifest["data"][collection])
+        if not isinstance(entries, dict):
+            raise ValueError(f"Expected named entries in {collection}")
+        keys.update((collection, key) for key in entries)
+    keys.update(("models", entry["id"]) for entry in manifest["species"])
+    keys.update(("animationBanks", key) for key in manifest["shared"]["animationBanks"])
+    return keys
+
+
+def tagged_version(tag, state):
+    if not re.fullmatch(r"v(?:0|[1-9][0-9]*)(?:[.](?:0|[1-9][0-9]*)){2}", tag):
+        raise ValueError("Expected a stable vMAJOR.MINOR.PATCH tag")
+    version = tag[1:]
+    if state and tuple(map(int, version.split("."))) <= tuple(map(int, state["version"].split("."))):
+        raise ValueError("Tag must advance the published version")
+    return version
+
+
+def next_version(state, stage, manifest):
+    before = public_keys(ROOT / "assets", read(ROOT / "manifest.json"))
+    after = public_keys(stage, manifest)
+    major, minor, patch = map(int, state["version"].split("."))
+    if before - after:
+        major, minor, patch = major + 1, 0, 0
+    elif after - before:
+        minor, patch = minor + 1, 0
+    else:
+        patch += 1
     while version_taken(f"{major}.{minor}.{patch}"):
         patch += 1
     return f"{major}.{minor}.{patch}"
+
+
+def remote_tag(tag):
+    ref = f"refs/tags/{tag}"
+    refs = run("git", "ls-remote", "--tags", "origin", ref, ref + "^{}", capture=True)
+    commits = {name: sha for sha, name in (line.split() for line in refs.splitlines())}
+    return commits.get(ref + "^{}", commits.get(ref))
+
+
+def check_source():
+    state = read(STATE) if STATE.exists() else None
+    if os.environ["GITHUB_EVENT_NAME"] == "push":
+        tag = os.environ["GITHUB_REF_NAME"]
+        tagged_version(tag, state)
+        if remote_tag(tag) != run("git", "rev-parse", "HEAD", capture=True):
+            raise ValueError("Push a release tag at the current main commit")
+        return True
+    if not state:
+        return False
+    # Only the workflow's snapshot commit may follow the published source.
+    parent = state.get("snapshot_parent", state["target"])
+    head = run("git", "log", "-1", "--format=%P%n%ce%n%s", capture=True).splitlines()
+    subject = ("chore(assets): record unchanged upstream snapshot" if "snapshot_parent" in state
+               else "chore(assets): record coordinated release")
+    return head == [parent, "41898282+github-actions[bot]@users.noreply.github.com", subject]
 
 
 def version_taken(version):
@@ -204,8 +258,9 @@ def prepare(work, repo, target):
     packaging = os.environ["EVRIMA_PACKAGING_FINGERPRINT"]
     snapshot = snapshot_id(files, manifest, packaging)
     state = read(STATE) if STATE.exists() else None
+    requested = os.environ.get("RELEASE_TAG")
     unchanged = False
-    if state:
+    if state and not requested:
         old_fingerprint = state.get("snapshot_fingerprint", state["packaging_fingerprint"])
         if snapshot_id(files, manifest, old_fingerprint) == state["snapshot"]:
             unchanged = state["packaging_fingerprint"] == packaging
@@ -229,11 +284,13 @@ def prepare(work, repo, target):
         print("Snapshot already published.")
         # Identical asset bytes may accompany a new upstream build. Record the
         # new provenance without allocating another package version or tag.
+        state["snapshot_parent"] = target
+        write(STATE, state)
         shutil.copyfile(manifest_path, ROOT / "manifest.json")
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as file:
             file.write("unchanged=true\n")
         return
-    version = next_version(state)
+    version = tagged_version(requested, state) if requested else next_version(state, stage, manifest)
     tag = TAG_PREFIX + version
     output = work / "release-output"
     shutil.rmtree(output, ignore_errors=True)
@@ -249,6 +306,8 @@ def prepare(work, repo, target):
               "packaging_fingerprint": packaging, "archive": archive,
               "packages": packages, "target": target,
               "previous_version": state["version"] if state else None}
+    if requested:
+        record["developer_tag"] = True
     write(output / "release.json", record)
     shutil.copyfile(manifest_path, output / "manifest.json")
     for path in manifest["data"].values():
@@ -342,24 +401,25 @@ def publish(work, repo):
     state = read(work / "release.json")
     tag = state["tag"]
     validate_archive(work / ARCHIVE, state["archive"])
-    # Fail before any publication if the tag is already occupied by other content.
+    commit = remote_tag(tag)
+    if commit != state["target"] and (commit or state.get("developer_tag")):
+        raise ValueError(f"Missing or mismatched release tag: {tag}")
     existing = get_release(repo, state)
-    marker = f"<!-- snapshot:{state['snapshot']} -->"
-    if existing and existing["draft"] and (existing["target_commitish"] != state["target"]
-                                          or marker not in (existing.get("body") or "")):
-        run("gh", "api", "--method", "DELETE", f"repos/{repo}/releases/{existing['id']}")
-        existing = None
     if existing:
         verify_release(existing, state)
-    else:
-        refs = run("git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}", capture=True)
-        if refs:
-            raise ValueError(f"Tag {tag} already exists without a matching release")
+    elif commit and not state.get("developer_tag"):
+        raise ValueError(f"Tag {tag} already exists without a matching release")
     current = read(STATE) if STATE.exists() else None
     if current and current["version"] not in (state["previous_version"], state["version"]):
         raise ValueError("Release state advanced; refusing to publish an older snapshot")
-    if current and current["version"] == state["version"] and current["snapshot"] != state["snapshot"]:
-        raise ValueError("Release state contains different content")
+    if current and current["version"] == state["version"]:
+        if current["snapshot"] != state["snapshot"]:
+            raise ValueError("Release state contains different content")
+        print("Release already recorded.")
+        return
+    if run("git", "rev-parse", "HEAD", capture=True) != state["target"]:
+        raise ValueError("Main advanced after preparation. Refusing to publish stale output.")
+    generate(work / "assets", work / "manifest.json")
     verify_packages(work, state)
     if not existing:
         existing = json.loads(run("gh", "api", "--method", "POST", f"repos/{repo}/releases",
@@ -383,10 +443,7 @@ def publish(work, repo):
         published = existing
     if not published or published["draft"] or not verify_release(published, state):
         raise ValueError("GitHub release is not published")
-    refs = run("git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}", capture=True)
-    tag_refs = {ref: sha for sha, ref in (line.split() for line in refs.splitlines())}
-    tagged_commit = tag_refs.get(f"refs/tags/{tag}^{{}}", tag_refs.get(f"refs/tags/{tag}"))
-    if tagged_commit != state["target"]:
+    if remote_tag(tag) != state["target"]:
         raise ValueError("Published tag points to a different source commit")
     publish_packages(work, state)
     manifest = read(work / "manifest.json")
@@ -405,16 +462,17 @@ def publish(work, repo):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("restore", "prepare", "publish"))
+    parser.add_argument("phase", choices=("check-source", "restore", "prepare", "publish"))
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "Violation-VON/evrima-assets"))
-    parser.add_argument("--target")
     args = parser.parse_args()
     args.work = args.work.resolve()
     args.work.mkdir(parents=True, exist_ok=True)
-    if args.phase == "restore":
+    if args.phase == "check-source":
+        print("true" if check_source() else "false")
+    elif args.phase == "restore":
         restore(args.work)
     elif args.phase == "prepare":
-        prepare(args.work, args.repo, args.target or run("git", "rev-parse", "HEAD", capture=True))
+        prepare(args.work, args.repo, run("git", "rev-parse", "HEAD", capture=True))
     else:
         publish(args.work, args.repo)
