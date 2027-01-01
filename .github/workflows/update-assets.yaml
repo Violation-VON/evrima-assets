@@ -12,6 +12,10 @@ on:
     tags: ['v[0-9]*.[0-9]*.[0-9]*']
   workflow_dispatch:
     inputs:
+      topography:
+        description: Render only the Gateway topographic PNG
+        type: boolean
+        default: false
       force:
         description: Force full extraction for validation without publishing
         type: boolean
@@ -49,6 +53,9 @@ jobs:
       contents: write
       actions: read
     steps:
+      - name: Check manual render options
+        if: inputs.topography && (inputs.force || inputs.resume_run_id != '')
+        run: throw 'Select topography by itself.'
       - name: Reuse prepared release
         if: inputs.resume_run_id != ''
         run: Write-Host "Skipping extraction; the publish job will use the requested artifact."
@@ -114,7 +121,7 @@ jobs:
           python tools/pipeline.py --work $work --phase build @options
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Restore extracted assets
-        if: steps.build.outputs.needed == 'true' && inputs.force != true
+        if: steps.build.outputs.needed == 'true' && inputs.force != true && inputs.topography != true
         id: snapshot-cache
         uses: actions/cache/restore@v6.1.0
         with:
@@ -131,7 +138,13 @@ jobs:
           CLIENT_BUILD_ID: ${{ steps.build.outputs.client_build_id }}
           CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
           FORCE: ${{ inputs.force || false }}
-        run: python tools/extraction_plan.py plan (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+        run: |
+          if ('${{ inputs.topography }}' -eq 'true') {
+            "stages=topography" >> $env:GITHUB_OUTPUT
+            "surfaces=true" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          python tools/extraction_plan.py plan (Join-Path $env:RUNNER_TEMP 'evrima-assets')
       - name: Restore clean server installation
         if: steps.extraction.outputs.stages != ''
         id: server-cache
@@ -280,10 +293,25 @@ jobs:
           $env:EVRIMA_THREE = Join-Path $env:RUNNER_TEMP 'evrima-three'
           $env:EVRIMA_SCANNER = Join-Path $env:RUNNER_TEMP 'evrima-scanner/aes-dumper.exe'
           $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
+          if ($env:EVRIMA_STAGES -eq 'topography') {
+            $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+            python tools/render_topography.py $work --prepare
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            & (Join-Path $env:CONDA 'Scripts/conda.exe') run --prefix $env:EVRIMA_GEO python tools/render_topography.py $work
+            exit $LASTEXITCODE
+          }
           python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase extract --build-id $env:BUILD_ID --client-build-id $env:CLIENT_BUILD_ID --client-manifest $env:CLIENT_MANIFEST --force --dry-run
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload Gateway topography
+        if: inputs.topography
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: gateway-topography-${{ steps.build.outputs.build_id }}
+          path: ${{ runner.temp }}/evrima-assets/Gateway.png
+          if-no-files-found: error
+          compression-level: 0
       - name: Cache extracted assets
-        if: (steps.extract.outcome == 'success' || (steps.extraction.outcome == 'success' && steps.extraction.outputs.stages == '')) && steps.snapshot-cache.outputs.cache-hit != 'true'
+        if: inputs.topography != true && (steps.extract.outcome == 'success' || (steps.extraction.outcome == 'success' && steps.extraction.outputs.stages == '')) && steps.snapshot-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: |
@@ -291,13 +319,13 @@ jobs:
             ${{ runner.temp }}/evrima-assets/export-manifest.json
           key: evrima-snapshot-${{ env.EVRIMA_EXTRACT_FINGERPRINT }}-${{ steps.build.outputs.client_build_id }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}
       - name: Normalize resolved export names
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && inputs.topography != true
         run: |
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
           python tools/export_names.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Generate TypeScript package data from the extracted snapshot
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && inputs.topography != true
         run: |
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
           python tools/generate_packages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')

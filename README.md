@@ -74,6 +74,12 @@ npx --ignore-scripts @evrima-assets/models@0.1.1 --output ./assets
 
 `--output` is the directory in which `characters/` is created. The invoked package version determines the exact archive; the CLI does not look up `latest` at runtime. It caches the verified archive and refuses to overwrite an unmanaged character directory.
 
+### Gateway topography
+
+Run **Update Evrima assets** manually on `main` with only **Render only the Gateway topographic PNG** selected. Download `Gateway.png` from the `gateway-topography-<server build>` workflow artifact.
+
+Each pixel corresponds to one landscape collision sample. North is up. Elevation colours and shaded relief show the terrain, with blue freshwater and depth-tinted ocean. The image contains no contour lines, labels, or markers. This mode skips character extraction, snapshot commits, and publication.
+
 ### Skin editor
 
 Run the viewer locally:
