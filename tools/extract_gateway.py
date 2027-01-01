@@ -69,3 +69,10 @@ def world(name, objects):
 def curve(p,steps):
     t = np.linspace(0,1,steps+1)[:,None]
     return (1-t)**2*((1+2*t)*xyz(p['StartPos'])+t*xyz(p['StartTangent'])) + t**2*((3-2*t)*xyz(p['EndPos'])+(t-1)*xyz(p['EndTangent']))
+
+
+def ocean_elevation(objects):
+    height = float(world("BP_AquaticSurfaceOcean.PlaneOverWater", objects)[2, 3])
+    if not np.isfinite(height):
+        raise ValueError("Invalid ocean elevation")
+    return int(height) if height.is_integer() else height

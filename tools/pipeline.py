@@ -839,17 +839,22 @@ def main():
         write_json(mapping_info, ue4ss)
     if args.phase == 'native-data':
         return
-    from extract_gateway import extract_gateway
+    from extract_gateway import extract_gateway, ocean_elevation
     from extract_walls import extract_walls
     from extract_gastroliths import extract_gastroliths, add_gastrolith_data
     server_keys, _ = get_keys(shipping, work)
-    cooked, wall_records = extract_gateway(work, paks, mappings, server_keys, run, cfg)
+    cooked, records = extract_gateway(work, paks, mappings, server_keys, run, cfg)
+    sea_level = ocean_elevation({
+        r["path"].split("PersistentLevel.")[-1]: {v["Name"]: v["Tag"] for v in r["props"]}
+        for r in records if "kind" in r
+    })
     gastroliths = extract_gastroliths(work, cooked)
     del cooked
-    wall_records = [r for r in wall_records if r.get("id", "").startswith("SM_Perimeter_") or r.get("kind") in ("SceneComponent", "SplineMeshComponent")]
+    wall_records = [r for r in records if r.get("id", "").startswith("SM_Perimeter_") or r.get("kind") in ("SceneComponent", "SplineMeshComponent")]
+    del records
     geo = os.environ.get("EVRIMA_GEO")
     command = [Path(os.environ["CONDA"]) / "Scripts" / "conda.exe", "run", "--prefix", geo, "python"] if geo else [sys.executable]
-    run([*command, TOOLS / "extract_surfaces.py", work], timeout=900, log=logs / "surfaces.log")
+    run([*command, TOOLS / "extract_surfaces.py", work, sea_level], timeout=900, log=logs / "surfaces.log")
     client_shipping, client_paks = client_files(work)
     keys, scanner = get_keys(client_shipping, work)
     stage, cli, packages = export_assets(client_paks, mappings, sorted(set(keys + server_keys)), work, cfg, logs)
@@ -867,7 +872,8 @@ def main():
     add_game_data(stage, manifest, work/'game-data.json')
     add_gastrolith_data(gastroliths, stage, manifest)
     extract_walls(wall_records, stage, manifest)
-    for layer in ("freshwater", "mud", "roads"):
+    manifest["sea_level"] = sea_level
+    for layer in ("freshwater", "mud", "roads", "contours"):
         path = stage / f"{layer}.json"
         shutil.copyfile(work / path.name, path)
         manifest["data"][layer] = path.name

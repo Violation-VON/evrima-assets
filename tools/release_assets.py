@@ -71,7 +71,10 @@ def inventory(stage, manifest):
 def snapshot_id(files, manifest, packaging_fingerprint):
     h = hashlib.sha256()
     # Ignore build provenance and viewer metadata, but include all exported data and binary bytes.
-    h.update(json.dumps({key: manifest[key] for key in ("species", "shared", "data")},
+    metadata = {key: manifest[key] for key in ("species", "shared", "data")}
+    if "sea_level" in manifest:
+        metadata["sea_level"] = manifest["sea_level"]
+    h.update(json.dumps(metadata,
                         sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode())
     h.update(packaging_fingerprint.encode())
     for name in sorted(files):
