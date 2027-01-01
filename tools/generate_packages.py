@@ -250,9 +250,10 @@ def generate(stage: Path, manifest_path: Path, packages: Path = ROOT / "packages
     gastrolith_paths = [data_files[key] for key in gastrolith_keys if key in data_files]
     if len(gastrolith_paths) == 1:
         raise ValueError("Incomplete gastrolith dataset")
-    data = {key: read(stage / value) for key, value in data_files.items() if key not in gastrolith_keys}
+    copied_paths = gastrolith_paths + ([data_files["walls"]] if "walls" in data_files else [])
+    data = {key: read(stage / value) for key, value in data_files.items() if value not in copied_paths}
     generate_data(data, packages / "data")
-    for relative in gastrolith_paths:
+    for relative in copied_paths:
         destination = packages / "data" / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes((stage / relative).read_bytes())
