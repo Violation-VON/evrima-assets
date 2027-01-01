@@ -867,7 +867,7 @@ def main():
     add_game_data(stage, manifest, work/'game-data.json')
     add_gastrolith_data(gastroliths, stage, manifest)
     extract_walls(wall_records, stage, manifest)
-    for layer in ("freshwater",):
+    for layer in ("freshwater", "mud"):
         path = stage / f"{layer}.json"
         shutil.copyfile(work / path.name, path)
         manifest["data"][layer] = path.name
