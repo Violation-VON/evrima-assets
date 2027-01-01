@@ -13,9 +13,10 @@
       "integrity": "sha512-mSiyzyMbhc+LRx9a4c4I6SnT4uYxtUNiVKuKJd/wpHM//TuNAPQa6poBQ6fkIcU2Fy0uALOGfkOl1XTkCBxJVg=="
     }
   },
-  "packaging_fingerprint": "2bbb131ac388605976f9e458ff076d7947f224486b74f65cbcf8386158abac3d",
+  "packaging_fingerprint": "84ebd75c4d0f76d1129530228c95418cf884c356d36d09e3de2b42ac3a0e3ed8",
   "previous_version": "0.1.6",
   "snapshot": "d27ab68b7cfbd231720edeeaa79aca42621c28d65309d18a3ec3d376228bb3a0",
+  "snapshot_fingerprint": "2bbb131ac388605976f9e458ff076d7947f224486b74f65cbcf8386158abac3d",
   "tag": "v0.1.7",
   "target": "a93cba072113c62e1136e973dd868c6a8daa5fee",
   "version": "0.1.7"
