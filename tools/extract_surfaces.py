@@ -45,7 +45,7 @@ def terrain(root, cooked):
     return z, origin, step
 
 
-def extract(z, origin, step, rows, mud=False, include_mask=False):
+def extract(z, origin, step, rows, mud=False, include_mask=False, mask_only=False):
     objects = {name:props for _,name,props in rows}
     mask = np.zeros(z.shape, np.uint8)
     def triangle(a,b,c,code):
@@ -123,6 +123,8 @@ def extract(z, origin, step, rows, mud=False, include_mask=False):
     mask[mask==1]=3
     surface("BP_AquaticSurface_Lake_C")
     rivers()
+    if mask_only:
+        return mask
     result = [{"type":name, "coordinates":rings} for name,rings in simplify(list(polygons()),1750,step[0],1100)]
     if {p["type"] for p in result} != {"lake", "river", "swamp"}:
         raise ValueError("Incomplete freshwater coverage")
@@ -143,11 +145,18 @@ if __name__ == "__main__":
     rows = [(r["kind"], r["path"].split("PersistentLevel.")[-1],
              {v["Name"]:v["Tag"] for v in r["props"]}) for r in records if "kind" in r]
     grid = terrain(root, cooked)
-    from extract_roads import routes, connected_network
-    freshwater, mask = extract(*grid, rows, include_mask=True)
-    write(root / "freshwater.json", freshwater)
+    layers = set(sys.argv[3:])
     sea_level = float(sys.argv[2])
-    write(root / "contours.json", contours(grid, sea_level))
-    network = routes(root, cooked, records, rows, grid, mask, sea_level)
-    write(root / "roads.json", connected_network(network))
-    write(root / "mud.json", extract(*grid, rows, mud=True))
+    if "freshwater" in layers:
+        freshwater, mask = extract(*grid, rows, include_mask=True)
+        write(root / "freshwater.json", freshwater)
+    if "roads" in layers:
+        from extract_roads import routes, connected_network
+        if "freshwater" not in layers:
+            mask = extract(*grid, rows, mask_only=True)
+        network = routes(root, cooked, records, rows, grid, mask, sea_level)
+        write(root / "roads.json", connected_network(network))
+    if "contours" in layers:
+        write(root / "contours.json", contours(grid, sea_level))
+    if "mud" in layers:
+        write(root / "mud.json", extract(*grid, rows, mud=True))
