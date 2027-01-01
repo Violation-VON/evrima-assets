@@ -27,7 +27,8 @@ def sources():
     config = json.loads((TOOLS / "config.json").read_text(encoding="utf-8"))
     client_config = {key: config.pop(key) for key in
                      ("package_patterns", "metadata_patterns", "batch_size", "downloader_revision")}
-    shared = digest(files("pipeline.py", "extraction_plan.py", "extraction_io.py"),
+    # Scheduling and reuse decisions do not change extracted bytes.
+    shared = digest(files("pipeline.py", "extraction_io.py"),
                     config["branch"], config["engine"])
     common = digest(shared, config, files("extract-native-data.lua"))
     exporter = digest(shared, config["exporter_revision"], config["scanner_revision"],

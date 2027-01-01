@@ -27,6 +27,7 @@ permissions:
 concurrency:
   group: evrima-assets-${{ github.repository }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   extract:

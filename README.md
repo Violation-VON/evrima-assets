@@ -88,9 +88,13 @@ Extract a release's `characters.tar.gz` into `site/public/`, without its top-lev
 
 ### Releases
 
+All update runs share one queue. Only one runs at a time, and up to 100 can wait. A scheduled check cannot displace a queued tag run.
+
 Pushes to `main` that touch `tools/` or the update workflow compare stage fingerprints against the recorded game builds. Only affected stages rebuild. Branch pushes never publish npm packages or GitHub releases. Hourly checks at minute 17 UTC also detect new game builds. Both paths commit generated package sources, datasets, the manifest, and the character archive checksum to `main` before any release. Developer commits since the latest release pause automatic publication while extraction continues.
 
-For a developer release, wait for the push workflow to finish and pull the prepared snapshot if extraction inputs changed. Push a stable tag such as `v1.2.0` at the prepared tip of `main`, using a higher version than the last release. Tag runs use the pushed commit even if `main` advances while queued. They skip Steam and extraction. They build both packages from the tagged files and verify the character archive against `packages/models/characters.sha256`. Publication never commits to `main`.
+For developer releases, **push a tag only**. The workflow attaches the generated archive to a draft before publishing. GitHub prevents adding assets to an immutable release after publication.
+
+Wait for the push workflow to finish and pull the prepared snapshot if extraction inputs changed. Push a stable tag such as `v1.2.0` at the prepared tip of `main`, using a higher version than the last release. Tag runs use the pushed commit even if `main` advances while queued. They skip Steam and extraction. They build both packages from the tagged files and verify the character archive against `packages/models/characters.sha256`. Publication never commits to `main`.
 
 Unpublished character archives are stored as checksum-named Actions artifacts for up to 90 days. Scheduled checks recover missing archives from cache or extraction. Manual runs validate extraction without publishing unless resuming a prepared release.
 

@@ -26,7 +26,7 @@
     "walls": "walls.json"
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v9-de6c11770faec11c5d9ede200433b8a827f70816c4a06360ed031cde3001e34c",
+  "extraction_fingerprint": "v9-2ba46e1e1eae6a66d31345a7ca4035f8cbbd90f8444306d07946ab76f8a210bd",
   "files": [
     {
       "bytes": 1158032,
@@ -149167,14 +149167,14 @@
     }
   ],
   "stage_fingerprints": {
-    "contours": "8ad3691a7928adf97847e865c86f8bf893c87e7db5ed0f05fe115780937651eb",
-    "freshwater": "39aadc029d24905db49e046ec4119d452fb693c2e2f8d71ddf8f98bedf3d7e6f",
-    "gameplay": "9a47425e6931c1e8b4177aaa1beb41e7d8159847fb92b21cfc7bf6f0f45796bd",
-    "gastroliths": "d296e99cb4e993534e8f8f4c62581fa019dcf22b31aa4ce1e60d027ae2845a65",
-    "models": "6b4c0ef79080f74c71c88102b14c3bf61e17f403b3c07872b02c21e010b7ecca",
-    "mud": "39aadc029d24905db49e046ec4119d452fb693c2e2f8d71ddf8f98bedf3d7e6f",
-    "roads": "3cc8bd177a616445c7d396772921af61cac05b348da216b60a356e9de9e539bb",
-    "walls": "77922c0d74b84093d0882d16b662ab5b86786aaa80938b4690d3957833e8c27b"
+    "contours": "f8e28b23a5b5d9b1c6306073007c66562d00cad297a2f9c42c9fb0ea893ebcb3",
+    "freshwater": "4a59aadbedbb3b3d9663008d7eaa3dbcc64e64062cc64a29cbf38ac2c5d66996",
+    "gameplay": "8124fa225120c691c8c471ba71d19d6fcb2433e669401d2fecf1428f39c529b3",
+    "gastroliths": "cffe0bd2769b9eb63b0a0f6441e37a3ac8de32ddfd13b3a6b7a4d48ae8c744e9",
+    "models": "e4f667d12d4e9002f8f08530c4f458cb7e32e2b81e5654aa8348145490684c7f",
+    "mud": "4a59aadbedbb3b3d9663008d7eaa3dbcc64e64062cc64a29cbf38ac2c5d66996",
+    "roads": "ea30844bf7d4c10baa55958e540b26affdbb66db856cc0f68a3cf6425708a461",
+    "walls": "ccb65f9866030e9965972ce6a9f0f5e9e502f07f0f26a6d85d826ebade1cd05f"
   },
   "tools": {
     "aes_scanner_revision": "1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b",
