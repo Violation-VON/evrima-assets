@@ -129,7 +129,9 @@ $dispatch = @'
                         }
                         continue;
                     }
-                    if (kind is "SplineMeshComponent" or "SceneComponent")
+                    if (kind is "SplineMeshComponent" or "SceneComponent" or "SplineComponent"
+                        || (kind == "StaticMeshComponent" && pointer.Name.Text == "PlaneOverWater")
+                        || kind is "BP_AquaticSurface_Lake_C" or "BP_AquaticSurface_Lake_Swamp_C")
                     {
                         var obj = pointer.Object.Value;
                         if (obj == null) continue;
@@ -150,7 +152,7 @@ $dispatch = @'
                         component = component.GetPathName(),
                         materials = paths,
                         gravelIndex = gravel,
-                        data = gravel >= 0 ? Convert.ToBase64String(component.CookedCollisionData) : null,
+                        data = Convert.ToBase64String(component.CookedCollisionData),
                     });
                 }
                 if (entries.Count > 0) SaveJson(folder, package.Name, entries, ref exportCount);
