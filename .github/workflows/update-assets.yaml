@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/update-assets.yaml'
       - 'tools/pipeline.py'
+      - 'tools/extraction_plan.py'
       - 'tools/extract_gateway.py'
       - 'tools/extract_walls.py'
       - 'tools/extract_contours.py'
@@ -104,10 +105,11 @@ jobs:
       - name: Fingerprint checked-out sources
         if: inputs.resume_run_id == ''
         env:
-          EXTRACT_HASH: ${{ hashFiles('tools/extract_gateway.py', 'tools/extract_walls.py', 'tools/extract_contours.py', 'tools/extract_roads.py', 'tools/gateway_lines.py', 'tools/road_corridors.py', 'tools/extract_surfaces.py', 'tools/simplify_coverage.py', 'tools/extract_gastroliths.py', 'tools/decode_gateway_gravel.py', 'tools/gastrolith_patches.py', 'tools/gastrolith-requirements.txt', 'tools/pipeline.py', 'tools/asset_metadata.py', 'tools/web_catalog.py', 'tools/web_codecs.py', 'tools/meshopt.mjs', 'tools/animations.mjs', 'tools/extract-native-data.lua', 'tools/config.json', 'tools/build-*.ps1', 'tools/native-discovery.cs') }}
           PACKAGING_HASH: ${{ hashFiles('packages/data/package.json', 'packages/data/tsconfig.json', 'packages/data/**/*.json.d.ts', 'packages/data/src/index.ts', 'packages/data/src/freshwater.ts', 'packages/data/src/roads.ts', 'packages/data/src/mud.ts', 'packages/data/src/walls.ts', 'packages/data/src/gastroliths.ts', 'packages/models/package.json', 'packages/models/tsconfig.json', 'packages/models/src/models.ts', 'packages/models/src/index.ts', 'packages/models/src/download.ts', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py', 'tools/export_names.py') }}
         run: |
-          "EVRIMA_EXTRACT_FINGERPRINT=v8-$env:EXTRACT_HASH-three-$env:THREE_VERSION-meshopt-$env:MESHOPT_VERSION" >> $env:GITHUB_ENV
+          $fingerprint = python tools/extraction_plan.py fingerprint
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "EVRIMA_EXTRACT_FINGERPRINT=v9-$fingerprint" >> $env:GITHUB_ENV
           "EVRIMA_PACKAGING_FINGERPRINT=$env:PACKAGING_HASH" >> $env:GITHUB_ENV
       - name: Detect current client and server builds
         if: inputs.resume_run_id == ''
@@ -153,53 +155,37 @@ jobs:
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
           key: evrima-snapshot-${{ env.EVRIMA_EXTRACT_FINGERPRINT }}-${{ steps.build.outputs.client_build_id }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}
-      - name: Restore published snapshot if cache was evicted
-        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && inputs.force != true
-        id: committed
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BUILD_ID: ${{ steps.build.outputs.client_build_id }}
-          SERVER_BUILD: ${{ steps.build.outputs.build_id }}
-          CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
-        run: |
-          $old = if (Test-Path manifest.json) { Get-Content -Raw manifest.json | ConvertFrom-Json } else { $null }
-          if (!$old -or $old.extraction_fingerprint -ne $env:EVRIMA_EXTRACT_FINGERPRINT -or $old.build_id -ne $env:BUILD_ID -or $old.server_build_id -ne $env:SERVER_BUILD -or $old.client_manifest -ne $env:CLIENT_MANIFEST) { exit 0 }
-          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          if (!(Test-Path release.json)) { exit 0 }
-          python tools/release_assets.py restore --work $work
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          'reused=true' >> $env:GITHUB_OUTPUT
-      - name: Select extraction path
+      - name: Select extraction stages
         id: extraction
-        if: steps.build.outputs.needed == 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         env:
-          CACHED: ${{ steps.snapshot-cache.outputs.cache-hit }}
-          COMMITTED: ${{ steps.committed.outputs.reused }}
-        run: |
-          $needed = $env:CACHED -ne 'true' -and $env:COMMITTED -ne 'true'
-          "needed=$needed".ToLowerInvariant() >> $env:GITHUB_OUTPUT
+          SERVER_BUILD: ${{ steps.build.outputs.build_id }}
+          CLIENT_BUILD_ID: ${{ steps.build.outputs.client_build_id }}
+          CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
+          FORCE: ${{ inputs.force || false }}
+        run: python tools/extraction_plan.py plan
       - name: Restore clean server installation
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.stages != ''
         id: server-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-assets/server
           key: evrima-server-v1-${{ steps.build.outputs.build_id }}
       - name: Install server
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.stages != ''
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
         run: |
           python tools/pipeline.py --phase server --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache clean server installation
-        if: steps.extraction.outputs.needed == 'true' && steps.server-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.stages != '' && steps.server-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-assets/server
           key: evrima-server-v1-${{ steps.build.outputs.build_id }}
       - name: Restore native data and mappings
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.stages != ''
         id: native-data-cache
         uses: actions/cache/restore@v6.1.0
         with:
@@ -207,77 +193,77 @@ jobs:
             ${{ runner.temp }}/evrima-assets/Mappings.usmap
             ${{ runner.temp }}/evrima-assets/native-data-provenance.json
             ${{ runner.temp }}/evrima-assets/game-data.json
-          key: evrima-native-data-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/extract-native-data.lua', 'tools/config.json') }}
+          key: evrima-native-data-v2-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/extract-native-data.lua', 'tools/config.json', 'tools/pipeline.py') }}
       - name: Extract native data and mappings
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.stages != '' && steps.native-data-cache.outputs.cache-hit != 'true'
         env:
           BUILD_ID: ${{ steps.build.outputs.build_id }}
         run: |
           python tools/pipeline.py --phase native-data --build-id $env:BUILD_ID --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --force
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache native data and mappings
-        if: steps.extraction.outputs.needed == 'true' && steps.native-data-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.stages != '' && steps.native-data-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: |
             ${{ runner.temp }}/evrima-assets/Mappings.usmap
             ${{ runner.temp }}/evrima-assets/native-data-provenance.json
             ${{ runner.temp }}/evrima-assets/game-data.json
-          key: evrima-native-data-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/extract-native-data.lua', 'tools/config.json') }}
+          key: evrima-native-data-v2-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/extract-native-data.lua', 'tools/config.json', 'tools/pipeline.py') }}
       - uses: actions/setup-dotnet@v6.1.0
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.stages != ''
         with:
           dotnet-version: '10.0.x'
       - name: Restore source-built exporter
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.stages != ''
         id: cli-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
           key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
       - name: Build exporter with ACL
-        if: steps.extraction.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.stages != '' && steps.cli-cache.outputs.cache-hit != 'true'
         run: ./tools/build-exporter.ps1
       - name: Cache exporter
-        if: steps.extraction.outputs.needed == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.stages != '' && steps.cli-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
           key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
       - name: Restore AES scanner
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.stages != ''
         id: scanner-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
           key: evrima-scanner-${{ hashFiles('tools/build-scanner.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Build AES scanner
-        if: steps.extraction.outputs.needed == 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.stages != '' && steps.scanner-cache.outputs.cache-hit != 'true'
         run: ./tools/build-scanner.ps1
       - name: Cache compiled scanner
-        if: steps.extraction.outputs.needed == 'true' && steps.scanner-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.stages != '' && steps.scanner-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
           key: evrima-scanner-${{ hashFiles('tools/build-scanner.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Restore Steam depot downloader
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.models == 'true'
         id: downloader-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-depotdownloader
           key: evrima-dd-${{ hashFiles('tools/build-downloader.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Build Steam depot downloader
-        if: steps.extraction.outputs.needed == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.models == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
         run: ./tools/build-downloader.ps1
       - name: Cache Steam depot downloader
-        if: steps.extraction.outputs.needed == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.models == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-depotdownloader
           key: evrima-dd-${{ hashFiles('tools/build-downloader.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
       - name: Download owned Windows client archives
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.models == 'true'
         env:
           STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
           STEAM_ACCOUNT_CONFIG: ${{ secrets.STEAM_ACCOUNT_CONFIG }}
@@ -287,37 +273,44 @@ jobs:
           python tools/pipeline.py --phase client --client-manifest $env:CLIENT_MANIFEST --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Restore Three.js
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.models == 'true'
         id: three-cache
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-three/node_modules
           key: evrima-three-${{ env.THREE_VERSION }}-meshopt-${{ env.MESHOPT_VERSION }}
       - name: Install Three.js
-        if: steps.extraction.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.models == 'true' && steps.three-cache.outputs.cache-hit != 'true'
         run: |
           npm install --prefix (Join-Path $env:RUNNER_TEMP 'evrima-three') --no-audit --no-fund --ignore-scripts --save-exact "three@$env:THREE_VERSION" "meshoptimizer@$env:MESHOPT_VERSION"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache Three.js
-        if: steps.extraction.outputs.needed == 'true' && steps.three-cache.outputs.cache-hit != 'true'
+        if: steps.extraction.outputs.models == 'true' && steps.three-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-three/node_modules
           key: evrima-three-${{ env.THREE_VERSION }}-meshopt-${{ env.MESHOPT_VERSION }}
       - name: Install extraction dependencies
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.stages != ''
         run: python -m pip install Pillow==13.0.0 -r tools/gastrolith-requirements.txt
       - name: Install surface extraction dependencies
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.surfaces == 'true'
         run: |
           $prefix = Join-Path $env:RUNNER_TEMP 'gateway-geo'
           & (Join-Path $env:CONDA 'Scripts/conda.exe') create --yes --prefix $prefix --override-channels -c conda-forge python=3.12 gdal=3.10.3 geos=3.13.1 numpy=2.3.5 scipy=1.17.0
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "EVRIMA_GEO=$prefix" >> $env:GITHUB_ENV
+      - name: Restore verified published character assets
+        id: committed
+        if: steps.extraction.outputs.models == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release_assets.py restore --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
       - name: Extract assets
         id: extract
-        if: steps.extraction.outputs.needed == 'true'
+        if: steps.extraction.outputs.stages != ''
         env:
+          EVRIMA_STAGES: ${{ steps.extraction.outputs.stages }}
           BUILD_ID: ${{ steps.build.outputs.build_id }}
           CLIENT_BUILD_ID: ${{ steps.build.outputs.client_build_id }}
           CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
@@ -328,7 +321,7 @@ jobs:
           python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase extract --build-id $env:BUILD_ID --client-build-id $env:CLIENT_BUILD_ID --client-manifest $env:CLIENT_MANIFEST --force --dry-run
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache extracted assets
-        if: (steps.extract.conclusion == 'success' || steps.committed.outputs.reused == 'true') && steps.snapshot-cache.outputs.cache-hit != 'true'
+        if: (steps.extract.outcome == 'success' || (steps.committed.outcome == 'success' && steps.extraction.outputs.stages == '')) && steps.snapshot-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: |

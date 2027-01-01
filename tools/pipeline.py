@@ -16,6 +16,7 @@ import time
 import urllib.request
 import zipfile
 
+from extraction_plan import GATEWAY, OUTPUTS, SURFACES, fingerprints
 from web_catalog import prepare_catalogue
 from generate_packages import zone_literal
 from asset_metadata import material_for_role, material_role, material_slots, object_path, read_glb, read_json, scale_curves, texture_path
@@ -742,6 +743,21 @@ def add_game_data(stage, manifest, source):
     manifest['schema_version'] = 11
 
 
+def reuse_data(previous, stage, manifest, group):
+    inventory = {item["path"]: item for item in previous["files"]}
+    for key in OUTPUTS[group]:
+        relative = previous["data"][key]
+        source = ROOT / "assets" / relative
+        target = stage / relative
+        if source.is_symlink() or source.stat().st_size != inventory[relative]["bytes"]:
+            raise ValueError(f"Invalid published data: {relative}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+        manifest["data"][key] = relative
+        manifest["files"].append(inventory[relative])
+        manifest["counts"][".json"] += 1
+
+
 def output_changed(value):
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as file:
@@ -822,7 +838,9 @@ def main():
     if args.phase == 'extract' and not args.force and not snapshot_changed:
         output_changed(False)
         return
-    for name in ('paks', 'staged-assets'):
+    selected = os.environ.get("EVRIMA_STAGES") if args.phase == "extract" else None
+    rebuild = set(selected.split(",")) if selected else {"models", *OUTPUTS}
+    for name in (("paks", "staged-assets") if "models" in rebuild else ("paks",)):
         path = work/name
         if path.exists():
             shutil.rmtree(path)
@@ -843,44 +861,72 @@ def main():
     from extract_walls import extract_walls
     from extract_gastroliths import extract_gastroliths, add_gastrolith_data
     server_keys, _ = get_keys(shipping, work)
-    cooked, records = extract_gateway(work, paks, mappings, server_keys, run, cfg)
-    sea_level = ocean_elevation({
-        r["path"].split("PersistentLevel.")[-1]: {v["Name"]: v["Tag"] for v in r["props"]}
-        for r in records if "kind" in r
-    })
-    gastroliths = extract_gastroliths(work, cooked)
-    del cooked
-    wall_records = [r for r in records if r.get("id", "").startswith("SM_Perimeter_") or r.get("kind") in ("SceneComponent", "SplineMeshComponent")]
-    del records
-    geo = os.environ.get("EVRIMA_GEO")
-    command = [Path(os.environ["CONDA"]) / "Scripts" / "conda.exe", "run", "--prefix", geo, "python"] if geo else [sys.executable]
-    run([*command, TOOLS / "extract_surfaces.py", work, sea_level], timeout=900, log=logs / "surfaces.log")
-    client_shipping, client_paks = client_files(work)
-    keys, scanner = get_keys(client_shipping, work)
-    stage, cli, packages = export_assets(client_paks, mappings, sorted(set(keys + server_keys)), work, cfg, logs)
-    source_paths, species, shared = normalise(stage)
-    files, counts, skinned, animation_count = inventory(stage, source_paths)
-    manifest = {'schema_version': 5, 'species': species, 'shared': shared, 'app_id': CLIENT_APP, 'branch': cfg['branch'], 'build_id': client_build,
-                'client_depot_id': CLIENT_DEPOT, 'client_manifest': client_manifest,
-                'server_app_id': cfg['app_id'], 'server_build_id': build,
-                'engine': cfg['engine'], 'tools': {'ue4ss': ue4ss, 'cue4parse': cli, 'aes_scanner_revision': scanner},
-                'package_count': len(packages), 'packages': packages, 'counts': counts, 'skinned_glbs': skinned, 'animation_count': animation_count,
-                'extraction_fingerprint': os.environ.get('EVRIMA_EXTRACT_FINGERPRINT'), 'files': files}
-    manifest = prepare_catalogue(stage, manifest)
-    from web_codecs import optimise_textures
-    manifest = optimise_textures(stage, manifest)
-    add_game_data(stage, manifest, work/'game-data.json')
-    add_gastrolith_data(gastroliths, stage, manifest)
-    extract_walls(wall_records, stage, manifest)
+    if rebuild.intersection(GATEWAY):
+        cooked, records = extract_gateway(work, paks, mappings, server_keys, run, cfg)
+        sea_level = ocean_elevation({
+            r["path"].split("PersistentLevel.")[-1]: {v["Name"]: v["Tag"] for v in r["props"]}
+            for r in records if "kind" in r
+        })
+        if "gastroliths" in rebuild:
+            gastroliths = extract_gastroliths(work, cooked)
+        del cooked
+        wall_records = [r for r in records if r.get("id", "").startswith("SM_Perimeter_") or r.get("kind") in ("SceneComponent", "SplineMeshComponent")]
+        del records
+        if rebuild.intersection(SURFACES):
+            geo = os.environ.get("EVRIMA_GEO")
+            command = [Path(os.environ["CONDA"]) / "Scripts" / "conda.exe", "run", "--prefix", geo, "python"] if geo else [sys.executable]
+            run([*command, TOOLS / "extract_surfaces.py", work, sea_level, *sorted(rebuild.intersection(SURFACES))], timeout=900, log=logs / "surfaces.log")
+    else:
+        sea_level = previous["sea_level"]
+    if "models" in rebuild:
+        client_shipping, client_paks = client_files(work)
+        keys, scanner = get_keys(client_shipping, work)
+        stage, cli, packages = export_assets(client_paks, mappings, sorted(set(keys + server_keys)), work, cfg, logs)
+        source_paths, species, shared = normalise(stage)
+        files, counts, skinned, animation_count = inventory(stage, source_paths)
+        manifest = {'schema_version': 5, 'species': species, 'shared': shared, 'app_id': CLIENT_APP, 'branch': cfg['branch'], 'build_id': client_build,
+                    'client_depot_id': CLIENT_DEPOT, 'client_manifest': client_manifest,
+                    'server_app_id': cfg['app_id'], 'server_build_id': build,
+                    'engine': cfg['engine'], 'tools': {'ue4ss': ue4ss, 'cue4parse': cli, 'aes_scanner_revision': scanner},
+                    'package_count': len(packages), 'packages': packages, 'counts': counts, 'skinned_glbs': skinned, 'animation_count': animation_count,
+                    'extraction_fingerprint': os.environ.get('EVRIMA_EXTRACT_FINGERPRINT'), 'files': files}
+        manifest = prepare_catalogue(stage, manifest)
+        from web_codecs import optimise_textures
+        manifest = optimise_textures(stage, manifest)
+    else:
+        # The workflow has already verified and restored the published archive.
+        stage = work / "staged-assets"
+        manifest = read_json(work / "export-manifest.json")
+        old_data = set(manifest["data"].values())
+        manifest["files"] = [f for f in manifest["files"] if f["path"] not in old_data]
+        for relative in old_data:
+            (stage / relative).unlink()
+        shutil.rmtree(stage / "gastroliths", ignore_errors=True)
+        manifest["data"] = {}
+        manifest["counts"][".json"] = 0
+        manifest["extraction_fingerprint"] = os.environ["EVRIMA_EXTRACT_FINGERPRINT"]
+    manifest["stage_fingerprints"] = fingerprints(build, client_build, client_manifest)
     manifest["sea_level"] = sea_level
-    for layer in ("freshwater", "mud", "roads", "contours"):
-        path = stage / f"{layer}.json"
-        shutil.copyfile(work / path.name, path)
-        manifest["data"][layer] = path.name
-        manifest["files"].append({"path": path.name, "bytes": path.stat().st_size,
-                                  "source_path": "Gateway meshes and landscape collision"})
-        manifest["counts"][".json"] += 1
-    print(f"Web assets: {manifest['counts']}; skinned GLBs: {skinned}; glTF animations: {animation_count}", flush=True)
+    # Character IDs depend on the directories in the resolved model catalogue.
+    if "models" in rebuild or "gameplay" in rebuild:
+        add_game_data(stage, manifest, work / "game-data.json")
+    else:
+        reuse_data(previous, stage, manifest, "gameplay")
+    for group in GATEWAY:
+        if group not in rebuild:
+            reuse_data(previous, stage, manifest, group)
+        elif group == "gastroliths":
+            add_gastrolith_data(gastroliths, stage, manifest)
+        elif group == "walls":
+            extract_walls(wall_records, stage, manifest)
+        else:
+            path = stage / f"{group}.json"
+            shutil.copyfile(work / path.name, path)
+            manifest["data"][group] = path.name
+            manifest["files"].append({"path": path.name, "bytes": path.stat().st_size,
+                                      "source_path": "Gateway meshes and landscape collision"})
+            manifest["counts"][".json"] += 1
+    print(f"Web assets: {manifest['counts']}; skinned GLBs: {manifest['skinned_glbs']}; glTF animations: {manifest['animation_count']}", flush=True)
     write_json(work/'export-manifest.json', manifest)
     if args.dry_run:
         print('Extracted snapshot available for Pages; repository assets unchanged.', flush=True)

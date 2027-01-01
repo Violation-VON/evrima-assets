@@ -101,6 +101,8 @@ The packages are already bootstrapped. Both trusted publishers use GitHub Action
 - `publish` publishes changed assets automatically using OIDC.
 - `deploy` downloads and verifies the released archive, runs Vite, and publishes the output only if the release version or viewer source tree changed.
 
+On a snapshot cache miss, the workflow compares per-stage fingerprints with the published manifest. Gateway changes reuse the verified character archive. Client changes reuse compatible Gateway files and refresh the character catalogue. Server build changes invalidate both because client conversion uses server mappings and keys. Shared extractor changes, missing stage fingerprints, and forced runs also trigger full extraction.
+
 For a failed publication, rerun the failed publish job. Alternatively, run the workflow on the default branch with `resume_run_id` set to the completed run's numeric ID (the number following `/actions/runs/` in its URL). Both paths reuse the original coordinated-release artifact; the latter skips extraction even if the original workflow failed. Leave `force` and `dry_run` disabled when resuming.
 
 npm requires newly configured trusted publishers to complete their first successful publication within its validation window. If that window expires before the next release, reconfigure the trusted publishers before publishing again.
