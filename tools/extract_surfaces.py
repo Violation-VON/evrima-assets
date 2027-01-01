@@ -1,5 +1,5 @@
 """Read landscape heights from the Gateway collision components."""
-from extract_gateway import read_gateway, world, curve, ocean_elevation
+from extract_gateway import read_gateway, world, curve
 from extract_contours import contours
 from decode_gateway_gravel import HEIGHTFIELD_HEADER
 from simplify_coverage import simplify
@@ -146,8 +146,7 @@ if __name__ == "__main__":
     from extract_roads import routes, connected_network
     freshwater, mask = extract(*grid, rows, include_mask=True)
     write(root / "freshwater.json", freshwater)
-    sea_level = ocean_elevation({name: props for _, name, props in rows})
-    (root / "map.json").write_text(json.dumps({"seaLevel": sea_level}, indent=2) + "\n", encoding="utf-8", newline="\n")
+    sea_level = float(sys.argv[2])
     write(root / "contours.json", contours(grid, sea_level))
     network = routes(root, cooked, records, rows, grid, mask, sea_level)
     write(root / "roads.json", connected_network(network))

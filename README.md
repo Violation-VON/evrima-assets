@@ -36,8 +36,7 @@ The `NativeDataExtractor` UE4SS mod (`tools/extract-native-data.lua`) extracts r
 - `assets/zones/patrol.json`: legacy export category for registered, migration-enabled edible spawners with neither native migration-eligibility flag set, excluding sanctuaries. The current game removed its explicit patrol flag and patrol-only registry in 0.22.164. The category is defined by the current native flags; zone labels are used only as output keys.
 - `assets/zones/sanctuaries.json`: edible spawners marked as sanctuaries.
 - `assets/freshwater.json`: freshwater polygons classified as lake, river, or swamp.
-- `assets/map.json`: Gateway sea level.
-- `assets/contours.json`: terrain contour lines with native elevations.
+- `assets/contours.json`: terrain contour lines with native elevations. Import `SEA_LEVEL` from `@evrima-assets/data` for the ocean surface elevation in the same units.
 - `assets/roads.json`: road, path, cave path, bridge, and tunnel polylines. Includes inferred dirt corridors and bridge spans.
 - `assets/mud.json`: mud polygons.
 - `assets/walls.json`: perimeter wall polylines, gates, and broken sections in native XY coordinates.
@@ -65,7 +64,7 @@ import { models, animationBanks, sharedTextures } from "@evrima-assets/models";
 import modelUrl from '@evrima-assets/models/characters/stegosaurus/model.glb?url';
 ```
 
-Raw JSON is also exported by the data package: `@evrima-assets/data/characters.json`, `@evrima-assets/data/mutations.json`, `@evrima-assets/data/freshwater.json`, `@evrima-assets/data/map.json`, `@evrima-assets/data/contours.json`, `@evrima-assets/data/roads.json`, `@evrima-assets/data/mud.json`, `@evrima-assets/data/walls.json`, `@evrima-assets/data/zones.json` (all three zone groups), `@evrima-assets/data/zones/{migration,patrol,sanctuaries}.json`, `@evrima-assets/data/gastroliths/grid.json`, and `@evrima-assets/data/gastroliths/patches.json`. TypeScript-aware resolvers that honor package exports can use the accompanying declarations. Use your runtime's JSON import syntax.
+Raw JSON is also exported by the data package: `@evrima-assets/data/characters.json`, `@evrima-assets/data/mutations.json`, `@evrima-assets/data/freshwater.json`, `@evrima-assets/data/contours.json`, `@evrima-assets/data/roads.json`, `@evrima-assets/data/mud.json`, `@evrima-assets/data/walls.json`, `@evrima-assets/data/zones.json` (all three zone groups), `@evrima-assets/data/zones/{migration,patrol,sanctuaries}.json`, `@evrima-assets/data/gastroliths/grid.json`, and `@evrima-assets/data/gastroliths/patches.json`. TypeScript-aware resolvers that honor package exports can use the accompanying declarations. Use your runtime's JSON import syntax.
 
 Other runtimes and bundlers may resolve or serve the same package subpath directly. The CLI is not exported to browser code. Use the same CLI for a manual download:
 

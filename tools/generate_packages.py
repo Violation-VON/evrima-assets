@@ -243,6 +243,23 @@ def generate_models(manifest, output):
           "/** Character model metadata indexed by model identifier. */\nexport const models = {\n" + "\n".join(model_entries) + "\n} satisfies Record<string, CharacterModel>;\n")
 
 
+def generate_contours(output, sea_level):
+    if type(sea_level) not in (int, float):
+        raise ValueError("Invalid sea level")
+    write(output / "src/contours.ts", HEADER + f'''import type {{ Vector2 }} from "./gastroliths.js";
+
+/** Sea level in Unreal Engine units. */
+export const SEA_LEVEL = {literal(sea_level)};
+
+/** Represents a terrain contour. */
+export interface Contour {{
+    /** World Z coordinate in Unreal Engine units. */
+    elevation: number;
+    coordinates: Vector2[];
+}}
+''')
+
+
 def generate(stage: Path, manifest_path: Path, packages: Path = ROOT / "packages"):
     manifest = read(manifest_path)
     data_files = manifest["data"]
@@ -250,9 +267,11 @@ def generate(stage: Path, manifest_path: Path, packages: Path = ROOT / "packages
     gastrolith_paths = [data_files[key] for key in gastrolith_keys if key in data_files]
     if len(gastrolith_paths) == 1:
         raise ValueError("Incomplete gastrolith dataset")
-    copied_paths = gastrolith_paths + [data_files[k] for k in ("walls", "freshwater", "mud", "roads", "contours", "map") if k in data_files]
+    copied_paths = gastrolith_paths + [data_files[k] for k in ("walls", "freshwater", "mud", "roads", "contours") if k in data_files]
     data = {key: read(stage / value) for key, value in data_files.items() if value not in copied_paths}
     generate_data(data, packages / "data")
+    if "contours" in data_files:
+        generate_contours(packages / "data", manifest["sea_level"])
     for relative in copied_paths:
         destination = packages / "data" / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
