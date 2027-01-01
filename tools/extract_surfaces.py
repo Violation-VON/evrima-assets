@@ -44,7 +44,7 @@ def terrain(root, cooked):
     return z, origin, step
 
 
-def extract(z, origin, step, rows, mud=False):
+def extract(z, origin, step, rows, mud=False, include_mask=False):
     objects = {name:props for _,name,props in rows}
     mask = np.zeros(z.shape, np.uint8)
     def triangle(a,b,c,code):
@@ -125,7 +125,7 @@ def extract(z, origin, step, rows, mud=False):
     result = [{"type":name, "coordinates":rings} for name,rings in simplify(list(polygons()),1750,step[0],1100)]
     if {p["type"] for p in result} != {"lake", "river", "swamp"}:
         raise ValueError("Incomplete freshwater coverage")
-    return result
+    return (result, mask) if include_mask else result
 
 
 def write(path, polygons):
@@ -142,5 +142,9 @@ if __name__ == "__main__":
     rows = [(r["kind"], r["path"].split("PersistentLevel.")[-1],
              {v["Name"]:v["Tag"] for v in r["props"]}) for r in records if "kind" in r]
     grid = terrain(root, cooked)
-    write(root / "freshwater.json", extract(*grid, rows))
+    from extract_roads import routes, connected_network
+    freshwater, mask = extract(*grid, rows, include_mask=True)
+    write(root / "freshwater.json", freshwater)
+    network = routes(root, cooked, records, rows, grid, mask)
+    write(root / "roads.json", connected_network(network))
     write(root / "mud.json", extract(*grid, rows, mud=True))

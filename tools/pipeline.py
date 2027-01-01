@@ -846,7 +846,7 @@ def main():
     cooked, wall_records = extract_gateway(work, paks, mappings, server_keys, run, cfg)
     gastroliths = extract_gastroliths(work, cooked)
     del cooked
-    wall_records = [r for r in wall_records if "id" in r or r["kind"] in ("SceneComponent", "SplineMeshComponent")]
+    wall_records = [r for r in wall_records if r.get("id", "").startswith("SM_Perimeter_") or r.get("kind") in ("SceneComponent", "SplineMeshComponent")]
     geo = os.environ.get("EVRIMA_GEO")
     command = [Path(os.environ["CONDA"]) / "Scripts" / "conda.exe", "run", "--prefix", geo, "python"] if geo else [sys.executable]
     run([*command, TOOLS / "extract_surfaces.py", work], timeout=900, log=logs / "surfaces.log")
@@ -867,12 +867,12 @@ def main():
     add_game_data(stage, manifest, work/'game-data.json')
     add_gastrolith_data(gastroliths, stage, manifest)
     extract_walls(wall_records, stage, manifest)
-    for layer in ("freshwater", "mud"):
+    for layer in ("freshwater", "mud", "roads"):
         path = stage / f"{layer}.json"
         shutil.copyfile(work / path.name, path)
         manifest["data"][layer] = path.name
         manifest["files"].append({"path": path.name, "bytes": path.stat().st_size,
-                                  "source_path": "Gateway surface meshes and landscape collision"})
+                                  "source_path": "Gateway meshes and landscape collision"})
         manifest["counts"][".json"] += 1
     print(f"Web assets: {manifest['counts']}; skinned GLBs: {skinned}; glTF animations: {animation_count}", flush=True)
     write_json(work/'export-manifest.json', manifest)
