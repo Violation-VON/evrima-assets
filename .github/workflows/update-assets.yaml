@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '17 * * * *'
   push:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - '.github/workflows/update-assets.yaml'
     tags: ['v[0-9]*.[0-9]*.[0-9]*']
   workflow_dispatch:
     inputs:
@@ -25,7 +29,10 @@ concurrency:
 
 jobs:
   extract:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || (github.event_name == 'push' && !github.event.deleted)
+    if: >-
+      github.event.deleted != true &&
+      (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) ||
+       (github.event_name == 'push' && github.ref_type == 'tag'))
     runs-on: windows-2025
     timeout-minutes: 120
     defaults:
@@ -64,13 +71,26 @@ jobs:
           $fingerprint = python tools/extraction_plan.py fingerprint
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "EVRIMA_EXTRACT_FINGERPRINT=v9-$fingerprint" >> $env:GITHUB_ENV
-      - name: Detect current client and server builds
-        if: inputs.resume_run_id == '' && github.event_name != 'push'
+      - name: Select game builds for extraction
+        if: inputs.resume_run_id == '' && github.ref_type == 'branch'
         id: build
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          if ($env:GITHUB_EVENT_NAME -eq 'push') {
+            # Re-evaluate the extraction inputs against the recorded builds.
+            $snapshot = Get-Content -Raw manifest.json | ConvertFrom-Json
+            if ($snapshot.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT) {
+              Write-Host 'Extraction inputs unchanged.'
+              exit 0
+            }
+            "build_id=$($snapshot.server_build_id)" >> $env:GITHUB_OUTPUT
+            "client_build_id=$($snapshot.build_id)" >> $env:GITHUB_OUTPUT
+            "client_manifest=$($snapshot.client_manifest)" >> $env:GITHUB_OUTPUT
+            "needed=true" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
           $options = @()
           if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') {
             $options += '--force'
@@ -272,7 +292,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Stage generated data and checksum
         id: stage
-        if: github.event_name == 'schedule' && steps.build.outputs.needed == 'true'
+        if: github.ref_type == 'branch' && github.event_name != 'workflow_dispatch' && steps.build.outputs.needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/release_assets.py stage --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
@@ -292,10 +312,10 @@ jobs:
         run: python tools/release_assets.py commit --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
       - name: Prepare coordinated release from committed files
         id: prepare-release
-        if: github.event_name != 'workflow_dispatch'
+        if: github.event_name == 'schedule' || (github.event_name == 'push' && github.ref_type == 'tag')
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
         run: python tools/release_assets.py prepare --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
       - name: Upload release handoff
         id: release-artifact
