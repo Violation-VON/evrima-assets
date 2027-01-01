@@ -106,20 +106,41 @@ def validate_archive(path, record):
         raise ValueError("Released binary archive failed verification")
 
 
+class ArchiveUnavailable(RuntimeError):
+    """Published character archive could not be downloaded or verified."""
+
+
+def data_path(root, relative):
+    path = root / relative
+    if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()) or path.resolve() == root.resolve():
+        raise ValueError(f"Invalid dataset path: {relative}")
+    return path
+
+
 def restore(work):
     state = read(STATE)
+    manifest = read(ROOT / "manifest.json")
     staged = work / "staged-assets"
     shutil.rmtree(staged, ignore_errors=True)
-    shutil.copytree(ROOT / "assets", staged, ignore=shutil.ignore_patterns("characters"))
-    download_release(state["tag"], ARCHIVE, work)
+    staged.mkdir(parents=True)
+    for relative in manifest["data"].values():
+        target = data_path(staged, relative)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(data_path(ROOT / "assets", relative), target)
     archive = work / ARCHIVE
-    validate_archive(archive, state["archive"])
-    with tarfile.open(archive, "r:gz") as tar:
-        for member in tar:
-            if not member.isfile() or not member.name.startswith("characters/"):
-                raise ValueError(f"Unexpected archive member: {member.name}")
-            tar.extract(member, staged, filter="data")
-    manifest = read(ROOT / "manifest.json")
+    try:
+        download_release(state["tag"], ARCHIVE, work)
+        validate_archive(archive, state["archive"])
+        with tarfile.open(archive, "r:gz") as tar:
+            for member in tar:
+                if not member.isfile() or not member.name.startswith("characters/"):
+                    raise ValueError(f"Unexpected archive member: {member.name}")
+                tar.extract(member, staged, filter="data")
+    except (subprocess.CalledProcessError, FileNotFoundError, ValueError, tarfile.TarError,
+            gzip.BadGzipFile, EOFError) as exc:
+        shutil.rmtree(staged, ignore_errors=True)
+        archive.unlink(missing_ok=True)
+        raise ArchiveUnavailable(str(exc)) from exc
     inventory(staged, manifest)
     shutil.copyfile(ROOT / "manifest.json", work / "export-manifest.json")
 
@@ -369,8 +390,13 @@ def publish(work, repo):
         raise ValueError("Published tag points to a different source commit")
     publish_packages(work, state)
     manifest = read(work / "manifest.json")
+    published = ROOT / "manifest.json"
+    if published.exists():
+        previous = read(published).get("data", {})
+        for obsolete in set(previous.values()) - set(manifest["data"].values()):
+            data_path(ROOT / "assets", obsolete).unlink(missing_ok=True)
     for path in manifest["data"].values():
-        destination = ROOT / "assets" / path
+        destination = data_path(ROOT / "assets", path)
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(work / "assets" / path, destination)
     shutil.copyfile(work / "manifest.json", ROOT / "manifest.json")

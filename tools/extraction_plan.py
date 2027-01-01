@@ -36,8 +36,8 @@ def sources():
     terrain = digest(gateway, files("extract_surfaces.py", "decode_gateway_gravel.py"))
     polygons = digest(terrain, files("simplify_coverage.py"))
     return {
-        "gameplay": common,
-        "models": digest(exporter, client_config, files("build-models.ps1", "native-discovery.cs",
+        "gameplay": digest(common, files("generate_packages.py")),
+        "models": digest(exporter, client_config, files("export_names.py", "build-models.ps1", "native-discovery.cs",
                                         "extract_models.py", "asset_metadata.py", "web_catalog.py", "web_codecs.py",
                                         "meshopt.mjs", "animations.mjs", "build-downloader.ps1"),
                          os.getenv("THREE_VERSION"), os.getenv("MESHOPT_VERSION")),
@@ -67,6 +67,17 @@ def changed(previous, current, force=False):
     return dirty
 
 
+def restore_or_rebuild(work, dirty):
+    if "models" in dirty:
+        return
+    from release_assets import ArchiveUnavailable, restore
+    try:
+        restore(work)
+    except ArchiveUnavailable as exc:
+        print(f"::warning::Character archive unavailable ({exc}). Rebuilding models.")
+        dirty.add("models")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "fingerprint":
         print(digest(sources()))
@@ -76,6 +87,7 @@ if __name__ == "__main__":
         current = fingerprints(os.environ["SERVER_BUILD"], os.environ["CLIENT_BUILD_ID"], os.environ["CLIENT_MANIFEST"])
         force = os.environ["FORCE"].lower() == "true" or not (ROOT / "release.json").exists()
         dirty = changed(previous, current, force)
+        restore_or_rebuild(Path(sys.argv[2]), dirty)
         print("Rebuild:", sorted(dirty), "Reuse:", sorted(current.keys() - dirty))
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
             print("stages=" + ",".join(sorted(dirty)), file=output)

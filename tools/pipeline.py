@@ -121,7 +121,12 @@ def installed_build(server, app_id):
     path = server / "steamapps" / f"appmanifest_{app_id}.acf"
     if not path.is_file():
         return None
-    state = vdf(path.read_text(encoding="utf-8-sig")).get("appstate", {})
+    try:
+        state = vdf(path.read_text(encoding="utf-8-sig")).get("appstate")
+    except ValueError:
+        return None
+    if not isinstance(state, dict):
+        return None
     if state.get("appid") != str(app_id) or state.get("stateflags") != "4":
         return None
     return state.get("buildid")
@@ -451,7 +456,7 @@ def main():
         return
     selected = os.environ.get("EVRIMA_STAGES") if args.phase == "extract" else None
     rebuild = set(selected.split(",")) if selected else {"models", *OUTPUTS}
-    for name in (("paks", "staged-assets") if "models" in rebuild else ("paks",)):
+    for name in (("paks", "staged-assets") if args.phase == "extract" and "models" in rebuild else ("paks",)):
         path = work/name
         if path.exists():
             shutil.rmtree(path)

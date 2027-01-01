@@ -157,15 +157,16 @@ jobs:
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
           key: evrima-snapshot-${{ env.EVRIMA_EXTRACT_FINGERPRINT }}-${{ steps.build.outputs.client_build_id }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}
-      - name: Select extraction stages
+      - name: Select extraction stages and restore reusable assets
         id: extraction
         if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           SERVER_BUILD: ${{ steps.build.outputs.build_id }}
           CLIENT_BUILD_ID: ${{ steps.build.outputs.client_build_id }}
           CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
           FORCE: ${{ inputs.force || false }}
-        run: python tools/extraction_plan.py plan
+        run: python tools/extraction_plan.py plan (Join-Path $env:RUNNER_TEMP 'evrima-assets')
       - name: Restore clean server installation
         if: steps.extraction.outputs.stages != ''
         id: server-cache
@@ -302,12 +303,6 @@ jobs:
           & (Join-Path $env:CONDA 'Scripts/conda.exe') create --yes --prefix $prefix --override-channels -c conda-forge python=3.12 gdal=3.10.3 geos=3.13.1 numpy=2.3.5 scipy=1.17.0
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "EVRIMA_GEO=$prefix" >> $env:GITHUB_ENV
-      - name: Restore verified published character assets
-        id: committed
-        if: steps.extraction.outputs.models == 'false'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python tools/release_assets.py restore --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
       - name: Extract assets
         id: extract
         if: steps.extraction.outputs.stages != ''
@@ -323,7 +318,7 @@ jobs:
           python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase extract --build-id $env:BUILD_ID --client-build-id $env:CLIENT_BUILD_ID --client-manifest $env:CLIENT_MANIFEST --force --dry-run
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Cache extracted assets
-        if: (steps.extract.outcome == 'success' || (steps.committed.outcome == 'success' && steps.extraction.outputs.stages == '')) && steps.snapshot-cache.outputs.cache-hit != 'true'
+        if: (steps.extract.outcome == 'success' || (steps.extraction.outcome == 'success' && steps.extraction.outputs.stages == '')) && steps.snapshot-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: |
