@@ -124,12 +124,13 @@ $dispatch = @'
                         foreach (var mesh in cluster.StaticMeshComponents)
                         {
                             var id = mesh.SceneProxyDesc.StaticMeshSceneProxyDesc?.StaticMesh?.ResolvedObject?.Name.Text ?? "";
-                            if (id.StartsWith("SM_Perimeter_Wall", StringComparison.Ordinal) || id == "SM_Perimeter_Door_Frame")
+                            if (id.StartsWith("SM_Perimeter_Wall", StringComparison.Ordinal) || id == "SM_Perimeter_Door_Frame" || id == "SM_Bridge_Heavy_End")
                                 entries.Add(new { id, mesh.WorldTransform, mesh.LocalBounds, mesh.WorldBounds });
                         }
                         continue;
                     }
                     if (kind is "SplineMeshComponent" or "SceneComponent" or "SplineComponent"
+                        or "LandscapeSplineSegment" or "LandscapeSplinesComponent"
                         || (kind == "StaticMeshComponent" && pointer.Name.Text == "PlaneOverWater")
                         || kind is "BP_AquaticSurface_Lake_C" or "BP_AquaticSurface_Lake_Swamp_C" or "BP_AquaticSurface_Mud_C")
                     {
@@ -137,6 +138,7 @@ $dispatch = @'
                         if (obj == null) continue;
                         var props = obj.Properties.Where(p => p.Name.Text is
                             "RelativeLocation" or "RelativeRotation" or "RelativeScale3D" or "AttachParent" or
+                            "Points" or "LocalMeshComponents" or "SplineCurves" or
                             "StaticMesh" or "SplineParams" or "SplineUpDir" or "bSmoothInterpRollScale").ToArray();
                         entries.Add(new { kind, path = obj.GetPathName(), props });
                         continue;

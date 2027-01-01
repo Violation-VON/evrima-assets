@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Typed Evrima gameplay data",
-  "files": ["dist", "freshwater.json", "mud.json", "walls.json", "characters.json", "mutations.json", "zones.json", "zones", "*.json.d.ts", "gastroliths"],
+  "files": ["dist", "freshwater.json", "mud.json", "roads.json", "walls.json", "characters.json", "mutations.json", "zones.json", "zones", "*.json.d.ts", "gastroliths"],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -20,6 +20,10 @@
     "./freshwater.json": {
       "types": "./freshwater.json.d.ts",
       "default": "./freshwater.json"
+    },
+    "./roads.json": {
+      "types": "./roads.json.d.ts",
+      "default": "./roads.json"
     },
     "./mud.json": {
       "types": "./mud.json.d.ts",
