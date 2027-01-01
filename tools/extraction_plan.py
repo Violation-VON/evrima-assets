@@ -24,14 +24,21 @@ def sources():
     def files(*names):
         return digest(*[hashlib.sha256((TOOLS / name).read_bytes()).hexdigest() for name in names])
 
-    common = files("pipeline.py", "extraction_plan.py", "config.json", "extract-native-data.lua")
-    exporter = digest(common, files("build-exporter.ps1", "native-discovery.cs", "build-scanner.ps1"))
-    gateway = digest(exporter, files("extract_gateway.py", "gastrolith-requirements.txt"))
+    config = json.loads((TOOLS / "config.json").read_text(encoding="utf-8"))
+    client_config = {key: config.pop(key) for key in
+                     ("package_patterns", "metadata_patterns", "batch_size", "downloader_revision")}
+    shared = digest(files("pipeline.py", "extraction_plan.py", "extraction_io.py"),
+                    config["branch"], config["engine"])
+    common = digest(shared, config, files("extract-native-data.lua"))
+    exporter = digest(shared, config["exporter_revision"], config["scanner_revision"],
+                      files("build-exporter.ps1", "build-scanner.ps1"))
+    gateway = digest(common, exporter, files("extract_gateway.py", "gastrolith-requirements.txt"))
     terrain = digest(gateway, files("extract_surfaces.py", "decode_gateway_gravel.py"))
     polygons = digest(terrain, files("simplify_coverage.py"))
     return {
         "gameplay": common,
-        "models": digest(exporter, files("asset_metadata.py", "web_catalog.py", "web_codecs.py",
+        "models": digest(exporter, client_config, files("build-models.ps1", "native-discovery.cs",
+                                        "extract_models.py", "asset_metadata.py", "web_catalog.py", "web_codecs.py",
                                         "meshopt.mjs", "animations.mjs", "build-downloader.ps1"),
                          os.getenv("THREE_VERSION"), os.getenv("MESHOPT_VERSION")),
         "gastroliths": digest(gateway, files("extract_gastroliths.py", "decode_gateway_gravel.py", "gastrolith_patches.py")),
@@ -44,10 +51,9 @@ def sources():
 
 
 def fingerprints(server, client, depot):
-    # Client conversion also consumes mappings and keys from the server build.
-    stages = {name: digest(source, server) for name, source in sources().items()}
-    stages["models"] = digest(stages["models"], client, depot)
-    return stages
+    stages = sources()
+    return {name: digest(source, client, depot) if name == "models" else digest(source, server)
+            for name, source in stages.items()}
 
 
 def changed(previous, current, force=False):

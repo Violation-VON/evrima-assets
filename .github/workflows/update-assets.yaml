@@ -9,6 +9,8 @@ on:
       - '.github/workflows/update-assets.yaml'
       - 'tools/pipeline.py'
       - 'tools/extraction_plan.py'
+      - 'tools/extraction_io.py'
+      - 'tools/extract_models.py'
       - 'tools/extract_gateway.py'
       - 'tools/extract_walls.py'
       - 'tools/extract_contours.py'
@@ -170,7 +172,7 @@ jobs:
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-assets/server
-          key: evrima-server-v1-${{ steps.build.outputs.build_id }}
+          key: evrima-server-v2-${{ steps.build.outputs.build_id }}
       - name: Install server
         if: steps.extraction.outputs.stages != ''
         env:
@@ -183,7 +185,7 @@ jobs:
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-assets/server
-          key: evrima-server-v1-${{ steps.build.outputs.build_id }}
+          key: evrima-server-v2-${{ steps.build.outputs.build_id }}
       - name: Restore native data and mappings
         if: steps.extraction.outputs.stages != ''
         id: native-data-cache
@@ -193,7 +195,7 @@ jobs:
             ${{ runner.temp }}/evrima-assets/Mappings.usmap
             ${{ runner.temp }}/evrima-assets/native-data-provenance.json
             ${{ runner.temp }}/evrima-assets/game-data.json
-          key: evrima-native-data-v2-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/extract-native-data.lua', 'tools/config.json', 'tools/pipeline.py') }}
+          key: evrima-native-data-v3-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/extract-native-data.lua', 'tools/config.json', 'tools/pipeline.py', 'tools/extraction_io.py') }}
       - name: Extract native data and mappings
         if: steps.extraction.outputs.stages != '' && steps.native-data-cache.outputs.cache-hit != 'true'
         env:
@@ -209,7 +211,7 @@ jobs:
             ${{ runner.temp }}/evrima-assets/Mappings.usmap
             ${{ runner.temp }}/evrima-assets/native-data-provenance.json
             ${{ runner.temp }}/evrima-assets/game-data.json
-          key: evrima-native-data-v2-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/extract-native-data.lua', 'tools/config.json', 'tools/pipeline.py') }}
+          key: evrima-native-data-v3-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/extract-native-data.lua', 'tools/config.json', 'tools/pipeline.py', 'tools/extraction_io.py') }}
       - uses: actions/setup-dotnet@v6.1.0
         if: steps.extraction.outputs.stages != ''
         with:
@@ -220,7 +222,7 @@ jobs:
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
+          key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1', 'tools/build-models.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
       - name: Build exporter with ACL
         if: steps.extraction.outputs.stages != '' && steps.cli-cache.outputs.cache-hit != 'true'
         run: ./tools/build-exporter.ps1
@@ -229,7 +231,7 @@ jobs:
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
+          key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1', 'tools/build-models.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
       - name: Restore AES scanner
         if: steps.extraction.outputs.stages != ''
         id: scanner-cache
