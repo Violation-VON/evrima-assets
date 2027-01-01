@@ -1,4 +1,4 @@
-"""Extract Gateway perimeter walls, gate frames and broken sections."""
+"""Extract Gateway perimeter walls, gates and broken sections."""
 import itertools
 import json
 
@@ -291,7 +291,7 @@ def geometry(items, objects):
     return {
         "walls": [coordinates(reduce_line(points, 125)) for points in join(chains)],
         "gates": coordinates(frames),
-        "breaks": coordinates(openings),
+        "broken": coordinates(openings),
     }
 
 

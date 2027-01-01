@@ -35,7 +35,7 @@ The `NativeDataExtractor` UE4SS mod (`tools/extract-native-data.lua`) extracts r
 - `assets/zones/migration.json`: registered edible spawners with native migration enabled (`bShouldUseMigration`) and eligibility for species or player migration, excluding sanctuaries.
 - `assets/zones/patrol.json`: legacy export category for registered, migration-enabled edible spawners with neither native migration-eligibility flag set, excluding sanctuaries. The current game removed its explicit patrol flag and patrol-only registry in 0.22.164. The category is defined by the current native flags; zone labels are used only as output keys.
 - `assets/zones/sanctuaries.json`: edible spawners marked as sanctuaries.
-- `assets/walls.json`: perimeter wall polylines, gate frames, and broken sections in native XY coordinates.
+- `assets/walls.json`: perimeter wall polylines, gates, and broken sections in native XY coordinates.
 - `assets/gastroliths/grid.json`: lossless native landscape gravel collision cells, encoded as row intervals.
 - `assets/gastroliths/patches.json`: approximate area boundaries and positions for map rendering.
 
