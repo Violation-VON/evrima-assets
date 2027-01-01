@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'tools/**'
+      - 'site/**'
       - '.github/workflows/update-assets.yaml'
     tags: ['v[0-9]*.[0-9]*.[0-9]*']
   workflow_dispatch:
@@ -50,12 +51,22 @@ jobs:
       - name: Reuse prepared release
         if: inputs.resume_run_id != ''
         run: Write-Host "Skipping extraction; the publish job will use the requested artifact."
+      - name: Require a release commit on the default branch
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          $status = gh api "repos/$env:GITHUB_REPOSITORY/compare/$env:GITHUB_SHA...$env:BRANCH" --jq .status
+          if ($LASTEXITCODE -ne 0 -or $status -notin 'identical', 'ahead') {
+            throw 'The tagged commit is outside the default branch history.'
+          }
       - uses: actions/checkout@v7.0.1
         if: inputs.resume_run_id == ''
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ github.ref_type == 'tag' && github.sha || github.event.repository.default_branch }}
           lfs: false
-          ssh-key: ${{ secrets.DEPLOY_KEY }}
+          ssh-key: ${{ github.ref_type == 'branch' && secrets.DEPLOY_KEY || '' }}
       - uses: actions/setup-python@v7.1.0
         if: inputs.resume_run_id == ''
         with:
@@ -346,9 +357,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ github.ref_type == 'tag' && github.sha || github.event.repository.default_branch }}
           lfs: false
-          ssh-key: ${{ secrets.DEPLOY_KEY }}
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: '24'
@@ -384,16 +394,14 @@ jobs:
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
           GH_TOKEN: ${{ github.token }}
-        run: |
-          remote=$(git ls-remote --exit-code origin "refs/heads/$BRANCH")
-          [[ "${remote%%[[:space:]]*}" == "$(git rev-parse HEAD)" ]]
-          python tools/release_assets.py publish --work "${RUNNER_TEMP}/evrima-npm"
+        run: python tools/release_assets.py publish --work "${RUNNER_TEMP}/evrima-npm"
 
   deploy:
     needs: [extract, publish]
     if: >-
       ${{ !failure() && !cancelled() &&
-          (github.event_name == 'schedule' || needs.publish.result == 'success') }}
+          (github.event_name == 'schedule' || needs.publish.result == 'success' ||
+           (github.event_name == 'push' && github.ref_type == 'branch')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -412,13 +420,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest")
-          tag=$(jq -er .tag_name <<< "$release")
+          release=$(python3 tools/release_assets.py viewer --work "$RUNNER_TEMP")
+          read -r tag checksum <<< "$release"
           version=${tag#v}
-          checksum=$(jq -er '.assets[] | select(.name == "characters.tar.gz") | .digest | ltrimstr("sha256:")' <<< "$release")
           echo "checksum=$checksum" >> "$GITHUB_OUTPUT"
-          git fetch --no-tags --depth=1 origin "refs/tags/$tag"
-          git checkout --detach FETCH_HEAD
           revision=$(git rev-parse HEAD:site)
           if curl -fsS --max-time 15 "https://violation-von.github.io/evrima-assets/viewer.json?check=$(date +%s)" |
             jq -e --arg version "$version" --arg revision "$revision" '.version == $version and .revision == $revision' > /dev/null; then
@@ -441,6 +446,8 @@ jobs:
           REVISION: ${{ steps.viewer.outputs.revision }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          git fetch --no-tags --depth=1 origin "refs/tags/v$VERSION"
+          git restore --source=FETCH_HEAD --worktree -- packages/models/src
           npm ci --prefix site --ignore-scripts --no-audit --no-fund
           gh release download "v$VERSION" --pattern characters.tar.gz --dir "$RUNNER_TEMP"
           echo "$CHECKSUM  $RUNNER_TEMP/characters.tar.gz" | sha256sum -c

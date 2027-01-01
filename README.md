@@ -88,9 +88,9 @@ Extract a release's `characters.tar.gz` into `site/public/`, without its top-lev
 
 ### Releases
 
-Pushes to `main` that touch `tools/` or the update workflow compare stage fingerprints against the recorded game builds. Only affected stages rebuild. Branch pushes never publish. Hourly checks at minute 17 UTC also detect new game builds. Both paths commit generated package sources, datasets, the manifest, and the character archive checksum to `main` before any release. Developer commits since the latest release pause automatic publication while extraction continues.
+Pushes to `main` that touch `tools/` or the update workflow compare stage fingerprints against the recorded game builds. Only affected stages rebuild. Branch pushes never publish npm packages or GitHub releases. Hourly checks at minute 17 UTC also detect new game builds. Both paths commit generated package sources, datasets, the manifest, and the character archive checksum to `main` before any release. Developer commits since the latest release pause automatic publication while extraction continues.
 
-For a developer release, wait for the push workflow to finish and pull the prepared snapshot if extraction inputs changed. Push a stable tag such as `v1.2.0` at the prepared tip of `main`, using a higher version than the last release. Tag runs skip Steam and extraction. They build both packages from the tagged files and verify the character archive against `packages/models/characters.sha256`. Publication never commits to `main`.
+For a developer release, wait for the push workflow to finish and pull the prepared snapshot if extraction inputs changed. Push a stable tag such as `v1.2.0` at the prepared tip of `main`, using a higher version than the last release. Tag runs use the pushed commit even if `main` advances while queued. They skip Steam and extraction. They build both packages from the tagged files and verify the character archive against `packages/models/characters.sha256`. Publication never commits to `main`.
 
 Unpublished character archives are stored as checksum-named Actions artifacts for up to 90 days. Scheduled checks recover missing archives from cache or extraction. Manual runs validate extraction without publishing unless resuming a prepared release.
 
@@ -105,11 +105,11 @@ The packages are already bootstrapped. Both trusted publishers use GitHub Action
 [Update Evrima assets](https://github.com/Violation-VON/evrima-assets/actions/workflows/update-assets.yaml) has three jobs:
 - `extract` detects changes, reuses cached assets when possible, and prepares releases.
 - `publish` publishes changed assets automatically using OIDC.
-- `deploy` downloads and verifies the released archive, runs Vite, and publishes the output only if the release version or viewer source tree changed.
+- `deploy` builds the current `site/` on `main` against the released model metadata and verified archive. Viewer changes deploy independently of package releases.
 
 On a snapshot cache miss, the workflow compares per-stage fingerprints with the published manifest. Gateway changes reuse the verified character archive. Client updates rebuild character assets and reuse server datasets unless character directory IDs change. Server updates rebuild all server datasets and reuse the published character archive. SteamCMD installations must match the requested server build before caching or extraction. Shared extractor changes, missing stage fingerprints, and forced runs also trigger full extraction.
 
-For a failed publication, rerun the failed publish job. Alternatively, run the workflow on the default branch with `resume_run_id` set to the completed run's numeric ID (the number following `/actions/runs/` in its URL). Both paths reuse the original coordinated-release artifact; the latter skips extraction even if the original workflow failed. Resume automatic releases before advancing `main`.
+New releases and Pages deployments wait until both npm packages are available and their integrity values match the release. For a failed publication, rerun the failed publish job. Alternatively, run the workflow on the default branch with `resume_run_id` set to the completed run's numeric ID (the number following `/actions/runs/` in its URL). Both paths reuse the original coordinated-release artifact; the latter skips extraction even if the original workflow failed. Resume automatic releases before advancing `main`.
 
 npm requires newly configured trusted publishers to complete their first successful publication within its validation window. If that window expires before the next release, reconfigure the trusted publishers before publishing again.
 

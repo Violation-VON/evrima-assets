@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import tarfile
+import time
 
 from generate_packages import read
 
@@ -110,12 +111,36 @@ def api(path):
     return json.loads(run("gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}", capture=True))
 
 
+def npm_marker(integrities):
+    value = json.dumps(integrities, sort_keys=True).encode()
+    return f"<!-- npm:{hashlib.sha256(value).hexdigest()} -->"
+
+
+def require_complete(state, *, wait=False):
+    version = state["version"]
+    actual = {}
+    for delay in ((0, 5, 15, 30) if wait else (0,)):
+        if delay:
+            time.sleep(delay)
+        for name in PACKAGE_NAMES:
+            if not actual.get(name):
+                actual[name] = registry_integrity(f"@evrima-assets/{name}@{version}")
+        missing = [name for name, value in actual.items() if not value]
+        if not missing:
+            break
+    if missing:
+        raise RuntimeError(f"Release v{version} is missing {missing} on npm. Retry its original publish job.")
+    # Releases made before the coordinated check have no npm marker.
+    if "<!-- npm:" in state["body"] and npm_marker(actual) not in state["body"]:
+        raise ValueError(f"Registry integrity mismatch for v{version}")
+
+
 def latest():
     release = api("releases/latest")
     tag = release["tag_name"]
     version = tagged_version(tag, None)
     checksum = next((asset.get("digest") for asset in release["assets"] if asset["name"] == ARCHIVE), None)
-    return {"version": version, "tag": tag, "digest": checksum}
+    return {"version": version, "tag": tag, "digest": checksum, "body": release.get("body") or ""}
 
 
 def artifact_run(checksum):
@@ -315,11 +340,12 @@ def prepare(work):
     manifest_path = ROOT / "manifest.json"
     manifest = read(manifest_path)
     state = latest()
+    require_complete(state)
     requested = os.environ.get("RELEASE_TAG")
     if requested:
         version = tagged_version(requested, state)
         if remote_tag(requested) != target:
-            raise ValueError("Release tag must point at the prepared main commit")
+            raise ValueError("Release tag moved or disappeared after the push")
         if manifest.get("extraction_fingerprint") != os.environ["EVRIMA_EXTRACT_FINGERPRINT"]:
             raise ValueError("Extractor changes must be prepared before tagging")
     else:
@@ -441,14 +467,18 @@ def publish(work, repo):
         raise ValueError("Release state advanced; refusing to publish an older snapshot")
     if current["version"] == state["version"] and not existing:
         raise ValueError("Published version has no matching release")
-    if not state["developer_tag"] and not existing and run("git", "rev-parse", "HEAD", capture=True) != state["target"]:
-        raise ValueError("Main advanced after automatic preparation")
+    if not state["developer_tag"] and not commit:
+        branch = os.environ["BRANCH"]
+        head = run("git", "ls-remote", "--exit-code", "origin", f"refs/heads/{branch}", capture=True)
+        if head.split()[0] != state["target"]:
+            raise ValueError("Main advanced after automatic preparation")
     verify_packages(work, state)
     if not existing:
+        marker = npm_marker({name: state["packages"][name]["integrity"] for name in PACKAGE_NAMES})
         existing = json.loads(run("gh", "api", "--method", "POST", f"repos/{repo}/releases",
                                   "-f", f"tag_name={tag}", "-f", f"target_commitish={state['target']}",
                                   "-f", f"name=Evrima assets {state['version']}",
-                                  "-f", f"body=<!-- snapshot:{state['snapshot']} -->",
+                                  "-f", f"body=<!-- snapshot:{state['snapshot']} -->\n{marker}",
                                   "-F", "draft=true", capture=True))
     if not verify_release(existing, state):
         if not existing["draft"]:
@@ -473,13 +503,19 @@ def publish(work, repo):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("check-archive", "stage", "commit", "restore", "prepare", "publish"))
+    parser.add_argument("phase", choices=("viewer", "check-archive", "stage", "commit", "restore", "prepare", "publish"))
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "Violation-VON/evrima-assets"))
     args = parser.parse_args()
     args.work = args.work.resolve()
     args.work.mkdir(parents=True, exist_ok=True)
-    if args.phase == "check-archive":
+    if args.phase == "viewer":
+        release = latest()
+        require_complete(release, wait=True)
+        if not re.fullmatch(r"sha256:[0-9a-f]{64}", release["digest"] or ""):
+            raise ValueError("Missing or invalid release archive digest")
+        print(release["tag"], release["digest"].removeprefix("sha256:"))
+    elif args.phase == "check-archive":
         print("true" if archive_missing() else "false")
     elif args.phase == "stage":
         stage_snapshot(args.work)
