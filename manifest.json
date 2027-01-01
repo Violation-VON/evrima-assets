@@ -26,7 +26,7 @@
     "walls": "walls.json"
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v8-15e9ca042cc37f74f7d799265377a87190d570eb58e2464ae967e420a953bd5f-three-0.187.0-meshopt-1.3.0",
+  "extraction_fingerprint": "v9-de6c11770faec11c5d9ede200433b8a827f70816c4a06360ed031cde3001e34c",
   "files": [
     {
       "bytes": 1158032,
@@ -48334,19 +48334,14 @@
       "source_path": "Gateway runtime reflection"
     },
     {
-      "bytes": 1040463,
-      "path": "gastroliths/grid.json",
-      "source_path": "Gateway cooked landscape collision"
+      "bytes": 95251,
+      "path": "roads.json",
+      "source_path": "Gateway meshes and landscape collision"
     },
     {
-      "bytes": 355965,
-      "path": "gastroliths/patches.json",
-      "source_path": "Gateway cooked landscape collision"
-    },
-    {
-      "bytes": 6778,
-      "path": "walls.json",
-      "source_path": "Gateway perimeter spline meshes and FastGeo placements"
+      "bytes": 519874,
+      "path": "contours.json",
+      "source_path": "Gateway meshes and landscape collision"
     },
     {
       "bytes": 88790,
@@ -48359,14 +48354,19 @@
       "source_path": "Gateway meshes and landscape collision"
     },
     {
-      "bytes": 95251,
-      "path": "roads.json",
-      "source_path": "Gateway meshes and landscape collision"
+      "bytes": 6778,
+      "path": "walls.json",
+      "source_path": "Gateway perimeter spline meshes and FastGeo placements"
     },
     {
-      "bytes": 519874,
-      "path": "contours.json",
-      "source_path": "Gateway meshes and landscape collision"
+      "bytes": 1040463,
+      "path": "gastroliths/grid.json",
+      "source_path": "Gateway cooked landscape collision"
+    },
+    {
+      "bytes": 355965,
+      "path": "gastroliths/patches.json",
+      "source_path": "Gateway cooked landscape collision"
     }
   ],
   "schema_version": 11,
@@ -149166,6 +149166,16 @@
       ]
     }
   ],
+  "stage_fingerprints": {
+    "contours": "8ad3691a7928adf97847e865c86f8bf893c87e7db5ed0f05fe115780937651eb",
+    "freshwater": "39aadc029d24905db49e046ec4119d452fb693c2e2f8d71ddf8f98bedf3d7e6f",
+    "gameplay": "9a47425e6931c1e8b4177aaa1beb41e7d8159847fb92b21cfc7bf6f0f45796bd",
+    "gastroliths": "d296e99cb4e993534e8f8f4c62581fa019dcf22b31aa4ce1e60d027ae2845a65",
+    "models": "6b4c0ef79080f74c71c88102b14c3bf61e17f403b3c07872b02c21e010b7ecca",
+    "mud": "39aadc029d24905db49e046ec4119d452fb693c2e2f8d71ddf8f98bedf3d7e6f",
+    "roads": "3cc8bd177a616445c7d396772921af61cac05b348da216b60a356e9de9e539bb",
+    "walls": "77922c0d74b84093d0882d16b662ab5b86786aaa80938b4690d3957833e8c27b"
+  },
   "tools": {
     "aes_scanner_revision": "1c9017c23fa2717e3c1e8e5193bfa48d02cb3f8b",
     "cue4parse": {
