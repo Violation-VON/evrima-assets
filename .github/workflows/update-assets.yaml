@@ -38,6 +38,7 @@ jobs:
       release_ready: ${{ steps.release-artifact.conclusion == 'success' }}
     permissions:
       contents: write
+      actions: read
     steps:
       - name: Reuse prepared release
         if: inputs.resume_run_id != ''
@@ -46,7 +47,6 @@ jobs:
         if: inputs.resume_run_id == ''
         with:
           ref: ${{ github.event.repository.default_branch }}
-          fetch-depth: 2
           lfs: false
           ssh-key: ${{ secrets.DEPLOY_KEY }}
       - uses: actions/setup-python@v7.1.0
@@ -60,32 +60,27 @@ jobs:
           package-manager-cache: false
       - name: Fingerprint checked-out sources
         if: inputs.resume_run_id == ''
-        env:
-          PACKAGING_HASH: ${{ hashFiles('packages/data/package.json', 'packages/data/tsconfig.json', 'packages/data/**/*.json.d.ts', 'packages/data/src/index.ts', 'packages/data/src/freshwater.ts', 'packages/data/src/roads.ts', 'packages/data/src/mud.ts', 'packages/data/src/walls.ts', 'packages/data/src/gastroliths.ts', 'packages/models/package.json', 'packages/models/tsconfig.json', 'packages/models/src/models.ts', 'packages/models/src/index.ts', 'packages/models/src/download.ts', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py', 'tools/export_names.py') }}
         run: |
           $fingerprint = python tools/extraction_plan.py fingerprint
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "EVRIMA_EXTRACT_FINGERPRINT=v9-$fingerprint" >> $env:GITHUB_ENV
-          "EVRIMA_PACKAGING_FINGERPRINT=$env:PACKAGING_HASH" >> $env:GITHUB_ENV
       - name: Detect current client and server builds
-        if: inputs.resume_run_id == ''
+        if: inputs.resume_run_id == '' && github.event_name != 'push'
         id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          $published = if (Test-Path manifest.json) { Get-Content -Raw manifest.json | ConvertFrom-Json } else { $null }
-          $manual = $env:GITHUB_EVENT_NAME -eq 'workflow_dispatch'
-          if (!$manual) {
-            $eligible = python tools/release_assets.py check-source --work $env:RUNNER_TEMP
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          $options = @()
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') {
+            $options += '--force'
+          } else {
+            $missing = python tools/release_assets.py check-archive --work $work
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            if ($eligible -ne 'true') {
-              Write-Host 'Waiting for a developer release tag.'
-              exit 0
-            }
+            if ($missing -eq 'true') { $options += '--force' }
           }
-          python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase build --force
+          python tools/pipeline.py --work $work --phase build @options
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $outputs = Get-Content -Raw $env:GITHUB_OUTPUT | ConvertFrom-StringData
-          $changed = $published.build_id -ne $outputs.client_build_id -or $published.server_build_id -ne $outputs.build_id -or $published.client_manifest -ne $outputs.client_manifest
-          "needed=$($manual -or $env:GITHUB_EVENT_NAME -eq 'push' -or $changed)".ToLowerInvariant() >> $env:GITHUB_OUTPUT
       - name: Restore extracted assets
         if: steps.build.outputs.needed == 'true' && inputs.force != true
         id: snapshot-cache
@@ -275,30 +270,33 @@ jobs:
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
           python tools/generate_packages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Prepare coordinated release
-        id: prepare-release
-        if: steps.build.outputs.needed == 'true' && github.event_name != 'workflow_dispatch'
+      - name: Stage generated data and checksum
+        id: stage
+        if: github.event_name == 'schedule' && steps.build.outputs.needed == 'true'
         env:
-          RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
-        run: |
-          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          python tools/release_assets.py prepare --work $work
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Record unchanged asset snapshot
-        if: steps.prepare-release.outputs.unchanged == 'true'
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release_assets.py stage --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+      - name: Preserve unpublished characters before committing the snapshot
+        if: steps.stage.outputs.upload != ''
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: characters-${{ steps.stage.outputs.upload }}
+          path: ${{ runner.temp }}/evrima-assets/characters.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+      - name: Commit prepared snapshot
+        if: steps.stage.outcome == 'success'
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          git add -- manifest.json release.json
-          git diff --cached --quiet
-          if ($LASTEXITCODE -eq 0) { exit 0 }
-          if ($LASTEXITCODE -ne 1) { exit $LASTEXITCODE }
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "chore(assets): record unchanged upstream snapshot"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git push origin "HEAD:refs/heads/$env:BRANCH"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        run: python tools/release_assets.py commit --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+      - name: Prepare coordinated release from committed files
+        id: prepare-release
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
+        run: python tools/release_assets.py prepare --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
       - name: Upload release handoff
         id: release-artifact
         if: steps.prepare-release.outputs.ready == 'true'
@@ -370,16 +368,6 @@ jobs:
           remote=$(git ls-remote --exit-code origin "refs/heads/$BRANCH")
           [[ "${remote%%[[:space:]]*}" == "$(git rev-parse HEAD)" ]]
           python tools/release_assets.py publish --work "${RUNNER_TEMP}/evrima-npm"
-      - name: Commit published snapshot
-        env:
-          BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- assets packages/data packages/models manifest.json release.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore(assets): record coordinated release"
-          git push origin "HEAD:refs/heads/$BRANCH"
 
   deploy:
     needs: [extract, publish]
@@ -401,8 +389,16 @@ jobs:
           lfs: false
       - name: Check published viewer version
         id: viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(jq -er .version release.json)
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest")
+          tag=$(jq -er .tag_name <<< "$release")
+          version=${tag#v}
+          checksum=$(jq -er '.assets[] | select(.name == "characters.tar.gz") | .digest | ltrimstr("sha256:")' <<< "$release")
+          echo "checksum=$checksum" >> "$GITHUB_OUTPUT"
+          git fetch --no-tags --depth=1 origin "refs/tags/$tag"
+          git checkout --detach FETCH_HEAD
           revision=$(git rev-parse HEAD:site)
           if curl -fsS --max-time 15 "https://violation-von.github.io/evrima-assets/viewer.json?check=$(date +%s)" |
             jq -e --arg version "$version" --arg revision "$revision" '.version == $version and .revision == $revision' > /dev/null; then
@@ -420,13 +416,14 @@ jobs:
       - name: Build Vite viewer from the released archive
         if: steps.viewer.outputs.needed == 'true'
         env:
+          CHECKSUM: ${{ steps.viewer.outputs.checksum }}
           VERSION: ${{ steps.viewer.outputs.version }}
           REVISION: ${{ steps.viewer.outputs.revision }}
           GH_TOKEN: ${{ github.token }}
         run: |
           npm ci --prefix site --ignore-scripts --no-audit --no-fund
           gh release download "v$VERSION" --pattern characters.tar.gz --dir "$RUNNER_TEMP"
-          echo "$(jq -er .archive.sha256 release.json)  $RUNNER_TEMP/characters.tar.gz" | sha256sum -c
+          echo "$CHECKSUM  $RUNNER_TEMP/characters.tar.gz" | sha256sum -c
           mkdir -p site/public
           tar -xzf "$RUNNER_TEMP/characters.tar.gz" -C site/public --strip-components=1
           npm run build --prefix site

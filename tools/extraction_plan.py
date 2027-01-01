@@ -85,7 +85,7 @@ if __name__ == "__main__":
         path = ROOT / "manifest.json"
         previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         current = fingerprints(os.environ["SERVER_BUILD"], os.environ["CLIENT_BUILD_ID"], os.environ["CLIENT_MANIFEST"])
-        force = os.environ["FORCE"].lower() == "true" or not (ROOT / "release.json").exists()
+        force = os.environ["FORCE"].lower() == "true"
         dirty = changed(previous, current, force)
         restore_or_rebuild(Path(sys.argv[2]), dirty)
         print("Rebuild:", sorted(dirty), "Reuse:", sorted(current.keys() - dirty))
