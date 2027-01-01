@@ -222,6 +222,7 @@ def build_packages(stage, manifest_path, output, version, archive):
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(declaration, destination)
         shutil.copytree(source / "dist", package / "dist")
+        shutil.copyfile(source / "README.md", package / "README.md")
         metadata = read(source / "package.json")
         metadata["version"] = version
         write(package / "package.json", metadata)

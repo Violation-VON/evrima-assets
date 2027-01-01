@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Typed Evrima gameplay data",
+  "keywords": ["the-isle", "evrima", "game-data", "map", "typescript"],
+  "homepage": "https://github.com/Violation-VON/evrima-assets/tree/main/packages/data#readme",
+  "bugs": {"url": "https://github.com/Violation-VON/evrima-assets/issues"},
   "files": ["dist", "freshwater.json", "mud.json", "roads.json", "contours.json", "walls.json", "characters.json", "mutations.json", "zones.json", "zones", "*.json.d.ts", "gastroliths"],
   "exports": {
     ".": {
@@ -52,7 +55,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Violation-VON/evrima-assets.git"
+    "url": "https://github.com/Violation-VON/evrima-assets.git",
+    "directory": "packages/data"
   },
   "publishConfig": {"access": "public"}
 }

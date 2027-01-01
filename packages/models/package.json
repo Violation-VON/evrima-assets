@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Complete Evrima character meshes, textures and animations",
+  "keywords": ["the-isle", "evrima", "3d", "gltf", "glb", "animation", "textures", "typescript"],
+  "homepage": "https://github.com/Violation-VON/evrima-assets/tree/main/packages/models#readme",
+  "bugs": {"url": "https://github.com/Violation-VON/evrima-assets/issues"},
   "files": [
     "dist",
     "characters.sha256"
@@ -22,7 +25,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Violation-VON/evrima-assets.git"
+    "url": "https://github.com/Violation-VON/evrima-assets.git",
+    "directory": "packages/models"
   },
   "publishConfig": {
     "access": "public"
