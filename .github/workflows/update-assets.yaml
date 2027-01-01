@@ -32,6 +32,8 @@ on:
       - 'packages/data/src/gastroliths.ts'
       - 'packages/data/src/freshwater.ts'
       - 'packages/data/freshwater.json.d.ts'
+      - 'packages/data/src/mud.ts'
+      - 'packages/data/mud.json.d.ts'
       - 'packages/data/src/walls.ts'
       - 'packages/data/walls.json.d.ts'
       - 'packages/data/package.json'
@@ -96,7 +98,7 @@ jobs:
         if: inputs.resume_run_id == ''
         env:
           EXTRACT_HASH: ${{ hashFiles('tools/extract_gateway.py', 'tools/extract_walls.py', 'tools/extract_surfaces.py', 'tools/simplify_coverage.py', 'tools/extract_gastroliths.py', 'tools/decode_gateway_gravel.py', 'tools/gastrolith_patches.py', 'tools/gastrolith-requirements.txt', 'tools/pipeline.py', 'tools/asset_metadata.py', 'tools/web_catalog.py', 'tools/web_codecs.py', 'tools/meshopt.mjs', 'tools/animations.mjs', 'tools/extract-native-data.lua', 'tools/config.json', 'tools/build-*.ps1', 'tools/native-discovery.cs') }}
-          PACKAGING_HASH: ${{ hashFiles('packages/data/package.json', 'packages/data/tsconfig.json', 'packages/data/**/*.json.d.ts', 'packages/data/src/index.ts', 'packages/data/src/freshwater.ts', 'packages/data/src/walls.ts', 'packages/data/src/gastroliths.ts', 'packages/models/package.json', 'packages/models/tsconfig.json', 'packages/models/src/models.ts', 'packages/models/src/index.ts', 'packages/models/src/download.ts', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py', 'tools/export_names.py') }}
+          PACKAGING_HASH: ${{ hashFiles('packages/data/package.json', 'packages/data/tsconfig.json', 'packages/data/**/*.json.d.ts', 'packages/data/src/index.ts', 'packages/data/src/freshwater.ts', 'packages/data/src/mud.ts', 'packages/data/src/walls.ts', 'packages/data/src/gastroliths.ts', 'packages/models/package.json', 'packages/models/tsconfig.json', 'packages/models/src/models.ts', 'packages/models/src/index.ts', 'packages/models/src/download.ts', 'package.json', 'package-lock.json', 'tools/generate_packages.py', 'tools/release_assets.py', 'tools/export_names.py') }}
         run: |
           "EVRIMA_EXTRACT_FINGERPRINT=v8-$env:EXTRACT_HASH-three-$env:THREE_VERSION-meshopt-$env:MESHOPT_VERSION" >> $env:GITHUB_ENV
           "EVRIMA_PACKAGING_FINGERPRINT=$env:PACKAGING_HASH" >> $env:GITHUB_ENV

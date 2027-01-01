@@ -131,7 +131,7 @@ $dispatch = @'
                     }
                     if (kind is "SplineMeshComponent" or "SceneComponent" or "SplineComponent"
                         || (kind == "StaticMeshComponent" && pointer.Name.Text == "PlaneOverWater")
-                        || kind is "BP_AquaticSurface_Lake_C" or "BP_AquaticSurface_Lake_Swamp_C")
+                        || kind is "BP_AquaticSurface_Lake_C" or "BP_AquaticSurface_Lake_Swamp_C" or "BP_AquaticSurface_Mud_C")
                     {
                         var obj = pointer.Object.Value;
                         if (obj == null) continue;

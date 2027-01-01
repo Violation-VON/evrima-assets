@@ -66,7 +66,29 @@ def smooth(polygons, radius):
         output.append(smoothed)
     return output
 
-def simplify(features, tolerance, cell_size, radius):
+def smooth_mud(polygons, cell_size, spacing):
+    """Resample smoothed rings while preserving their original areas."""
+    def area(p):
+        return abs(np.sum(p[:,0]*np.roll(p[:,1],1)-p[:,1]*np.roll(p[:,0],1)))/2
+
+    def soften(ring):
+
+        p=ring[:-1]
+        # Smooth equally spaced samples cyclically. Preserve small patches with
+        # at least six samples, even if a coarse simplifier would leave a triangle.
+        n=max(6,int(np.ceil(len(p)*cell_size/spacing)))
+        q=p.copy()
+        for _ in range(6):
+            q+=(np.roll(q,1,axis=0)+np.roll(q,-1,axis=0)-2*q)*.2
+        arc=np.linspace(0,len(p),n,endpoint=False)
+        q=np.array([np.interp(arc,np.arange(len(p)),axis,period=len(p)) for axis in q.T]).T
+        centre=q.mean(axis=0)
+        q=centre+(q-centre)*np.sqrt(area(p)/max(area(q),1))
+        q=np.rint(q)
+        return np.vstack([q,q[0]])
+    return [[soften(ring) for ring in polygon] for polygon in polygons]
+
+def simplify(features, tolerance, cell_size, radius, mud=False):
     # Node collinear raster edges at the original grid spacing, so adjacent
     # polygons carry identical vertices along shared boundaries.
     source_polygons=[]
@@ -122,14 +144,17 @@ def simplify(features, tolerance, cell_size, radius):
         base_rings=rings(base)
         # Validate rounding and adjacency after rounding to game centimetres.
         # If rounding violates the coverage, reduce the smoothing radius.
-        for factor in (1,0.5,0.25,0.125,0):
-            candidate=collection(smooth(base_rings,radius*factor))
+        for factor in ((1,0.8,0.6,0) if mud else (1,0.5,0.25,0.125,0)):
+            if mud:
+                candidate=collection(smooth_mud(source_polygons,cell_size,radius*factor) if factor else base_rings)
+            else:
+                candidate=collection(smooth(base_rings,radius*factor))
             g=load(candidate)
             acceptable=g and valid(ctx,g,0,None)==1 and all(p.IsValid() and not p.IsEmpty() for p in candidate)
             if g:
                 destroy(ctx,g)
             if acceptable:
-                print("Shoreline smoothing radius (cm):",radius*factor)
+                print("Surface smoothing parameter (cm):",radius*factor)
                 break
         else:
             raise ValueError("Invalid rounded coverage")
