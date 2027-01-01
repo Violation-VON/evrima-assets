@@ -1,3 +1,5 @@
+export * from "./geometry.js";
+export * from "./diet.js";
 export * from "./characters.js";
 export * from "./mutations.js";
 export * from "./zones.js";

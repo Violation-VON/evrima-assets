@@ -1,6 +1,6 @@
 // Generated from extracted game data. Do not edit by hand.
 
-import { Diet } from "./characters.js";
+import { Diet } from "./diet.js";
 
 /** Represents a native mutation definition. */
 export interface Mutation {

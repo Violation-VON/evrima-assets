@@ -38,14 +38,7 @@ def data_literal(value):
 
 def generate_data(data, output):
     src = output / "src"
-    write(src / "characters.ts", HEADER + """/** Represents dietary classifications and mutation diet restrictions. */
-export const enum Diet {
-    HERBIVORE = "herbivore",
-    OMNIVORE = "omnivore",
-    CARNIVORE = "carnivore",
-    /** Indicates no dietary restriction. */
-    ANY = "any",
-}
+    write(src / "characters.ts", HEADER + """import { Diet } from "./diet.js";
 
 /** Represents a character species. */
 export interface Character {
@@ -56,7 +49,7 @@ export interface Character {
 
 /** Character metadata indexed by species identifier. */
 export const characters = """ + data_literal(data["characters"]) + " satisfies Record<string, Character>;\n")
-    write(src / "mutations.ts", HEADER + """import { Diet } from "./characters.js";
+    write(src / "mutations.ts", HEADER + """import { Diet } from "./diet.js";
 
 /** Represents a native mutation definition. */
 export interface Mutation {
@@ -86,27 +79,13 @@ export const mutations = """ + data_literal(data["mutations"]) + " satisfies Rec
         "patrolZones": "Patrol zones",
         "sanctuaries": "Sanctuaries",
     }
-    write(src / "zones.ts", HEADER + """/** Represents longitude (X), latitude (Y), and altitude (Z) in Unreal Engine units. */
-export type Vector = [x: number, y: number, z: number];
-
-/** Represents Euler angles in degrees, applied in yaw, pitch, roll order. */
-export interface Rotation {
-    /** Rotation about the Y axis; positive angles pitch upwards. */
-    pitch: number;
-    /**
-     * Rotation about the Z axis, clockwise when viewed from above.
-     * East is 0°, south 90°, west ±180°, and north -90°.
-     */
-    yaw: number;
-    /** Rotation about the X axis; positive angles roll clockwise when viewed along +X. */
-    roll: number;
-}
+    write(src / "zones.ts", HEADER + """import type { Rotation, Vector3 } from "./geometry.js";
 
 /** Represents spherical zone geometry. */
 export interface Sphere {
     type: "sphere";
     /** World-space center. */
-    center: Vector;
+    center: Vector3;
     /** Scaled radius in Unreal Engine units. */
     radius: number;
 }
@@ -115,9 +94,9 @@ export interface Sphere {
 export interface Box {
     type: "box";
     /** World-space center. */
-    center: Vector;
+    center: Vector3;
     /** Scaled half-lengths along the box's local axes. */
-    halfExtent: Vector;
+    halfExtent: Vector3;
     /** World-space orientation. */
     rotation: Rotation;
 }
@@ -136,11 +115,11 @@ export interface SplinePoint {
     /** Native spline input key. */
     key: number;
     /** World-space position. */
-    position: Vector;
+    position: Vector3;
     /** Incoming tangent in world units per input key. */
-    arriveTangent: Vector;
+    arriveTangent: Vector3;
     /** Outgoing tangent in world units per input key. */
-    leaveTangent: Vector;
+    leaveTangent: Vector3;
     type: SplinePointType;
 }
 
@@ -246,7 +225,7 @@ def generate_models(manifest, output):
 def generate_contours(output, sea_level):
     if type(sea_level) not in (int, float):
         raise ValueError("Invalid sea level")
-    write(output / "src/contours.ts", HEADER + f'''import type {{ Vector2 }} from "./gastroliths.js";
+    write(output / "src/contours.ts", HEADER + f'''import type {{ Vector2 }} from "./geometry.js";
 
 /** Sea level in Unreal Engine units. */
 export const SEA_LEVEL = {literal(sea_level)};

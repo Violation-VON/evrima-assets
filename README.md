@@ -51,7 +51,7 @@ Zone exports enumerate the native `TIMigrationManager.AllEdibleSpawners` registr
 
 ## npm packages
 
-`@evrima-assets/data` exports browser-safe, dependency-free ESM generated from the native gameplay JSON and the asset catalogue. TypeScript interfaces live with their corresponding modules. The generated dictionaries retain their exact keys (for example, `keyof typeof characters`), and the diet enum uses `Diet.HERBIVORE`, `Diet.OMNIVORE`, and `Diet.CARNIVORE`. The binary paths are relative to the models package and are not rewritten to a CDN URL.
+`@evrima-assets/data` exports browser-safe, dependency-free ESM generated from the native gameplay JSON and the asset catalogue. Shared types (`Vector2`, `Vector3`, `Rotation`, and `Diet`) and dataset-specific types are exported from the package root. `Vector` remains an alias for `Vector3`. The generated dictionaries retain their exact keys (for example, `keyof typeof characters`), and the diet enum uses `Diet.HERBIVORE`, `Diet.OMNIVORE`, and `Diet.CARNIVORE`. The binary paths are relative to the models package and are not rewritten to a CDN URL.
 
 ```ts
 import { characters, Diet, mutations, migrationZones, patrolZones, sanctuaries } from "@evrima-assets/data";

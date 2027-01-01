@@ -1,4 +1,4 @@
-import type { Vector2 } from "./gastroliths.js";
+import type { Vector2 } from "./geometry.js";
 
 /** Represents a route through Gateway. */
 export interface Road {
