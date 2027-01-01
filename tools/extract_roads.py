@@ -184,10 +184,9 @@ def features(original):
         yield {"type":layer, "coordinates":np.rint(line).astype(int).tolist()}
 
 
-def routes(root, cooked, records, rows, grid, mask):
+def routes(root, cooked, records, rows, grid, mask, sea_level):
     objects = {name:props for _,name,props in rows}
     z,origin,step = grid
-    sea_level = world("BP_AquaticSurfaceOcean.PlaneOverWater", objects)[2,3]
     wet = (mask != 0) | (z < sea_level)
     data = materials(root, cooked)
     if not np.allclose(origin,data[1]) or not np.allclose(step,data[2]):

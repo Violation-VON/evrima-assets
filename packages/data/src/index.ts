@@ -6,3 +6,5 @@ export * from "./walls.js";
 export * from "./freshwater.js";
 export * from "./mud.js";
 export * from "./roads.js";
+export * from "./contours.js";
+export * from "./map.js";
