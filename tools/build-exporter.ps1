@@ -114,7 +114,32 @@ $dispatch = @'
                 for (var i = 0; i < pkg.ExportMapLength; i++)
                 {
                     var pointer = new FPackageIndex(pkg, i + 1).ResolvedObject;
-                    if (pointer?.Object is null || pointer.Class?.Name.Text != "LandscapeHeightfieldCollisionComponent") continue;
+                    if (pointer?.Object is null) continue;
+                    var kind = pointer.Class?.Name.Text;
+                    if (kind == "FastGeoContainer")
+                    {
+                        if (pointer.Object.Value is not CUE4Parse.UE4.Assets.Exports.FastGeoStreaming.UFastGeoContainer geo)
+                            throw new InvalidOperationException("Failed to load " + pointer.Name.Text);
+                        foreach (var cluster in geo.ComponentClusters ?? [])
+                        foreach (var mesh in cluster.StaticMeshComponents)
+                        {
+                            var id = mesh.SceneProxyDesc.StaticMeshSceneProxyDesc?.StaticMesh?.ResolvedObject?.Name.Text ?? "";
+                            if (id.StartsWith("SM_Perimeter_Wall", StringComparison.Ordinal) || id == "SM_Perimeter_Door_Frame")
+                                entries.Add(new { id, mesh.WorldTransform, mesh.LocalBounds, mesh.WorldBounds });
+                        }
+                        continue;
+                    }
+                    if (kind is "SplineMeshComponent" or "SceneComponent")
+                    {
+                        var obj = pointer.Object.Value;
+                        if (obj == null) continue;
+                        var props = obj.Properties.Where(p => p.Name.Text is
+                            "RelativeLocation" or "RelativeRotation" or "RelativeScale3D" or "AttachParent" or
+                            "StaticMesh" or "SplineParams" or "SplineUpDir" or "bSmoothInterpRollScale").ToArray();
+                        entries.Add(new { kind, path = obj.GetPathName(), props });
+                        continue;
+                    }
+                    if (kind != "LandscapeHeightfieldCollisionComponent") continue;
                     if (pointer.Object.Value is not CUE4Parse.UE4.Assets.Exports.Component.Landscape.ULandscapeHeightfieldCollisionComponent component)
                         throw new InvalidOperationException("Failed to load collision component " + pointer.Name.Text);
                     var materials = component.GetOrDefault<FPackageIndex[]>("CookedPhysicalMaterials", []);
