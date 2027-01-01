@@ -44,7 +44,7 @@ def terrain(root, cooked):
     return z, origin, step
 
 
-def extract(z, origin, step, rows):
+def extract(z, origin, step, rows, mud=False):
     objects = {name:props for _,name,props in rows}
     mask = np.zeros(z.shape, np.uint8)
     def triangle(a,b,c,code):
@@ -105,7 +105,7 @@ def extract(z, origin, step, rows):
         layer.CreateField(ogr.FieldDefn("type",ogr.OFTInteger))
         gdal.Polygonize(band,band,layer,0)
         for f in layer:
-            name = {1:"lake", 2:"river", 3:"swamp"}[f.GetField(0)]
+            name = "mud" if mud else {1:"lake", 2:"river", 3:"swamp"}[f.GetField(0)]
             geom=f.GetGeometryRef().MakeValid()
             stack=[geom]
             while stack:
@@ -115,6 +115,9 @@ def extract(z, origin, step, rows):
                 elif g.GetGeometryCount():
                     stack.extend(c.Clone() for c in g)
 
+    if mud:
+        surface("BP_AquaticSurface_Mud_C")
+        return [rings for _,rings in simplify(list(polygons()),280,step[0],800, mud=True)]
     surface("BP_AquaticSurface_Lake_Swamp_C")
     mask[mask==1]=3
     surface("BP_AquaticSurface_Lake_C")
@@ -140,3 +143,4 @@ if __name__ == "__main__":
              {v["Name"]:v["Tag"] for v in r["props"]}) for r in records if "kind" in r]
     grid = terrain(root, cooked)
     write(root / "freshwater.json", extract(*grid, rows))
+    write(root / "mud.json", extract(*grid, rows, mud=True))
