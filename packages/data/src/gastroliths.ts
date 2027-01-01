@@ -1,5 +1,4 @@
-/** Represents an X/Y coordinate or dimension pair. */
-export type Vector2 = [x: number, y: number];
+import type { Vector2 } from "./geometry.js";
 
 /** Represents zero-based column indices, start inclusive and end exclusive. */
 export type GridInterval = [start: number, end: number];

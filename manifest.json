@@ -26,7 +26,7 @@
     "walls": "walls.json"
   },
   "engine": "GAME_UE5_6",
-  "extraction_fingerprint": "v9-2ba46e1e1eae6a66d31345a7ca4035f8cbbd90f8444306d07946ab76f8a210bd",
+  "extraction_fingerprint": "v9-418365b544896700683c811dda50b8909e86e33f95da31bc3657e51ea64c26c4",
   "files": [
     {
       "bytes": 1158032,
@@ -149169,7 +149169,7 @@
   "stage_fingerprints": {
     "contours": "f8e28b23a5b5d9b1c6306073007c66562d00cad297a2f9c42c9fb0ea893ebcb3",
     "freshwater": "4a59aadbedbb3b3d9663008d7eaa3dbcc64e64062cc64a29cbf38ac2c5d66996",
-    "gameplay": "8124fa225120c691c8c471ba71d19d6fcb2433e669401d2fecf1428f39c529b3",
+    "gameplay": "6beb8e900f20a5ac97e4b350b4dc9676866720796c1e9a6b17246d33a943fd8b",
     "gastroliths": "cffe0bd2769b9eb63b0a0f6441e37a3ac8de32ddfd13b3a6b7a4d48ae8c744e9",
     "models": "e4f667d12d4e9002f8f08530c4f458cb7e32e2b81e5654aa8348145490684c7f",
     "mud": "4a59aadbedbb3b3d9663008d7eaa3dbcc64e64062cc64a29cbf38ac2c5d66996",

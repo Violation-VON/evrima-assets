@@ -1,26 +1,12 @@
 // Generated from extracted game data. Do not edit by hand.
 
-/** Represents longitude (X), latitude (Y), and altitude (Z) in Unreal Engine units. */
-export type Vector = [x: number, y: number, z: number];
-
-/** Represents Euler angles in degrees, applied in yaw, pitch, roll order. */
-export interface Rotation {
-    /** Rotation about the Y axis; positive angles pitch upwards. */
-    pitch: number;
-    /**
-     * Rotation about the Z axis, clockwise when viewed from above.
-     * East is 0°, south 90°, west ±180°, and north -90°.
-     */
-    yaw: number;
-    /** Rotation about the X axis; positive angles roll clockwise when viewed along +X. */
-    roll: number;
-}
+import type { Rotation, Vector3 } from "./geometry.js";
 
 /** Represents spherical zone geometry. */
 export interface Sphere {
     type: "sphere";
     /** World-space center. */
-    center: Vector;
+    center: Vector3;
     /** Scaled radius in Unreal Engine units. */
     radius: number;
 }
@@ -29,9 +15,9 @@ export interface Sphere {
 export interface Box {
     type: "box";
     /** World-space center. */
-    center: Vector;
+    center: Vector3;
     /** Scaled half-lengths along the box's local axes. */
-    halfExtent: Vector;
+    halfExtent: Vector3;
     /** World-space orientation. */
     rotation: Rotation;
 }
@@ -50,11 +36,11 @@ export interface SplinePoint {
     /** Native spline input key. */
     key: number;
     /** World-space position. */
-    position: Vector;
+    position: Vector3;
     /** Incoming tangent in world units per input key. */
-    arriveTangent: Vector;
+    arriveTangent: Vector3;
     /** Outgoing tangent in world units per input key. */
-    leaveTangent: Vector;
+    leaveTangent: Vector3;
     type: SplinePointType;
 }
 

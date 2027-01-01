@@ -1,4 +1,4 @@
-import type { Vector2 } from "./gastroliths.js";
+import type { Vector2 } from "./geometry.js";
 
 /** Represents Gateway perimeter geometry. */
 export interface Walls {
