@@ -7,6 +7,7 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import landscape
 from scene import import_roots as scene_stages
 
 SPAN = 12192
@@ -36,6 +37,7 @@ def load_scene(root):
             print(f'Importing stage {i+1}/{len(stages)}', flush=True)
         imported(stage)
     bpy.context.view_layer.update()
+    landscape.apply(root)
     images = [im for im in bpy.data.images if im.source == 'FILE']
     missing = [im.name for im in images if not im.packed_file
                and not Path(bpy.path.abspath(im.filepath)).is_file()]

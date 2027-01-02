@@ -26,7 +26,7 @@ runs:
       id: cli
       with:
         path: ${{ runner.temp }}/evrima-cli
-        key: aerial-cli-v1-${{ hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/aerial/world.cs', 'tools/build-exporter.ps1', 'tools/native-discovery.cs', 'tools/build-models.ps1', 'tools/config.json') }}
+        key: aerial-cli-v1-${{ hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/aerial/world.cs', 'tools/aerial/landscape.cs', 'tools/build-exporter.ps1', 'tools/native-discovery.cs', 'tools/build-models.ps1', 'tools/config.json') }}
     - if: steps.scene.outputs.format == 'loose' && steps.cli.outputs.cache-hit != 'true'
       shell: pwsh
       run: ./tools/aerial/build.ps1
@@ -56,7 +56,7 @@ runs:
         python -m pip install Pillow==13.0.0
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         Set-Location tools/aerial
-        python -c "import os; from stitch import Path, stitch; from PIL import Image; p=Path(os.environ['RUNNER_TEMP'])/'evrima-assets/output'; stitch(p,2,64); im=Image.open(p/'Gateway-aerial.png'); assert im.size==(128,128); r,g,b=im.getpixel((64,64)); assert g>r; r,g,b=im.getpixel((0,0)); assert b>r"
+        python -c "import os; from stitch import Path, stitch; from PIL import Image; p=Path(os.environ['RUNNER_TEMP'])/'evrima-assets/output'; stitch(p,2,64); im=Image.open(p/'Gateway-aerial.png'); assert im.size==(128,128); r,g,b=im.getpixel((43,64)); assert g>r; r,g,b=im.getpixel((85,64)); assert r>g; r,g,b=im.getpixel((0,0)); assert b>r"
     - name: Assemble 38400 by 38400 PNG
       if: inputs.mode == 'full'
       shell: pwsh

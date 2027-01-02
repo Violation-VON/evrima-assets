@@ -197,7 +197,7 @@ jobs:
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-${{ env.AERIAL_MODE != 'off' && format('aerial-{0}-', hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/aerial/world.cs')) || '' }}${{ hashFiles('tools/build-exporter.ps1', 'tools/build-models.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
+          key: evrima-cli-${{ env.AERIAL_MODE != 'off' && format('aerial-{0}-', hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/aerial/world.cs', 'tools/aerial/landscape.cs')) || '' }}${{ hashFiles('tools/build-exporter.ps1', 'tools/build-models.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
       - name: Build exporter with ACL
         if: steps.extraction.outputs.stages != '' && steps.cli-cache.outputs.cache-hit != 'true'
         run: |
@@ -208,7 +208,7 @@ jobs:
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-${{ env.AERIAL_MODE != 'off' && format('aerial-{0}-', hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/aerial/world.cs')) || '' }}${{ hashFiles('tools/build-exporter.ps1', 'tools/build-models.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
+          key: evrima-cli-${{ env.AERIAL_MODE != 'off' && format('aerial-{0}-', hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/aerial/world.cs', 'tools/aerial/landscape.cs')) || '' }}${{ hashFiles('tools/build-exporter.ps1', 'tools/build-models.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
       - name: Restore AES scanner
         if: steps.extraction.outputs.stages != ''
         id: scanner-cache
