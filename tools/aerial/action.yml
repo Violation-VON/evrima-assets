@@ -1,0 +1,78 @@
+name: Render a prepared Gateway world
+description: Render a readable scene already present on this runner
+inputs:
+  mode:
+    description: preview, full, or test
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Check render mode
+      shell: pwsh
+      env:
+        MODE: ${{ inputs.mode }}
+      run: |
+        if ($env:MODE -notin @('preview', 'full', 'test')) { throw 'Unknown render mode' }
+    - name: Check scene layout
+      id: scene
+      shell: pwsh
+      run: python tools/aerial/scene.py "$env:RUNNER_TEMP/evrima-assets/input" >> $env:GITHUB_OUTPUT
+    - uses: actions/setup-dotnet@v6.1.0
+      if: steps.scene.outputs.format == 'loose'
+      with:
+        dotnet-version: '10.0.x'
+    - uses: actions/cache@v6.1.0
+      if: steps.scene.outputs.format == 'loose'
+      id: cli
+      with:
+        path: ${{ runner.temp }}/evrima-cli
+        key: aerial-cli-v1-${{ hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/build-models.ps1', 'tools/config.json') }}
+    - if: steps.scene.outputs.format == 'loose' && steps.cli.outputs.cache-hit != 'true'
+      shell: pwsh
+      run: ./tools/aerial/build.ps1
+    - name: Prepare textured scene
+      if: steps.scene.outputs.format == 'loose'
+      shell: pwsh
+      run: python tools/aerial/export.py "$env:RUNNER_TEMP/evrima-assets"
+    - name: Render orthographic overview and requested detail
+      env:
+        MODE: ${{ inputs.mode }}
+      shell: pwsh
+      run: |
+        $env:SCENE = "$env:RUNNER_TEMP/evrima-assets/input"
+        if ('${{ steps.scene.outputs.format }}' -eq 'loose') { $env:SCENE = "$env:RUNNER_TEMP/evrima-assets/scene" }
+        choco install blender --version=4.5.3 -y --no-progress
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        $exe = Get-ChildItem 'C:/Program Files/Blender Foundation' -Filter blender.exe -Recurse | Select-Object -First 1
+        if ($env:MODE -eq 'test') {
+          & $exe.FullName --background --factory-startup --python-exit-code 1 --python tools/aerial/check_scene.py -- "$env:SCENE" "$env:RUNNER_TEMP/evrima-assets/output"
+        } else {
+          & $exe.FullName --background --factory-startup --python-exit-code 1 --python tools/aerial/render.py -- "$env:SCENE" "$env:RUNNER_TEMP/evrima-assets/output" $env:MODE
+        }
+    - name: Check stitched fixture
+      if: inputs.mode == 'test'
+      shell: pwsh
+      run: |
+        python -m pip install Pillow==13.0.0
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Set-Location tools/aerial
+        python -c "import os; from stitch import Path, stitch; from PIL import Image; p=Path(os.environ['RUNNER_TEMP'])/'evrima-assets/output'; stitch(p,2,64); im=Image.open(p/'Gateway-aerial.png'); assert im.size==(128,128); r,g,b=im.getpixel((64,64)); assert g>r; r,g,b=im.getpixel((0,0)); assert b>r"
+    - name: Assemble 38400 by 38400 PNG
+      if: inputs.mode == 'full'
+      shell: pwsh
+      run: |
+        python -m pip install Pillow==13.0.0
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        python tools/aerial/stitch.py "$env:RUNNER_TEMP/evrima-assets/output"
+    - uses: actions/upload-artifact@v7.0.2
+      if: inputs.mode != 'test'
+      with:
+        name: gateway-aerial-${{ inputs.mode }}
+        if-no-files-found: error
+        compression-level: 0
+        path: |
+          ${{ runner.temp }}/evrima-assets/output/overview.png
+          ${{ runner.temp }}/evrima-assets/output/port.png
+          ${{ runner.temp }}/evrima-assets/output/enclosure.png
+          ${{ runner.temp }}/evrima-assets/output/forest.png
+          ${{ runner.temp }}/evrima-assets/output/Gateway-aerial.png

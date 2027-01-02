@@ -1,25 +1,9 @@
-name: Gateway aerial map
-on:
-  push:
-    branches: [map/gateway-aerial]
-  workflow_dispatch:
-    inputs:
-      mode:
-        description: Render size
-        type: choice
-        options: [preview, full, test]
-        default: preview
+name: Gateway aerial renderer test
+on: workflow_dispatch
 permissions:
   contents: read
-  actions: read
-concurrency:
-  group: evrima-assets-${{ github.repository }}
-  cancel-in-progress: false
-  queue: max
-
 jobs:
   test:
-    if: (inputs.mode || 'test') == 'test'
     runs-on: windows-2025
     steps:
       - uses: actions/checkout@v7.0.1
@@ -43,9 +27,8 @@ jobs:
           retention-days: 1
   aerial:
     needs: test
-    if: always() && !cancelled() && (needs.test.result == 'success' || needs.test.result == 'skipped')
     runs-on: windows-2025
-    timeout-minutes: 115
+    timeout-minutes: 15
     defaults:
       run:
         shell: pwsh
@@ -56,96 +39,10 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.13'
-      - run: |
-          "WORK=$(Join-Path $env:RUNNER_TEMP 'evrima-assets')" >> $env:GITHUB_ENV
-      - name: Resolve current client manifest
-        if: (inputs.mode || 'test') != 'test'
-        id: build
-        run: python tools/pipeline.py --phase build --work $env:WORK --force
-      - name: Find a matching readable Gateway world
-        if: (inputs.mode || 'test') != 'test'
-        id: world
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
-        run: python tools/aerial/scene.py resolve $env:CLIENT_MANIFEST
       - uses: actions/download-artifact@v8.0.2
-        if: (inputs.mode || 'test') != 'test'
-        with:
-          artifact-ids: ${{ steps.world.outputs.artifact }}
-          run-id: ${{ steps.world.outputs.run }}
-          github-token: ${{ github.token }}
-          merge-multiple: true
-          path: ${{ runner.temp }}/evrima-assets/input
-      - uses: actions/download-artifact@v8.0.2
-        if: (inputs.mode || 'test') == 'test'
         with:
           name: aerial-test-fixture
           path: ${{ runner.temp }}/evrima-assets/input
-      - name: Check scene layout
-        id: scene
-        run: python tools/aerial/scene.py inspect "$env:WORK/input" >> $env:GITHUB_OUTPUT
-      - uses: actions/setup-dotnet@v6.1.0
-        if: steps.scene.outputs.format == 'loose'
+      - uses: ./tools/aerial
         with:
-          dotnet-version: '10.0.x'
-      - uses: actions/cache@v6.1.0
-        if: steps.scene.outputs.format == 'loose'
-        id: cli
-        with:
-          path: ${{ runner.temp }}/evrima-cli
-          key: aerial-cli-v1-${{ hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/build-models.ps1', 'tools/config.json') }}
-      - if: steps.scene.outputs.format == 'loose' && steps.cli.outputs.cache-hit != 'true'
-        run: ./tools/aerial/build.ps1
-      - name: Prepare textured scene
-        run: |
-          if ('${{ steps.scene.outputs.format }}' -eq 'usd') {
-            Move-Item "$env:WORK/input" "$env:WORK/scene"
-          } else {
-            python tools/aerial/export.py $env:WORK
-          }
-      - name: Render orthographic overview and requested detail
-        env:
-          MODE: ${{ (inputs.mode || 'test') }}
-        run: |
-          choco install blender --version=4.5.3 -y --no-progress
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $exe = Get-ChildItem 'C:/Program Files/Blender Foundation' -Filter blender.exe -Recurse | Select-Object -First 1
-          if ($env:MODE -eq 'test') {
-            & $exe.FullName --background --factory-startup --python-exit-code 1 --python tools/aerial/check_scene.py -- "$env:WORK/scene" "$env:WORK/output"
-          } else {
-            & $exe.FullName --background --factory-startup --python-exit-code 1 --python tools/aerial/render.py -- "$env:WORK/scene" "$env:WORK/output" $env:MODE
-          }
-      - name: Check stitched fixture
-        if: (inputs.mode || 'test') == 'test'
-        run: |
-          python -m pip install Pillow==13.0.0
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Set-Location tools/aerial
-          python -c "import os; from stitch import Path, stitch; from PIL import Image; p=Path(os.environ['WORK'])/'output'; stitch(p,2,64); im=Image.open(p/'Gateway-aerial.png'); assert im.size==(128,128); r,g,b=im.getpixel((64,64)); assert g>r; r,g,b=im.getpixel((0,0)); assert b>r"
-      - name: Preserve the overview if a later tile fails
-        if: failure()
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: gateway-aerial-diagnostic
-          if-no-files-found: ignore
-          path: ${{ runner.temp }}/evrima-assets/output/overview.png
-      - name: Assemble 38400 by 38400 PNG
-        if: (inputs.mode || 'test') == 'full'
-        run: |
-          python -m pip install Pillow==13.0.0
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/aerial/stitch.py "$env:WORK/output"
-      - uses: actions/upload-artifact@v7.0.2
-        if: (inputs.mode || 'test') != 'test'
-        with:
-          name: gateway-aerial-${{ steps.build.outputs.client_manifest }}-${{ (inputs.mode || 'test') }}
-          if-no-files-found: error
-          compression-level: 0
-          path: |
-            ${{ runner.temp }}/evrima-assets/output/overview.png
-            ${{ runner.temp }}/evrima-assets/output/port.png
-            ${{ runner.temp }}/evrima-assets/output/enclosure.png
-            ${{ runner.temp }}/evrima-assets/output/forest.png
-            ${{ runner.temp }}/evrima-assets/output/Gateway-aerial.png
+          mode: test

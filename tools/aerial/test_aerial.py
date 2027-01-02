@@ -7,20 +7,10 @@ from PIL import Image
 
 from export import ROOT, packages
 from stitch import stitch
-from scene import select, source, stages
+from scene import source, stages
 
 
 class AerialTest(unittest.TestCase):
-    def test_select(self):
-        item = dict(id=1, name='gateway-world-123', expired=False,
-                    workflow_run=dict(head_repository_id=7, head_branch='main'))
-        invalid = [dict(item, id=2, expired=True), dict(item, id=3, name='gateway-world-122'),
-                   dict(item, id=4, workflow_run=dict(head_repository_id=8, head_branch='main')),
-                   dict(item, id=5, workflow_run=dict(head_repository_id=7, head_branch='pr'))]
-        self.assertEqual(select([item] + invalid, '123', 'main', 7), item)
-        with self.assertRaises(RuntimeError):
-            select(invalid, '123', 'main', 7)
-
     def test_input(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
