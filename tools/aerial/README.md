@@ -27,6 +27,12 @@ The root of the input directory accepts either layout.
 
 The scene uses Blender metres, a 12,192 m square centred on the world origin, north up, and 31.75 cm per output pixel. The camera moves over a fixed scene so neighbouring geometry can cast shadows into each tile. The converter keeps instanced plants and requests the textures bound to USD Preview Surface materials. Cycles uses a high north-west sun, cool sky fill, AgX grading, and a depth ramp below the 202.10 m sea level measured on the research build.
 
+## Landscape layers
+
+The component exporter writes each painted weight as a separate USD float primvar and records its layer name and texture path in a local `.layers.json` file. Texture selection checks the component override and material instance hierarchy for a single matching base colour, diffuse, or albedo parameter or asset name. For example, `Grass` matches `T_Grass_BC`. Ambiguous matches are left unresolved.
+
+Blender normalises the interpolated weights per shading point. A shared world-space projection repeats every four metres to keep the texture continuous across component boundaries. This scale is an approximation. When none of a component’s layers resolve, an existing textured material takes precedence. Otherwise, missing layers receive approximate colours based on their names. The render log lists the resolved image or fallback for each layer.
+
 ## Experimental limitations
 
 Preview still loads the full scene. The loose package path reuses cached converter binaries and shared mesh and texture conversions within the run. The USD path skips conversion. The full scene must fit in runner memory and disk. Client indexing has a three-hour limit during aerial runs. The entire validation and rendering job has a six-hour limit. Neither limit has been verified against the live world.
