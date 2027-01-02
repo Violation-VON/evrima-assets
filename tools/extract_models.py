@@ -98,6 +98,10 @@ def export_assets(paks, mappings, keys, work, cfg, logs):
     # Discover native classes in the dinosaur namespaces and shared metadata scope.
     patterns = [*cfg['package_patterns'], *cfg['metadata_patterns']]
     assets = discover_assets(base, patterns, tool, logs)
+    if os.environ.get('EVRIMA_AERIAL_DIR'):
+        if not (Path(os.environ['EVRIMA_AERIAL_DIR']) / 'stages.json').is_file():
+            raise RuntimeError('Gateway world export did not produce its stage index')
+        return None
     stage = work/'staged-assets'
     stage.mkdir()
     # Read the client skin editor's roster before selecting models or skeletons.
