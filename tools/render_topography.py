@@ -50,13 +50,13 @@ def shadow_height(h, dx, dy, altitude=16):
 
 def shadow_strength(clearance):
     # Feather the transition over a small vertical interval at the shadow edge.
-    t = np.clip(clearance / 1.8, 0, 1)
+    t = np.clip(clearance / 3.5, 0, 1)
     return t * t * (3 - 2*t)
 
 
 def relief(h, dx, dy):
     # Combine broad landforms with fine ridges. Positive world Y points south.
-    shade = np.ones_like(h)
+    shade = np.zeros_like(h)
     for radius, strength in ((1.2, .38), (12, .32), (65, .30)):
         surface = gaussian_filter(h, (radius / dy, radius / dx))
         sy, sx = np.gradient(surface, dy, dx)
@@ -66,7 +66,7 @@ def relief(h, dx, dy):
         if radius > 2:
             shade += .085 * np.tanh((h - surface) / (radius * .13))
         del surface, sy, sx, slope, light
-    return np.clip(shade, -.94, .68)
+    return np.clip(shade, -.82, .78)
 
 
 def water_triangles(rows):
@@ -179,7 +179,7 @@ def render(grid, sea_level, freshwater, path, size=38400):
             ceiling = sample(horizon)
             # Water receives shadows at its surface, never on the submerged bed.
             shadow = shadow_strength(ceiling - np.where(water, 0, height))
-            rgb *= 1 - shadow[..., None] * np.array([.40, .34, .26], dtype=np.float32)
+            rgb *= 1 - shadow[..., None] * np.array([.34, .28, .21], dtype=np.float32)
             strip = strips[start // 32]
             if strip:
                 # Four subpixel tests resolve both mesh edges and shore crossings.
