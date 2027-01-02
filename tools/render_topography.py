@@ -7,13 +7,13 @@ from scipy.ndimage import gaussian_filter
 
 
 # Heights in metres relative to sea level, followed by sRGB colours.
-LAND = [(0, "#88b499"), (35, "#a2c39a"), (90, "#bed09e"),
-        (150, "#dbd6a8"), (230, "#d4b68c"), (320, "#b28c70"),
-        (395, "#966e58"), (490, "#d9cbbb")]
-SEA = [(-275, "#275979"), (-110, "#4184a5"), (-30, "#66b6c8"),
-       (-6, "#96d4d7"), (0, "#c2e8df")]
-FRESH = [(0, "#c2ece3"), (1, "#9edee0"), (4, "#78cbdd"),
-         (12, "#62b5d3"), (35, "#4c9cbc")]
+LAND = [(0, "#569975"), (35, "#85ad70"), (90, "#b5bf79"),
+        (150, "#d5bf82"), (230, "#cd975f"), (320, "#ab6946"),
+        (395, "#925137"), (490, "#e6c9a6")]
+SEA = [(-275, "#193859"), (-110, "#225b7b"), (-30, "#288699"),
+       (-6, "#58adb1"), (0, "#8ccac4")]
+FRESH = [(0, "#94cfc9"), (1, "#78bec3"), (4, "#50a6b6"),
+         (12, "#338ba7"), (35, "#287493")]
 
 
 def tint(height, ramp):
@@ -35,64 +35,47 @@ def ocean_mask(z, sea_level):
 
 def shadow_height(h, dx, dy, altitude=16):
     """Height of the north-west terrain horizon at each receiving point, in metres."""
-    fall = np.hypot(dx, dy) * np.tan(np.deg2rad(altitude))
+    stride = np.hypot(dx, dy)
+    distance = np.full_like(h, stride)
+    fall = stride * np.tan(np.deg2rad(altitude))
     horizon = np.full_like(h, -np.inf)
     # Each step advances one diagonal cell to the south-east. Carry the highest
     # obstruction forward until the ray clears it, even across a flat valley.
     for y in range(1, len(h)):
+        carried = horizon[y-1, :-1] > h[y-1, :-1]
+        distance[y, 1:] += np.where(carried, distance[y-1, :-1], 0)
         np.maximum(horizon[y-1, :-1], h[y-1, :-1], out=horizon[y, 1:])
         horizon[y, 1:] -= fall
     # A finite border keeps bilinear interpolation well defined.
     horizon[0] = h[0] - fall
     horizon[:, 0] = h[:, 0] - fall
-    return horizon
+    # Approximate the vertical extent of the solar disc at the blocking ridge.
+    distance *= np.deg2rad(.53) / np.cos(np.deg2rad(altitude))**2
+    return horizon, distance
 
 
-def shadow_strength(clearance):
-    # Feather the transition over a small vertical interval at the shadow edge.
-    t = np.clip(clearance / 3.5, 0, 1)
+def shadow_strength(clearance, width):
+    t = np.clip(.5 + clearance / np.maximum(width, .35), 0, 1)
     return t * t * (3 - 2*t)
 
 
 def relief(h, dx, dy):
     # Combine broad landforms with fine ridges. Positive world Y points south.
     shade = np.zeros_like(h)
+    fill = np.zeros_like(h)
     for radius, strength in ((1.2, .38), (12, .32), (65, .30)):
         surface = gaussian_filter(h, (radius / dy, radius / dx))
         sy, sx = np.gradient(surface, dy, dx)
         slope = np.sqrt(1 + 3 * (sx*sx + sy*sy))
         light = (1 + 1.65*sx + 1.95*sy) / slope
         shade += strength * (np.clip(light, -.6, 1.7) - 1)
-        if radius > 2:
-            shade += .085 * np.tanh((h - surface) / (radius * .13))
+        # Indirect light still distinguishes ridges and gullies on back slopes.
+        fill += .085 * np.tanh((h - surface) / (radius * .085))
         del surface, sy, sx, slope, light
-    return np.clip(shade, -.82, .78)
-
-
-def water_triangles(rows):
-    """Use world-space surface planes and river ribbons before polygon simplification."""
-    from extract_gateway import world, curve
-
-    objects = {name: props for _, name, props in rows}
-    for kind, name, props in rows:
-        if kind in ("BP_AquaticSurface_Lake_C", "BP_AquaticSurface_Lake_Swamp_C"):
-            m = world(name + ".PlaneOverWater", objects)
-            plane = np.array([[-50,-50,0], [50,-50,0], [50,50,0], [-50,50,0]])
-            a, b, c, d = plane @ m[:3, :3].T + m[:3, 3]
-            yield a, b, c
-            yield a, c, d
-        elif kind == "SplineMeshComponent" and name.startswith("BP_FlowmapRiverSystem"):
-            p = props["SplineParams"]
-            m = world(name, objects)
-            line = curve(p, 128)
-            side = np.gradient(line[:, :2], axis=0)[:, ::-1] * [-1, 1]
-            side /= np.linalg.norm(side, axis=1)[:, None]
-            width = 625 * np.linspace(p["StartScale"]["X"], p["EndScale"]["X"], len(line))
-            offset = np.column_stack((side * width[:, None], np.zeros(len(line))))
-            left, right = [(line + sign*offset) @ m[:3, :3].T + m[:3, 3] for sign in (-1, 1)]
-            for a, b, c, d in zip(left, right, right[1:], left[1:]):
-                yield a, b, c
-                yield a, c, d
+    # Repeatable fine texture in reflectance only, independent of strip boundaries.
+    grain = np.random.default_rng(42).standard_normal(h.shape, dtype=np.float32)
+    fill += .019 * gaussian_filter(grain, (.65 / dy, .65 / dx))
+    return np.tanh(shade), fill
 
 
 def water_strips(triangles, origin, spacing, sea_level, size):
@@ -110,7 +93,7 @@ def water_strips(triangles, origin, spacing, sea_level, size):
             continue
         z = (points[:, 2] - sea_level) / 100
         item = (x, y, u, v, a, np.linalg.inv(matrix), z)
-        for i in range(y // 32, (v-1) // 32 + 1):
+        for i in range(max(0, y-2) // 32, min(size-1, v+1) // 32 + 1):
             strips[i].append(item)
     return strips
 
@@ -133,14 +116,14 @@ def render(grid, sea_level, freshwater, path, size=38400):
     """Stream RGB scanlines with PNG Sub filtering, keeping only a strip in memory."""
     import struct
     import zlib
-    from scipy.ndimage import map_coordinates
+    from scipy.ndimage import map_coordinates, minimum_filter
 
     z, origin, step = grid
     dx, dy = np.asarray(step) / 100
     ocean = ocean_mask(z, sea_level)
     h = (z.astype(np.float32) - sea_level) / 100
-    shade = relief(h, dx, dy)
-    horizon = shadow_height(h, dx, dy)
+    shade, fill = relief(h, dx, dy)
+    horizon, width = shadow_height(h, dx, dy)
     spacing = np.asarray(step) * (np.array(z.shape[::-1]) - 1) / size
     strips = water_strips(freshwater, origin, spacing, sea_level, size)
     if not any(strips):
@@ -160,7 +143,8 @@ def render(grid, sea_level, freshwater, path, size=38400):
         chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
         compressor = zlib.compressobj(3)
         for start in range(0, size, 32):
-            coords = np.array(np.meshgrid(pixels[start:start+32] * (len(h)-1),
+            first = max(0, start-2)
+            coords = np.array(np.meshgrid(pixels[first:start+34] * (len(h)-1),
                                           pixels * (h.shape[1]-1), indexing="ij"))
 
             def sample(a):
@@ -170,30 +154,38 @@ def render(grid, sea_level, freshwater, path, size=38400):
             index = np.clip(np.rint(height * 10) + 5000, 0, len(levels)-1).astype(np.int32)
             rgb = land[index]
             light = sample(shade)[..., None]
-            # Cool diffuse shadows and warm highlights, without specular glare.
-            rgb += np.minimum(light, 0) * (rgb - [33, 54, 72]) * .72
-            rgb += np.maximum(light, 0) * ([255, 249, 226] - rgb) * .78
+            rgb *= 1 + np.minimum(light, 0) * [.38, .48, .50]
+            rgb += np.maximum(light, 0) * ([280, 255, 213] - rgb) * .93
+            rgb *= 1 + sample(fill)[..., None]
             wet = sample(ocean)
             water = (wet > 0) & (height <= 0)
             rgb[water] = sea[index[water]]
             ceiling = sample(horizon)
             # Water receives shadows at its surface, never on the submerged bed.
-            shadow = shadow_strength(ceiling - np.where(water, 0, height))
-            rgb *= 1 - shadow[..., None] * np.array([.34, .28, .21], dtype=np.float32)
+            penumbra = sample(width)
+            shadow = shadow_strength(ceiling - np.where(water, 0, height), penumbra)
+            coverage = water.astype(np.float32)
+            rgb *= 1 - shadow[..., None] * np.array([.31, .33, .29], dtype=np.float32)
             strip = strips[start // 32]
             if strip:
                 # Four subpixel tests resolve both mesh edges and shore crossings.
                 gy, gx = np.gradient(height) if len(height) > 1 else (0, 0)
                 base = rgb.copy()
                 for ox, oy in ((-.25, -.25), (.25, -.25), (-.25, .25), (.25, .25)):
-                    surface = water_surface(strip, start, height.shape, ox, oy)
+                    surface = water_surface(strip, first, height.shape, ox, oy)
                     depth = surface - (height + gx*ox + gy*oy)
                     fresh = (depth > 0) & (~water | (surface > 0))
+                    coverage[fresh & ~water] += .25
                     colour = tint(depth[fresh], FRESH)
-                    shade_water = shadow_strength(ceiling[fresh] - surface[fresh])
+                    shade_water = shadow_strength(ceiling[fresh] - surface[fresh], penumbra[fresh])
                     colour *= 1 - shade_water[:, None] * [.26, .21, .15]
                     rgb[fresh] += .25 * (colour - base[fresh])
-            data = np.clip(rgb, 0, 255).astype(np.uint8)
+            # A fine blue line inside the combined water mask. Two extra rows
+            # either side keep the erosion continuous across strip boundaries.
+            edge = coverage - minimum_filter(coverage, size=5)
+            rgb += .57 * edge[..., None] * ([17, 74, 106] - rgb)
+            core = rgb[start-first:start-first+32]
+            data = np.clip(np.rint(core), 0, 255).astype(np.uint8)
             data[:, 1:] -= data[:, :-1]
             rows = np.empty((len(data), size * 3 + 1), dtype=np.uint8)
             rows[:, 0] = 1
@@ -206,34 +198,12 @@ def render(grid, sea_level, freshwater, path, size=38400):
 
 
 def main():
-    import os
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
-    parser.add_argument("--prepare", action="store_true")
     args = parser.parse_args()
-    if args.prepare:
-        from extract_gateway import extract_gateway
-        from pipeline import CONFIG, get_keys, get_steam, install_server, run
-
-        work = args.work
-        _, shipping, paks = install_server(get_steam(work), work, CONFIG,
-                                           os.environ["BUILD_ID"], work / "logs")
-        keys, _ = get_keys(shipping, work)
-        extract_gateway(work, paks, work / "Mappings.usmap", keys, run, CONFIG)
-        return
-
-    from osgeo import gdal
-    from extract_gateway import ocean_elevation, read_gateway
-    from extract_surfaces import terrain
-
-    gdal.UseExceptions()
-    cooked, records = read_gateway(args.work / "collision-evidence")
-    rows = [(r["kind"], r["path"].split("PersistentLevel.")[-1],
-             {v["Name"]: v["Tag"] for v in r["props"]}) for r in records if "kind" in r]
-    sea = ocean_elevation({name: props for _, name, props in rows})
-    grid = terrain(args.work, cooked)
-    del cooked, records
-    render(grid, sea, water_triangles(rows), args.work / "Gateway.png")
+    with np.load(args.work / "topography.npz", allow_pickle=False) as data:
+        grid = data["z"], data["origin"], data["step"]
+        render(grid, data["sea"].item(), data["water"], args.work / "Gateway.png")
 
 
 if __name__ == "__main__":

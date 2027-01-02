@@ -130,9 +130,16 @@ jobs:
             ${{ runner.temp }}/evrima-assets/staged-assets
             ${{ runner.temp }}/evrima-assets/export-manifest.json
           key: evrima-snapshot-${{ env.EVRIMA_EXTRACT_FINGERPRINT }}-${{ steps.build.outputs.client_build_id }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}
+      - name: Restore Gateway terrain and water geometry
+        if: inputs.topography
+        id: terrain-cache
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: ${{ runner.temp }}/evrima-assets/topography.npz
+          key: gateway-terrain-v1-${{ steps.build.outputs.build_id }}-${{ hashFiles('tools/topography_inputs.py', 'tools/extract_gateway.py', 'tools/extract_surfaces.py', 'tools/decode_gateway_gravel.py', 'tools/extract-native-data.lua', 'tools/pipeline.py', 'tools/extraction_io.py', 'tools/config.json', 'tools/build-exporter.ps1', 'tools/native-discovery.cs') }}
       - name: Select extraction stages and restore reusable assets
         id: extraction
-        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true' && steps.terrain-cache.outputs.cache-hit != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SERVER_BUILD: ${{ steps.build.outputs.build_id }}
@@ -296,13 +303,25 @@ jobs:
           $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
           if ($env:EVRIMA_STAGES -eq 'topography') {
             $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-            python tools/render_topography.py $work --prepare
+            python tools/topography_inputs.py $work --prepare
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            & (Join-Path $env:CONDA 'Scripts/conda.exe') run --prefix $env:EVRIMA_GEO python tools/render_topography.py $work
+            & (Join-Path $env:CONDA 'Scripts/conda.exe') run --prefix $env:EVRIMA_GEO python tools/topography_inputs.py $work
             exit $LASTEXITCODE
           }
           python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase extract --build-id $env:BUILD_ID --client-build-id $env:CLIENT_BUILD_ID --client-manifest $env:CLIENT_MANIFEST --force --dry-run
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Cache Gateway terrain and water geometry
+        if: inputs.topography && steps.terrain-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: ${{ runner.temp }}/evrima-assets/topography.npz
+          key: ${{ steps.terrain-cache.outputs.cache-primary-key }}
+      - name: Install cached render dependencies
+        if: inputs.topography && steps.terrain-cache.outputs.cache-hit == 'true'
+        run: python -m pip install -r tools/gastrolith-requirements.txt
+      - name: Render Gateway topography
+        if: inputs.topography
+        run: python tools/render_topography.py (Join-Path $env:RUNNER_TEMP 'evrima-assets')
       - name: Upload Gateway topography
         if: inputs.topography
         uses: actions/upload-artifact@v7.0.2
