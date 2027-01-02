@@ -1,0 +1,35 @@
+"""Small checks for package selection and tiled image orientation."""
+from pathlib import Path
+import tempfile
+import unittest
+
+from PIL import Image
+
+from export import ROOT, packages
+from stitch import stitch
+
+
+class AerialTest(unittest.TestCase):
+    def test_packages(self):
+        cell = ROOT.replace('Gateway.umap', '_Generated_/ABC.umap')
+        listing = '\n'.join([cell, ROOT, cell, 'Other/Example.umap', '../' + ROOT])
+        self.assertEqual(packages(listing), [ROOT, cell])
+        with self.assertRaises(RuntimeError):
+            packages(ROOT)
+
+    def test_assembly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for x in range(2):
+                for y in range(2):
+                    Image.new('RGB', (3, 3), (x, y, 42)).save(folder / f'{y:02}-{x:02}.png')
+            stitch(folder, 2, 3)
+            with Image.open(folder / 'Gateway-aerial.png') as image:
+                self.assertEqual(image.size, (6, 6))
+                for x in range(6):
+                    for y in range(6):
+                        self.assertEqual(image.getpixel((x, y)), (x//3, y//3, 42))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,17 +1,28 @@
-name: Gateway aerial exporter test
+name: Gateway aerial renderer test
 on:
   push:
     branches: [map/gateway-aerial]
 permissions:
   contents: read
 jobs:
-  build:
+  test:
     runs-on: windows-2025
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-dotnet@v6.1.0
+      - uses: actions/setup-python@v7.1.0
         with:
-          dotnet-version: '10.0.x'
-      - run: ./tools/aerial/build.ps1
+          python-version: '3.13'
+      - name: Check client configuration
+        env:
+          CONFIGURED: ${{ secrets.EVRIMA_CLIENT_KEY != '' }}
+        run: |
+          if ($env:CONFIGURED -ne 'true') { Write-Output 'Client access not configured' }
+      - run: python -m pip install Pillow==13.0.0
+      - run: python tools/aerial/test_aerial.py
+      - run: choco install blender --version=4.5.3 -y --no-progress
+      - name: Import and render a textured USD sample
+        run: |
+          $exe = Get-ChildItem 'C:/Program Files/Blender Foundation' -Filter blender.exe -Recurse | Select-Object -First 1
+          & $exe.FullName --background --factory-startup --python-exit-code 1 --python tools/aerial/smoke.py
