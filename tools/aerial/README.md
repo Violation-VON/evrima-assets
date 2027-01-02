@@ -8,7 +8,7 @@ Run **Gateway aerial map** manually in Actions. The job resolves the current Evr
 | `full` | Overview and a 38,400 × 38,400 RGB PNG assembled from 400 orthographic tiles |
 | `test` | Converter compilation, package selection, PNG assembly, and a textured USD round trip without game downloads |
 
-Preview and full require the existing `STEAM_USERNAME` and `STEAM_ACCOUNT_CONFIG` repository secrets plus an authorised `EVRIMA_CLIENT_KEY` accepted by the converter. The job checks configuration before downloading the client. A game update that rotates the archive key requires updating that secret.
+Preview and full use the existing `STEAM_USERNAME` and `STEAM_ACCOUNT_CONFIG` secrets for the client download. The standalone converter currently requires readable world archives. Encrypted client builds remain unverified and the renderer is still experimental.
 
 The scene uses Blender metres, a 12,192 m square centred on the world origin, north up, and 31.75 cm per output pixel. The camera moves over a fixed scene so neighbouring geometry can cast shadows into each tile. The converter keeps instanced plants and requests the textures bound to USD Preview Surface materials. Cycles uses a high north-west sun, cool sky fill, AgX grading, and a depth ramp below the 202.10 m sea level measured on the research build.
 

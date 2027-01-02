@@ -50,13 +50,12 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.13'
-      - name: Check authorised client access
+      - name: Check Steam download credentials
         env:
           STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
           STEAM_ACCOUNT_CONFIG: ${{ secrets.STEAM_ACCOUNT_CONFIG }}
-          EVRIMA_CLIENT_KEY: ${{ secrets.EVRIMA_CLIENT_KEY }}
         run: |
-          foreach ($name in @('STEAM_USERNAME','STEAM_ACCOUNT_CONFIG','EVRIMA_CLIENT_KEY')) {
+          foreach ($name in @('STEAM_USERNAME','STEAM_ACCOUNT_CONFIG')) {
             if (![Environment]::GetEnvironmentVariable($name)) { throw "Missing Actions secret $name" }
           }
           "WORK=$(Join-Path $env:RUNNER_TEMP 'evrima-assets')" >> $env:GITHUB_ENV
@@ -114,8 +113,6 @@ jobs:
           $env:EVRIMA_DOWNLOADER = Join-Path $env:RUNNER_TEMP 'evrima-depotdownloader/DepotDownloader.exe'
           python tools/pipeline.py --phase client --client-manifest $env:CLIENT_MANIFEST --work $env:WORK
       - name: Convert current world cells and native textures
-        env:
-          EVRIMA_CLIENT_KEY: ${{ secrets.EVRIMA_CLIENT_KEY }}
         run: |
           python tools/aerial/export.py $env:WORK
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
