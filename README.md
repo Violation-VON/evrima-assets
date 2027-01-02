@@ -78,7 +78,7 @@ npx --ignore-scripts @evrima-assets/models@0.1.1 --output ./assets
 
 Run **Update Evrima assets** manually on `main` with only **Render only the Gateway topographic PNG** selected. Download `Gateway.png` from the `gateway-topography-<server build>` workflow artifact.
 
-Each pixel corresponds to one landscape collision sample. North is up. Elevation colours and shaded relief show the terrain, with blue freshwater and depth-tinted ocean. The image contains no contour lines, labels, or markers. This mode skips character extraction, snapshot commits, and publication.
+The 38,400 × 38,400 PNG spans the full 12,192 m landscape at 31.75 cm per pixel. Heights are interpolated between native samples 1.5 m apart. Only below-sea-level terrain connected to the grid boundary is shaded as ocean. North is up. Elevation colours and shaded relief show the terrain, with blue freshwater and depth-tinted ocean. The image contains no contour lines, labels, or markers. This mode skips character extraction, snapshot commits, and publication.
 
 ### Skin editor
 
