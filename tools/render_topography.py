@@ -33,6 +33,27 @@ def ocean_mask(z, sea_level):
     return binary_propagation(edge, mask=below)
 
 
+def shadow_height(h, dx, dy, altitude=16):
+    """Height of the north-west terrain horizon at each receiving point, in metres."""
+    fall = np.hypot(dx, dy) * np.tan(np.deg2rad(altitude))
+    horizon = np.full_like(h, -np.inf)
+    # Each step advances one diagonal cell to the south-east. Carry the highest
+    # obstruction forward until the ray clears it, even across a flat valley.
+    for y in range(1, len(h)):
+        np.maximum(horizon[y-1, :-1], h[y-1, :-1], out=horizon[y, 1:])
+        horizon[y, 1:] -= fall
+    # A finite border keeps bilinear interpolation well defined.
+    horizon[0] = h[0] - fall
+    horizon[:, 0] = h[:, 0] - fall
+    return horizon
+
+
+def shadow_strength(clearance):
+    # Feather the transition over a small vertical interval at the shadow edge.
+    t = np.clip(clearance / 1.8, 0, 1)
+    return t * t * (3 - 2*t)
+
+
 def relief(h, dx, dy):
     # Combine broad landforms with fine ridges. Positive world Y points south.
     shade = np.ones_like(h)
@@ -119,6 +140,7 @@ def render(grid, sea_level, freshwater, path, size=38400):
     ocean = ocean_mask(z, sea_level)
     h = (z.astype(np.float32) - sea_level) / 100
     shade = relief(h, dx, dy)
+    horizon = shadow_height(h, dx, dy)
     spacing = np.asarray(step) * (np.array(z.shape[::-1]) - 1) / size
     strips = water_strips(freshwater, origin, spacing, sea_level, size)
     if not any(strips):
@@ -154,6 +176,10 @@ def render(grid, sea_level, freshwater, path, size=38400):
             wet = sample(ocean)
             water = (wet > 0) & (height <= 0)
             rgb[water] = sea[index[water]]
+            ceiling = sample(horizon)
+            # Water receives shadows at its surface, never on the submerged bed.
+            shadow = shadow_strength(ceiling - np.where(water, 0, height))
+            rgb *= 1 - shadow[..., None] * np.array([.40, .34, .26], dtype=np.float32)
             strip = strips[start // 32]
             if strip:
                 # Four subpixel tests resolve both mesh edges and shore crossings.
@@ -163,7 +189,10 @@ def render(grid, sea_level, freshwater, path, size=38400):
                     surface = water_surface(strip, start, height.shape, ox, oy)
                     depth = surface - (height + gx*ox + gy*oy)
                     fresh = (depth > 0) & (~water | (surface > 0))
-                    rgb[fresh] += .25 * (tint(depth[fresh], FRESH) - base[fresh])
+                    colour = tint(depth[fresh], FRESH)
+                    shade_water = shadow_strength(ceiling[fresh] - surface[fresh])
+                    colour *= 1 - shade_water[:, None] * [.26, .21, .15]
+                    rgb[fresh] += .25 * (colour - base[fresh])
             data = np.clip(rgb, 0, 255).astype(np.uint8)
             data[:, 1:] -= data[:, :-1]
             rows = np.empty((len(data), size * 3 + 1), dtype=np.uint8)
