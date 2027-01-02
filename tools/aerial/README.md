@@ -4,7 +4,7 @@ The local `./tools/aerial` action consumes a readable scene in `$RUNNER_TEMP/evr
 
 ## On-demand rendering
 
-**Update Evrima assets** exposes an optional `aerial` choice for manual full validation on the default branch. The default is `off`. The two live modes require full validation and reject a release retry ID. The normal concurrency group still serialises extraction. Aerial runs use a separate converter cache and skip saving the release snapshot cache.
+**Update Evrima assets** exposes an optional `aerial` choice for manual runs on a development branch or the default branch. The default is `off`. Set `force` to true for an aerial run and leave the release retry ID empty. Aerial mode selects the client world export only, skips character conversion and package generation, and disables release and site jobs. The normal concurrency group still serialises extraction. Aerial runs use a separate converter cache and skip saving the release snapshot cache.
 
 The aerial build extends the existing client indexer. Before the readable catalogue goes out of scope, it exports the Gateway root and streaming cells in batches with shared mesh, material, and texture reuse. It records the converter’s actual stage paths in `stages.json` only after successful conversion. Blender imports independent stages, including their referenced worlds, in the same job. Only the resulting PNGs are uploaded as `gateway-aerial-preview` or `gateway-aerial-full`.
 
@@ -35,6 +35,6 @@ Blender normalises the interpolated weights per shading point. A shared world-sp
 
 ## Experimental limitations
 
-Preview still loads the full scene. The loose package path reuses cached converter binaries and shared mesh and texture conversions within the run. The USD path skips conversion. The full scene must fit in runner memory and disk. Client indexing has a three-hour limit during aerial runs. The entire validation and rendering job has a six-hour limit. Neither limit has been verified against the live world.
+Preview still loads the full scene. The loose package path reuses cached converter binaries and shared mesh and texture conversions within the run. The USD path skips conversion. The full scene must fit in runner memory and disk. Client indexing has a three-hour limit during aerial runs. The entire extraction and rendering job has a six-hour limit. Neither limit has been verified against the live world.
 
 USD Preview Surface cannot represent every Unreal landscape blend, procedural plant, water effect, or material function. Package discovery does not yet resolve duplicate HLOD cells. Confirm scale, orientation, vegetation, water level, and the three detail crops on the current game build before relying on the full output.

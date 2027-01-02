@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '17 * * * *'
   push:
-    branches: [main, map/gateway-aerial]
+    branches: [main]
     paths:
       - 'tools/**'
       - 'site/**'
@@ -40,14 +40,14 @@ jobs:
       github.event.deleted != true &&
       (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) ||
        (github.event_name == 'push' && github.ref_type == 'tag') ||
-       (github.event_name == 'workflow_dispatch' && inputs.force == true && (inputs.aerial == 'preview' || inputs.aerial == 'full') && inputs.resume_run_id == '') || (github.event_name == 'push' && github.ref == 'refs/heads/map/gateway-aerial'))
+       (github.event_name == 'workflow_dispatch' && inputs.force == true && (inputs.aerial == 'preview' || inputs.aerial == 'full') && inputs.resume_run_id == ''))
     runs-on: windows-2025
-    timeout-minutes: ${{ ((inputs.aerial == 'preview' || inputs.aerial == 'full') || (github.event_name == 'push' && github.ref == 'refs/heads/map/gateway-aerial')) && 360 || 120 }}
+    timeout-minutes: ${{ (inputs.aerial == 'preview' || inputs.aerial == 'full') && 360 || 120 }}
     defaults:
       run:
         shell: pwsh
     env:
-      AERIAL_MODE: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/map/gateway-aerial') && 'preview' || (inputs.aerial == 'preview' || inputs.aerial == 'full') && inputs.aerial || 'off' }}
+      AERIAL_MODE: ${{ (inputs.aerial == 'preview' || inputs.aerial == 'full') && inputs.aerial || 'off' }}
       THREE_VERSION: '0.187.0'
       MESHOPT_VERSION: '1.3.0'
     outputs:
@@ -57,7 +57,7 @@ jobs:
       actions: read
     steps:
       - name: Validate aerial request before starting work
-        if: env.AERIAL_MODE != 'off' && !(github.event_name == 'push' && github.ref == 'refs/heads/map/gateway-aerial') && (inputs.force != true || inputs.resume_run_id != '')
+        if: env.AERIAL_MODE != 'off' && (inputs.force != true || inputs.resume_run_id != '')
         run: throw 'Aerial rendering requires force enabled and no release retry ID.'
       - name: Reuse prepared release
         if: inputs.resume_run_id != ''
@@ -100,7 +100,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
-          if ($env:GITHUB_EVENT_NAME -eq 'push' -and $env:AERIAL_MODE -eq 'off') {
+          if ($env:GITHUB_EVENT_NAME -eq 'push') {
             # Re-evaluate the extraction inputs against the recorded builds.
             $snapshot = Get-Content -Raw manifest.json | ConvertFrom-Json
             if ($snapshot.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT) {
@@ -114,7 +114,7 @@ jobs:
             exit 0
           }
           $options = @()
-          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' -or $env:AERIAL_MODE -ne 'off') {
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') {
             $options += '--force'
           } else {
             $missing = python tools/release_assets.py check-archive --work $work
@@ -375,7 +375,7 @@ jobs:
 
   publish:
     needs: extract
-    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/map/gateway-aerial') && inputs.aerial != 'preview' && inputs.aerial != 'full' && needs.extract.result == 'success' && (inputs.resume_run_id != '' || needs.extract.outputs.release_ready == 'true') }}
+    if: inputs.aerial != 'preview' && inputs.aerial != 'full' && needs.extract.result == 'success' && (inputs.resume_run_id != '' || needs.extract.outputs.release_ready == 'true')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -426,7 +426,7 @@ jobs:
   deploy:
     needs: [extract, publish]
     if: >-
-      ${{ !failure() && !cancelled() && !(github.event_name == 'push' && github.ref == 'refs/heads/map/gateway-aerial') && inputs.aerial != 'preview' && inputs.aerial != 'full' &&
+      ${{ !failure() && !cancelled() && inputs.aerial != 'preview' && inputs.aerial != 'full' &&
           (github.event_name == 'schedule' || needs.publish.result == 'success' ||
            (github.event_name == 'push' && github.ref_type == 'branch')) }}
     runs-on: ubuntu-latest
