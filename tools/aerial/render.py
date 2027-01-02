@@ -21,10 +21,8 @@ def imported(path):
         "import_blendshapes":False,"import_visible_only":True,"apply_unit_conversion":True,
         "support_scene_instancing":True,"import_all_materials":False}
     kwargs.update({k:v for k,v in optional.items() if k in available})
-    before=set(bpy.data.objects)
     result=bpy.ops.wm.usd_import(**kwargs)
     if "FINISHED" not in result:raise RuntimeError(f"USD import failed: {path}")
-    return set(bpy.data.objects)-before
 
 
 def load_scene(root):
@@ -80,7 +78,7 @@ def daylight(scene):
 
 def ocean():
     # Blend camera-visible surfaces below sea level towards deep water.
-    # Preserve the original material for dry terrain and shadow rays.
+    # Preserve the original material above sea level.
     bpy.ops.mesh.primitive_plane_add(size=SPAN+100, location=(0, 0, SEA-400))
     bed = bpy.data.materials.new('Deep water')
     bed.use_nodes = True
