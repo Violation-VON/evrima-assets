@@ -26,7 +26,7 @@ runs:
       id: cli
       with:
         path: ${{ runner.temp }}/evrima-cli
-        key: aerial-cli-v1-${{ hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/build-models.ps1', 'tools/config.json') }}
+        key: aerial-cli-v1-${{ hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/aerial/world.cs', 'tools/build-exporter.ps1', 'tools/native-discovery.cs', 'tools/build-models.ps1', 'tools/config.json') }}
     - if: steps.scene.outputs.format == 'loose' && steps.cli.outputs.cache-hit != 'true'
       shell: pwsh
       run: ./tools/aerial/build.ps1

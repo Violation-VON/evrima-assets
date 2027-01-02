@@ -16,6 +16,11 @@ on:
         description: Force full extraction for validation without publishing
         type: boolean
         default: false
+      aerial:
+        description: Render Gateway during full validation (requires force)
+        type: choice
+        options: ['off', preview, full]
+        default: 'off'
       resume_run_id:
         description: Run ID with a prepared release to retry
         type: string
@@ -36,11 +41,12 @@ jobs:
       (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) ||
        (github.event_name == 'push' && github.ref_type == 'tag'))
     runs-on: windows-2025
-    timeout-minutes: 120
+    timeout-minutes: ${{ (inputs.aerial == 'preview' || inputs.aerial == 'full') && 360 || 120 }}
     defaults:
       run:
         shell: pwsh
     env:
+      AERIAL_MODE: ${{ (inputs.aerial == 'preview' || inputs.aerial == 'full') && inputs.aerial || 'off' }}
       THREE_VERSION: '0.187.0'
       MESHOPT_VERSION: '1.3.0'
     outputs:
@@ -49,6 +55,9 @@ jobs:
       contents: write
       actions: read
     steps:
+      - name: Validate aerial request before starting work
+        if: env.AERIAL_MODE != 'off' && (inputs.force != true || inputs.resume_run_id != '')
+        run: throw 'Aerial rendering requires full validation with force enabled and no release retry ID.'
       - name: Reuse prepared release
         if: inputs.resume_run_id != ''
         run: Write-Host "Skipping extraction; the publish job will use the requested artifact."
@@ -188,16 +197,18 @@ jobs:
         uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1', 'tools/build-models.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
+          key: evrima-cli-${{ env.AERIAL_MODE != 'off' && format('aerial-{0}-', hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/aerial/world.cs')) || '' }}${{ hashFiles('tools/build-exporter.ps1', 'tools/build-models.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
       - name: Build exporter with ACL
         if: steps.extraction.outputs.stages != '' && steps.cli-cache.outputs.cache-hit != 'true'
-        run: ./tools/build-exporter.ps1
+        run: |
+          if ($env:AERIAL_MODE -eq 'off') { ./tools/build-exporter.ps1 }
+          else { ./tools/aerial/build.ps1 }
       - name: Cache exporter
         if: steps.extraction.outputs.stages != '' && steps.cli-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: ${{ runner.temp }}/evrima-cli
-          key: evrima-cli-${{ hashFiles('tools/build-exporter.ps1', 'tools/build-models.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
+          key: evrima-cli-${{ env.AERIAL_MODE != 'off' && format('aerial-{0}-', hashFiles('tools/aerial/build.ps1', 'tools/aerial/patch.py', 'tools/aerial/world.cs')) || '' }}${{ hashFiles('tools/build-exporter.ps1', 'tools/build-models.ps1', 'tools/native-discovery.cs', 'tools/config.json') }}-${{ runner.os }}
       - name: Restore AES scanner
         if: steps.extraction.outputs.stages != ''
         id: scanner-cache
@@ -272,6 +283,7 @@ jobs:
         id: extract
         if: steps.extraction.outputs.stages != ''
         env:
+          EVRIMA_AERIAL_DIR: ${{ env.AERIAL_MODE != 'off' && format('{0}/evrima-assets/input', runner.temp) || '' }}
           EVRIMA_STAGES: ${{ steps.extraction.outputs.stages }}
           BUILD_ID: ${{ steps.build.outputs.build_id }}
           CLIENT_BUILD_ID: ${{ steps.build.outputs.client_build_id }}
@@ -282,8 +294,13 @@ jobs:
           $env:EVRIMA_CLI = Join-Path $env:RUNNER_TEMP 'evrima-cli/CUE4Parse.CLI.exe'
           python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase extract --build-id $env:BUILD_ID --client-build-id $env:CLIENT_BUILD_ID --client-manifest $env:CLIENT_MANIFEST --force --dry-run
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Render the indexed Gateway scene
+        if: env.AERIAL_MODE != 'off'
+        uses: ./tools/aerial
+        with:
+          mode: ${{ env.AERIAL_MODE }}
       - name: Cache extracted assets
-        if: (steps.extract.outcome == 'success' || (steps.extraction.outcome == 'success' && steps.extraction.outputs.stages == '')) && steps.snapshot-cache.outputs.cache-hit != 'true'
+        if: env.AERIAL_MODE == 'off' && (steps.extract.outcome == 'success' || (steps.extraction.outcome == 'success' && steps.extraction.outputs.stages == '')) && steps.snapshot-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6.1.0
         with:
           path: |

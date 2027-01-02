@@ -33,22 +33,23 @@
             foreach (var group in names.Chunk(48).Prepend(new[] { rootName }))
             {
                 var worldSession = new ExportSession { MaxDegreeOfParallelism = 2 };
+                var batchPaths = new List<string>();
                 foreach (var name in group)
                 {
                     if (!provider.TryLoadPackage(provider.Files[name], out var cell))
                         throw new InvalidOperationException($"Unavailable world cell {name}");
-                    worldSession.Add(cell.GetExports().OfType<CUE4Parse.UE4.Objects.Engine.UWorld>().Single());
+                    var world = cell.GetExports().OfType<CUE4Parse.UE4.Objects.Engine.UWorld>().Single();
+                    var writer = new CUE4Parse_Conversion.Exporters.WorldExporter(world);
+                    batchPaths.Add(writer.SavePath.Replace('\\', '/') + ".usda");
+                    worldSession.Add(world);
                 }
                 var converted = await worldSession.RunAsync(aerialDir, aerialOptions);
                 if (converted.Any(r => !r.Success))
                     throw new InvalidOperationException($"Failed world dependencies in batch starting at {group[0]}");
-                foreach (var name in group)
+                foreach (var path in batchPaths)
                 {
-                    var path = Path.ChangeExtension(name, ".usda");
                     if (!File.Exists(Path.Combine(aerialDir, path)))
-                        path = Path.ChangeExtension(name, null) + "/Gateway.usda";
-                    if (!File.Exists(Path.Combine(aerialDir, path)))
-                        throw new InvalidOperationException($"Missing USD stage for {name}");
+                        throw new InvalidOperationException($"Missing USD stage {path}");
                     stages.Add(path);
                 }
                 Console.Error.WriteLine($"Gateway stages written: {stages.Count}/{names.Count + 1}");

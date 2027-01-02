@@ -7,7 +7,7 @@ from PIL import Image
 
 from export import ROOT, packages
 from stitch import stitch
-from scene import source, stages
+from scene import import_roots, source, stages
 
 
 class AerialTest(unittest.TestCase):
@@ -32,6 +32,15 @@ class AerialTest(unittest.TestCase):
             (content / 'client.pak').touch()
             with self.assertRaises(ValueError):
                 source(root)
+
+    def test_nested_stages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / 'stages.json').write_text('["Gateway.usda","cell.usda","other.usda"]')
+            (root / 'Gateway.usda').write_text('subLayers = [@./cell.usda@]')
+            (root / 'cell.usda').write_text('references = @./mesh.usda@')
+            (root / 'other.usda').touch()
+            self.assertEqual(import_roots(root), [root / 'Gateway.usda', root / 'other.usda'])
 
     def test_packages(self):
         cell = ROOT.replace('Gateway.umap', '_Generated_/ABC.umap')

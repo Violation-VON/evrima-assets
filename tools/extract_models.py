@@ -23,7 +23,8 @@ def discover_assets(base, patterns, tool, logs):
     output = run(
         [*base, '-f', 'evrima-index', '-v',
          *[arg for pattern in patterns for arg in ('-p', pattern)]],
-        cwd=tool, timeout=1800, log=logs/'native-index.log', quiet=True,
+        cwd=tool, timeout=10800 if os.environ.get('EVRIMA_AERIAL_DIR') else 1800,
+        log=logs/'native-index.log', quiet=True,
     )
     assets = {}
     for line in output.splitlines():

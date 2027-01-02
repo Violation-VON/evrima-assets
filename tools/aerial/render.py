@@ -7,7 +7,7 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from scene import stages as scene_stages
+from scene import import_roots as scene_stages
 
 SPAN = 12192
 SEA = 202.10
