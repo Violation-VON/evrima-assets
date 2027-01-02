@@ -401,8 +401,8 @@ jobs:
     needs: [extract, publish]
     if: >-
       ${{ !failure() && !cancelled() &&
-          (github.event_name == 'schedule' || needs.publish.result == 'success' ||
-           (github.event_name == 'push' && github.ref_type == 'branch')) }}
+          github.ref_type == 'branch' &&
+          (github.event_name == 'schedule' || github.event_name == 'push' || needs.publish.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
