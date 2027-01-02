@@ -1,8 +1,5 @@
 name: Gateway aerial renderer test
-on:
-  workflow_dispatch:
-  push:
-    branches: [map/gateway-aerial]
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
