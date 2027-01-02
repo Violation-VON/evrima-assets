@@ -1,10 +1,33 @@
-name: Gateway topography preview
+name: Update Evrima assets
+
 on:
+  schedule:
+    - cron: '17 * * * *'
   push:
-    branches: [map/gateway-topography]
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - 'site/**'
+      - '.github/workflows/update-assets.yaml'
+    tags: ['v[0-9]*.[0-9]*.[0-9]*']
+  workflow_dispatch:
+    inputs:
+      topography:
+        description: Render only the Gateway topographic PNG
+        type: boolean
+        default: false
+      force:
+        description: Force full extraction for validation without publishing
+        type: boolean
+        default: false
+      resume_run_id:
+        description: Run ID with a prepared release to retry
+        type: string
+        default: ""
+
 permissions:
   contents: read
-  actions: read
+
 concurrency:
   group: evrima-assets-${{ github.repository }}
   cancel-in-progress: false
@@ -12,6 +35,11 @@ concurrency:
 
 jobs:
   extract:
+    if: >-
+      github.event.deleted != true &&
+      ((github.event_name == 'workflow_dispatch' && inputs.topography && github.ref_type == 'branch' && inputs.resume_run_id == '') ||
+       github.ref == format('refs/heads/{0}', github.event.repository.default_branch) ||
+       (github.event_name == 'push' && github.ref_type == 'tag'))
     runs-on: windows-2025
     timeout-minutes: 120
     defaults:
@@ -20,20 +48,104 @@ jobs:
     env:
       THREE_VERSION: '0.187.0'
       MESHOPT_VERSION: '1.3.0'
+    outputs:
+      release_ready: ${{ steps.release-artifact.conclusion == 'success' }}
+    permissions:
+      contents: write
+      actions: read
     steps:
+      - name: Check manual render options
+        if: inputs.topography && (inputs.force || inputs.resume_run_id != '')
+        run: throw 'Select topography by itself.'
+      - name: Reuse prepared release
+        if: inputs.resume_run_id != ''
+        run: Write-Host "Skipping extraction; the publish job will use the requested artifact."
+      - name: Require a release commit on the default branch
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          $status = gh api "repos/$env:GITHUB_REPOSITORY/compare/$env:GITHUB_SHA...$env:BRANCH" --jq .status
+          if ($LASTEXITCODE -ne 0 -or $status -notin 'identical', 'ahead') {
+            throw 'The tagged commit is outside the default branch history.'
+          }
       - uses: actions/checkout@v7.0.1
+        if: inputs.resume_run_id == ''
         with:
-          persist-credentials: false
+          ref: ${{ (inputs.topography || github.ref_type == 'tag') && github.sha || github.event.repository.default_branch }}
+          lfs: false
+          ssh-key: ${{ github.ref_type == 'branch' && !inputs.topography && secrets.DEPLOY_KEY || '' }}
       - uses: actions/setup-python@v7.1.0
+        if: inputs.resume_run_id == ''
         with:
           python-version: '3.13'
-      - id: build
+      - uses: actions/setup-node@v7.2.0
+        if: inputs.resume_run_id == ''
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Fingerprint checked-out sources
+        if: inputs.resume_run_id == ''
         run: |
-          python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase build --force
-      - id: extraction
+          $fingerprint = python tools/extraction_plan.py fingerprint
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "EVRIMA_EXTRACT_FINGERPRINT=v9-$fingerprint" >> $env:GITHUB_ENV
+      - name: Select game builds for extraction
+        if: inputs.resume_run_id == '' && github.ref_type == 'branch'
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          "stages=topography" >> $env:GITHUB_OUTPUT
-          "surfaces=true" >> $env:GITHUB_OUTPUT
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          if ($env:GITHUB_EVENT_NAME -eq 'push') {
+            # Re-evaluate the extraction inputs against the recorded builds.
+            $snapshot = Get-Content -Raw manifest.json | ConvertFrom-Json
+            if ($snapshot.extraction_fingerprint -eq $env:EVRIMA_EXTRACT_FINGERPRINT) {
+              Write-Host 'Extraction inputs unchanged.'
+              exit 0
+            }
+            "build_id=$($snapshot.server_build_id)" >> $env:GITHUB_OUTPUT
+            "client_build_id=$($snapshot.build_id)" >> $env:GITHUB_OUTPUT
+            "client_manifest=$($snapshot.client_manifest)" >> $env:GITHUB_OUTPUT
+            "needed=true" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          $options = @()
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') {
+            $options += '--force'
+          } else {
+            $missing = python tools/release_assets.py check-archive --work $work
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            if ($missing -eq 'true') { $options += '--force' }
+          }
+          python tools/pipeline.py --work $work --phase build @options
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore extracted assets
+        if: steps.build.outputs.needed == 'true' && inputs.force != true && inputs.topography != true
+        id: snapshot-cache
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/evrima-assets/staged-assets
+            ${{ runner.temp }}/evrima-assets/export-manifest.json
+          key: evrima-snapshot-${{ env.EVRIMA_EXTRACT_FINGERPRINT }}-${{ steps.build.outputs.client_build_id }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}
+      - name: Select extraction stages and restore reusable assets
+        id: extraction
+        if: steps.build.outputs.needed == 'true' && steps.snapshot-cache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SERVER_BUILD: ${{ steps.build.outputs.build_id }}
+          CLIENT_BUILD_ID: ${{ steps.build.outputs.client_build_id }}
+          CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
+          FORCE: ${{ inputs.force || false }}
+        run: |
+          if ('${{ inputs.topography }}' -eq 'true') {
+            "stages=topography" >> $env:GITHUB_OUTPUT
+            "surfaces=true" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          python tools/extraction_plan.py plan (Join-Path $env:RUNNER_TEMP 'evrima-assets')
       - name: Restore clean server installation
         if: steps.extraction.outputs.stages != ''
         id: server-cache
@@ -116,6 +228,50 @@ jobs:
         with:
           path: ${{ runner.temp }}/evrima-scanner/aes-dumper.exe
           key: evrima-scanner-${{ hashFiles('tools/build-scanner.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
+      - name: Restore Steam depot downloader
+        if: steps.extraction.outputs.models == 'true'
+        id: downloader-cache
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: ${{ runner.temp }}/evrima-depotdownloader
+          key: evrima-dd-${{ hashFiles('tools/build-downloader.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
+      - name: Build Steam depot downloader
+        if: steps.extraction.outputs.models == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
+        run: ./tools/build-downloader.ps1
+      - name: Cache Steam depot downloader
+        if: steps.extraction.outputs.models == 'true' && steps.downloader-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: ${{ runner.temp }}/evrima-depotdownloader
+          key: evrima-dd-${{ hashFiles('tools/build-downloader.ps1', 'tools/config.json') }}-${{ runner.os }}-${{ runner.arch }}
+      - name: Download owned Windows client archives
+        if: steps.extraction.outputs.models == 'true'
+        env:
+          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+          STEAM_ACCOUNT_CONFIG: ${{ secrets.STEAM_ACCOUNT_CONFIG }}
+          CLIENT_MANIFEST: ${{ steps.build.outputs.client_manifest }}
+        run: |
+          $env:EVRIMA_DOWNLOADER = Join-Path $env:RUNNER_TEMP 'evrima-depotdownloader/DepotDownloader.exe'
+          python tools/pipeline.py --phase client --client-manifest $env:CLIENT_MANIFEST --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore Three.js
+        if: steps.extraction.outputs.models == 'true'
+        id: three-cache
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: ${{ runner.temp }}/evrima-three/node_modules
+          key: evrima-three-${{ env.THREE_VERSION }}-meshopt-${{ env.MESHOPT_VERSION }}
+      - name: Install Three.js
+        if: steps.extraction.outputs.models == 'true' && steps.three-cache.outputs.cache-hit != 'true'
+        run: |
+          npm install --prefix (Join-Path $env:RUNNER_TEMP 'evrima-three') --no-audit --no-fund --ignore-scripts --save-exact "three@$env:THREE_VERSION" "meshoptimizer@$env:MESHOPT_VERSION"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Cache Three.js
+        if: steps.extraction.outputs.models == 'true' && steps.three-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: ${{ runner.temp }}/evrima-three/node_modules
+          key: evrima-three-${{ env.THREE_VERSION }}-meshopt-${{ env.MESHOPT_VERSION }}
       - name: Install extraction dependencies
         if: steps.extraction.outputs.stages != ''
         run: python -m pip install Pillow==13.0.0 -r tools/gastrolith-requirements.txt
@@ -148,9 +304,192 @@ jobs:
           python tools/pipeline.py --work (Join-Path $env:RUNNER_TEMP 'evrima-assets') --phase extract --build-id $env:BUILD_ID --client-build-id $env:CLIENT_BUILD_ID --client-manifest $env:CLIENT_MANIFEST --force --dry-run
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Upload Gateway topography
+        if: inputs.topography
         uses: actions/upload-artifact@v7.0.2
         with:
           name: gateway-topography-${{ steps.build.outputs.build_id }}
           path: ${{ runner.temp }}/evrima-assets/Gateway.png
           if-no-files-found: error
           compression-level: 0
+      - name: Cache extracted assets
+        if: inputs.topography != true && (steps.extract.outcome == 'success' || (steps.extraction.outcome == 'success' && steps.extraction.outputs.stages == '')) && steps.snapshot-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/evrima-assets/staged-assets
+            ${{ runner.temp }}/evrima-assets/export-manifest.json
+          key: evrima-snapshot-${{ env.EVRIMA_EXTRACT_FINGERPRINT }}-${{ steps.build.outputs.client_build_id }}-${{ steps.build.outputs.client_manifest }}-${{ steps.build.outputs.build_id }}
+      - name: Normalize resolved export names
+        if: steps.build.outputs.needed == 'true' && inputs.topography != true
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          python tools/export_names.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Generate TypeScript package data from the extracted snapshot
+        if: steps.build.outputs.needed == 'true' && inputs.topography != true
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'evrima-assets'
+          python tools/generate_packages.py (Join-Path $work 'staged-assets') (Join-Path $work 'export-manifest.json')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Stage generated data and checksum
+        id: stage
+        if: github.ref_type == 'branch' && github.event_name != 'workflow_dispatch' && steps.build.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release_assets.py stage --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+      - name: Preserve unpublished characters before committing the snapshot
+        if: steps.stage.outputs.upload != ''
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: characters-${{ steps.stage.outputs.upload }}
+          path: ${{ runner.temp }}/evrima-assets/characters.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+      - name: Commit prepared snapshot
+        if: steps.stage.outcome == 'success'
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: python tools/release_assets.py commit --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+      - name: Prepare coordinated release from committed files
+        id: prepare-release
+        if: github.event_name == 'schedule' || (github.event_name == 'push' && github.ref_type == 'tag')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: python tools/release_assets.py prepare --work (Join-Path $env:RUNNER_TEMP 'evrima-assets')
+      - name: Upload release handoff
+        id: release-artifact
+        if: steps.prepare-release.outputs.ready == 'true'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coordinated-release
+          path: ${{ runner.temp }}/evrima-assets/release-output
+          compression-level: 0
+          retention-days: 90
+      - name: Publish sanitised diagnostic logs
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: extraction-diagnostics
+          path: ${{ runner.temp }}/evrima-assets/logs/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    needs: extract
+    if: needs.extract.result == 'success' && (inputs.resume_run_id != '' || needs.extract.outputs.release_ready == 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.ref_type == 'tag' && github.sha || github.event.repository.default_branch }}
+          lfs: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Verify the preparation run
+        if: inputs.resume_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          [[ "$RESUME_RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RESUME_RUN_ID" |
+            jq -e --arg branch "$BRANCH" '
+              (.path | split("@")[0]) == ".github/workflows/update-assets.yaml" and
+              .status == "completed" and
+              ((.event == "schedule" and .head_branch == $branch) or
+               (.event == "push" and (.head_branch | test("^v[0-9]+[.][0-9]+[.][0-9]+$"))))
+            ' > /dev/null
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: coordinated-release
+          run-id: ${{ inputs.resume_run_id || github.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/evrima-npm
+      - name: Install npm with trusted publishing support
+        run: npm install -g npm@12.2.3
+      - name: Publish the verified archive and both npm packages
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release_assets.py publish --work "${RUNNER_TEMP}/evrima-npm"
+
+  deploy:
+    needs: [extract, publish]
+    if: >-
+      ${{ !failure() && !cancelled() &&
+          (github.event_name == 'schedule' || needs.publish.result == 'success' ||
+           (github.event_name == 'push' && github.ref_type == 'branch')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          lfs: false
+      - name: Check published viewer version
+        id: viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release=$(python3 tools/release_assets.py viewer --work "$RUNNER_TEMP")
+          read -r tag checksum <<< "$release"
+          version=${tag#v}
+          echo "checksum=$checksum" >> "$GITHUB_OUTPUT"
+          revision=$(git rev-parse HEAD:site)
+          if curl -fsS --max-time 15 "https://violation-von.github.io/evrima-assets/viewer.json?check=$(date +%s)" |
+            jq -e --arg version "$version" --arg revision "$revision" '.version == $version and .revision == $revision' > /dev/null; then
+            echo "Viewer already deployed."
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+            echo "version=$version" >> "$GITHUB_OUTPUT"
+            echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v7.2.0
+        if: steps.viewer.outputs.needed == 'true'
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build Vite viewer from the released archive
+        if: steps.viewer.outputs.needed == 'true'
+        env:
+          CHECKSUM: ${{ steps.viewer.outputs.checksum }}
+          VERSION: ${{ steps.viewer.outputs.version }}
+          REVISION: ${{ steps.viewer.outputs.revision }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --no-tags --depth=1 origin "refs/tags/v$VERSION"
+          git restore --source=FETCH_HEAD --worktree -- packages/models/src
+          npm ci --prefix site --ignore-scripts --no-audit --no-fund
+          gh release download "v$VERSION" --pattern characters.tar.gz --dir "$RUNNER_TEMP"
+          echo "$CHECKSUM  $RUNNER_TEMP/characters.tar.gz" | sha256sum -c
+          mkdir -p site/public
+          tar -xzf "$RUNNER_TEMP/characters.tar.gz" -C site/public --strip-components=1
+          npm run build --prefix site
+          jq -n --arg version "$VERSION" --arg revision "$REVISION" '{version: $version, revision: $revision}' > site/dist/viewer.json
+      - uses: actions/upload-pages-artifact@v5.0.1
+        if: steps.viewer.outputs.needed == 'true'
+        with:
+          path: site/dist
+      - name: Deploy model inspector
+        if: steps.viewer.outputs.needed == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
