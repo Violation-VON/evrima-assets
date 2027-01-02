@@ -8,9 +8,9 @@ GATEWAY = 'TheIsle/Content/TheIsle/Maps/Game/Gateway/Gateway.umap'
 PATCHES = (
     ('Output format: raw, json, csv, png',
      'Output format: raw, json, csv, png, world (USD)'),
-    ('if (targetFormat == "png") { // allow heightmap export',
+    ('if (targetFormat == "png" || targetFormat == "evrima-collision") { // allow heightmap export',
      'if (targetFormat == "world") { break; }\n'
-     '                        if (targetFormat == "png") { // allow heightmap export'),
+     '                        if (targetFormat == "png" || targetFormat == "evrima-collision") { // allow heightmap export'),
     ('var results = await session.RunAsync(_exportDirectory, options);',
      'var results = await session.RunAsync(_exportDirectory, options);\n'
      '            if (format == "world" && results.Any(r => !r.Success))\n'
@@ -39,7 +39,9 @@ def patch_cli(source: Path) -> None:
         raise RuntimeError(f'Unsupported exporter revision: {revision}')
     program = source / 'CUE4Parse.CLI' / 'Program.cs'
     text = program.read_text(encoding='utf-8')
-    for old, new in PATCHES:
+    hook = Path(__file__).with_name('world.cs').read_text(encoding='utf-8')
+    anchor = '        watch.Stop();'
+    for old, new in (*PATCHES, (anchor, hook + anchor)):
         if text.count(old) != 1:
             raise RuntimeError(f'Expected exactly one source anchor: {old}')
         text = text.replace(old, new, 1)

@@ -1,8 +1,24 @@
 name: Gateway aerial renderer test
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [map/gateway-aerial]
 permissions:
   contents: read
 jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - run: ./tools/aerial/build.ps1
   test:
     runs-on: windows-2025
     steps:
