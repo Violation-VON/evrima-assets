@@ -497,7 +497,10 @@ def main():
     if "models" in rebuild:
         client_shipping, client_paks = client_files(work)
         keys, scanner = get_keys(client_shipping, work)
-        stage, cli, packages = export_assets(client_paks, mappings, sorted(set(keys + server_keys)), work, cfg, logs)
+        exported = export_assets(client_paks, mappings, sorted(set(keys + server_keys)), work, cfg, logs)
+        if exported is None:
+            return
+        stage, cli, packages = exported
         source_paths, species, shared = normalise(stage)
         files, counts, skinned, animation_count = inventory(stage, source_paths)
         manifest = {'schema_version': 5, 'species': species, 'shared': shared, 'app_id': CLIENT_APP, 'branch': cfg['branch'], 'build_id': client_build,
