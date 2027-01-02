@@ -24,8 +24,8 @@ def export(work):
     out = work / 'scene'
     out.mkdir(exist_ok=True)
     cli = work.parent / 'evrima-cli' / 'CUE4Parse.CLI.exe'
-    args = [cli, '-i', work / 'client/TheIsle/Content/Paks', '-g', cfg['engine'],
-            '-m', work / 'Mappings.usmap']
+    args = [cli, '-i', work / 'input', '-g', cfg['engine'],
+            '-m', work / 'input/Mappings.usmap']
     os.environ['GATEWAY_REUSE_EXPORTS'] = '1'
 
     def invoke(options):

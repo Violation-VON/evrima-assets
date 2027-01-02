@@ -27,6 +27,12 @@ with tempfile.TemporaryDirectory() as directory:
     bsdf = mat.node_tree.nodes.get('Principled BSDF')
     mat.node_tree.links.new(texture.outputs['Color'], bsdf.inputs['Base Color'])
     mesh.data.materials.append(mat)
+    if '--' in sys.argv:
+        destination = Path(sys.argv[sys.argv.index('--')+1])
+        destination.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.usd_export(filepath=str(destination / 'test.usda'), export_textures=True)
+        (destination / 'stages.json').write_text(json.dumps(['test.usda']))
+        print('Wrote portable textured fixture')
     if bpy.app.build_options.usd:
         bpy.ops.wm.usd_export(filepath=str(root / 'test.usda'), export_textures=True)
         (root / 'stages.json').write_text(json.dumps(['test.usda']))

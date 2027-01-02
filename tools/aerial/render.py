@@ -1,14 +1,17 @@
 """Render the complete textured scene in north-up orthographic tiles."""
 from pathlib import Path
-import json
 import math
 import sys
 
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from scene import stages as scene_stages
+
 SPAN = 12192
 SEA = 202.10
+OVERVIEW = 2048
 EDGE = 1920
 COUNT = 20
 
@@ -27,11 +30,11 @@ def imported(path):
 
 def load_scene(root):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    stages = json.loads((root / 'stages.json').read_text())
+    stages = scene_stages(root)
     for i, stage in enumerate(stages):
         if i % 50 == 0:
             print(f'Importing stage {i+1}/{len(stages)}', flush=True)
-        imported(root / stage)
+        imported(stage)
     bpy.context.view_layer.update()
     images = [im for im in bpy.data.images if im.source == 'FILE']
     missing = [im.name for im in images if not im.packed_file
@@ -133,7 +136,7 @@ def render(folder, mode):
     folder.mkdir(exist_ok=True, parents=True)
     daylight(scene)
     ocean()
-    frame(scene, folder, 'overview', (0, 0), SPAN, 2048)
+    frame(scene, folder, 'overview', (0, 0), SPAN, OVERVIEW)
     step = SPAN / COUNT
     if mode == 'preview':
         # The harbour and enclosure are useful material and scale checks.
