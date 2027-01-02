@@ -6,11 +6,19 @@ import numpy as np
 from scipy.ndimage import gaussian_filter
 
 
+# Late-afternoon tropical sunlight (about 15° S, solar declination 18.7° N).
+SUN_AZIMUTH = 295
+SUN_ALTITUDE = 16
+# Effective angular width for cartographic softness; larger than the solar disc.
+SHADOW_ANGLE = 1.8
+SHORE_RADIUS = 4
+
+
 # Heights in metres relative to sea level, followed by sRGB colours.
 LAND = [(0, "#569975"), (35, "#85ad70"), (90, "#b5bf79"),
         (150, "#d5bf82"), (230, "#cd975f"), (320, "#ab6946"),
         (395, "#925137"), (490, "#e6c9a6")]
-SEA = [(-275, "#193859"), (-110, "#225b7b"), (-30, "#288699"),
+SEA = [(-275, "#132944"), (-165, "#183152"), (-110, "#1e4868"), (-30, "#24778f"),
        (-6, "#58adb1"), (0, "#8ccac4")]
 FRESH = [(0, "#94cfc9"), (1, "#78bec3"), (4, "#50a6b6"),
          (12, "#338ba7"), (35, "#287493")]
@@ -33,25 +41,36 @@ def ocean_mask(z, sea_level):
     return binary_propagation(edge, mask=below)
 
 
-def shadow_height(h, dx, dy, altitude=16):
-    """Height of the north-west terrain horizon at each receiving point, in metres."""
-    stride = np.hypot(dx, dy)
-    distance = np.full_like(h, stride)
+def shadow_height(h, dx, dy, altitude=SUN_ALTITUDE, azimuth=SUN_AZIMUTH):
+    """Trace parallel sunlight rays in a sheared grid, in world metres."""
+    angle = np.deg2rad(azimuth)
+    if not 270 <= azimuth <= 315:
+        raise ValueError("Sun azimuth must be between west and north-west")
+    stride = dx / -np.sin(angle)
     fall = stride * np.tan(np.deg2rad(altitude))
-    horizon = np.full_like(h, -np.inf)
-    # Each step advances one diagonal cell to the south-east. Carry the highest
-    # obstruction forward until the ray clears it, even across a flat valley.
-    for y in range(1, len(h)):
-        carried = horizon[y-1, :-1] > h[y-1, :-1]
-        distance[y, 1:] += np.where(carried, distance[y-1, :-1], 0)
-        np.maximum(horizon[y-1, :-1], h[y-1, :-1], out=horizon[y, 1:])
-        horizon[y, 1:] -= fall
-    # A finite border keeps bilinear interpolation well defined.
-    horizon[0] = h[0] - fall
-    horizon[:, 0] = h[:, 0] - fall
-    # Approximate the vertical extent of the solar disc at the blocking ridge.
-    distance *= np.deg2rad(.53) / np.cos(np.deg2rad(altitude))**2
-    return horizon, distance
+    slope = np.cos(angle) * stride / dy
+    rows, cols = h.shape
+    # Resample each column into the sun-aligned grid once. Carry the
+    # obstruction along each ray without repeatedly interpolating it.
+    ray = np.arange(-int(np.ceil(slope * (cols - 1))) - 1, rows + 1)
+    receiver = np.arange(rows)
+    previous = np.full(len(ray), -1e20, dtype=np.float32)
+    distance = np.full_like(previous, stride)
+    horizon = np.empty_like(h)
+    width = np.empty_like(h)
+    angular_width = np.deg2rad(SHADOW_ANGLE) / np.cos(np.deg2rad(altitude))**2
+    for x in range(cols):
+        shift = slope * x
+        y = ray + shift
+        surface = np.interp(y, receiver, h[:, x], left=-1e20, right=-1e20)
+        target = receiver - shift
+        # The incoming horizon excludes the receiving column itself.
+        horizon[:, x] = np.interp(target, ray, previous)
+        width[:, x] = np.interp(target, ray, distance) * angular_width
+        carried = previous > surface
+        previous = (np.maximum(previous, surface) - fall).astype(np.float32)
+        distance = np.where(carried, distance + stride, stride).astype(np.float32)
+    return horizon, width
 
 
 def shadow_strength(clearance, width):
@@ -63,11 +82,13 @@ def relief(h, dx, dy):
     # Combine broad landforms with fine ridges. Positive world Y points south.
     shade = np.zeros_like(h)
     fill = np.zeros_like(h)
+    azimuth = np.deg2rad(SUN_AZIMUTH)
+    east, south = -np.sin(azimuth), np.cos(azimuth)
     for radius, strength in ((1.2, .38), (12, .32), (65, .30)):
         surface = gaussian_filter(h, (radius / dy, radius / dx))
         sy, sx = np.gradient(surface, dy, dx)
         slope = np.sqrt(1 + 3 * (sx*sx + sy*sy))
-        light = (1 + 1.65*sx + 1.95*sy) / slope
+        light = (1 + 2.55*(east*sx + south*sy)) / slope
         shade += strength * (np.clip(light, -.6, 1.7) - 1)
         # Indirect light still distinguishes ridges and gullies on back slopes.
         fill += .085 * np.tanh((h - surface) / (radius * .085))
@@ -93,7 +114,8 @@ def water_strips(triangles, origin, spacing, sea_level, size):
             continue
         z = (points[:, 2] - sea_level) / 100
         item = (x, y, u, v, a, np.linalg.inv(matrix), z)
-        for i in range(max(0, y-2) // 32, min(size-1, v+1) // 32 + 1):
+        for i in range(max(0, y-SHORE_RADIUS) // 32,
+                       min(size-1, v-1+SHORE_RADIUS) // 32 + 1):
             strips[i].append(item)
     return strips
 
@@ -143,8 +165,8 @@ def render(grid, sea_level, freshwater, path, size=38400):
         chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
         compressor = zlib.compressobj(3)
         for start in range(0, size, 32):
-            first = max(0, start-2)
-            coords = np.array(np.meshgrid(pixels[first:start+34] * (len(h)-1),
+            first = max(0, start-SHORE_RADIUS)
+            coords = np.array(np.meshgrid(pixels[first:start+32+SHORE_RADIUS] * (len(h)-1),
                                           pixels * (h.shape[1]-1), indexing="ij"))
 
             def sample(a):
@@ -180,9 +202,9 @@ def render(grid, sea_level, freshwater, path, size=38400):
                     shade_water = shadow_strength(ceiling[fresh] - surface[fresh], penumbra[fresh])
                     colour *= 1 - shade_water[:, None] * [.26, .21, .15]
                     rgb[fresh] += .25 * (colour - base[fresh])
-            # A fine blue line inside the combined water mask. Two extra rows
-            # either side keep the erosion continuous across strip boundaries.
-            edge = coverage - minimum_filter(coverage, size=5)
+            # A fine blue line inside the combined water mask. Halo rows
+            # keep the erosion continuous across strip boundaries.
+            edge = coverage - minimum_filter(coverage, size=2*SHORE_RADIUS+1)
             rgb += .57 * edge[..., None] * ([17, 74, 106] - rgb)
             core = rgb[start-first:start-first+32]
             data = np.clip(np.rint(core), 0, 255).astype(np.uint8)
