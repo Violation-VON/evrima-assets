@@ -146,6 +146,26 @@ def patch(source):
             }
             files.Add(new UsdMaterialFormat().Build(ObjectName, parameters, SaveDirectory));
         }""")
+    # Keep every named landscape weight. The stock writer emits only channel zero.
+    replace(conv/"Formats/Meshes/UsdMeshFormat.cs",
+        '            var root = CreateLod(lod, lod._suffix, materials);',
+        '''            var root = CreateLod(lod, lod._suffix, materials);
+            if (dto is LandscapeMeshDto && lod.VertexColors is { } layers && layers.All(l => l.Name.StartsWith("gw_")))
+            {
+                foreach (var layer in layers)
+                {
+                    var weights = layer.Colors.Select(c => UsdValue.Float(c.R / 255f)).ToArray();
+                    root.AddPrimvar("float[]", "primvars:" + layer.Name, UsdValue.Array(weights), "vertex");
+                }
+            }''')
+    landscape = conv/"Exporters/LandscapeMeshExporter.cs"
+    replace(landscape, "using System.IO;", """using System.IO;
+using System.Linq;
+using CUE4Parse.UE4.Objects.UObject;
+using CUE4Parse.UE4.Assets.Exports.Material;
+using CUE4Parse.UE4.Assets.Exports.Texture;""")
+    replace(landscape, '        return format.BuildStaticMesh(ObjectName, ObjectPath, Session.Options, dto, materialPaths);',
+            Path(__file__).with_name('landscape.cs').read_text(encoding='utf-8'))
     replace(conv/"Dto/WorldParseContext.cs",
         'UStaticMeshComponent sm when sm.TryGetValue<FPackageIndex>(out var mesh, "StaticMesh") => sm switch',
         'UStaticMeshComponent sm when sm.GetStaticMesh() is { IsNull: false } mesh => sm switch')
