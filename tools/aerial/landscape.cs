@@ -7,13 +7,13 @@
         var visited = new HashSet<UMaterialInstanceConstant>();
         foreach (var pointer in instances.Prepend(component.OverrideMaterial))
         {
-            if (pointer == null || !pointer.TryLoad(out UMaterialInstanceConstant? instance)) continue;
+            if (pointer == null || !pointer.TryLoad<UMaterialInstanceConstant>(out var instance)) continue;
             for (var current = instance; current != null && visited.Add(current);
                  current = current.Parent as UMaterialInstanceConstant)
             {
                 foreach (var p in current.TextureParameterValues)
                 {
-                    if (p.ParameterValue != null && p.ParameterValue.TryLoad(out UTexture? texture) && texture != null)
+                    if (p.ParameterValue != null && p.ParameterValue.TryLoad<UTexture>(out var texture) && texture != null)
                         textures.TryAdd(p.Name, texture);
                 }
             }
